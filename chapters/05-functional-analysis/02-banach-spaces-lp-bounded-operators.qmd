@@ -1,0 +1,524 @@
+# Banach Spaces, $L^p$ Spaces, and Bounded Operators {#sec-V-2}
+
+## Banach spaces and non-examples {#sec-V-2-1}
+
+A norm induces the metric $d(x,y)=\|x-y\|$, so the completeness notion of @def-complete-metric applies directly to normed spaces.
+
+::: {#def-banach-space}
+## Banach space
+
+A **Banach space** is a normed vector space $(X,\|\cdot\|)$ that is complete in the metric induced by its norm. Equivalently, for every sequence $(x_n)$ in $X$ satisfying
+$$
+\forall \varepsilon>0\ \exists N\ \forall m,n\geq N,
+\qquad \|x_n-x_m\|<\varepsilon,
+$$
+there is an $x\in X$ such that $\|x_n-x\|\to0$.
+:::
+
+Completeness is a property of a normed space, not merely of its underlying vector space. The same vector space may be complete under one norm and incomplete under another. In finite dimensions this issue disappears: every norm on a finite-dimensional real or complex vector space is equivalent to the Euclidean norm, and hence every finite-dimensional normed space is Banach. Infinite-dimensional spaces need a separate completeness argument.
+
+::: {#def-V2-completion}
+## Completion
+
+A **completion** of a normed space $X$ is a Banach space $\widehat X$ containing an isometric copy of $X$ as a dense subspace.
+:::
+
+Every normed space has a completion. One construction takes equivalence classes of Cauchy sequences in $X$, declaring $(x_n)$ and $(y_n)$ equivalent when $\|x_n-y_n\|\to0$. Vector operations are performed termwise and
+$$
+\|[(x_n)]\|=\lim_{n\to\infty}\|x_n\|.
+$$
+The original space enters through constant sequences. Up to an isometric isomorphism that fixes $X$, the completion is unique. Thus an incomplete space is not defective algebraically; it is missing limits selected by its norm. The passage from continuous functions under an integral norm to $L^p$ is an instance of this construction.
+
+::: {#prp-V2-series-criterion}
+## Series criterion for completeness
+
+A normed space $X$ is Banach if and only if every sequence $(x_n)$ satisfying
+$$
+\sum_{n=1}^{\infty}\|x_n\|<\infty
+$$
+has a convergent series $\sum_{n=1}^{\infty}x_n$ in $X$.
+:::
+
+::: {.proof}
+If $X$ is complete, the partial sums are Cauchy because
+$$
+\left\|\sum_{n=k+1}^{m}x_n\right\|
+\leq \sum_{n=k+1}^{m}\|x_n\|.
+$$
+Conversely, from any Cauchy sequence choose a subsequence $(x_{n_k})$ with $\|x_{n_{k+1}}-x_{n_k}\|<2^{-k}$. The resulting telescoping series converges by hypothesis, so the subsequence converges; the original Cauchy sequence has the same limit.
+:::
+
+Several standard examples show what completeness does and does not require.
+
+::: {#exm-V2-continuous-sup}
+## Continuous functions under the supremum norm
+
+Let $K$ be a compact metric space. Then
+$$
+C(K)=\{f:K\to\mathbb F:f\text{ is continuous}\},
+\qquad \|f\|_\infty=\sup_{x\in K}|f(x)|,
+$$
+where $\mathbb F$ is $\mathbb R$ or $\mathbb C$, is Banach. Indeed, a Cauchy sequence in the supremum norm is uniformly Cauchy. Its pointwise limit exists because $\mathbb F$ is complete, convergence to that limit is uniform, and a uniform limit of continuous functions is continuous. Thus the limit remains in $C(K)$.
+:::
+
+The supremum norm is strong enough to preserve continuity. An integral norm need not be.
+
+::: {#exm-V2-continuous-L1-incomplete}
+## Continuous functions under the integral norm
+
+The space $C[0,1]$ is not complete under
+$$
+\|f\|_1=\int_0^1|f(x)|\,dx.
+$$
+Define
+$$
+f_n(x)=\min(nx,1).
+$$
+For $m,n\geq1$, the two functions can differ only on an interval of length at most $1/\min(m,n)$, and their difference is bounded by $1$. Hence
+$$
+\|f_n-f_m\|_1\leq \frac{1}{\min(m,n)}\longrightarrow0.
+$$
+Thus $(f_n)$ is Cauchy. Pointwise it converges to $\mathbf 1_{(0,1]}$, which is discontinuous. If it had a limit $f\in C[0,1]$ in the integral norm, a subsequence would converge to $f$ almost everywhere; the same subsequence converges pointwise to $\mathbf 1_{(0,1]}$, forcing equality almost everywhere. No continuous function can equal $\mathbf 1_{(0,1]}$ almost everywhere, because continuity at $0$ would fail. Therefore the Cauchy sequence has no limit in $C[0,1]$.
+:::
+
+::: {#exm-V2-polynomials-incomplete}
+## Polynomials under the supremum norm
+
+Let $\mathcal P[0,1]$ be the polynomials restricted to $[0,1]$, with the supremum norm. Uniform limits of polynomials need only be continuous, not polynomial. For instance, by uniform polynomial approximation there are polynomials converging uniformly to $|x-1/2|$. Hence $\mathcal P[0,1]$ is a dense proper subspace of $C[0,1]$ and cannot be complete.
+:::
+
+More generally, a linear subspace of a Banach space is Banach under the inherited norm if and only if it is closed.
+
+The distinction between completeness and closedness should be kept precise. Completeness is intrinsic once a metric is fixed; closedness is relative to an ambient space. The next result connects them only when the ambient space is already complete.
+
+::: {#prp-V2-closed-subspace}
+## Closed-subspace criterion
+
+If $X$ is Banach and $Y\subseteq X$ is a linear subspace with the inherited norm, then $Y$ is Banach if and only if $Y$ is closed in $X$.
+:::
+
+::: {.proof}
+If $Y$ is closed, a Cauchy sequence in $Y$ converges in $X$, and closedness puts its limit in $Y$. Conversely, every complete subspace of a metric space is closed: a point in the closure of $Y$ is the limit of a Cauchy sequence from $Y$, whose limit by completeness belongs to $Y$.
+:::
+
+## The $L^p$ spaces {#sec-V-2-2}
+
+Let $(S,\mathcal A,\mu)$ be a measure space. For $1\leq p<\infty$, set
+$$
+\mathcal L^p(\mu)
+=\left\{f:S\to\mathbb F:f\text{ is measurable and }
+\int_S|f|^p\,d\mu<\infty\right\}.
+$$
+For $p=\infty$, let $\mathcal L^\infty(\mu)$ consist of the essentially bounded measurable functions. The essential supremum is
+$$
+\operatorname*{ess\,sup}_{s\in S}|f(s)|
+=\inf\{M\geq0:|f|\leq M\text{ almost everywhere}\}.
+$$
+
+On measurable functions, the usual formulas define only seminorms: a function supported on a null set may be nonzero pointwise but have norm zero. Define $f\sim g$ when $f=g$ almost everywhere and pass to equivalence classes.
+
+::: {#def-V2-Lp}
+## The space $L^p(\mu)$
+
+For $1\leq p<\infty$,
+$$
+L^p(\mu)=\mathcal L^p(\mu)/{\sim},
+\qquad
+\|f\|_p=\left(\int_S|f|^p\,d\mu\right)^{1/p}.
+$$
+For $p=\infty$,
+$$
+L^\infty(\mu)=\mathcal L^\infty(\mu)/{\sim},
+\qquad
+\|f\|_\infty=\operatorname*{ess\,sup}_{s\in S}|f(s)|.
+$$
+Elements are equivalence classes modulo almost-everywhere equality, although representatives are conventionally denoted by $f$.
+:::
+
+Point values are therefore not intrinsic to an $L^p$ element. Norms, integrals, and algebraic operations are well defined because changing representatives on a null set does not change the resulting equivalence class or integral.
+
+The essential supremum differs from the ordinary supremum exactly by its disregard of null sets. For example, under Lebesgue measure on $[0,1]$, the function equal to $10$ at $0$ and $0$ elsewhere represents the zero element of every $L^p$ space and has essential supremum $0$. In contrast, if $|f|>M$ on a set of positive measure, then $\|f\|_\infty>M$. This formulation makes the definiteness axiom $\|f\|_\infty=0\Rightarrow f=0$ almost everywhere immediate.
+
+::: {#def-V2-conjugate-exponent}
+## Conjugate exponent
+
+For $1<p<\infty$, the number $q$ determined by
+$$
+\frac1p+\frac1q=1
+$$
+is the **conjugate exponent** of $p$. The endpoints are interpreted as conjugate exponents $p=1,q=\infty$ and $p=\infty,q=1$.
+:::
+
+::: {#thm-V2-holder}
+## Hölder's inequality
+
+If $1\leq p,q\leq\infty$ are conjugate, $f\in L^p(\mu)$, and $g\in L^q(\mu)$, then $fg\in L^1(\mu)$ and
+$$
+\int_S|fg|\,d\mu\leq\|f\|_p\|g\|_q.
+$$
+:::
+
+::: {.proof}
+For $1<p,q<\infty$, normalize so that $\|f\|_p=\|g\|_q=1$ and integrate Young's inequality $ab\leq a^p/p+b^q/q$. Rescaling gives the result. The endpoint cases follow directly from $|fg|\leq\|g\|_\infty|f|$ almost everywhere, with the roles reversed when necessary.
+:::
+
+::: {#thm-V2-minkowski}
+## Minkowski's inequality
+
+For $1\leq p\leq\infty$ and $f,g\in L^p(\mu)$,
+$$
+\|f+g\|_p\leq\|f\|_p+\|g\|_p.
+$$
+Consequently, the formulas in @def-V2-Lp are norms.
+:::
+
+::: {.proof}
+For $1<p<\infty$, write $|f+g|^p=|f+g|\,|f+g|^{p-1}$ and apply Hölder separately to the terms involving $|f|$ and $|g|$. Division by $\|f+g\|_p^{p-1}$ gives the claim. The cases $p=1$ and $p=\infty$ follow from their pointwise counterparts.
+:::
+
+On a finite measure space, the $L^p$ spaces are nested in the reverse order of their exponents.
+
+::: {#prp-V2-finite-measure-inclusion}
+## Inclusion on finite measure spaces
+
+If $\mu(S)<\infty$ and $1\leq p<q\leq\infty$, then $L^q(\mu)\subseteq L^p(\mu)$ and
+$$
+\|f\|_p\leq \mu(S)^{1/p-1/q}\|f\|_q,
+$$
+with $1/q=0$ when $q=\infty$.
+:::
+
+::: {.proof}
+For finite $q$, apply Hölder to $|f|^p\cdot1$ with exponents $q/p$ and $q/(q-p)$. The endpoint $q=\infty$ follows by integrating $|f|^p\leq\|f\|_\infty^p$.
+:::
+
+The finite-measure hypothesis is essential. Under Lebesgue measure on $(1,\infty)$, $x^{-a}$ may belong to $L^q$ but not $L^p$, while functions with singularities near zero can exhibit the reverse behavior. Thus there is no general inclusion between distinct $L^p(\mathbb R)$ spaces.
+
+The corresponding sequence space is
+$$
+\ell^p=\left\{x=(x_k)_{k\geq1}:\sum_{k=1}^{\infty}|x_k|^p<\infty\right\},
+\qquad 1\leq p<\infty,
+$$
+with the natural norm, and $\ell^\infty$ consists of bounded sequences with the supremum norm. These are $L^p$ spaces for counting measure on $\mathbb N$.
+
+For counting measure the inclusion direction is opposite to the finite-measure case: if $1\leq p<q\leq\infty$, then $\ell^p\subseteq\ell^q$. Indeed, an $\ell^p$ sequence is bounded, and after discarding finitely many terms one may assume $|x_k|\leq1$, whence $|x_k|^q\leq|x_k|^p$. The inclusion is strict: suitable power sequences $x_k=k^{-a}$ lie in one space but not the other. This contrast shows that inclusions are consequences of the measure space, not merely formal relations among exponents.
+
+::: {#thm-lp-banach}
+## Riesz--Fischer theorem
+
+For every measure space $(S,\mathcal A,\mu)$ and every $1\leq p\leq\infty$, the normed space $L^p(\mu)$ is Banach. In particular, every $\ell^p$ space is Banach.
+:::
+
+::: {.proof}
+For $1\leq p<\infty$, apply the series criterion. If $\sum_n\|f_n\|_p<\infty$, Minkowski's inequality and monotone convergence (@thm-mct) give, for $G=\sum_n|f_n|$,
+$$
+\|G\|_p\leq\sum_n\|f_n\|_p<\infty.
+$$
+Thus $G<\infty$ almost everywhere, so $\sum_n f_n$ converges absolutely almost everywhere to a measurable $f$. The tails are dominated by $G$, and dominated convergence (@thm-dct) yields convergence in $L^p$. For $p=\infty$, an $L^\infty$-Cauchy sequence has, outside one common null set, uniformly Cauchy pointwise representatives; their pointwise limit is essentially bounded and convergence holds in the essential-supremum norm.
+:::
+
+## Duality between $L^p$ and $L^q$ {#sec-V-2-3}
+
+The continuous dual $X^*$ of a normed space $X$ is the space of bounded linear functionals $X\to\mathbb F$. Hölder's inequality supplies a canonical family of such functionals on $L^p$. If $g\in L^q(\mu)$, define
+$$
+\Phi_g(f)=\int_S f\overline g\,d\mu
+$$
+in the complex case, and omit the conjugate in the real case. Then
+$$
+|\Phi_g(f)|\leq\|f\|_p\|g\|_q,
+$$
+so $\Phi_g\in(L^p)^*$ and $\|\Phi_g\|\leq\|g\|_q$. Appropriate choices of $f$ show equality.
+
+::: {#thm-lp-duality}
+## $L^p$--$L^q$ duality
+
+Let $(S,\mathcal A,\mu)$ be a $\sigma$-finite measure space, let $1\leq p<\infty$, and let $q$ be conjugate to $p$. For every bounded linear functional $\Phi$ on $L^p(\mu)$, there is a unique $g\in L^q(\mu)$ such that
+$$
+\Phi(f)=\int_S f\overline g\,d\mu
+\qquad\text{for all }f\in L^p(\mu).
+$$
+Moreover, $\|\Phi\|=\|g\|_q$. Hence the map $g\mapsto\Phi_g$ is an isometric isomorphism from $L^q(\mu)$ onto $(L^p(\mu))^*$.
+:::
+
+The theorem is stated rather than proved. Its proof associates to $\Phi$ a signed or complex measure, obtains its density from the Radon--Nikodym theorem, and uses Hölder's inequality to identify the density as an element of $L^q$.
+
+Uniqueness also follows from the pairing. If $g,h\in L^q$ give the same functional, then $\int f\overline{(g-h)}\,d\mu=0$ for every $f\in L^p$. On each finite-measure set, choose bounded test functions whose phase agrees with $g-h$ and then truncate where $|g-h|$ is large. The resulting integrals force $g=h$ almost everywhere. Hence duality identifies equivalence classes, exactly as required by the definition of $L^q$.
+
+The norm equality can be seen directly once $g$ is known. For $1<p<\infty$ and $g\neq0$, take
+$$
+f=\frac{\operatorname{sgn}(g)|g|^{q-1}}{\|g\|_q^{q/p}},
+$$
+with the phase-adjusted sign in the complex case. Then $\|f\|_p=1$ and $|\Phi_g(f)|=\|g\|_q$. For $p=1$, sets on which $|g|$ approaches its essential supremum give the same conclusion by approximation.
+
+The restriction $p<\infty$ matters. Every $g\in L^1$ defines a bounded functional on $L^\infty$, but in general $(L^\infty)^*$ contains functionals not representable by integration against an $L^1$ function. Thus the symmetric-looking endpoint assertion $(L^\infty)^*=L^1$ is false.
+
+::: {#cor-V2-lp-reflexive}
+## Reflexivity of $L^p$
+
+If $1<p<\infty$ on a $\sigma$-finite measure space, then $L^p(\mu)$ is reflexive: the canonical embedding $L^p\to(L^p)^{**}$ is onto. The endpoint spaces $L^1$ and $L^\infty$ are not reflexive in general.
+:::
+
+::: {.proof}
+Applying @thm-lp-duality twice identifies $(L^p)^{**}$ isometrically with $(L^q)^*=L^p$, and the resulting identification agrees with the canonical embedding.
+:::
+
+At $p=q=2$, the theorem says that $L^2$ is self-dual. The inner-product structure responsible for this special symmetry is developed in @sec-V-3.
+
+## Bounded linear operators and the operator norm {#sec-V-2-4}
+
+Let $X$ and $Y$ be normed spaces over the same scalar field.
+
+::: {#def-operator-norm}
+## Bounded linear operator and operator norm
+
+A linear map $T:X\to Y$ is **bounded** if there is a constant $C\geq0$ such that
+$$
+\|Tx\|_Y\leq C\|x\|_X
+\qquad\text{for every }x\in X.
+$$
+Its **operator norm** is
+$$
+\|T\|_{X\to Y}
+=\sup_{\|x\|_X\leq1}\|Tx\|_Y
+=\sup_{x\neq0}\frac{\|Tx\|_Y}{\|x\|_X}.
+$$ {#eq-V2-operator-norm}
+The space of bounded linear maps from $X$ to $Y$ is denoted $\mathcal B(X,Y)$.
+:::
+
+The operator norm is the least admissible bound $C$. Thus $\|Tx\|_Y\leq\|T\|\|x\|_X$ for every $x$. Here **bounded** refers to the amplification ratio, not to a bounded range. Except for the zero map, a linear map on a nontrivial scalar space has unbounded range because $T(\lambda x)=\lambda Tx$.
+
+::: {#thm-V2-bounded-continuous}
+## Boundedness and continuity
+
+For a linear map $T:X\to Y$, the following are equivalent:
+
+1. $T$ is bounded;
+2. $T$ is continuous on $X$;
+3. $T$ is continuous at $0$.
+:::
+
+::: {.proof}
+Boundedness gives the Lipschitz estimate
+$$
+\|Tx-Ty\|_Y\leq\|T\|\|x-y\|_X,
+$$
+so it implies continuity. Continuity on $X$ implies continuity at $0$. Conversely, continuity at $0$ gives a $\delta>0$ such that $\|x\|_X<\delta$ implies $\|Tx\|_Y<1$. Rescaling any nonzero $x$ by a fixed factor smaller than $\delta/\|x\|_X$ yields $\|Tx\|_Y\leq C\|x\|_X$ for a constant $C$ independent of $x$.
+:::
+
+Every linear map whose domain is finite-dimensional is bounded. This fails in infinite dimensions.
+
+::: {#exm-V2-unbounded-differentiation}
+## Differentiation under the supremum norm
+
+On $C^1[0,1]$ equipped in both domain and codomain with the supremum norm, differentiation $D f=f'$ is linear but unbounded: for $f_n(x)=\sin(nx)$,
+$$
+\|f_n\|_\infty\leq1,
+\qquad
+\|Df_n\|_\infty=n.
+$$
+The choice of norms is decisive. If the domain instead carries $\|f\|_{C^1}=\|f\|_\infty+\|f'\|_\infty$, then $D:C^1[0,1]\to C[0,1]$ is bounded with norm at most $1$.
+:::
+
+Two basic operators on function spaces illustrate direct norm calculation.
+
+::: {#exm-V2-multiplication-operator}
+## Multiplication operator
+
+Suppose $\mu$ is semifinite. Let $a\in L^\infty(\mu)$ and define $M_a:L^p(\mu)\to L^p(\mu)$ by $M_af=af$, where $1\leq p\leq\infty$. Then
+$$
+\|M_af\|_p\leq\|a\|_\infty\|f\|_p,
+$$
+so $\|M_a\|\leq\|a\|_\infty$. For any $c<\|a\|_\infty$, the set $E_c=\{|a|>c\}$ has positive measure. When $p<\infty$, choosing a finite-positive-measure subset $E\subseteq E_c$ and $f=\mathbf1_E/\mu(E)^{1/p}$ gives $\|f\|_p=1$ and $\|M_af\|_p\geq c$. For $p=\infty$, use $f=\mathbf1_{E_c}$. Letting $c\uparrow\|a\|_\infty$ yields
+$$
+\|M_a\|=\|a\|_\infty.
+$$
+:::
+
+::: {#exm-V2-integral-functional}
+## Integral as a bounded functional
+
+If $\mu(S)<\infty$, the map $I:L^p(\mu)\to\mathbb F$ defined by
+$$
+I(f)=\int_S f\,d\mu
+$$
+is bounded. Hölder's inequality gives
+$$
+|I(f)|\leq\|f\|_p\|\mathbf1_S\|_q
+=\mu(S)^{1/q}\|f\|_p.
+$$
+Testing with the normalized constant function shows $\|I\|=\mu(S)^{1/q}$, with the usual endpoint conventions. This is the dual pairing with $g=\mathbf1_S$.
+:::
+
+::: {#prp-V2-operator-algebra}
+## Elementary operator-norm inequalities
+
+For bounded operators $S,T:X\to Y$, a scalar $a$, and a bounded operator $R:Y\to Z$,
+$$
+\|S+T\|\leq\|S\|+\|T\|,
+\qquad
+\|aT\|=|a|\|T\|,
+\qquad
+\|RT\|\leq\|R\|\|T\|.
+$$
+In particular, if $T\in\mathcal B(X,X)$, then $\|T^n\|\leq\|T\|^n$.
+:::
+
+::: {.proof}
+Apply the triangle inequality and $\|Tx\|\leq\|T\|\|x\|$ to unit vectors, then take suprema. The composition estimate iterates to give the final assertion.
+:::
+
+::: {#prp-V2-operator-space-complete}
+## Completeness of the operator space
+
+If $Y$ is Banach, then $\mathcal B(X,Y)$ is Banach under the operator norm, whether or not $X$ is complete.
+:::
+
+::: {.proof}
+Let $(T_n)$ be operator-norm Cauchy. For each $x\in X$, $(T_nx)$ is Cauchy in $Y$, so define $Tx=\lim_nT_nx$. Limits preserve linearity. Given $\varepsilon>0$, choose $N$ so that $\|T_n-T_m\|<\varepsilon$ for $m,n\geq N$. Letting $m\to\infty$ in $\|(T_n-T_m)x\|\leq\varepsilon\|x\|$ gives $\|(T_n-T)x\|\leq\varepsilon\|x\|$. Hence $T$ is bounded and $T_n\to T$ in operator norm.
+:::
+
+The continuous dual is the special case $X^*=\mathcal B(X,\mathbb F)$. Since the scalar field is complete, $X^*$ is always Banach, even when $X$ is not.
+
+Boundedness also has an immediate consequence for linear constraints. If $T\in\mathcal B(X,Y)$, then
+$$
+\ker T=\{x\in X:Tx=0\}
+$$
+is closed: whenever $x_n\in\ker T$ and $x_n\to x$, continuity gives $Tx=\lim_nTx_n=0$. The range need not be closed.
+
+::: {#exm-V2-nonclosed-range}
+## A bounded operator with nonclosed range
+
+Define $T:\ell^2\to\ell^2$ by
+$$
+T(x_1,x_2,\ldots)=(x_1,x_2/2,x_3/3,\ldots).
+$$
+This operator is bounded with $\|T\|=1$. Its range contains every finitely supported sequence and is therefore dense. It is not all of $\ell^2$, since $(1/n)_{n\geq1}\in\ell^2$ would require the preimage $(1,1,\ldots)$, which is not in $\ell^2$. A dense proper linear subspace is not closed, so $\operatorname{ran}T$ is not closed. This behavior has no finite-dimensional analogue, where every linear subspace is closed.
+:::
+
+## Matrix norms as operator norms {#sec-V-2-5}
+
+A matrix $A\in\mathbb F^{m\times n}$ defines a linear operator from $\mathbb F^n$ to $\mathbb F^m$. Choosing norms on the domain and codomain produces the induced matrix norm
+$$
+\|A\|_{p\to q}
+=\sup_{x\neq0}\frac{\|Ax\|_q}{\|x\|_p}
+=\sup_{\|x\|_p=1}\|Ax\|_q.
+$$
+When the same $p$-norm is used on both spaces, write $\|A\|_p=\|A\|_{p\to p}$. Such norms satisfy
+$$
+\|Ax\|_p\leq\|A\|_p\|x\|_p,
+\qquad
+\|AB\|_p\leq\|A\|_p\|B\|_p.
+$$
+
+The domain and codomain norms cannot be suppressed when they differ.
+
+::: {#exm-V2-identity-matrix-norm}
+## Identity between differently normed spaces
+
+For the identity matrix $I_n$ regarded as a map from $\ell^p_n$ to $\ell^q_n$,
+$$
+\|I_n\|_{p\to q}
+=n^{\max(0,,1/q-1/p)}.
+$$
+This follows from the finite-dimensional norm comparison
+$$
+\|x\|_q\leq n^{\max(0,,1/q-1/p)}\|x\|_p,
+$$
+with equality attained by a coordinate vector when $p\leq q$ and by a constant-modulus vector when $p>q$. Thus one matrix can have different operator norms because it represents maps between differently normed spaces.
+:::
+
+::: {#prp-V2-induced-one-infinity}
+## Induced $1$- and $\infty$-norms
+
+For $A=(a_{ij})\in\mathbb F^{m\times n}$,
+$$
+\|A\|_1=\max_{1\leq j\leq n}\sum_{i=1}^m|a_{ij}|,
+\qquad
+\|A\|_\infty=\max_{1\leq i\leq m}\sum_{j=1}^n|a_{ij}|.
+$$
+Thus the induced $1$-norm is the largest absolute column sum, and the induced $\infty$-norm is the largest absolute row sum.
+:::
+
+::: {.proof}
+The triangle inequality gives $\|Ax\|_1\leq(\max_j\sum_i|a_{ij}|)\|x\|_1$; equality is attained at a signed coordinate vector corresponding to a maximizing column. Similarly,
+$|(Ax)_i|\leq(\sum_j|a_{ij}|)\|x\|_\infty$. Choosing phases of the coordinates of $x$ to align the terms in a maximizing row attains equality.
+:::
+
+::: {#prp-V2-spectral-norm}
+## Spectral norm
+
+For the Euclidean norm on both spaces,
+$$
+\|A\|_2
+=\sup_{\|x\|_2=1}\|Ax\|_2
+=\sqrt{\lambda_{\max}(A^*A)}
+=\sigma_{\max}(A),
+$$
+the largest singular value of $A$.
+:::
+
+::: {.proof}
+Since $\|Ax\|_2^2=x^*A^*Ax$, the maximum over unit vectors is the largest eigenvalue of the positive semidefinite matrix $A^*A$. Its square root is the largest singular value.
+:::
+
+For a diagonal matrix $A=\operatorname{diag}(d_1,\ldots,d_n)$, this gives
+$$
+\|A\|_2=\max_i|d_i|.
+$$
+For example, $A=\operatorname{diag}(3,1)$ satisfies
+$$
+\|Ax\|_2^2=9|x_1|^2+|x_2|^2\leq9\|x\|_2^2,
+$$
+with equality along the first coordinate axis, so $\|A\|_2=3$.
+
+Not every commonly used matrix norm is induced by a vector norm. The Frobenius and nuclear norms instead apply familiar sequence norms to the entries or singular values.
+
+::: {#def-V2-frobenius-norm}
+## Frobenius norm
+
+For $A\in\mathbb F^{m\times n}$, the **Frobenius norm** is
+$$
+\|A\|_F
+=\left(\sum_{i,j}|a_{ij}|^2\right)^{1/2}
+=\sqrt{\operatorname{tr}(A^*A)}
+=\left(\sum_{k=1}^r\sigma_k(A)^2\right)^{1/2},
+$$
+where $r=\operatorname{rank}(A)$.
+:::
+
+::: {#def-V2-nuclear-norm}
+## Nuclear norm
+
+The **nuclear norm** (or trace norm) is
+$$
+\|A\|_*=\sum_{k=1}^r\sigma_k(A).
+$$
+Under the trace pairing $\langle A,B\rangle=\operatorname{tr}(A^*B)$, it is dual to the spectral norm:
+$$
+\|A\|_*=\sup_{\|B\|_2\leq1}|\operatorname{tr}(A^*B)|.
+$$
+:::
+
+The spectral, Frobenius, and nuclear norms are respectively the $\ell^\infty$, $\ell^2$, and $\ell^1$ norms of the singular-value vector. Consequently,
+$$
+\|A\|_2\leq\|A\|_F\leq\|A\|_*
+$$
+and, if $r=\operatorname{rank}(A)$,
+$$
+\|A\|_F\leq\sqrt r\,\|A\|_2,
+\qquad
+\|A\|_*\leq\sqrt r\,\|A\|_F.
+$$
+
+For an invertible square matrix, the spectral condition number is
+$$
+\kappa_2(A)=\|A\|_2\|A^{-1}\|_2
+=\frac{\sigma_{\max}(A)}{\sigma_{\min}(A)}.
+$$
+It compares the greatest and least stretch of the operator. The inequality $\|A^{-1}\delta y\|_2\leq\|A^{-1}\|_2\|\delta y\|_2$ shows how perturbations of the output may be magnified when solving $Ax=y$; after relative normalization, the worst-case factor is $\kappa_2(A)$. Thus operator norms place matrix size, composition, invertibility, and sensitivity in one common framework.
+
+For a diagonal matrix with nonzero diagonal entries $d_i$,
+$$
+\kappa_2(A)=\frac{\max_i|d_i|}{\min_i|d_i|}.
+$$
+Also $\kappa_2(A)\geq1$, with equality precisely when all singular values are equal. Multiplying $A$ by a nonzero scalar does not change its condition number, because the scaling of $\|A\|_2$ is canceled by the inverse scaling of $\|A^{-1}\|_2$.

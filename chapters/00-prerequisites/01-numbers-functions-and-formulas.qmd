@@ -1,0 +1,9 @@
+# Numbers, Functions, and the Language of Formulas {#sec-0-1}
+
+#### Why This Part {-}
+
+Part 0 is the foundation of the foundation. It teaches from the ground up the undergraduate calculus and linear algebra on which the book builds, assuming no prior exposure. Results are stated without proof and illustrated with worked examples.
+
+Part I re-develops the calculus rigorously, with precise hypotheses and remainder estimates. The book's notation conventions are collected in the Preface (@sec-notation).
+
+<!-- CODEX: write this chapter from scratch per brief rev5-0.1.md -->

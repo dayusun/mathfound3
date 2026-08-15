@@ -1,0 +1,487 @@
+# First-Order Methods and Coordinate Descent {#sec-VII-4}
+
+## Gradient descent {#sec-VII-4-1}
+
+For a differentiable objective, the gradient supplies the direction of greatest local increase, so its negative supplies the canonical descent direction.
+
+@fig-gradient-descent illustrates the zigzag behavior that motivates step-size control and preconditioning.
+
+![Gradient descent on an elongated quadratic: steps zigzag across the narrow valley.](../../figures/gradient-descent.svg){#fig-gradient-descent}
+
+:::{#def-gradient-descent}
+## Gradient descent
+
+Let $f:\mathbb R^d\to\mathbb R$ be differentiable. Given $x_0\in\mathbb R^d$ and step sizes $\eta_k>0$, **gradient descent** generates
+$$
+x_{k+1}=x_k-\eta_k\nabla f(x_k),\qquad k=0,1,\ldots.
+$$
+A constant-step method has $\eta_k=\eta$; a line-search method chooses $\eta_k$ from information obtained at iteration $k$.
+:::
+
+The iteration is the fixed-point scheme $x_{k+1}=T(x_k)$ for $T=I-\eta\nabla f$. Thus @thm-banach-fixed-point applies directly: a minimizer $x^*$ of a differentiable convex function satisfies $\nabla f(x^*)=0$ and hence $T(x^*)=x^*$. Convexity is essential for interpreting this fixed point globally. Without it, a zero of the gradient may instead be a local maximum or a saddle point.
+
+The basic regularity condition controls how rapidly the local slope changes.
+
+:::{#def-VII4-Lipschitz-gradient}
+## Lipschitz gradient
+
+The gradient is $L$-Lipschitz if
+$$
+\|\nabla f(x)-\nabla f(y)\|\leq L\|x-y\|
+$$
+for all $x,y$.
+:::
+
+If $f$ is twice continuously differentiable, the bound $\nabla^2f(x)\preceq LI$ for all $x$ implies this condition. Integration along the segment from $x$ to $y$ gives the descent lemma
+$$
+f(y)\leq f(x)+\langle\nabla f(x),y-x\rangle+\frac L2\|y-x\|^2.
+$$
+Substitution of $y=x-\eta\nabla f(x)$ yields
+$$
+f(x-\eta\nabla f(x))
+\leq f(x)-\eta\left(1-\frac{L\eta}{2}\right)\|\nabla f(x)\|^2.
+$$
+Consequently every nonstationary step decreases the objective when $0<\eta<2/L$; the conventional choice $\eta=1/L$ minimizes the quadratic upper model in the descent lemma.
+
+When $L$ is unavailable, backtracking recovers a suitable scale from function values.
+
+:::{#def-VII4-backtracking-line-search}
+## Backtracking line search
+
+Fix $0<c<1$ and $0<\rho<1$, start from a trial step $\bar\eta>0$, and repeatedly replace $\eta$ by $\rho\eta$ until the Armijo inequality
+$$
+f(x_k-\eta\nabla f(x_k))
+\leq f(x_k)-c\eta\|\nabla f(x_k)\|^2
+$$
+holds.
+:::
+
+The descent lemma guarantees termination whenever $\eta\leq2(1-c)/L$. Backtracking therefore does not require prior knowledge of $L$, although it adds objective evaluations. A line search controls global behavior; it does not change the stationary points of the iteration.
+
+:::{#thm-gd-convergence}
+## Convergence of gradient descent
+
+Let $f:\mathbb R^d\to\mathbb R$ be convex with an $L$-Lipschitz gradient, let $x^*$ be a minimizer, and run gradient descent with $\eta=1/L$. Then, for $k\geq1$,
+$$
+f(x_k)-f(x^*)\leq \frac{L\|x_0-x^*\|^2}{2k}.
+$$
+If, in addition, $f$ is $\mu$-strongly convex, then $x^*$ is unique and
+$$
+\|x_k-x^*\|^2\leq \left(1-\frac{\mu}{L}\right)^k\|x_0-x^*\|^2.
+$$
+Thus smooth convex objectives have an $O(k^{-1})$ objective-gap bound, whereas smooth strongly convex objectives have geometric convergence.
+:::
+
+::: {.proof}
+The descent lemma and convexity imply
+$$
+f(x_{k+1})-f(x^*)\leq \frac L2\bigl(\|x_k-x^*\|^2-\|x_{k+1}-x^*\|^2\bigr).
+$$
+Summing from $0$ to $k-1$, then using monotonicity of $f(x_j)$, gives the first bound. Strong convexity makes $I-L^{-1}\nabla f$ contract toward $x^*$ in squared norm by the factor $1-\mu/L$, and iteration gives the second bound.
+:::
+
+:::{#exm-VII4-quadratic-gradient-descent}
+## Step size for a quadratic
+
+For the quadratic $f(x)=x^2$, the update is $x_{k+1}=(1-2\eta)x_k$. With $\eta=0.3$, the iterates $1,0.4,0.16,0.064,\ldots$ converge geometrically. With $\eta=1$, they alternate between $1$ and $-1$, and with $\eta>1$ their magnitudes increase. Here $L=2$, so this elementary calculation displays the general step-size restriction exactly.
+:::
+
+:::{#exm-VII4-conditioned-quadratic}
+## Conditioning of quadratic gradient descent
+
+For a positive-definite quadratic
+$$
+f(x)=\frac12x^TAx-b^Tx,
+$$
+the error $e_k=x_k-x^*$ obeys $e_{k+1}=(I-\eta A)e_k$. In an orthonormal eigenbasis of $A$, each component is multiplied by $1-\eta\lambda_i$. With $\eta=1/\lambda_{\max}(A)$, the slowest factor is $1-1/\kappa$, where $\kappa=\lambda_{\max}(A)/\lambda_{\min}(A)$. Large condition numbers therefore produce the familiar zig-zagging through elongated level sets. Acceleration methods add a momentum term and improve the optimal smooth-convex objective rate to $O(k^{-2})$, but ordinary gradient descent remains the reference iteration against which the later methods are compared.
+:::
+
+The gradient norm supplies a natural stopping diagnostic because $\nabla f(x^*)=0$. For a convex $L$-smooth function,
+$$
+\frac{1}{2L}\|\nabla f(x)\|^2\leq f(x)-f(x^*),
+$$
+so a large gradient certifies a nontrivial objective gap. This inequality does not reverse without stronger assumptions. If $f$ is $\mu$-strongly convex, then
+$$
+f(x)-f(x^*)\leq\frac{1}{2\mu}\|\nabla f(x)\|^2,
+$$
+and a small gradient gives a quantitative certificate. In finite precision, practical termination also compares the step $\|x_{k+1}-x_k\|$ and objective change with relative tolerances; relying on objective change alone can mistake a poorly scaled, nearly flat region for a solution.
+
+## Newton's method {#sec-VII-4-2}
+
+Newton's method replaces the objective locally by its second-order Taylor model (@thm-multivariate-taylor). At $x_k$, this model is
+$$
+m_k(p)=f(x_k)+\langle\nabla f(x_k),p\rangle
++\frac12p^T\nabla^2f(x_k)p.
+$$
+When the Hessian is positive definite, its unique minimizer satisfies
+$$
+\nabla^2f(x_k)p_k=-\nabla f(x_k),
+$$
+and the Newton update is
+$$
+x_{k+1}=x_k+p_k
+=x_k-[\nabla^2f(x_k)]^{-1}\nabla f(x_k).
+$$
+In computation one solves the displayed linear system rather than forming the inverse.
+
+If $f$ itself is a positive-definite quadratic, the Taylor model is exact and one Newton step reaches the minimizer from every starting point. For a general smooth function, suppose $x^*$ is a minimizer, $\nabla^2f(x^*)$ is positive definite, and the Hessian is Lipschitz in a neighborhood of $x^*$. Then Newton's method has local quadratic convergence in the following sense.
+
+:::{#def-VII4-local-quadratic-convergence}
+## Local quadratic convergence
+
+An iteration has local quadratic convergence if, once $x_k$ lies in a sufficiently small neighborhood of $x^*$,
+$$
+\|x_{k+1}-x^*\|\leq C\|x_k-x^*\|^2
+$$
+for some $C>0$.
+:::
+
+This convergence approximately doubles the number of correct digits at each iteration.
+
+::: {.proof}
+Write the gradient difference as the integral of the Hessian along the segment joining $x_k$ to $x^*$. After substituting the Newton equation, the first-order error cancels. Lipschitz continuity of the Hessian bounds the remaining Taylor error by a constant times $\|x_k-x^*\|^2$, while positive definiteness bounds the inverse Hessian locally.
+:::
+
+:::{#exm-VII4-Newton-log-barrier}
+## Newton iteration for a logarithmic barrier
+
+Minimize $f(x)=x^2-\log x$ over $x>0$. Since
+$$
+f'(x)=2x-x^{-1},\qquad f''(x)=2+x^{-2},
+$$
+the minimizer is $x^*=1/\sqrt2$. Starting from $x_0=1$ gives
+$$
+x_1=1-\frac{1}{3}=\frac23,
+\qquad
+x_2=\frac23-\frac{2(2/3)-3/2}{2+9/4}
+=\frac{12}{17}\approx0.70588.
+$$
+The errors fall from approximately $0.293$ to $0.0404$ and then to $0.00122$, illustrating the quadratic local regime.
+:::
+
+The gain in iteration count has a cost. A dense Newton step requires a Hessian and a linear-system solve, whereas a gradient step requires only first derivatives. Moreover, far from a minimizer the Hessian may be indefinite or the quadratic model may be inaccurate.
+
+:::{#def-VII4-damped-Newton-step}
+## Damped Newton step
+
+A damped Newton step uses $x_{k+1}=x_k+\alpha_kp_k$ with $0<\alpha_k\leq1$, commonly selected by backtracking until sufficient decrease holds.
+:::
+
+Near a nondegenerate minimizer, the line search eventually accepts $\alpha_k=1$ and recovers quadratic convergence. Quasi-Newton methods such as BFGS and L-BFGS instead update an approximation to the Hessian or its inverse from gradient differences; they occupy the middle ground between inexpensive gradient steps and exact Newton steps.
+
+Positive definiteness also determines whether the Newton direction is a descent direction:
+$$
+\langle\nabla f(x_k),p_k\rangle
+=-\nabla f(x_k)^T[\nabla^2f(x_k)]^{-1}\nabla f(x_k)<0
+$$
+whenever $\nabla f(x_k)\neq0$ and $\nabla^2f(x_k)\succ0$. If the Hessian is singular or indefinite, this conclusion fails. One elementary safeguard replaces it by $\nabla^2f(x_k)+\gamma_kI$ with $\gamma_k>0$ large enough to obtain a positive-definite system. This modification trades the exact local quadratic model for a well-defined descent direction. It approaches a scaled gradient step when $\gamma_k$ is large and the Newton step when $\gamma_k$ is small.
+
+:::{#def-VII4-Newton-decrement}
+## Newton decrement
+
+The Newton decrement summarizes the local step in a scale adapted to the Hessian:
+$$
+\delta(x)^2
+=\nabla f(x)^T[\nabla^2f(x)]^{-1}\nabla f(x)
+=p(x)^T\nabla^2f(x)p(x).
+$$
+:::
+
+It is the squared norm of the Newton direction in the local quadratic metric and equals twice the decrease predicted by minimizing the quadratic model. Thus $\delta(x)$ can serve as a stopping diagnostic when the Hessian is positive definite. Unlike the ordinary gradient norm, it is invariant under invertible linear changes of coordinates: if $x=Az+b$, the transformed gradient and Hessian change, but their quadratic combination in $\delta^2$ does not. This affine invariance explains why Newton's method automatically adapts to unequal curvature scales that slow unpreconditioned gradient descent.
+
+## Proximal-gradient methods {#sec-VII-4-3}
+
+Many convex objectives have the composite form
+$$
+F(x)=f(x)+g(x),
+$$
+where $f$ is differentiable with an $L$-Lipschitz gradient and $g$ is proper, closed, and convex but possibly nondifferentiable. The proximal operator handles $g$ without smoothing away its corners.
+
+:::{#def-proximal-operator}
+## Proximal operator
+
+For a proper, closed, convex function $g:\mathbb R^d\to(-\infty,+\infty]$ and $\eta>0$, its **proximal operator** is
+$$
+\operatorname{prox}_{\eta g}(v)
+=\mathop{\arg\min}_{x\in\mathbb R^d}
+\left\{g(x)+\frac{1}{2\eta}\|x-v\|^2\right\}.
+$$
+The quadratic term makes the minimized function strongly convex, so the minimizer exists and is unique.
+:::
+
+:::{#def-VII4-proximal-gradient-iteration}
+## Proximal-gradient iteration
+
+The proximal-gradient iteration is
+$$
+x_{k+1}=\operatorname{prox}_{\eta g}
+\bigl(x_k-\eta\nabla f(x_k)\bigr).
+$$
+:::
+
+Equivalently, $x_{k+1}$ minimizes the local upper model
+$$
+f(x_k)+\langle\nabla f(x_k),x-x_k\rangle
++\frac{1}{2\eta}\|x-x_k\|^2+g(x).
+$$
+Thus the method takes an explicit gradient step for the smooth term and an implicit minimization step for the nonsmooth term. The optimality condition for the proximal subproblem is
+$$
+0\in \partial g(x_{k+1})+\frac{1}{\eta}
+\bigl(x_{k+1}-x_k+\eta\nabla f(x_k)\bigr).
+$$
+At a fixed point this becomes $0\in\nabla f(x^*)+\partial g(x^*)$, precisely the first-order optimality condition in @thm-subdiff-optimality.
+
+It is useful to name the residual of this fixed-point equation.
+
+:::{#def-VII4-proximal-gradient-mapping}
+## Proximal-gradient mapping
+
+The proximal-gradient mapping is
+$$
+G_\eta(x)=\frac1\eta\left[x-
+\operatorname{prox}_{\eta g}(x-\eta\nabla f(x))\right].
+$$
+:::
+
+The update is $x_{k+1}=x_k-\eta G_\eta(x_k)$, and $G_\eta(x)=0$ if and only if $x$ minimizes the convex composite objective. When $g=0$, this mapping is simply $\nabla f$; when $g$ is an indicator, it measures constrained stationarity. Hence $\|G_\eta(x_k)\|$ provides one stopping quantity shared by gradient, proximal-gradient, and projected-gradient methods.
+
+For $0<\eta\leq1/L$, proximal gradient decreases $F$. With $\eta=1/L$ and any minimizer $x^*$,
+$$
+F(x_k)-F(x^*)\leq\frac{L\|x_0-x^*\|^2}{2k}.
+$$
+The proof repeats the telescoping argument for gradient descent, using minimality of the proximal quadratic model in place of the explicit gradient update. Nesterov acceleration applied to this composite iteration gives the $O(k^{-2})$ method commonly called FISTA.
+
+Two proximal operators are fundamental. If $g(x)=\lambda\|x\|_1$, separability reduces the minimization to scalar problems and gives
+$$
+\operatorname{prox}_{\eta\lambda\|\cdot\|_1}(v)
+=S_{\eta\lambda}(v),
+\qquad
+[S_a(v)]_j=\operatorname{sign}(v_j)(|v_j|-a)_+.
+$$
+If $g=\iota_C$ is the indicator of a nonempty closed convex set $C$, then its proximal operator is the Euclidean projection $P_C$. The next section is therefore a special case of the same composite scheme.
+
+:::{#def-VII4-firmly-nonexpansive}
+## Firmly nonexpansive map
+
+The proximal operator is firmly nonexpansive, meaning that
+$$
+\|\operatorname{prox}_{\eta g}(u)-\operatorname{prox}_{\eta g}(v)\|^2
+\leq
+\left\langle
+\operatorname{prox}_{\eta g}(u)-\operatorname{prox}_{\eta g}(v),u-v
+\right\rangle.
+$$
+:::
+
+To see this, write the optimality condition for the two proximal points and use monotonicity of the convex subdifferential established in Chapter VII.2 (@sec-VII-2-1). This stability is why an implicit nonsmooth step remains computationally controlled: perturbing the input cannot amplify distances.
+
+## Projected gradient {#sec-VII-4-4}
+
+Consider the constrained problem
+$$
+\min_{x\in C} f(x),
+$$
+where $C\subseteq\mathbb R^d$ is nonempty, closed, and convex. Its indicator function is
+$$
+\iota_C(x)=
+\begin{cases}
+0,&x\in C,\\
++\infty,&x\notin C.
+\end{cases}
+$$
+
+:::{#def-VII4-projected-gradient-descent}
+## Projected gradient descent
+
+Because $\operatorname{prox}_{\eta\iota_C}=P_C$, projected gradient descent takes an unconstrained gradient step and returns to the feasible set by nearest-point projection:
+$$
+x_{k+1}=P_C\bigl(x_k-\eta\nabla f(x_k)\bigr).
+$$
+:::
+
+Existence and uniqueness of $P_C$ follow from @thm-hilbert-projection.
+
+The projection has the variational characterization
+$$
+p=P_C(v)
+\quad\Longleftrightarrow\quad
+p\in C\ \text{ and }\ 
+\langle v-p,z-p\rangle\leq0\quad\text{for all }z\in C.
+$$
+This inequality replaces the identity used in the gradient-descent proof. If $f$ is convex with an $L$-Lipschitz gradient, $\eta=1/L$, and a constrained minimizer exists, the proximal-gradient bound gives
+$$
+f(x_k)-f(x^*)\leq\frac{L\|x_0-x^*\|^2}{2k}.
+$$
+
+Projection is explicit for many basic sets. Onto a box $C=\prod_j[a_j,b_j]$, it clips each coordinate:
+$$
+[P_C(v)]_j=\min\{b_j,\max\{a_j,v_j\}\}.
+$$
+Onto the closed Euclidean ball $C=\{x:\|x\|\leq r\}$,
+$$
+P_C(v)=
+\begin{cases}
+v,&\|v\|\leq r,\\
+r,v/\|v\|,&\|v\|>r.
+\end{cases}
+$$
+For a complicated set, however, projection may itself be as costly as the original constrained problem. The method is attractive when both the gradient and the projection are inexpensive.
+
+The constrained first-order condition can also be read directly from a projected fixed point. For any $\eta>0$,
+$$
+x^*=P_C(x^*-\eta\nabla f(x^*))
+$$
+is equivalent, by the variational characterization of projection, to
+$$
+\langle\nabla f(x^*),z-x^*\rangle\geq0
+\qquad\text{for every }z\in C.
+$$
+For convex $f$, this variational inequality is necessary and sufficient for $x^*$ to minimize $f$ over $C$. Thus projection does more than restore feasibility: its fixed points encode the correct boundary optimality condition, including solutions for which $\nabla f(x^*)\neq0$ because the negative gradient points outside the feasible set.
+
+## Stochastic gradient descent {#sec-VII-4-5}
+
+Suppose the objective is an average
+$$
+f(x)=\frac1n\sum_{i=1}^n f_i(x).
+$$
+A full gradient evaluates all $n$ summands.
+
+:::{#def-VII4-stochastic-gradient-descent}
+## Stochastic gradient descent
+
+Stochastic gradient descent samples an index $I_k$ uniformly and uses
+$$
+x_{k+1}=x_k-\eta_k\nabla f_{I_k}(x_k).
+$$
+:::
+
+Conditionally on $x_k$,
+$$
+E[\nabla f_{I_k}(x_k)\mid x_k]=\nabla f(x_k),
+$$
+so the direction is an unbiased estimate of the full gradient. More generally, one may use any random vector $G_k$ satisfying $E[G_k\mid x_k]=\nabla f(x_k)$ and a bounded conditional second moment.
+
+The noise changes the step-size requirements. With a constant step, stochastic gradients generally continue to perturb the iterate even at the minimizer. Classical decreasing schedules satisfy
+$$
+\sum_{k=0}^{\infty}\eta_k=\infty,
+\qquad
+\sum_{k=0}^{\infty}\eta_k^2<\infty.
+$$
+The first condition prevents the method from exhausting its total possible travel before reaching a solution; the second makes the accumulated variance finite. A schedule proportional to $1/(k+1)$ satisfies both.
+
+Under standard assumptions---convexity, existence of a minimizer, unbiased stochastic gradients with controlled second moments, and the preceding step-size conditions---the objective values converge to the optimum and the iterates converge almost surely to the solution set. For strongly convex objectives, an appropriately scaled $1/k$ schedule gives an expected objective gap of order $O(k^{-1})$. This is slower per iteration than the geometric rate of deterministic gradient descent, but a stochastic iteration can be much cheaper because it uses only one summand.
+
+The basic analysis is visible from one conditional squared-distance calculation. Write $G_k$ for the stochastic gradient and let $x^*$ be a minimizer. Then
+$$
+\begin{aligned}
+E[\|x_{k+1}-x^*\|^2\mid x_k]
+&=\|x_k-x^*\|^2
+-2\eta_k\langle\nabla f(x_k),x_k-x^*\rangle\\
+&\quad+\eta_k^2E[\|G_k\|^2\mid x_k].
+\end{aligned}
+$$
+Convexity bounds the inner product below by $f(x_k)-f(x^*)$. The useful descent term is therefore proportional to $\eta_k$, while the variance cost is proportional to $\eta_k^2$. This is exactly the balance expressed by the two step-size sums. Strong convexity further bounds the inner product by a multiple of $\|x_k-x^*\|^2$, producing a scalar contraction recursion with a diminishing noise term.
+
+:::{#def-VII4-mini-batch-estimator}
+## Mini-batch estimator
+
+A mini-batch estimator averages $b$ sampled component gradients.
+:::
+
+Its variance is lower than that of a single-sample estimate while its cost is lower than that of the full gradient when $b\ll n$. Iterate averaging can further stabilize stochastic approximation. These devices alter the cost and variance constants, not the central distinction: deterministic descent follows an exact direction, whereas stochastic descent trades directional accuracy for inexpensive iterations.
+
+For independent sampling with replacement, if a single component gradient has conditional covariance $\Sigma(x_k)$, the mean of a batch of size $b$ has covariance $\Sigma(x_k)/b$. The standard deviation therefore falls as $b^{-1/2}$, not $b^{-1}$. Increasing a batch has diminishing statistical return even when its component gradients can be evaluated in parallel. Sampling without replacement changes the finite-population covariance but preserves the same basic variance reduction. The full batch $b=n$ removes sampling noise and recovers deterministic gradient descent; $b=1$ gives the cheapest, noisiest endpoint.
+
+There are two different convergence quantities to keep separate.
+
+:::{#def-VII4-last-averaged-iterates}
+## Last and averaged iterates
+
+The last iterate is the actual $x_k$, while an averaged iterate has the form
+$$
+\bar x_k=\frac{\sum_{t=0}^{k}\eta_t x_t}
+{\sum_{t=0}^{k}\eta_t}.
+$$
+:::
+
+Convexity makes $f(\bar x_k)$ no larger than the corresponding weighted average of $f(x_t)$, so averaging converts bounds accumulated over the trajectory into a bound at one reported point. Strong convexity can give comparable control of the last iterate, but for merely convex objectives the averaged iterate often has the cleaner guarantee.
+
+## Coordinate descent {#sec-VII-4-6}
+
+Coordinate descent exploits objectives for which a one-dimensional minimization is substantially cheaper than a simultaneous update of all coordinates.
+
+:::{#def-coordinate-descent}
+## Cyclic coordinate descent
+
+Let $F:\mathbb R^d\to(-\infty,+\infty]$. Starting from $x^{(0)}$, **cyclic coordinate descent** visits $j=1,\ldots,d$ in a fixed order and replaces coordinate $j$ by
+$$
+x_j\leftarrow
+\mathop{\arg\min}_{t\in\mathbb R}
+F(x_1,\ldots,x_{j-1},t,x_{j+1},\ldots,x_d),
+$$
+leaving all other coordinates fixed. One complete pass through the coordinates is a cycle. Updated values are used immediately within the same cycle.
+:::
+
+Each update cannot increase $F$, but monotonicity alone does not guarantee convergence to a global minimizer. The useful class is
+$$
+F(x)=f(x)+\sum_{j=1}^d g_j(x_j),
+$$
+where $f$ couples the coordinates smoothly and the nonsmooth term is coordinate-separable. Separability matters because the optimality condition for a coordinate update contains exactly one scalar subdifferential:
+$$
+0\in \nabla_j f(x)+\partial g_j(x_j).
+$$
+After a full cycle has settled, these scalar conditions assemble into
+$0\in\nabla f(x)+\partial g(x)$, the global convex optimality condition.
+
+:::{#thm-cd-convergence}
+## Convergence of cyclic coordinate descent
+
+Let
+$$
+F(x)=f(x)+\sum_{j=1}^d g_j(x_j),
+$$
+where $f:\mathbb R^d\to\mathbb R$ is convex and continuously differentiable and every $g_j:\mathbb R\to(-\infty,+\infty]$ is proper, closed, and convex. Suppose the initial sublevel set $\{x:F(x)\leq F(x^{(0)})\}$ is compact, a minimizer exists, and every one-coordinate subproblem has a unique minimizer. Then exact cyclic coordinate descent satisfies
+$$
+F(x^{(k)})\downarrow \min_x F(x),
+$$
+and every accumulation point of the cycle-ending iterates is a minimizer. If the minimizer is unique, the iterates converge to it.
+:::
+
+::: {.proof}
+Every coordinate minimization decreases $F$, so all iterates remain in the compact initial sublevel set and their objective values have a limit. Any subsequential limit is unchanged by each coordinate-minimization map: otherwise continuity and uniqueness of the scalar minimizer would force a fixed positive decrease nearby, contradicting convergence of the objective values. Coordinatewise optimality then gives $0\in\nabla f(x)+\partial g(x)$; convexity makes the limit point globally minimizing.
+:::
+
+The assumptions identify both the strength and the limitation of the method. Smooth coupling is permitted, and each $g_j$ may be nonsmooth, but a nonseparable nonsmooth term need not yield global optimality from separate coordinate conditions. Uniqueness of scalar updates is automatic when each restricted objective is strictly convex; a positive quadratic curvature in the smooth term is a common sufficient condition. Randomized coordinate descent replaces the fixed order by sampled coordinates and admits related expected-rate bounds, but cyclic minimization is the basic deterministic algorithm.
+
+For smooth objectives, coordinate-wise Lipschitz constants clarify why a coordinate step can be cheap. If
+$$
+|\nabla_jf(x+te_j)-\nabla_jf(x)|\leq L_j|t|,
+$$
+then minimizing the one-coordinate quadratic upper model gives
+$$
+x_j\leftarrow x_j-\frac{1}{L_j}\nabla_jf(x).
+$$
+For the composite objective, the analogous update is the scalar proximal step
+$$
+x_j\leftarrow
+\operatorname{prox}_{g_j/L_j}
+\left(x_j-\frac{1}{L_j}\nabla_jf(x)\right).
+$$
+These updates avoid an exact line search while retaining guaranteed decrease. A full cycle costs $d$ partial derivatives, but it need not cost the same as one full gradient: when changing one coordinate permits cached quantities to be updated incrementally, each partial derivative may be much cheaper. Conversely, if every partial derivative requires recomputing the entire model, coordinate descent offers little advantage.
+
+:::{#exm-lasso-coordinate-descent .column-margin}
+## 📊 Lasso coordinate descent is repeated soft-thresholding
+
+For the Lasso objective
+$$
+F(\beta)=\frac12\|y-X\beta\|^2+\lambda\sum_{j=1}^p|\beta_j|,
+$$
+hold all coordinates except $\beta_j$ fixed and set $r_j=y-\sum_{\ell\neq j}x_\ell\beta_\ell$. Completing the square in the resulting scalar problem and applying @thm-soft-threshold gives
+$$
+\beta_j\leftarrow
+S_{\lambda/\|x_j\|^2}
+\left(\frac{x_j^Tr_j}{\|x_j\|^2}\right)
+=\frac{S_\lambda(x_j^Tr_j)}{\|x_j\|^2}.
+$$
+Thus every coordinate update is a soft-threshold. Positive coordinate curvature, separability of the $\ell^1$ term, and bounded sublevel sets give the hypotheses of @thm-cd-convergence.
+:::

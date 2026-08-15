@@ -1,0 +1,230 @@
+# Differentiation and the Mean Value Theorem {#sec-I-4}
+
+## Continuity as a calculus tool {#sec-I-4-1}
+
+Continuity converts local information into estimates that remain valid under small perturbations. We use the definition and sequential criterion developed in @sec-I-2.
+
+:::{#def-I3-continuity}
+## Continuity at a point and on a set
+
+Let $D \subseteq \mathbb R$, let $f:D\to\mathbb R$, and let $a\in D$. The function $f$ is **continuous at $a$** if, for every $\varepsilon>0$, there exists $\delta>0$ such that
+$$
+x\in D,\quad |x-a|<\delta
+\quad\Longrightarrow\quad
+|f(x)-f(a)|<\varepsilon.
+$$
+It is **continuous on $D$** if it is continuous at every point of $D$.
+:::
+
+Equivalently, $f$ is continuous at $a$ if $x_n\to a$ with $x_n\in D$ always implies $f(x_n)\to f(a)$. Sums and products of continuous functions are continuous; quotients are continuous wherever the denominator is nonzero; and compositions of continuous functions are continuous.
+
+On an interval, one-sided continuity is used at an endpoint. Thus continuity on $[a,b]$ means right-continuity at $a$, left-continuity at $b$, and ordinary continuity at each point of $(a,b)$.
+
+:::{#thm-I3-ivt}
+## Intermediate Value Theorem
+
+If $f:[a,b]\to\mathbb R$ is continuous and $y$ lies between $f(a)$ and $f(b)$, then there is $c\in[a,b]$ such that $f(c)=y$.
+:::
+
+::: {.proof}
+Assume $f(a)<y<f(b)$ and let $A=\{x\in[a,b]:f(x)<y\}$. Completeness gives $c=\sup A$. Continuity rules out both $f(c)<y$ and $f(c)>y$, so $f(c)=y$.
+:::
+
+Two compact-interval consequences will be used repeatedly. A continuous function on $[a,b]$ is bounded and attains its maximum and minimum. It is also uniformly continuous: for every $\varepsilon>0$ there is one $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all $x,y\in[a,b]$. Unlike ordinary continuity, the choice of $\delta$ does not depend on a base point.
+
+:::{#thm-I3-extreme-value}
+## Extreme Value Theorem
+
+If $f:[a,b]\to\mathbb R$ is continuous, then there are $x_-,x_+\in[a,b]$ such that
+$$
+f(x_-)=\min_{x\in[a,b]}f(x),
+\qquad
+f(x_+)=\max_{x\in[a,b]}f(x).
+$$
+:::
+
+::: {.proof}
+If $f$ were unbounded, points $x_n$ could be chosen with $|f(x_n)|>n$. A convergent subsequence $x_{n_k}\to x$ exists in $[a,b]$, but continuity would make $f(x_{n_k})\to f(x)$, a contradiction. For attainment, choose $x_n$ with $f(x_n)$ approaching the supremum of $f$. A convergent subsequence and continuity show that its limit attains that supremum; apply the same argument to the infimum.
+:::
+
+:::{#thm-I3-heine-cantor}
+## Heine–Cantor theorem
+
+Every continuous function on a compact interval is uniformly continuous.
+:::
+
+::: {.proof}
+If uniform continuity failed, some $\varepsilon>0$ and pairs $x_n,y_n\in[a,b]$ would satisfy $|x_n-y_n|<1/n$ but $|f(x_n)-f(y_n)|\ge\varepsilon$. Pass to a convergent subsequence of $(x_n)$. The corresponding $(y_n)$ has the same limit, contradicting continuity there.
+:::
+
+If $f$ is continuous and strictly monotone on an interval, then its inverse on $f(I)$ is also continuous. Monotonicity supplies injectivity, the Intermediate Value Theorem supplies the interval-valued range, and an inverse image cannot stay a fixed distance from $x$ while its image tends to $f(x)$.
+
+:::{#rem-I3-continuity-types .margin}
+## Discontinuities
+
+A removable discontinuity has an existing limit but the wrong function value; a jump has unequal one-sided limits; an oscillatory discontinuity has no one-sided limit. These distinctions matter when deciding Riemann integrability.
+:::
+
+## The derivative as best linear approximation {#sec-I-4-2}
+
+The derivative is the coefficient of the linear term that captures the first-order change of a function.
+
+:::{#def-derivative}
+## Derivative
+
+Let $I\subseteq\mathbb R$ be open, $f:I\to\mathbb R$, and $x_0\in I$. The function $f$ is **differentiable at $x_0$** if there is a number $L$ such that
+$$
+f(x_0+h)=f(x_0)+Lh+r(h),
+\qquad \frac{r(h)}{h}\longrightarrow 0
+$$
+as $h\to0$. The number $L$, necessarily unique, is the derivative $f'(x_0)$. Equivalently,
+$$
+f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}.
+$$
+:::
+
+The affine map $h\mapsto f(x_0)+f'(x_0)h$ is the best linear approximation because its error is $o(|h|)$. For example,
+$$
+(3+h)^2=9+6h+h^2,
+$$
+so the derivative of $x^2$ at $3$ is $6$, while the remainder $h^2$ is negligible relative to $|h|$.
+
+Differentiability implies continuity: the defining expansion gives
+$$
+f(x_0+h)-f(x_0)=h\left(f'(x_0)+\frac{r(h)}{h}\right)\longrightarrow0.
+$$
+The converse fails; $f(x)=|x|$ is continuous but not differentiable at $0$ because its one-sided difference quotients are $-1$ and $1$.
+
+:::{#prp-I3-differentiation-rules}
+## Algebraic rules and the chain rule
+
+Suppose $f$ and $g$ are differentiable at $x_0$. Then
+$$
+(f+g)'=f'+g',\qquad (fg)'=f'g+fg',
+$$
+at $x_0$, and, if $g(x_0)\ne0$,
+$$
+\left(\frac f g\right)'(x_0)
+=\frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{g(x_0)^2}.
+$$
+If $g$ is differentiable at $x_0$ and $f$ is differentiable at $g(x_0)$, then
+$$
+(f\circ g)'(x_0)=f'(g(x_0))g'(x_0).
+$$
+:::
+
+::: {.proof}
+Insert the first-order expansions for $f$ and $g$ and retain the coefficient of $h$; products of bounded terms with $o(h)$, and products of two $O(h)$ terms, contribute only $o(h)$. Applying the same argument first to $g(x_0+h)-g(x_0)$ and then to $f$ gives the chain rule.
+:::
+
+If derivatives through order $k$ exist and are continuous on an interval $I$, write $f\in C^k(I)$. In particular, differentiability is weaker than membership in $C^1(I)$: a derivative can exist everywhere without being continuous.
+
+At an endpoint one may instead take a one-sided derivative. For example, the right derivative at $a$ is
+$$
+f'_+(a)=\lim_{h\downarrow0}\frac{f(a+h)-f(a)}h.
+$$
+Interior differentiability requires the two one-sided derivatives to exist and agree. This is precisely what fails for $|x|$ at zero.
+
+:::{#prp-I3-inverse-derivative}
+## Derivative of an inverse
+
+Let $f$ be one-to-one and continuous on an interval, differentiable at an interior point $x_0$, and suppose $f'(x_0)\ne0$. If $f^{-1}$ is defined near $y_0=f(x_0)$, then it is differentiable at $y_0$ and
+$$
+(f^{-1})'(y_0)=\frac1{f'(x_0)}.
+$$
+:::
+
+::: {.proof}
+For $y=f(x)$ near $y_0$, continuity of the inverse gives $x\to x_0$ as $y\to y_0$. Hence
+$$
+\frac{f^{-1}(y)-f^{-1}(y_0)}{y-y_0}
+=\left(\frac{f(x)-f(x_0)}{x-x_0}\right)^{-1}
+\longrightarrow\frac1{f'(x_0)}.
+$$
+:::
+
+## The Mean Value Theorem and its consequences {#sec-I-4-3}
+
+The Mean Value Theorem turns a local derivative bound into a statement about finite changes.
+
+@fig-mvt shows how the tangent slope at an interior point matches the chord slope across the interval.
+
+![The Mean Value Theorem equates a secant slope with a tangent slope at an interior point.](../../figures/mvt.svg){#fig-mvt}
+
+:::{#lem-I3-rolle}
+## Rolle's theorem
+
+If $f:[a,b]\to\mathbb R$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $f(a)=f(b)$, then some $c\in(a,b)$ satisfies $f'(c)=0$.
+:::
+
+::: {.proof}
+The function attains its extrema on $[a,b]$. If it is not constant, one extremum occurs in $(a,b)$, where the two-sided difference quotient can have limit only $0$. The constant case is immediate.
+:::
+
+:::{#thm-mvt}
+## Mean Value Theorem
+
+If $f:[a,b]\to\mathbb R$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then there exists $c\in(a,b)$ such that
+$$
+f(b)-f(a)=f'(c)(b-a).
+$$
+:::
+
+::: {.proof}
+Subtract the chord: set
+$$
+g(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a).
+$$
+Then $g(a)=g(b)$, so Rolle's theorem supplies $c$ with $g'(c)=0$.
+:::
+
+:::{#cor-I3-monotonicity}
+## Derivative signs control monotonicity
+
+Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$. If $f'\ge0$ on $(a,b)$, then $f$ is nondecreasing. If $f'>0$, then $f$ is strictly increasing. If $f'=0$, then $f$ is constant.
+:::
+
+::: {.proof}
+For $x<y$, @thm-mvt gives $f(y)-f(x)=f'(c)(y-x)$ for some $c\in(x,y)$.
+:::
+
+:::{#cor-I3-bounded-derivative}
+## Bounded derivative gives a Lipschitz bound
+
+If $f$ is differentiable on an interval $I$ and $|f'(x)|\le M$ for all $x\in I$, then
+$$
+|f(y)-f(x)|\le M|y-x|,\qquad x,y\in I.
+$$
+:::
+
+This is again @thm-mvt, now followed by an absolute-value bound. It also yields a useful uniqueness principle: if two differentiable functions have the same derivative on an interval, their difference is constant.
+
+:::{#thm-I3-cauchy-mvt}
+## Cauchy's Mean Value Theorem
+
+If $f,g:[a,b]\to\mathbb R$ are continuous on $[a,b]$ and differentiable on $(a,b)$, then some $c\in(a,b)$ satisfies
+$$
+[f(b)-f(a)]g'(c)=[g(b)-g(a)]f'(c).
+$$
+:::
+
+::: {.proof}
+Apply Rolle's theorem to
+$$
+h(x)=[f(b)-f(a)]g(x)-[g(b)-g(a)]f(x).
+$$
+:::
+
+The ordinary theorem is recovered by taking $g(x)=x$. Cauchy's form is especially useful when two increments vanish together and their derivatives are easier to compare.
+
+:::{#prp-I3-fermat}
+## Fermat's stationary-point theorem
+
+If $f$ has a local maximum or minimum at an interior point $c$ and is differentiable at $c$, then $f'(c)=0$.
+:::
+
+::: {.proof}
+At a local maximum, the difference quotient is nonpositive for small positive increments and nonnegative for small negative increments. If its two-sided limit exists, it must be zero. Apply the argument to $-f$ for a local minimum.
+:::
+
+The converse is false: $f'(c)=0$ identifies a stationary point, not necessarily an extremum. For $f(x)=x^3$, the origin is stationary but the function is strictly increasing through it. Extra information, such as a change in the sign of $f'$, is needed to classify a stationary point.

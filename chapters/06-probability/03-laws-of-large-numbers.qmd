@@ -1,0 +1,550 @@
+# Laws of Large Numbers {#sec-VI-3}
+
+Let $X_1,X_2,\ldots$ be random variables on a common probability space, and write
+$$
+S_n=\sum_{k=1}^n X_k,
+\qquad
+\overline X_n=\frac{S_n}{n}.
+$$
+This chapter proves that, for an i.i.d. integrable sequence, $\overline X_n$ converges to $E[X_1]$ both in probability and almost surely. The proofs expose the complete measure-theoretic mechanism: summable exceptional events, truncation, moment bounds, and passage from a geometric subsequence to the full sequence.
+
+The two conclusions differ in their quantifiers. Convergence in probability means that, for each $\varepsilon>0$,
+$$
+P(|\overline X_n-\mu|>\varepsilon)\longrightarrow0.
+$$
+Almost-sure convergence means
+$$
+P\left(\left\{\omega:
+\overline X_n(\omega)\longrightarrow\mu\right\}\right)=1.
+$$
+Equivalently, outside one null set, for every $\varepsilon>0$ there is a possibly outcome-dependent index $N(\omega,\varepsilon)$ such that $|\overline X_n(\omega)-\mu|\leq\varepsilon$ for all $n\geq N(\omega,\varepsilon)$. The weak law controls the probability of error at a fixed large $n$; the strong law controls the eventual behavior of almost every infinite trajectory.
+
+## The first and second Borel–Cantelli lemmas {#sec-VI-3-1}
+
+For events $A_1,A_2,\ldots$, define
+$$
+\limsup_{n\to\infty}A_n
+=\bigcap_{N=1}^{\infty}\bigcup_{n\geq N}A_n.
+$$
+This is the event that infinitely many $A_n$ occur, abbreviated $\{A_n\ \mathrm{i.o.}\}$. Its complement is
+$$
+\{A_n\ \mathrm{i.o.}\}^c
+=\bigcup_{N=1}^{\infty}\bigcap_{n\geq N}A_n^c,
+$$
+the event that only finitely many $A_n$ occur.
+
+::: {#lem-borel-cantelli-1}
+## First Borel–Cantelli lemma
+
+For arbitrary events $A_1,A_2,\ldots$, if
+$$
+\sum_{n=1}^{\infty}P(A_n)<\infty,
+$$
+then $P(A_n\ \mathrm{i.o.})=0$.
+:::
+
+::: {.proof}
+Put $B_N=\bigcup_{n\geq N}A_n$. The events $B_N$ decrease with $N$, and $B_1$ has finite probability. Continuity of probability from above therefore gives
+$$
+P(A_n\ \mathrm{i.o.})
+=P\left(\bigcap_{N=1}^{\infty}B_N\right)
+=\lim_{N\to\infty}P(B_N).
+$$
+For every $N$, countable subadditivity yields
+$$
+P(B_N)
+=P\left(\bigcup_{n\geq N}A_n\right)
+\leq \sum_{n\geq N}P(A_n).
+$$
+The right-hand side is a tail of a convergent nonnegative series and hence tends to zero. Thus $P(A_n\ \mathrm{i.o.})=0$.
+:::
+
+No independence is needed in the first lemma. Independence supplies the converse when the series of probabilities diverges.
+
+::: {#lem-borel-cantelli-2}
+## Second Borel–Cantelli lemma
+
+If $A_1,A_2,\ldots$ are independent and
+$$
+\sum_{n=1}^{\infty}P(A_n)=\infty,
+$$
+then $P(A_n\ \mathrm{i.o.})=1$.
+:::
+
+::: {.proof}
+Fix $N$. For $M\geq N$, independence and $1-x\leq e^{-x}$ for $0\leq x\leq1$ give
+$$
+P\left(\bigcap_{n=N}^{M}A_n^c\right)
+=\prod_{n=N}^{M}\{1-P(A_n)\}
+\leq \exp\left\{-\sum_{n=N}^{M}P(A_n)\right\}.
+$$
+Because the original series diverges, every tail diverges; the last expression tends to zero as $M\to\infty$. The finite intersections decrease to $\bigcap_{n\geq N}A_n^c$, so continuity from above implies
+$$
+P\left(\bigcap_{n\geq N}A_n^c\right)=0.
+$$
+Now
+$$
+\{A_n\ \mathrm{i.o.}\}^c
+=\bigcup_{N=1}^{\infty}\bigcap_{n\geq N}A_n^c.
+$$
+This countable union has probability zero. Taking complements proves $P(A_n\ \mathrm{i.o.})=1$.
+:::
+
+Independence cannot be omitted: if every $A_n$ equals a single event $A$ with $P(A)=1/2$, then $\sum_nP(A_n)=\infty$ but $P(A_n\ \mathrm{i.o.})=1/2$.
+
+The lemmas concern different logical directions. The first says that summability is sufficient for only finitely many occurrences, with no dependence assumptions. Its contrapositive says that if $P(A_n\ \mathrm{i.o.})>0$, then $\sum_nP(A_n)=\infty$. The second says that divergence is sufficient for infinitely many occurrences only when the events are independent. For independent events they combine into the dichotomy
+$$
+P(A_n\ \mathrm{i.o.})=
+\begin{cases}
+0,&\sum_nP(A_n)<\infty,\\
+1,&\sum_nP(A_n)=\infty.
+\end{cases}
+$$
+
+A useful sequential consequence of the first lemma is the following. If, for every rational $\varepsilon>0$,
+$$
+\sum_{n=1}^{\infty}P(|Z_n|>\varepsilon)<\infty,
+$$
+then $Z_n\to0$ almost surely. Indeed, for each rational $\varepsilon>0$, @lem-borel-cantelli-1 makes $|Z_n|>\varepsilon$ occur only finitely often. The positive rationals are countable, so these assertions hold simultaneously on one probability-one event. Given any real tolerance $\eta>0$, choose a rational $0<\varepsilon<\eta$; eventual satisfaction of $|Z_n|\leq\varepsilon$ then gives eventual satisfaction of $|Z_n|<\eta$.
+
+::: {#exm-bc-consistency .column-margin}
+## 📊 Borel–Cantelli and almost-sure consistency
+
+Suppose estimators $T_n$ of a target $\theta$ satisfy, for every fixed rational $\varepsilon>0$,
+$$
+P(|T_n-\theta|>\varepsilon)\leq \frac{C_\varepsilon}{n^2}.
+$$
+For such an $\varepsilon$, the error probabilities are summable. By @lem-borel-cantelli-1, with probability one the event $|T_n-\theta|>\varepsilon$ occurs only finitely often. Intersecting these probability-one events over the countable set of positive rational $\varepsilon$ shows that, almost surely, every rational tolerance is eventually respected. Hence $T_n\to\theta$ almost surely. This is the standard Borel–Cantelli conversion from summable finite-sample error bounds to almost-sure consistency.
+:::
+
+## The truncation / equivalence lemma {#sec-VI-3-2}
+
+Truncation replaces rare, large observations by zero while changing almost every sample path only finitely many times.
+
+::: {#lem-truncation-equivalence}
+## Truncation and eventual equivalence
+
+Let $X,X_1,X_2,\ldots$ be identically distributed and suppose $E|X|<\infty$. Define
+$$
+Y_n=X_n\mathbf 1_{\{|X_n|\leq n\}}.
+$$
+Then
+$$
+\sum_{n=1}^{\infty}P(X_n\neq Y_n)<\infty,
+$$
+and consequently $P(X_n=Y_n\text{ eventually})=1$. Independence is not required.
+:::
+
+::: {.proof}
+Since $X_n$ has the distribution of $X$,
+$$
+P(X_n\neq Y_n)=P(|X_n|>n)=P(|X|>n).
+$$
+Partition the range of $|X|$ into the sets $\{m<|X|\leq m+1\}$, $m\geq0$. Tonelli's theorem (@thm-fubini-tonelli) for nonnegative series gives
+$$
+\begin{aligned}
+\sum_{n=1}^{\infty}P(|X|>n)
+&=\sum_{n=1}^{\infty}\sum_{m=n}^{\infty}P(m<|X|\leq m+1)\\
+&=\sum_{m=1}^{\infty}mP(m<|X|\leq m+1).
+\end{aligned}
+$$
+On $\{m<|X|\leq m+1\}$ one has $m<|X|$, and therefore
+$$
+\sum_{m=1}^{\infty}mP(m<|X|\leq m+1)
+\leq \sum_{m=1}^{\infty}E\left[|X|\mathbf 1_{\{m<|X|\leq m+1\}}\right]
+\leq E|X|<\infty.
+$$
+Thus $\sum_nP(X_n\neq Y_n)<\infty$. Apply @lem-borel-cantelli-1 to $A_n=\{X_n\neq Y_n\}$. Almost surely, only finitely many $A_n$ occur, which is precisely eventual equality of $X_n$ and $Y_n$.
+:::
+
+On the probability-one event of eventual equality,
+$$
+\frac1n\sum_{k=1}^n(X_k-Y_k)\longrightarrow0,
+$$
+because its numerator eventually becomes a fixed finite sum. Thus any limit of the truncated averages transfers to the original averages.
+
+The proof also identifies exactly why integrability is the appropriate tail condition. For a nonnegative random variable $W$, the tail-sum comparison
+$$
+\sum_{n=1}^{\infty}P(W>n)\leq E[W]
+\leq 1+\sum_{n=1}^{\infty}P(W>n)
+$$
+follows by comparing $W$ with its integer part. Hence $E|X|<\infty$ is equivalent to summability of the integer tail probabilities, up to an inessential first interval. The thresholds in $Y_n=X_n\mathbf1_{\{|X_n|\leq n\}}$ are therefore matched to the first moment: observations exceeding their index occur only finitely often almost surely.
+
+Eventual equality is stronger than equality of limits in probability. It says that for almost every $\omega$ there is a finite random $K(\omega)$ such that every coordinate after $K(\omega)$ is unchanged. The partial sums may retain a finite discrepancy,
+$$
+\sum_{k=1}^{K(\omega)}\{X_k(\omega)-Y_k(\omega)\},
+$$
+but division by $n$ removes it. This finite-prefix invariance will also explain why convergence of averages is a tail event in @sec-VI-3-6.
+
+## The Weak Law of Large Numbers {#sec-VI-3-3}
+
+The weak law requires only integrability; finite variance is not necessary.
+
+::: {#thm-wlln}
+## Weak Law of Large Numbers
+
+Let $X_1,X_2,\ldots$ be i.i.d. with $E|X_1|<\infty$, and put $\mu=E[X_1]$. Then
+$$
+\overline X_n\xrightarrow{P}\mu.
+$$
+:::
+
+::: {.proof}
+Define $Y_k=X_k\mathbf 1_{\{|X_k|\leq k\}}$ and
+$$
+\overline Y_n=\frac1n\sum_{k=1}^nY_k,
+\qquad
+a_n=\frac1n\sum_{k=1}^nE[Y_k].
+$$
+The $Y_k$ are independent, though not identically distributed.
+
+First, $E[Y_k]\to E[X_1]=\mu$ by dominated convergence (@thm-dct), since $Y_k$ has the same distribution as $X_1\mathbf1_{\{|X_1|\leq k\}}$ and its absolute value is bounded by $|X_1|$. Cesàro convergence then gives $a_n\to\mu$.
+
+Next, independence and $\operatorname{Var}(Y_k)\leq E[Y_k^2]$ imply
+$$
+\begin{aligned}
+\operatorname{Var}(\overline Y_n)
+&=\frac1{n^2}\sum_{k=1}^n\operatorname{Var}(Y_k)\\
+&\leq\frac1{n^2}\sum_{k=1}^nE\left[X_1^2\mathbf1_{\{|X_1|\leq k\}}\right]\\
+&\leq\frac1nE\left[X_1^2\mathbf1_{\{|X_1|\leq n\}}\right].
+\end{aligned}
+$$
+The last expression tends to zero. Indeed,
+$$
+0\leq \frac{X_1^2}{n}\mathbf1_{\{|X_1|\leq n\}}
+\leq |X_1|,
+$$
+and the left-hand random variable converges pointwise to zero, so dominated convergence applies.
+
+Chebyshev's inequality (@thm-chebyshev) now yields, for every $\varepsilon>0$,
+$$
+P(|\overline Y_n-a_n|>\varepsilon)
+\leq\frac{\operatorname{Var}(\overline Y_n)}{\varepsilon^2}
+\longrightarrow0.
+$$
+Since $a_n\to\mu$, it follows that $\overline Y_n\to\mu$ in probability.
+
+It remains to remove the truncation. By @lem-truncation-equivalence,
+$$
+D_n=\frac1n\sum_{k=1}^n(X_k-Y_k)\longrightarrow0
+\quad\text{almost surely},
+$$
+and hence also in probability. Since $\overline X_n=\overline Y_n+D_n$, for every $\varepsilon>0$,
+$$
+P(|\overline X_n-\mu|>\varepsilon)
+\leq P(|\overline Y_n-\mu|>\varepsilon/2)
++P(|D_n|>\varepsilon/2)
+\longrightarrow0.
+$$
+Therefore $\overline X_n\xrightarrow{P}\mu$.
+:::
+
+Every limiting step in the proof uses only $E|X_1|<\infty$. The expectations of the truncated variables converge by domination; the truncated second moments vanish after normalization because
+$$
+\frac{X_1^2}{n}\mathbf1_{\{|X_1|\leq n\}}
+$$
+is dominated by $|X_1|$; and the truncation errors are almost surely finite by @lem-truncation-equivalence. Thus no hidden second-moment assumption enters through Chebyshev's inequality: Chebyshev is applied to bounded variables, separately at each index.
+
+When $\operatorname{Var}(X_1)=\sigma^2<\infty$, the familiar shorter estimate
+$$
+P(|\overline X_n-\mu|\geq\varepsilon)
+\leq\frac{\sigma^2}{n\varepsilon^2}
+$$
+follows immediately from Chebyshev's inequality. The proof above identifies the truncation needed when $E[X_1^2]=\infty$.
+
+::: {#exm-VI3-fair-coin}
+## A fair-coin average
+
+If $X_k$ records heads on the $k$th fair-coin toss, then $\mu=1/2$ and $\sigma^2=1/4$. At $n=10{,}000$, Chebyshev gives
+$$
+P(|\overline X_n-1/2|\geq0.01)
+\leq\frac{1/4}{10{,}000(0.01)^2}=\frac14.
+$$
+The numerical bound is conservative, but its role is structural: for any prescribed tolerance $\varepsilon>0$ and error probability $\delta>0$, taking $n\geq\sigma^2/(\delta\varepsilon^2)$ guarantees the desired probability bound.
+:::
+
+::: {#exm-monte-carlo-lln}
+## Monte Carlo integration
+
+Let $U_1,U_2,\ldots$ be i.i.d. uniform random variables on $[0,1]$. For integrable $g$, set
+$$
+\widehat I_n=\frac1n\sum_{k=1}^ng(U_k).
+$$
+Since $E[g(U_1)]=\int_0^1g(u)\,du$, @thm-wlln gives $\widehat I_n\to\int_0^1g(u)\,du$ in probability, and @thm-slln below strengthens this to almost-sure convergence.
+
+For $g(u)=u^2$, the target is $1/3$, while
+$$
+\operatorname{Var}(U_1^2)=E[U_1^4]-E[U_1^2]^2
+=\frac15-\frac19=\frac4{45}.
+$$
+Thus $\operatorname{Var}(\widehat I_n)=4/(45n)$ and the standard deviation at $n=10{,}000$ is
+$$
+\sqrt{\frac4{450{,}000}}\approx0.003.
+$$
+The root-$n$ decrease means that reducing this standard deviation by a factor of ten requires one hundred times as many draws.
+
+The same construction applies whenever sampling from a probability measure is easier than evaluating an integral analytically. If $Z_k$ have distribution $Q$ and $g\in L^1(Q)$, then
+$$
+\frac1n\sum_{k=1}^ng(Z_k)\longrightarrow\int g\,dQ.
+$$
+Only integrability is needed for consistency. A finite second moment supplies the diagnostic variance $\operatorname{Var}_Q(g)/n$; without it the average still converges under the LLN, but the variance-based error calculation is unavailable.
+:::
+
+## The Strong Law of Large Numbers {#sec-VI-3-4}
+
+The strong law controls an entire realized path, rather than the probability of error at one index.
+
+Almost-sure convergence implies convergence in probability, so @thm-slln contains @thm-wlln at the level of conclusions. It does not make the weak-law proof redundant: the weak proof isolates the truncation-plus-Chebyshev mechanism without the additional subsequence argument needed for pathwise control. Moreover, a bound of order $1/n$ is enough for convergence in probability but not directly enough for Borel–Cantelli, because $\sum_n1/n$ diverges. The strong proof makes those bounds summable by evaluating them along geometrically growing indices.
+
+This obstruction already appears under a finite variance assumption. Chebyshev gives
+$$
+P(|\overline X_n-\mu|>\varepsilon)
+\leq\frac{\sigma^2}{n\varepsilon^2},
+$$
+but summing the right-hand side over all $n$ produces the divergent harmonic series. Therefore the first Borel–Cantelli lemma cannot be applied directly to conclude that the deviations occur only finitely often. On the dyadic indices $n=2^j$, however,
+$$
+\sum_{j=1}^{\infty}P(|\overline X_{2^j}-\mu|>\varepsilon)
+\leq\frac{\sigma^2}{\varepsilon^2}
+\sum_{j=1}^{\infty}2^{-j}<\infty.
+$$
+This proves convergence along the dyadic subsequence, but it still leaves the indices between $2^j$ and $2^{j+1}$. For nonnegative summands, monotonicity of the partial sums controls those gaps, though the fixed ratio two leaves bounds differing by a factor two. Replacing two by an arbitrary $\alpha>1$ and finally taking $\alpha\downarrow1$ removes that factor. With only a first moment, truncation supplies the variance estimates needed to run exactly this scheme.
+
+The distinction is also visible in the order of quantifiers. The weak law allows the exceptional set to depend on $n$: at each late index it merely has small probability. The strong law constructs one null set outside which all sufficiently late indices are simultaneously good. Summability and Borel–Cantelli are the device that turns a sequence of finite-index probability bounds into that single pathwise assertion.
+
+::: {#thm-slln}
+## Strong Law of Large Numbers
+
+Let $X_1,X_2,\ldots$ be i.i.d. with $E|X_1|<\infty$, and put $\mu=E[X_1]$. Then
+$$
+\overline X_n\xrightarrow{\mathrm{a.s.}}\mu.
+$$
+:::
+
+::: {.proof}
+We first prove the result when $X_k\geq0$ almost surely. Define
+$$
+Y_k=X_k\mathbf1_{\{X_k\leq k\}},
+\qquad
+T_n=\sum_{k=1}^nY_k,
+\qquad
+m_n=\frac1n\sum_{k=1}^nE[Y_k].
+$$
+By dominated convergence, $E[Y_k]\to E[X_1]=\mu$, so $m_n\to\mu$ by Cesàro convergence. It therefore suffices first to control the centered sums
+$$
+R_n=T_n-E[T_n]=\sum_{k=1}^n\{Y_k-E[Y_k]\}.
+$$
+
+Fix $\alpha>1$ and let $u_j=\lfloor\alpha^j\rfloor$, omitting any initial repeated values. Then $u_j\uparrow\infty$ and $u_{j+1}/u_j\to\alpha$. Independence gives
+$$
+\operatorname{Var}(R_{u_j})
+=\sum_{k=1}^{u_j}\operatorname{Var}(Y_k)
+\leq\sum_{k=1}^{u_j}E[Y_k^2].
+$$
+For $k\leq u_j$,
+$$
+E[Y_k^2]
+=E[X_1^2\mathbf1_{\{X_1\leq k\}}]
+\leq E[X_1^2\mathbf1_{\{X_1\leq u_j\}}],
+$$
+and hence
+$$
+\operatorname{Var}(R_{u_j})
+\leq u_jE[X_1^2\mathbf1_{\{X_1\leq u_j\}}].
+$$
+Chebyshev's inequality and Tonelli's theorem now give
+$$
+\begin{aligned}
+\sum_jP(|R_{u_j}|>\varepsilon u_j)
+&\leq\frac1{\varepsilon^2}\sum_j
+\frac{E[X_1^2\mathbf1_{\{X_1\leq u_j\}}]}{u_j}\\
+&=\frac1{\varepsilon^2}E\left[X_1^2
+\sum_{j:u_j\geq X_1}\frac1{u_j}\right].
+\end{aligned}
+$$
+There is a finite constant $C_\alpha$ such that
+$$
+\sum_{j:u_j\geq x}\frac1{u_j}\leq\frac{C_\alpha}{x},
+\qquad x\geq1.
+$$
+To verify this, choose the first $r$ with $u_r\geq x$. For all sufficiently large $j$, $u_j\geq\alpha^j/2$, so the tail is bounded by a constant multiple of $\sum_{j\geq r}\alpha^{-j}$, itself bounded by a constant multiple of $1/u_r\leq1/x$; enlarging the constant handles the finitely many initial indices. For $0<x<1$, the same inequality follows after another enlargement. Consequently,
+$$
+\sum_jP(|R_{u_j}|>\varepsilon u_j)
+\leq\frac{C_\alpha}{\varepsilon^2}E[X_1]<\infty.
+$$
+By @lem-borel-cantelli-1, $|R_{u_j}|>\varepsilon u_j$ occurs only finitely often almost surely. Apply this conclusion to every positive rational $\varepsilon$ and intersect the resulting countably many probability-one events. It follows that
+$$
+\frac{R_{u_j}}{u_j}\longrightarrow0
+\quad\text{almost surely}.
+$$
+Because $E[T_{u_j}]/u_j=m_{u_j}\to\mu$, we have
+$$
+\frac{T_{u_j}}{u_j}\longrightarrow\mu
+\quad\text{almost surely}.
+$$
+
+We pass from the geometric subsequence to every integer. If $u_j<n\leq u_{j+1}$, nonnegativity of the $Y_k$ makes $T_n$ nondecreasing, and therefore
+$$
+\frac{T_{u_j}}{u_j}\frac{u_j}{u_{j+1}}
+\leq\frac{T_n}{n}
+\leq\frac{T_{u_{j+1}}}{u_{j+1}}\frac{u_{j+1}}{u_j}.
+$$
+Taking lower and upper limits gives, almost surely,
+$$
+\frac{\mu}{\alpha}
+\leq\liminf_{n\to\infty}\frac{T_n}{n}
+\leq\limsup_{n\to\infty}\frac{T_n}{n}
+\leq\alpha\mu.
+$$
+Run the preceding argument for the countable sequence $\alpha_r=1+1/r$, $r\geq1$, and intersect its probability-one events. Letting $r\to\infty$ forces
+$$
+\frac{T_n}{n}\longrightarrow\mu
+\quad\text{almost surely}.
+$$
+
+By @lem-truncation-equivalence, $X_k=Y_k$ eventually almost surely. On that event,
+$$
+\frac1n\sum_{k=1}^n(X_k-Y_k)\longrightarrow0,
+$$
+so $n^{-1}\sum_{k=1}^nX_k\to\mu$ almost surely. This proves the theorem for nonnegative variables.
+
+For a general integrable $X_k$, write
+$$
+X_k=X_k^+-X_k^-,
+\qquad
+X_k^+=\max(X_k,0),
+\qquad
+X_k^-=\max(-X_k,0).
+$$
+Both sequences are i.i.d. and nonnegative, and
+$$
+E[X_1^+]+E[X_1^-]=E|X_1|<\infty.
+$$
+Applying the nonnegative case to each sequence on the intersection of their probability-one convergence events yields
+$$
+\frac1n\sum_{k=1}^nX_k
+=\frac1n\sum_{k=1}^nX_k^+
+-\frac1n\sum_{k=1}^nX_k^-
+\longrightarrow E[X_1^+]-E[X_1^-]=E[X_1]=\mu
+$$
+almost surely.
+:::
+
+The geometric subsequence is essential to this proof arc: Chebyshev bounds need not be summable over every $n$, but they become summable at geometrically spaced indices. Nonnegativity then fills the gaps, and decomposition into positive and negative parts restores the general case.
+
+The proof has four logically separate transfers. Truncation replaces $X_k$ with integrable bounded coordinates $Y_k$ and is later removed by eventual equivalence. Centering separates $T_n/n$ into the random fluctuation $R_n/n$ and the deterministic mean $E[T_n]/n$. Borel–Cantelli controls the fluctuations on $u_j\asymp\alpha^j$. Monotonicity of nonnegative partial sums fills every index between $u_j$ and $u_{j+1}$. Finally, letting $\alpha$ decrease to one closes the multiplicative gap. Each probability-one assertion is intersected only over a countable family—rational $\varepsilon$ and the sequence $\alpha_r=1+1/r$—so the resulting event still has probability one.
+
+The finite-mean condition appears twice and in complementary ways. It makes the truncations eventually exact through
+$$
+\sum_kP(X_k\neq Y_k)<\infty,
+$$
+and it makes the subsequence deviation bounds summable through
+$$
+E\left[X_1^2\sum_{j:u_j\geq X_1}u_j^{-1}\right]
+\leq C_\alpha E[X_1].
+$$
+The geometric tail contributes one reciprocal power of $X_1$, converting the truncated square into the first moment required by the theorem.
+
+## Counterexamples: when the LLN fails {#sec-VI-3-5}
+
+Integrability is the boundary in @thm-slln. Without it, averaging need not stabilize at any finite constant.
+
+::: {#exm-cauchy-lln-failure}
+## Cauchy averages do not stabilize
+
+Let $X_1,X_2,\ldots$ be i.i.d. standard Cauchy random variables, with density
+$$
+f(x)=\frac1{\pi(1+x^2)}.
+$$
+Here $E|X_1|=\infty$, and neither the positive nor negative part has finite expectation. The characteristic function is $\varphi(t)=e^{-|t|}$. Independence gives
+$$
+\varphi_{\overline X_n}(t)
+=\left\{\varphi(t/n)\right\}^n
+=\left(e^{-|t|/n}\right)^n
+=e^{-|t|}.
+$$
+Thus $\overline X_n$ has the same standard Cauchy distribution for every $n$. In particular, it cannot converge in probability to a constant: its probability of lying outside any fixed neighborhood of that constant does not tend to zero. Averaging has produced no concentration.
+
+The sample path can nevertheless look deceptively stable over long finite stretches. A later observation of sufficiently large magnitude moves the average by an order-one amount, and Cauchy tails keep such observations relevant at every scale. Stability of the Cauchy family makes this failure exact rather than merely qualitative: the distribution of the average at time $n$ is neither narrowing nor changing.
+:::
+
+::: {#exm-pareto-lln-failure}
+## A nonnegative infinite mean
+
+Let $X_1,X_2,\ldots$ be i.i.d. Pareto random variables with
+$$
+P(X_1>x)=x^{-\alpha},
+\qquad x\geq1,
+\qquad 0<\alpha\leq1.
+$$
+Then
+$$
+E[X_1]=\int_0^\infty P(X_1>x)\,dx=\infty.
+$$
+For each $M>0$, the bounded variables $X_k\wedge M$ are i.i.d., so @thm-slln gives
+$$
+\liminf_{n\to\infty}\overline X_n
+\geq\lim_{n\to\infty}\frac1n\sum_{k=1}^n(X_k\wedge M)
+=E[X_1\wedge M]
+\quad\text{almost surely}.
+$$
+Choose integer $M$ and intersect the resulting countably many probability-one events. Since $E[X_1\wedge M]\uparrow E[X_1]=\infty$ by monotone convergence, $\overline X_n\to\infty$ almost surely. Unlike the two-sided Cauchy case, the averages have a direction of escape, but no finite population mean exists for them to estimate.
+
+For $0<\alpha<1$, even the scale of an individual extreme observation explains the instability: $P(X_1>n^{1/\alpha})=1/n$, so @lem-borel-cantelli-2 implies $X_n>n^{1/\alpha}$ infinitely often. At those indices,
+$$
+\overline X_n\geq\frac{X_n}{n}>n^{1/\alpha-1},
+$$
+which diverges along that subsequence. The truncation proof above gives the stronger conclusion that the full sequence of averages tends to infinity.
+:::
+
+These examples distinguish two failures. Cauchy averages retain a nondegenerate distribution at every sample size; nonnegative Pareto averages with $\alpha\leq1$ diverge to $+\infty$. Neither contradicts the LLN, because both violate $E|X_1|<\infty$.
+
+## Kolmogorov's 0–1 law {#sec-VI-3-6}
+
+For independent random variables $X_1,X_2,\ldots$, their tail $\sigma$-algebra is
+$$
+\mathcal T=\bigcap_{n=1}^{\infty}\sigma(X_n,X_{n+1},\ldots).
+$$
+A tail event is unaffected by changing any finite initial segment. Examples include convergence of $\overline X_n$ and occurrence of $\{X_n>0\}$ infinitely often.
+
+Membership in $\mathcal T$ is a measurability statement, not merely an informal invariance claim. For every $m$, a tail event must be measurable with respect to $X_{m+1},X_{m+2},\ldots$ alone. Thus it can be decided without observing the first $m$ coordinates, no matter how large the finite value of $m$ is. Events specifying a limiting behavior generally have this property because deleting finitely many terms does not affect a limit; events specifying a value at a fixed time generally do not.
+
+::: {#exm-VI3-averaging-tail-event}
+## Averaging is unchanged by a finite prefix
+
+Replace $X_1,\ldots,X_m$ by arbitrary finite values $X_1',\ldots,X_m'$. For $n\geq m$ the two averages differ by
+$$
+\frac1n\sum_{k=1}^m(X_k-X_k'),
+$$
+which tends to zero for every outcome where the finite summands are real. Hence changing a finite prefix cannot alter whether the averages converge or what their limit is. By contrast, $\{X_1>0\}$ is not a tail event and may have any probability between zero and one.
+:::
+
+::: {#thm-kolmogorov-01}
+## Kolmogorov's 0–1 law
+
+If $X_1,X_2,\ldots$ are independent and $A\in\mathcal T$, then
+$$
+P(A)\in\{0,1\}.
+$$
+:::
+
+::: {.proof}
+For every $n$, a tail event $A$ belongs to $\sigma(X_{n+1},X_{n+2},\ldots)$ and is therefore independent of $\sigma(X_1,\ldots,X_n)$. A monotone-class argument extends this independence from all finite-prefix $\sigma$-algebras to
+$$
+\sigma(X_1,X_2,\ldots).
+$$
+But $A$ itself belongs to this $\sigma$-algebra, so $A$ is independent of itself. Hence
+$$
+P(A)=P(A\cap A)=P(A)^2,
+$$
+which forces $P(A)=0$ or $P(A)=1$.
+:::
+
+The 0–1 law does not decide which value occurs. For the event $\{\overline X_n\to\mu\}$, @thm-slln supplies the analytic work needed to show that its probability is one. Likewise, @lem-borel-cantelli-2 is consistent with the 0–1 principle: occurrence infinitely often is a tail event for an independent sequence of events, while divergence of the probability sum identifies its probability as one.
+
+The independence hypothesis is indispensable. If all $X_n$ equal one Bernoulli random variable $B$, then the tail $\sigma$-algebra equals $\sigma(B)$ and contains $\{B=1\}$, an event of probability strictly between zero and one. Independence is what makes a tail event independent of every finite block and ultimately independent of itself.
+
+The next chapter studies the scaled fluctuations $\sqrt n(\overline X_n-\mu)$ rather than the convergence of $\overline X_n$ itself.
+
+## Sources and further reading {.unnumbered}
+
+Standard references for Borel–Cantelli lemmas, truncation arguments, and laws of large numbers include @durrett, @williams, and @schilling.

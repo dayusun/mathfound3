@@ -1,0 +1,395 @@
+# From $\mathbb R^n$ to Function Spaces: Vector Spaces, Linear Maps, and Norms {#sec-V-1}
+
+#### Why This Part {.unnumbered}
+
+Finite-dimensional linear algebra treats vectors as coordinate lists and linear maps as matrices. Functional analysis keeps the same algebraic operations but permits the vectors to be functions, sequences, or other objects that cannot be described by finitely many coordinates. Norms and inner products then turn these algebraic spaces into geometric and analytic spaces in which convergence and continuity can be studied.
+
+The passage is an extension, not a change of language. Vector addition, scalar multiplication, linearity, kernels, images, norms, and inner products all survive. What changes is the force of familiar conclusions: in infinite-dimensional spaces, different norms need not describe the same convergence, closed bounded sets need not be compact, and a linear map need not be continuous. Accordingly, matrices give way to operators, transpose gives way to adjoint, and finite eigendecomposition gives way to spectral theory.
+
+The metric notions of convergence, continuity, completeness, and compactness come from @sec-II-1 and @sec-II-2, while the function-space examples rely on the measure and integration framework of Chapters @sec-III-1, @sec-III-2, and @sec-III-3. This chapter supplies the algebraic and normed setting in which those ideas apply to whole functions rather than only to numerical arguments. The next chapters add completeness, inner products, orthogonality, bounded operators, and compact operators; they recast least-distance problems as projection questions, represent continuous linear functionals by inner products, and replace matrix eigenvector calculations by operator-theoretic spectral statements. Throughout, the algebra of $\mathbb R^n$ usually survives, but its finite-dimensional topological consequences must be proved anew.
+
+![The hierarchy from sets to the analytic spaces used in functional analysis and probability.](../../figures/hierarchy-of-spaces-static.svg){#fig-hierarchy-of-spaces}
+
+## Taking stock: what we know about $\mathbb R^n$ and matrices {#sec-V-1-1}
+
+A vector $x=(x_1,\ldots,x_n)$ in $\mathbb R^n$ admits addition and scalar multiplication coordinatewise. The standard vectors $e_1,\ldots,e_n$ form a basis, so every $x$ has the unique finite expansion
+$$
+x=\sum_{j=1}^n x_j e_j.
+$$
+The coordinates identify the vector completely. Subspaces are subsets closed under the same operations, and dimension records the number of vectors in a basis.
+
+A matrix $A\in\mathbb R^{m\times n}$ defines a map $x\mapsto Ax$ from $\mathbb R^n$ to $\mathbb R^m$. It preserves linear combinations:
+$$
+A(\alpha x+\beta y)=\alpha Ax+\beta Ay.
+$$
+Its null space and column space are subspaces, and rank--nullity gives
+$$
+n=\dim\ker(A)+\dim\operatorname{Im}(A).
+$$
+Composition is matrix multiplication. Once bases are fixed, every linear map between finite-dimensional vector spaces is represented by a matrix, and changing bases changes the matrix without changing the underlying map.
+
+Several norms measure the size of $x$. For $1\le p<\infty$,
+$$
+\|x\|_p=\left(\sum_{j=1}^n |x_j|^p\right)^{1/p},
+\qquad
+\|x\|_\infty=\max_{1\le j\le n}|x_j|.
+$$
+For $x=(3,-4)$, these give $\|x\|_1=7$, $\|x\|_2=5$, and $\|x\|_\infty=4$. The numerical values and unit-ball geometries differ, but the norms define the same convergent sequences and the same open sets. More precisely,
+$$
+\|x\|_\infty\le \|x\|_2\le \|x\|_1\le n\|x\|_\infty.
+$$
+This comparability is not peculiar to the displayed norms: every pair of norms on a finite-dimensional space is comparable by positive constants.
+
+Three familiar conclusions are consequences of finite dimension rather than consequences of vector-space algebra alone:
+
+1. every finite-dimensional normed space is complete;
+2. every closed and bounded subset is compact;
+3. every linear map between finite-dimensional normed spaces is continuous.
+
+These facts are easy to treat as automatic because they hold throughout matrix analysis. They are the exact points at which the move to infinite dimensions requires care.
+
+The finite-dimensional dictionary guiding this chapter is therefore
+$$
+\begin{array}{c|c}
+\text{finite-dimensional object} & \text{abstract successor}\\ \hline
+\text{coordinate vector} & \text{vector, possibly a function or sequence}\\
+\text{matrix} & \text{linear operator}\\
+\text{matrix norm or vector norm} & \text{norm on an abstract vector space}\\
+\text{matrix transpose} & \text{adjoint operator}\\
+\text{matrix eigendecomposition} & \text{spectral theory}
+\end{array}
+$$
+The first three entries are developed here. The last two require inner-product and operator structure supplied later in Part V.
+
+## Abstract vector spaces: when vectors are functions {#sec-V-1-2}
+
+The abstract notion retains exactly the arithmetic rules obeyed by coordinate vectors.
+
+:::{#def-vector-space}
+## Vector space
+
+A **vector space** over a scalar field $\mathbb F$, where $\mathbb F=\mathbb R$ or $\mathbb C$, is a set $V$ equipped with addition $V\times V\to V$ and scalar multiplication $\mathbb F\times V\to V$ such that, for all $u,v,w\in V$ and $a,b\in\mathbb F$,
+
+1. $u+v=v+u$ and $(u+v)+w=u+(v+w)$;
+2. there is a vector $0\in V$ with $v+0=v$, and each $v$ has an additive inverse $-v$;
+3. $a(u+v)=au+av$ and $(a+b)v=av+bv$;
+4. $(ab)v=a(bv)$ and $1v=v$.
+
+The elements of $V$ are **vectors**, regardless of whether they are coordinate lists, functions, sequences, or matrices. The model ancestor is $\mathbb F^n$ with coordinatewise operations.
+:::
+
+The zero vector and additive inverse are unique, and the axioms imply $0v=0$ and $a0=0$. Their notation is therefore unambiguous even when the vectors are functions: in a function space, $0$ denotes the function that is zero at every point.
+
+The principal new examples are spaces whose points are functions. If $S$ is a set, the collection $\mathbb F^S$ of all functions $f:S\to\mathbb F$ is a vector space under pointwise operations,
+$$
+(f+g)(s)=f(s)+g(s),\qquad (af)(s)=a f(s).
+$$
+Properties preserved by these operations produce smaller vector spaces. Thus $C[a,b]$, the continuous functions on $[a,b]$, and $C^k[a,b]$, the functions with $k$ continuous derivatives, are vector spaces. Polynomials, integrable functions, and appropriately summable sequences provide further examples. Each is the function-space analogue of a coordinate space: an entire function or sequence is treated as one vector.
+
+:::{#def-subspace-v1}
+## Subspace, span, linear independence, basis, and dimension
+
+Let $V$ be a vector space.
+
+- A subset $W\subseteq V$ is a **subspace** if $0\in W$ and $W$ is closed under addition and scalar multiplication.
+- The **span** of $S\subseteq V$ is the set of all finite linear combinations of elements of $S$.
+- A set $S$ is **linearly independent** if every finite relation $\sum_{j=1}^r a_jv_j=0$ among distinct $v_j\in S$ has $a_1=\cdots=a_r=0$.
+- An **algebraic basis** is a linearly independent spanning set. Its cardinality is the **dimension** of $V$.
+
+These notions descend directly from subspaces, column spans, independent columns, bases, and dimension in $\mathbb F^n$.
+:::
+
+The subspace test is deliberately short: the remaining vector-space axioms are inherited from $V$.
+
+:::{#exm-V1-evaluation-subspace}
+## A subspace defined by evaluation
+
+$$
+W=\{f\in C[0,1]:f(0)=0\}
+$$
+is a subspace because it contains the zero function and because evaluation at $0$ respects sums and scalar multiples. By contrast, $\{f\in C[0,1]:f(0)=1\}$ is not a subspace: it does not contain the zero function and is not closed under scaling.
+:::
+
+:::{#exm-polynomial-coordinates-v1}
+## A function space with finite coordinates
+
+Let
+$$
+P_2=\{a_0+a_1x+a_2x^2:a_0,a_1,a_2\in\mathbb R\}.
+$$
+Pointwise addition and scaling preserve degree at most two, so $P_2$ is a subspace of $C[0,1]$. The functions $1,x,x^2$ are linearly independent: if $a_0+a_1x+a_2x^2=0$ for every $x\in[0,1]$, the polynomial has infinitely many roots and hence all three coefficients vanish. They also span $P_2$. Consequently they form a basis and the coefficient map
+$$
+a_0+a_1x+a_2x^2\longmapsto(a_0,a_1,a_2)
+$$
+identifies $P_2$ with $\mathbb R^3$.
+
+Thus a space may consist of functions without being infinite-dimensional. The finite-dimensional ancestor remains visible through coefficients.
+:::
+
+The ambient space $C[0,1]$ is infinite-dimensional because the set $\{1,x,x^2,\ldots\}$ is linearly independent. No finite list spans it. An algebraic basis still exists in the set-theoretic sense, and every vector is still a finite linear combination of basis elements, but such bases are generally too large and too disconnected from convergence to serve the role played by coordinate bases in $\mathbb R^n$. Later chapters introduce topologically meaningful expansions when additional structure is available.
+
+## Linear maps between abstract spaces {#sec-V-1-3}
+
+A linear map is the coordinate-free object represented by a matrix in finite dimensions.
+
+:::{#def-linear-map}
+## Linear map, kernel, and image
+
+Let $V$ and $W$ be vector spaces over the same field. A map $T:V\to W$ is **linear** if
+$$
+T(au+bv)=aT(u)+bT(v)
+$$
+for every $u,v\in V$ and scalars $a,b$.
+
+Its **kernel** and **image** are
+$$
+\ker(T)=\{v\in V:T(v)=0\},
+\qquad
+\operatorname{Im}(T)=\{T(v):v\in V\}.
+$$
+They are subspaces of $V$ and $W$, respectively. The finite-dimensional ancestor is the map $x\mapsto Ax$, with its null space and column space.
+:::
+
+Linearity implies $T(0)=0$, and induction gives preservation of every finite linear combination. A linear map is injective exactly when $\ker(T)=\{0\}$. It is surjective exactly when $\operatorname{Im}(T)=W$. These statements depend only on algebra and therefore pass unchanged from matrices to operators.
+
+:::{#exm-calculus-linear-maps-v1}
+## Differentiation and integration as operators
+
+Define
+$$
+D:C^1[0,1]\to C[0,1],\qquad Df=f',
+$$
+and
+$$
+S:C[0,1]\to C^1[0,1],\qquad (Sf)(x)=\int_0^x f(t)\,dt.
+$$
+The sum and constant-multiple rules for derivatives and integrals show that $D$ and $S$ are linear. Their finite-dimensional ancestors are matrices; the word **operator** emphasizes that their inputs and outputs may now be functions.
+
+The kernel of $D$ is the one-dimensional subspace of constant functions. The kernel of $S$ is $\{0\}$, since $Sf=0$ implies $f=(Sf)'=0$. The fundamental theorem of calculus gives
+$$
+D(Sf)=f,
+\qquad
+S(Dg)=g-g(0).
+$$
+Thus $D\circ S$ is the identity, whereas $S\circ D$ removes the constant component. This is the operator version of a rectangular matrix having a one-sided inverse: no infinite-dimensional exception is needed to explain the algebraic asymmetry.
+:::
+
+When $V$ is finite-dimensional, the familiar dimension count remains valid.
+
+:::{#thm-rank-nullity-v1}
+## Rank--nullity
+
+If $T:V\to W$ is linear and $V$ is finite-dimensional, then
+$$
+\dim V=\dim\ker(T)+\dim\operatorname{Im}(T).
+$$
+:::
+
+::: {.proof}
+Extend a basis of $\ker(T)$ to a basis of $V$. The images of the added basis vectors form a basis of $\operatorname{Im}(T)$, so counting the two parts gives the identity.
+:::
+
+For example, differentiation maps the four-dimensional space $P_3$ onto the three-dimensional space $P_2$, and its kernel is the constants. Hence $4=1+3$. For unrestricted infinite-dimensional spaces, cardinal arithmetic makes this identity too coarse to play the same diagnostic role; later operator theory replaces raw dimensions with analytic conditions when necessary.
+
+Coordinates recover matrices exactly as before.
+
+:::{#prp-matrix-representation-v1}
+## Matrix representation of a finite-dimensional linear map
+
+Let $T:V\to W$ be linear, with ordered bases $\mathcal B_V=(v_1,\ldots,v_n)$ and $\mathcal B_W=(w_1,\ldots,w_m)$. The matrix $[T]_{\mathcal B_W\leftarrow\mathcal B_V}\in\mathbb F^{m\times n}$ has as its $j$th column the coordinates of $T(v_j)$ in $\mathcal B_W$. It satisfies
+$$
+[T(v)]_{\mathcal B_W}
+=[T]_{\mathcal B_W\leftarrow\mathcal B_V}[v]_{\mathcal B_V}.
+$$
+Changing either basis changes the representing matrix but not the linear map.
+:::
+
+:::{#exm-V1-differentiation-matrix}
+## Matrix of differentiation on polynomials
+
+Restrict $D$ to $P_2$ and use bases $(1,x,x^2)$ for $P_2$ and $(1,x)$ for $P_1$. Since $D1=0$, $Dx=1$, and $D(x^2)=2x$,
+$$
+[D]=
+\begin{pmatrix}
+0&1&0\\
+0&0&2
+\end{pmatrix}.
+$$
+Applied to the coefficient vector $(1,-4,3)^T$, this matrix returns $(-4,6)^T$, the coefficients of the derivative $6x-4$. In a genuinely infinite-dimensional space there is no finite matrix containing the action of the operator on every vector; the operator, rather than any coordinate array, is the primary object.
+:::
+
+## Norms and the canonical norm menu {#sec-V-1-4}
+
+A norm is the abstract successor of Euclidean length and the $\ell^p$ lengths on $\mathbb F^n$.
+
+:::{#def-norm}
+## Norm and normed space
+
+A **norm** on a vector space $V$ is a function $\|\cdot\|:V\to[0,\infty)$ such that, for all $v,w\in V$ and scalars $a$,
+
+1. $\|v\|=0$ if and only if $v=0$;
+2. $\|av\|=|a|\,\|v\|$;
+3. $\|v+w\|\le \|v\|+\|w\|$.
+
+The pair $(V,\|\cdot\|)$ is a **normed space**. Its norm induces the metric
+$$
+d(v,w)=\|v-w\|,
+$$
+and hence notions of convergence, continuity, closedness, boundedness, and compactness. The finite-dimensional ancestor is $\mathbb F^n$ equipped with any vector norm.
+:::
+
+The reverse triangle inequality follows immediately:
+$$
+|\|v\|-\|w\||\le \|v-w\|.
+$$
+Consequently the norm itself is continuous in the metric it induces. A sequence $(v_n)$ converges to $v$ in norm precisely when $\|v_n-v\|\to0$. This numerical criterion is what turns a collection of functions into a setting for analysis.
+
+:::{#def-V1-seminorm}
+## Seminorm
+
+A **seminorm** satisfies homogeneity and the triangle inequality but may vanish at nonzero vectors. The coordinate ancestor is a rule that measures only selected coordinates, such as $(x_1,x_2)\mapsto|x_1|$. Identifying vectors whose difference has seminorm zero converts a seminorm into a norm on a quotient space; this mechanism underlies the treatment of functions equal almost everywhere.
+:::
+
+The canonical menu mirrors the familiar coordinate norms.
+
+:::{#exm-canonical-norms-v1}
+## Coordinate, function, and matrix norms
+
+For $x\in\mathbb F^n$ and $1\le p<\infty$,
+$$
+\|x\|_p=\left(\sum_{j=1}^n|x_j|^p\right)^{1/p},
+\qquad
+\|x\|_\infty=\max_j|x_j|.
+$$
+The $\ell^1$, $\ell^2$, and $\ell^\infty$ unit balls in $\mathbb R^2$ are respectively a diamond, a disc, and an axis-aligned square.
+
+On $C[a,b]$, the **supremum norm** is
+$$
+\|f\|_\infty=\sup_{x\in[a,b]}|f(x)|.
+$$
+It is the direct successor of the maximum-coordinate norm: the finite maximum becomes the largest height over a continuum. For $f(x)=x(1-x)$ on $[0,1]$, $\|f\|_\infty=1/4$.
+
+For measurable functions and $1\le p<\infty$, the formula
+$$
+\|f\|_p=\left(\int |f|^p\,d\mu\right)^{1/p}
+$$
+is the integral successor of the coordinate $\ell^p$ norm; the sum over coordinates is replaced by an integral over the domain. Before quotienting by equality almost everywhere, it is generally only a seminorm. The $p=\infty$ counterpart is the essential supremum. On $[0,1]$ with Lebesgue measure, $f(x)=x$ satisfies
+$$
+\|f\|_1=\frac12,
+\qquad
+\|f\|_2=\frac1{\sqrt3},
+\qquad
+\|f\|_\infty=1.
+$$
+
+Finally, the matrix space $\mathbb F^{m\times n}$ has the Frobenius norm
+$$
+\|A\|_F=\left(\sum_{i,j}|A_{ij}|^2\right)^{1/2}
+=\sqrt{\operatorname{tr}(A^*A)},
+$$
+which is simply the Euclidean norm of the $mn$ entries. Norms that instead measure how much $A$ can enlarge an input vector lead to operator norms in Chapter @sec-V-2.
+:::
+
+Different function norms encode different meanings of approximation. Uniform convergence controls the largest pointwise error. An integral norm permits a large error on a sufficiently small part of the domain. Neither interpretation can be chosen merely by analogy with $\mathbb R^n$; the analytic question determines the ruler.
+
+## Equivalence of norms in finite dimension --- and its failure beyond {#sec-V-1-5}
+
+:::{#def-V1-equivalent-norms}
+## Equivalent norms
+
+Two norms $\|\cdot\|_a$ and $\|\cdot\|_b$ on the same vector space are **equivalent** if there are constants $c,C>0$ such that
+$$
+c\|v\|_a\le \|v\|_b\le C\|v\|_a
+$$
+for every $v$. Equivalent norms have exactly the same convergent and Cauchy sequences, open and closed sets, and continuous maps.
+:::
+
+:::{#thm-norm-equivalence-finite}
+## Equivalence of norms in finite dimension
+
+Let $V$ be a finite-dimensional vector space over $\mathbb R$ or $\mathbb C$. Any two norms $\|\cdot\|_a$ and $\|\cdot\|_b$ on $V$ are equivalent: there exist $c,C>0$ such that
+$$
+c\|v\|_a\le \|v\|_b\le C\|v\|_a
+$$
+for every $v\in V$.
+:::
+
+::: {.proof}
+Choose a basis and identify $V$ with $\mathbb F^n$. For any norm $\|\cdot\|$, the triangle inequality bounds $\|x\|$ above by a constant multiple of the Euclidean norm, so $x\mapsto\|x\|$ is Euclidean-continuous. On the Euclidean unit sphere, compactness makes this function attain a finite maximum and a strictly positive minimum. Homogeneity extends those two bounds to all $x$. Comparing each of the two given norms with the Euclidean norm yields the result.
+:::
+
+The proof exposes the finite-dimensional engine: compactness of the unit sphere. It gives several immediate corollaries. A finite-dimensional normed space is complete because it is topologically equivalent to $\mathbb F^n$. Its closed bounded subsets are compact by the Heine--Borel property. Every linear map out of it is continuous because its action on finitely many basis coordinates supplies a uniform bound.
+
+None of these deductions follows from the vector-space axioms alone. Norm equivalence already fails on the infinite-dimensional space $C[0,1]$.
+
+:::{#exm-V1-triangular-spikes}
+## Triangular spikes under two norms
+
+Equip $C[0,1]$ with both
+$$
+\|f\|_1=\int_0^1|f(x)|\,dx
+\qquad\text{and}\qquad
+\|f\|_\infty=\sup_{x\in[0,1]}|f(x)|.
+$$
+For $n\ge2$, define the triangular spike
+$$
+f_n(x)=
+\begin{cases}
+nx, & 0\le x\le 1/n,\\
+2-nx, & 1/n<x\le2/n,\\
+0, & 2/n<x\le1.
+\end{cases}
+$$
+Then $\|f_n\|_\infty=1$, while $\|f_n\|_1=1/n\to0$. Thus $f_n\to0$ in the integral norm but not in the supremum norm. In particular, no constant $C$ can satisfy $\|f\|_\infty\le C\|f\|_1$ for every $f\in C[0,1]$.
+:::
+
+This example pinpoints the practical change. In $\mathbb R^n$, saying that a sequence of vectors converges does not require naming a norm, because every norm gives the same answer. In a function space, convergence is incomplete information until the norm or topology is specified.
+
+## What breaks in infinite dimensions: the ledger {#sec-V-1-6}
+
+The following catalogue separates the algebra that survives from the topological conclusions that do not.
+
+:::{#exm-infinite-dim-failures}
+## Two explicit infinite-dimensional failures
+
+**A closed bounded set need not be compact.** Consider the closed unit ball
+$$
+B=\{f\in C[0,1]:\|f\|_\infty\le1\}.
+$$
+The sequence $f_n(x)=x^n$ lies in $B$. If a subsequence converged in the supremum norm, it would converge pointwise to a continuous function. Every subsequence, however, has the pointwise limit
+$$
+f(x)=
+\begin{cases}
+0,&0\le x<1,\\
+1,&x=1,
+\end{cases}
+$$
+which is discontinuous. Hence $(f_n)$ has no uniformly convergent subsequence. The ball $B$ is closed and bounded but not sequentially compact, and therefore not compact in this metric space. The finite-dimensional ancestor is a closed Euclidean unit ball, which is compact by Heine--Borel.
+
+**A linear map need not be continuous.** Give $C^1[0,1]$ the supremum norm inherited from $C[0,1]$, and define
+$$
+T:C^1[0,1]\to\mathbb R,
+\qquad
+T(f)=f'(0).
+$$
+Differentiation and evaluation are linear, so $T$ is linear. For $f_n(x)=\sin(nx)$,
+$$
+\|f_n\|_\infty=1,
+\qquad
+|T(f_n)|=n.
+$$
+Thus no constant $C$ satisfies $|T(f)|\le C\|f\|_\infty$ for all $f$, so $T$ is unbounded and hence discontinuous. Equivalently, $g_n=f_n/n$ converges uniformly to zero while $T(g_n)=1$ does not converge to zero. The finite-dimensional ancestor is a matrix map, whose finitely many entries always yield such a bound.
+:::
+
+The complete ledger is as follows.
+
+- **Linearity survives.** Functions and sequences can be added and scaled, while differentiation, integration, shifts, and evaluation can be linear. Kernels, images, injectivity, surjectivity, and composition retain their algebraic meanings.
+- **Norms survive.** They still induce metrics and express convergence through $\|v_n-v\|\to0$. What fails is universal equivalence: different norms can produce different convergent sequences and different continuous maps.
+- **Inner products survive.** They still define lengths, angles, and orthogonality. Their finite-dimensional ancestor is the dot product. In infinite dimensions, completeness and the existence of convergent expansions become additional questions.
+- **Closed and bounded no longer implies compact.** The unit ball example above shows that the Heine--Borel conclusion is genuinely finite-dimensional. Compactness must be established by stronger criteria.
+- **Linear no longer implies continuous.** A linear operator between normed spaces is continuous exactly when it is bounded in the sense $\|Tv\|\le C\|v\|$ for some $C$. The functional $f\mapsto f'(0)$ under the supremum norm shows that this bound is not automatic.
+- **Matrices become operators.** A finite basis packages a linear map into finitely many entries. Without a finite basis, the map itself must be studied, and its domain, codomain, norm, continuity, and range properties become essential data.
+- **Transpose becomes adjoint.** For matrices, $A^*$ is characterized by $\langle Ax,y\rangle=\langle x,A^*y\rangle$. The same identity defines an adjoint operator when the spaces and operator satisfy the needed inner-product and continuity hypotheses.
+- **Eigendecomposition becomes spectral theory.** A finite-dimensional self-adjoint matrix has an orthonormal eigenbasis. Infinite-dimensional operators may have infinitely many eigenvalues, no eigenvectors spanning the space, or continuous spectral components. Recovering a matrix-like theorem requires hypotheses such as compactness or self-adjointness.
+
+The transition from $\mathbb R^n$ to function spaces therefore preserves the formulas only after their hypotheses are made visible. Finite dimension silently supplied compactness, norm equivalence, and continuity. Functional analysis begins by no longer taking those supplies for granted.

@@ -1,0 +1,335 @@
+# Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness {#sec-V-4}
+
+The results in this chapter turn completeness and linearity into four structural guarantees. Hahn–Banach supplies continuous linear functionals; the Open Mapping and Closed Graph theorems control linear operators between Banach spaces; and Banach–Steinhaus converts pointwise bounds for a family of operators into a uniform norm bound. The normed-space and dual-space terminology is that of @sec-V-2.
+
+## Hahn–Banach: extending a linear measurement {#sec-V-4-1}
+
+The central question is whether a bounded linear functional defined on a subspace can be extended without increasing its norm.
+
+::: {#thm-hahn-banach}
+## Hahn–Banach theorem
+
+Let $X$ be a real normed space, let $M\subseteq X$ be a linear subspace, and let $f\in M^*$. There exists $F\in X^*$ such that
+$$
+F|_M=f
+\qquad\text{and}\qquad
+\|F\|_{X^*}=\|f\|_{M^*}.
+$$
+
+For a complex normed space the same conclusion holds for complex-linear functionals.
+:::
+
+::: {.proof}
+For the real case, first extend across one new direction. If $x_0\notin M$, an extension to $M+\mathbb R x_0$ must have the form
+$$
+F(m+t x_0)=f(m)+t c.
+$$
+The domination condition $|F(x)|\leq \|f\|\|x\|$ imposes lower and upper bounds on $c$; the triangle inequality shows that the resulting intervals have a common point. Partially order all norm-preserving extensions by inclusion. A maximal extension exists by Zorn's lemma, and the one-direction argument shows that its domain must be all of $X$. The complex case follows by extending the real part and recovering the complex functional from it.
+:::
+
+Completeness of $X$ is not required. Hahn–Banach is therefore different in origin from the other three pillars: its engine is an extension principle, not the Baire category theorem. The norm equality is the important clause. Arbitrary algebraic extensions can be discontinuous, while a larger-norm continuous extension loses the sharp control already available on $M$.
+
+:::{#exm-V4-norm-preserving-extension}
+## A norm-preserving extension
+
+Let $X=\mathbb R^2$ with the Euclidean norm, let $M=\{(s,0):s\in\mathbb R\}$, and define $f(s,0)=s$. The functional $F(s,t)=s$ extends $f$ and has norm one. The functional $G(s,t)=s+10t$ also extends $f$, but $\|G\|=\sqrt{101}$. The theorem guarantees an extension of the first, norm-preserving kind even when no coordinates or inner product are available.
+:::
+
+:::{#exm-V4-nonunique-extension}
+## Nonuniqueness of norm-preserving extensions
+
+The extension need not be unique. If $X=\mathbb R^2$ has the norm $\|(s,t)\|_1=|s|+|t|$ and $f(s,0)=s$, then
+$$
+F_a(s,t)=s+a t,
+\qquad |a|\leq1,
+$$
+all extend $f$ with norm one. Hahn–Banach asserts existence with exact norm control, not a canonical choice. In a Hilbert space, orthogonal projection (@thm-hilbert-projection) often singles out a natural extension; a general normed space has no corresponding selection rule.
+:::
+
+::: {#cor-hahn-banach-norming}
+## Existence of a norming functional
+
+If $x_0\neq 0$ in a normed space $X$, then there is $F\in X^*$ such that
+$$
+\|F\|=1
+\qquad\text{and}\qquad
+F(x_0)=\|x_0\|.
+$$
+:::
+
+::: {.proof}
+On $M=\operatorname{span}\{x_0\}$ define $f(t x_0)=t\|x_0\|$ in the real case. Then $\|f\|=1$, so @thm-hahn-banach gives the required extension. In the complex case use the same complex-linear definition.
+:::
+
+Thus the dual separates points: if $x\neq y$, some $F\in X^*$ satisfies $F(x)\neq F(y)$. More sharply,
+$$
+\|x\|=\sup_{\|F\|\leq 1}|F(x)|.
+$$
+The inequality from right to left follows from the definition of the dual norm, and the reverse inequality follows from a norming functional. Consequently, the canonical map
+$$
+J:X\longrightarrow X^{**},
+\qquad
+(Jx)(F)=F(x),
+$$
+is an isometry. Hahn–Banach proves that $X$ embeds isometrically in its bidual; it does not assert that $J$ is surjective.
+
+If $M$ is a closed subspace of $X$, Hahn–Banach also gives the distance formula
+$$
+\operatorname{dist}(x,M)
+=\sup\{|F(x)|:F\in M^\perp,\ \|F\|\leq1\}.
+$$
+Every functional in the supremum satisfies $|F(x)|=|F(x-m)|\leq\|x-m\|$ for all $m\in M$, giving one inequality. For the other, take a norming functional for the coset $x+M$ in $X/M$ and compose it with the quotient map. Thus continuous linear measurements that ignore $M$ recover exactly how far $x$ lies from $M$.
+
+The theorem also describes quotients and annihilators. For a subspace $M\subseteq X$, define
+$$
+M^\perp=\{F\in X^*:F(m)=0\text{ for every }m\in M\}.
+$$
+If $M$ is closed and $x\notin M$, then the quotient norm of $x+M$ is
+$$
+\|x+M\|_{X/M}=\inf_{m\in M}\|x-m\|>0.
+$$
+Applying the norming-functional conclusion in $X/M$ and composing with the quotient map gives $F\in M^\perp$ with $F(x)\neq0$. Hence a closed subspace is exactly the intersection of the kernels of all continuous linear functionals that vanish on it.
+
+::: {#rem-hahn-banach-separation .margin}
+## Separation is deferred
+
+The supporting-hyperplane statement in @thm-supporting-hyperplane gives the geometric separation consequence of Hahn–Banach. Here we use only the extension form and its dual-space consequences.
+:::
+
+## Open Mapping, Closed Graph, Bounded Inverse {#sec-V-4-2}
+
+For operators between Banach spaces, surjectivity has a quantitative consequence.
+
+::: {#thm-open-mapping}
+## Open Mapping theorem
+
+Let $X$ and $Y$ be Banach spaces, and let $T\in B(X,Y)$ be surjective. Then $T$ is open: if $U\subseteq X$ is open, then $T(U)$ is open in $Y$.
+:::
+
+It is enough to prove that the image of the open unit ball contains a neighborhood of zero. Indeed, linearity and scaling then give the claim around every point of every open set.
+
+::: {.proof}
+Since
+$$
+Y=\bigcup_{n=1}^{\infty}T\bigl(n\overline B_X\bigr),
+$$
+the Baire category theorem implies that the closure of some $T(n\overline B_X)$ has nonempty interior. Taking differences and using linearity shows that, for some $r>0$, $B_Y(0,r)$ lies in the closure of $T(B_X(0,1))$, after rescaling constants.
+
+The closure can be removed by successive approximation. Given $y\in B_Y(0,r/2)$, choose $x_1$ in a suitably shrunken ball so that $y-Tx_1$ is smaller; repeat for the residual. The constructed series $\sum_k x_k$ converges because $X$ is complete, its sum lies in $B_X(0,1)$, and continuity of $T$ gives $T(\sum_kx_k)=y$. Thus $T(B_X(0,1))$ contains a ball about zero.
+:::
+
+Equivalently, there is a constant $c>0$ such that for every $y\in Y$ one can solve $Tx=y$ with
+$$
+\|x\|\leq c\|y\|.
+$$
+When $T$ has a nontrivial kernel, this does not select a unique solution; it asserts the existence of a controlled one.
+
+:::{#exm-V4-quotient-map}
+## The quotient map
+
+If $M$ is a closed subspace of a Banach space $X$, then $X/M$ is Banach and
+$$
+Q:X\to X/M,
+\qquad Qx=x+M,
+$$
+is a bounded surjection. Open Mapping says that images of open sets under $Q$ are open. Directly, $Q(B_X(0,r))$ contains $B_{X/M}(0,r)$: whenever $\|x+M\|<r$, some representative $x-m$ has norm less than $r$. For a general surjective operator, the theorem supplies an analogous representative estimate even when no explicit choice is available.
+:::
+
+::: {#cor-bounded-inverse}
+## Bounded Inverse theorem
+
+Let $X$ and $Y$ be Banach spaces. If $T\in B(X,Y)$ is bijective, then $T^{-1}:Y\to X$ is bounded.
+:::
+
+::: {.proof}
+By @thm-open-mapping, $T$ maps open sets to open sets. Therefore $(T^{-1})^{-1}(U)=T(U)$ is open for every open $U\subseteq X$, so $T^{-1}$ is continuous.
+:::
+
+:::{#exm-V4-incomplete-range}
+## An inverse on an incomplete range
+
+The completeness assumptions cannot simply be omitted. Let $X=C[0,1]$ with the supremum norm and define
+$$
+(Tf)(t)=\int_0^t f(s)\,ds.
+$$
+As a map from $X$ onto its range $R=T(X)$ equipped with the supremum norm, $T$ is a bounded linear bijection. Its inverse on $R$ is differentiation. For $g_n(t)=\sin(nt)/n$, one has $\|g_n\|_\infty\leq 1/n$ but $\|g_n'\|_\infty=1$, so the inverse is not continuous. There is no contradiction: $R$ is not complete in the supremum norm.
+:::
+
+A frequently useful consequence concerns two complete norms on one vector space. Suppose $(V,\|\cdot\|_1)$ and $(V,\|\cdot\|_2)$ are Banach spaces and
+$$
+\|v\|_2\leq C\|v\|_1
+\qquad(v\in V).
+$$
+The identity from the first normed space to the second is a bounded linear bijection. Its inverse is bounded by the Bounded Inverse theorem, so $\|v\|_1\leq C'\|v\|_2$. One comparison and completeness therefore imply equivalence of the two norms.
+
+More generally, if $T\in B(X,Y)$ is injective, then $T^{-1}:T(X)\to X$ is bounded exactly when there is $c>0$ such that
+$$
+\|Tx\|\geq c\|x\|
+\qquad(x\in X).
+$$
+Such a lower bound implies that $T(X)$ is closed when $X$ is Banach: if $Tx_n$ is Cauchy, then $x_n$ is Cauchy, so $x_n\to x$ and $Tx_n\to Tx$. Conversely, if $T(X)$ is closed, it is Banach, and Bounded Inverse applied to $T:X\to T(X)$ supplies the lower bound. The obstruction to a bounded inverse for an injective operator is therefore typically a nonclosed range.
+
+The graph criterion often makes boundedness easier to verify than a direct norm estimate.
+
+::: {#thm-closed-graph}
+## Closed Graph theorem
+
+Let $X$ and $Y$ be Banach spaces, and let $T:X\to Y$ be an everywhere-defined linear map. Then $T$ is bounded if and only if
+$$
+\Gamma(T)=\{(x,Tx):x\in X\}
+$$
+is closed in the Banach space $X\times Y$.
+:::
+
+::: {.proof}
+If $T$ is bounded and $(x_n,Tx_n)\to(x,y)$, continuity gives $Tx_n\to Tx$, hence $y=Tx$ and the graph is closed. Conversely, if the graph is closed, then $\Gamma(T)$ is Banach. The coordinate projection
+$$
+P:\Gamma(T)\to X,
+\qquad P(x,Tx)=x,
+$$
+is a bounded linear bijection. By the Bounded Inverse theorem, $P^{-1}:x\mapsto(x,Tx)$ is bounded. Composing $P^{-1}$ with the second coordinate projection shows that $T$ is bounded.
+:::
+
+In sequential form, the condition to check is
+$$
+x_n\to x\text{ in }X,\quad Tx_n\to y\text{ in }Y
+\quad\Longrightarrow\quad
+y=Tx.
+$$
+This criterion supplies convergence of $Tx_n$ as a hypothesis. One need only identify its proposed limit, which can be much simpler than proving directly that $Tx_n\to Tx$ whenever $x_n\to x$.
+
+The phrase *everywhere-defined* matters. Many important unbounded operators have a closed graph but are defined only on a proper subspace $D(T)\subsetneq X$. The Closed Graph theorem does not force such an operator to be bounded on all of $X$. It says that a closed linear operator whose domain already equals the whole Banach space cannot be unbounded.
+
+:::{#exm-V4-closed-unbounded-operator}
+## A closed unbounded differentiation operator
+
+Take $X=Y=C[0,1]$ with the supremum norm and
+$$
+D(T)=C^1[0,1],
+\qquad Tf=f'.
+$$
+If $f_n\to f$ uniformly and $f_n'\to g$ uniformly, then
+$$
+f_n(t)-f_n(0)=\int_0^t f_n'(s)\,ds
+$$
+passes to the limit, giving $f(t)-f(0)=\int_0^t g(s)\,ds$. Hence $f\in C^1[0,1]$ and $f'=g$, so the graph is closed. Yet $T$ is unbounded in the supremum norm because $f_n(t)=\sin(nt)$ has $\|f_n\|_\infty\leq1$ and $\|f_n'\|_\infty=n$. The proper domain is precisely why @thm-closed-graph does not apply.
+:::
+
+Open Mapping, Bounded Inverse, and Closed Graph are closely linked. Open Mapping immediately gives Bounded Inverse, and Bounded Inverse applied to a coordinate projection on a closed graph gives Closed Graph. Their common rigidity comes from completeness, ultimately through Baire category.
+
+In finite-dimensional spaces these conclusions follow from compactness of the unit sphere and elementary matrix theory. The infinite-dimensional statements are stronger precisely because bounded sets need not be compact. Baire category replaces that missing compactness: it cannot produce a convergent subsequence from every bounded sequence, but it does prevent a complete space from being assembled from countably many closed sets with empty interior. Open Mapping extracts a ball from that principle; Closed Graph inherits the result through Bounded Inverse.
+
+## Banach–Steinhaus (Uniform Boundedness) {#sec-V-4-3}
+
+Pointwise boundedness is usually weaker than uniform boundedness. For families of bounded linear operators with Banach domain, it is not.
+
+::: {#thm-banach-steinhaus}
+## Banach–Steinhaus theorem
+
+Let $X$ be a Banach space, let $Y$ be a normed space, and let $\{T_\alpha\}_{\alpha\in A}\subseteq B(X,Y)$. If
+$$
+\sup_{\alpha\in A}\|T_\alpha x\|<\infty
+\qquad\text{for every }x\in X,
+$$
+then
+$$
+\sup_{\alpha\in A}\|T_\alpha\|<\infty.
+$$
+:::
+
+::: {.proof}
+For $n\geq1$, set
+$$
+E_n=\left\{x\in X:\sup_{\alpha\in A}\|T_\alpha x\|\leq n\right\}.
+$$
+Each $E_n$ is closed, and pointwise boundedness gives $X=\bigcup_{n\geq1}E_n$. By Baire category, some $E_N$ contains a ball $B(x_0,r)$. If $\|h\|<r$, then $x_0+h$ and $x_0$ lie in the relevant bounds, so
+$$
+\|T_\alpha h\|\leq \|T_\alpha(x_0+h)\|+\|T_\alpha x_0\|\leq2N
+$$
+for every $\alpha$. Scaling $h$ gives $\|T_\alpha\|\leq2N/r$ for all $\alpha$.
+:::
+
+Neither the index set $A$ nor the codomain $Y$ needs to be complete. The domain does: Baire category is applied to $X$. The theorem is also called the **Uniform Boundedness Principle** because it promotes a separate bound at each $x$ to a single bound on the operator norms.
+
+Its contrapositive is often the more useful form:
+$$
+\sup_{\alpha}\|T_\alpha\|=\infty
+\quad\Longrightarrow\quad
+\text{there exists }x\in X\text{ with }\sup_\alpha\|T_\alpha x\|=\infty.
+$$
+Thus an unbounded family of operator norms must reveal its growth at one fixed input. The theorem guarantees such a witness without constructing it.
+
+:::{#exm-V4-incomplete-domain}
+## Failure on an incomplete domain
+
+Completeness is essential. Let $c_{00}$ be the normed space of finitely supported scalar sequences with the supremum norm, and define
+$$
+T_n(x)=n x_n.
+$$
+Each $T_n$ is bounded and $\|T_n\|=n$. For any fixed $x\in c_{00}$, however, $T_n(x)=0$ for all sufficiently large $n$, so $\sup_n|T_n(x)|<\infty$. Pointwise boundedness therefore holds while uniform boundedness fails. The completion $c_0$ contains sequences whose slowly decaying coordinates expose the missing blow-up.
+:::
+
+::: {#cor-pointwise-operator-limit}
+## Boundedness of a pointwise operator limit
+
+Let $X$ be Banach, let $Y$ be normed, and let $T_n\in B(X,Y)$. If $T_nx$ converges in $Y$ for every $x\in X$, then
+$$
+T x=\lim_{n\to\infty}T_nx
+$$
+defines a bounded linear operator $T:X\to Y$, and $\|T\|\leq\sup_n\|T_n\|<\infty$.
+:::
+
+::: {.proof}
+Convergence makes $\{T_nx:n\geq1\}$ bounded for each $x$. Apply @thm-banach-steinhaus, then pass to the pointwise limit in linearity and in $\|T_nx\|\leq (\sup_n\|T_n\|)\|x\|$.
+:::
+
+:::{#exm-V4-pointwise-not-norm}
+## Pointwise convergence without norm convergence
+
+Pointwise convergence of bounded operators need not be convergence in operator norm. Banach–Steinhaus gives a uniform bound on the norms, not $\|T_n-T\|\to0$. The coordinate projections
+$$
+P_n(x_1,x_2,\ldots)=(x_1,\ldots,x_n,0,0,\ldots)
+$$
+on $\ell^2$ satisfy $P_nx\to x$ for every $x$ and $\|P_n\|=1$, but $\|P_n-I\|=1$ for every $n$.
+:::
+
+For scalar-valued operators, the theorem says that a pointwise bounded collection $A\subseteq X^*$ is norm bounded. Indeed, if
+$$
+\sup_{F\in A}|F(x)|<\infty
+\qquad(x\in X),
+$$
+then $\sup_{F\in A}\|F\|<\infty$. This is stronger than saying separately that every $F$ is continuous: one constant $C$ satisfies $|F(x)|\leq C\|x\|$ simultaneously for all $F\in A$.
+
+The contrapositive supports nonconstructive divergence arguments. Suppose $T_n:X\to Y$ are bounded linear approximation operators and their norms are unbounded. Uniform boundedness produces an $x\in X$ for which $\sup_n\|T_nx\|=\infty$, so the approximations cannot converge for every input. The force is the quantifier reversal: estimates of $\|T_n\|$ alone establish one fixed bad input, although the nearly maximizing input used to estimate $\|T_n\|$ may depend on $n$.
+
+## What the pillars are for: a use-case tour {#sec-V-4-4}
+
+The four pillars are most useful as recognition rules: each replaces a difficult direct estimate with a structural hypothesis.
+
+**Producing a functional.** If an argument needs a continuous linear functional that attains the norm of a given vector, separates a point from a closed subspace, or represents the quotient distance from that subspace, use Hahn–Banach. The construction should normally be made first on a one-dimensional space or a quotient, where the functional is evident, and then extended. The result also justifies the norm identity
+$$
+\|x\|=\sup_{F\in B_{X^*}}|F(x)|,
+$$
+which converts questions about vectors into questions about scalar evaluations.
+
+**Controlling solutions of a linear equation.** If $T:X\to Y$ is a bounded surjection between Banach spaces, Open Mapping gives a constant $c$ for which every $y$ has some preimage satisfying $\|x\|\leq c\|y\|$. If the solution is unique, Bounded Inverse gives the stability estimate
+$$
+\|x\|\leq \|T^{-1}\|\,\|Tx\|.
+$$
+This is the abstract form of an a priori estimate: existence and uniqueness, together with the Banach-space hypotheses, force continuous dependence on the right-hand side.
+
+**Comparing complete norms.** If two Banach norms live on the same vector space, try to prove only one inequality. The identity map and Bounded Inverse then supply the other. This shortcut applies only after both normed spaces have been shown complete; finite-dimensional equivalence of norms is not the reason it works in an infinite-dimensional space.
+
+**Proving an operator is bounded.** If a linear map is defined on all of a Banach space but a direct estimate is awkward, test whether its graph is closed. Start with $x_n\to x$ and $Tx_n\to y$, and identify $y$ as $Tx$. Closed Graph then supplies boundedness. If the operator is defined only on a dense proper domain, keep the distinction between *closed* and *bounded*: the theorem no longer applies in its everywhere-defined form.
+
+**Controlling a family.** If every orbit $\{T_\alpha x\}_\alpha$ is bounded and the domain is Banach, Banach–Steinhaus yields a common operator-norm bound. Conversely, if the norms are visibly unbounded, the contrapositive supplies a single input on which the family is unbounded. This is especially effective for existence arguments in which finding the bad input explicitly would be difficult.
+
+The direction of the desired conclusion usually identifies the theorem. To create a scalar-valued map while preserving a bound, invoke Hahn–Banach. To turn surjectivity into a neighborhood or solution estimate, invoke Open Mapping. To control the inverse of a bijection, invoke Bounded Inverse. To deduce continuity of one everywhere-defined operator from compatibility of limits, invoke Closed Graph. To obtain one constant for many operators from bounds at each input, invoke Banach–Steinhaus. These are not interchangeable slogans: each packages a distinct order of quantifiers.
+
+For instance, compare Closed Graph with Banach–Steinhaus. Closed Graph concerns one map $T$ and assumes convergence of both $x_n$ and $Tx_n$ in order to identify the limit; its conclusion is a bound for $T$. Banach–Steinhaus concerns many already-bounded maps $T_\alpha$ and assumes a possibly different finite bound at every $x$; its conclusion is a constant uniform in $\alpha$. Open Mapping begins instead with a range condition, while Hahn–Banach begins with a functional on only part of the domain. Writing the hypotheses in this quantifier-first form often prevents a misapplication.
+
+Finally, none of the pillars manufactures a numerical constant unless the proof supplies additional information. Open Mapping and Bounded Inverse guarantee that some stability constant exists; Closed Graph guarantees some operator bound; Banach–Steinhaus guarantees a common family bound. When an application requires a sharp value, a direct estimate remains necessary. The structural theorem first establishes that searching for such an estimate is meaningful and that failure cannot be hidden in an exceptional sequence.
+
+Completeness should be checked in the norm actually used by the operator. A vector space may be complete under one norm and incomplete under another, and an operator range may inherit a norm under which it is not closed. Replacing a space by its completion can help with Banach–Steinhaus, but it does not automatically extend every operator or make a non-surjective map surjective. Likewise, replacing the codomain by the range helps with Bounded Inverse only when that range is closed and therefore complete. These routine checks account for most of the apparent counterexamples to the pillars.
+
+The hypotheses provide a compact diagnostic. Hahn–Banach needs a normed space and a bounded functional on a subspace, but not completeness. Open Mapping and Bounded Inverse need Banach spaces on both sides. Closed Graph needs Banach spaces, an everywhere-defined linear map, and a closed graph. Banach–Steinhaus needs completeness only of the domain, while its codomain may be any normed space. These operator results hold over both the real and complex scalar fields. Checking exactly these assumptions is usually the shortest route to the correct pillar.

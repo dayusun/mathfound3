@@ -1,0 +1,225 @@
+# Lévy Continuity and the Central Limit Theorem {#sec-VI-4}
+
+## Why characteristic functions; Lévy continuity {#sec-VI-4-1}
+
+For limits of sums, characteristic functions replace convolution by multiplication. If $X$ is real-valued, its characteristic function is
+$$
+\varphi_X(t)=E(e^{itX}),\qquad t\in\mathbb R.
+$$
+It always exists because $|e^{itX}|=1$. It determines the law of $X$, obeys
+$$
+\varphi_{aX+b}(t)=e^{itb}\varphi_X(at),
+$$
+and, for independent $X_1,\ldots,X_n$,
+$$
+\varphi_{X_1+\cdots+X_n}(t)=\prod_{j=1}^n\varphi_{X_j}(t).
+$$
+Thus the characteristic function is particularly well matched to normalized sums. The remaining step is to translate convergence of characteristic functions back into convergence of laws.
+
+::: {#exm-VI4-bernoulli-characteristic-function}
+## Bernoulli sums via characteristic functions
+
+If $X$ is Bernoulli with success probability $p$, then
+$$
+\varphi_X(t)=(1-p)+pe^{it}.
+$$
+If $X_1,\ldots,X_n$ are independent copies, the sum $S_n$ has characteristic function
+$$
+\varphi_{S_n}(t)=\{(1-p)+pe^{it}\}^n.
+$$
+Expanding this power recovers the binomial probabilities as the coefficients of $e^{ikt}$. This illustrates both roles of the characteristic function: it encodes the complete law and makes independent addition algebraic.
+:::
+
+When moments exist, derivatives at zero recover them. In particular,
+$$
+\varphi_X'(0)=iE(X),\qquad \varphi_X''(0)=-E(X^2),
+$$
+provided the corresponding differentiations under the expectation are justified. The second-order behavior near zero therefore contains precisely the mean and variance information that drives a central limit theorem. Unlike a moment-generating function, however, a characteristic function exists even when no nonzero exponential moment is finite.
+
+::: {#thm-levy-continuity}
+## Lévy continuity theorem
+
+Let $X_n$ have characteristic function $\varphi_n$.
+
+1. If $X_n\overset{d}{\to}X$, then $\varphi_n(t)\to\varphi_X(t)$ for every $t\in\mathbb R$; the convergence is uniform on compact subsets of $\mathbb R$.
+2. If $\varphi_n(t)\to\varphi(t)$ for every $t\in\mathbb R$ and $\varphi$ is continuous at $0$, then $\varphi$ is the characteristic function of some random variable $X$, and $X_n\overset{d}{\to}X$.
+:::
+
+::: {.proof}
+For the forward implication, weak convergence and bounded continuity give convergence of $E(e^{itX_n})$ for each $t$; a standard equicontinuity argument yields compact-uniform convergence. For the reverse implication, continuity at zero supplies tightness of the laws. Every weakly convergent subsequence then has characteristic function $\varphi$, and uniqueness of characteristic functions identifies all subsequential limits with the same law.
+:::
+
+Continuity at zero prevents probability mass from escaping to infinity. For example, if $X_n\sim N(0,n)$, then
+$$
+\varphi_n(t)=e^{-nt^2/2}\longrightarrow
+\begin{cases}
+1,&t=0,\\
+0,&t\ne0.
+\end{cases}
+$$
+The limit is discontinuous at zero and is not a characteristic function; correspondingly, $(X_n)$ has no weak limit on $\mathbb R$.
+
+The theorem gives a standard workflow: calculate $\varphi_n$, find its pointwise limit, verify continuity at zero, and identify the limiting law. In particular, the characteristic function of $Z\sim N(0,1)$ is
+$$
+\varphi_Z(t)=e^{-t^2/2}.
+$$
+
+There are two logically distinct uses of uniqueness here. First, a characteristic function identifies at most one probability law. Second, part 2 of @thm-levy-continuity ensures that a continuous-at-zero pointwise limit of characteristic functions actually identifies a probability law. Merely recognizing a pointwise limit as a familiar characteristic function is enough for most applications, but the theorem also covers limits not known in advance.
+
+Weak convergence may equivalently be tested against every bounded continuous function $f$:
+$$
+E\{f(X_n)\}\longrightarrow E\{f(X)\}.
+$$
+The complex exponential $x\mapsto e^{itx}$ is one such function, which explains the easy direction of @thm-levy-continuity. The substantive direction is that this particular family of test functions is already rich enough to determine convergence of probability laws. Pointwise convergence of distribution functions at continuity points of the limit is another equivalent formulation, but it is usually less convenient for sums because the distribution function of a sum is a convolution.
+
+## The classical CLT {#sec-VI-4-2}
+
+The classical central limit theorem describes the fluctuations of an i.i.d. average at their unique non-degenerate scale. A centered sum of $n$ independent variables of variance $\sigma^2$ has variance $n\sigma^2$; division by $\sqrt n$ therefore keeps its variance fixed.
+
+@fig-clt-densities shows how standardized sum densities approach the standard normal density.
+
+![Densities of standardized sums converging to the standard normal density](../../figures/clt-densities.svg){#fig-clt-densities}
+
+::: {#thm-clt-classical}
+## Classical central limit theorem
+
+Let $X_1,X_2,\ldots$ be i.i.d. random variables with
+$$
+E(X_1)=\mu,\qquad \operatorname{Var}(X_1)=\sigma^2\in(0,\infty).
+$$
+Then
+$$
+\frac{\sqrt n(\bar X_n-\mu)}{\sigma}
+=\frac{1}{\sqrt n}\sum_{j=1}^n\frac{X_j-\mu}{\sigma}
+\overset{d}{\longrightarrow}N(0,1).
+$$
+:::
+
+::: {.proof}
+Set $Y_j=(X_j-\mu)/\sigma$. Then $E(Y_j)=0$, $E(Y_j^2)=1$, and the characteristic function of $Y_j$ has the expansion
+$$
+\varphi_Y(u)=1-\frac{u^2}{2}+o(u^2),\qquad u\to0.
+$$
+Independence gives, for fixed $t$,
+$$
+\varphi_{n^{-1/2}\sum_{j=1}^nY_j}(t)
+=\left\{\varphi_Y(t/\sqrt n)\right\}^n
+=\left(1-\frac{t^2}{2n}+o(n^{-1})\right)^n
+\longrightarrow e^{-t^2/2}.
+$$
+The limit is the characteristic function of $N(0,1)$, so @thm-levy-continuity completes the argument.
+:::
+
+Only the first two moments survive this calculation: centering removes the linear term, variance normalization fixes the quadratic term, and all higher-order behavior is absorbed into the remainder. Finite variance is essential for this theorem. An infinite-variance law need not have a Gaussian limit under $\sqrt n$ scaling; for example, an average of independent Cauchy variables has the same Cauchy law as each summand.
+
+The expansion used in the proof follows from finite second moment alone. One may write
+$$
+e^{iuY}=1+iuY-\frac{u^2Y^2}{2}+R(uY),
+$$
+where $R(v)/v^2\to0$ as $v\to0$ and $|R(v)|$ is bounded by a constant multiple of $v^2$. Dominated convergence (@thm-dct) then yields $E\{R(uY)\}=o(u^2)$. No third moment and no moment-generating function are required.
+
+The normalization can also be read directly from variances. For
+$$
+S_n=\sum_{j=1}^n(X_j-\mu),
+$$
+one has $\operatorname{Var}(S_n)=n\sigma^2$. Dividing by $n$ produces variance $\sigma^2/n\to0$, as appropriate for a law of large numbers. Applying no normalization produces variance tending to infinity. Division by $\sqrt n$ is the unique power normalization $n^\alpha$ for which $n\sigma^2/n^{2\alpha}$ stays bounded away from both zero and infinity: it requires $\alpha=1/2$.
+
+::: {#exm-VI4-binomial-normal-approximation}
+## Normal approximation to a binomial law
+
+For Bernoulli summands, @thm-clt-classical recovers the normal approximation to the binomial law. If $S_n\sim\operatorname{Bin}(n,p)$, then
+$$
+\frac{S_n-np}{\sqrt{np(1-p)}}\overset{d}{\longrightarrow}N(0,1).
+$$
+Thus, for fixed $a<b$, probabilities that $S_n$ lies between $np+a\sqrt{np(1-p)}$ and $np+b\sqrt{np(1-p)}$ converge to $\Phi(b)-\Phi(a)$. This is a direct probability statement; it requires neither the Bernoulli law nor its sums to become normal as distributions on their original scale.
+:::
+
+⚠️ Weak convergence controls probabilities of intervals whose boundary has zero probability under the limiting normal law. It does not by itself give convergence of arbitrary moments or a uniform relative approximation to very remote tail probabilities. Such conclusions require additional integrability or sharper approximation results. The classical theorem should therefore be read exactly as stated: for each fixed real $x$,
+$$
+P\!\left\{\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\le x\right\}
+\longrightarrow\Phi(x).
+$$
+
+Convergence here concerns the distribution of the standardized average, not the distribution of the observations themselves. Increasing the sample size does not make the common law of the $X_j$ more nearly normal. It makes the repeated-sample law of the normalized average approach a normal distribution.
+
+## Lindeberg–Feller for triangular arrays {#sec-VI-4-3}
+
+Identical distributions are unnecessary when every summand is negligible relative to the scale of the complete sum. A triangular array records the fact that both the variables and their normalization may change with $n$.
+
+::: {#thm-lindeberg-feller}
+## Lindeberg–Feller central limit theorem
+
+For each $n$, let $X_{n,1},\ldots,X_{n,k_n}$ be independent, mean-zero random variables. Write
+$$
+\sigma_{n,j}^2=\operatorname{Var}(X_{n,j}),\qquad
+s_n^2=\sum_{j=1}^{k_n}\sigma_{n,j}^2>0.
+$$
+If, for every $\varepsilon>0$,
+$$
+\frac{1}{s_n^2}\sum_{j=1}^{k_n}
+E\!\left[X_{n,j}^2\mathbf 1_{\{|X_{n,j}|>\varepsilon s_n\}}\right]
+\longrightarrow0,
+$$ {#eq-lindeberg-condition}
+then
+$$
+\frac{1}{s_n}\sum_{j=1}^{k_n}X_{n,j}
+\overset{d}{\longrightarrow}N(0,1).
+$$
+:::
+
+::: {.proof}
+Truncate each $X_{n,j}$ at level $\varepsilon s_n$. The Lindeberg condition makes the discarded contribution negligible in quadratic mean. The characteristic function of the truncated, normalized row can then be expanded uniformly to second order; row-wise independence turns the product into an exponential whose limiting exponent is $-t^2/2$. Letting $\varepsilon\downarrow0$ and applying @thm-levy-continuity gives the result.
+:::
+
+Condition @eq-lindeberg-condition says that values large on the scale $s_n$ contribute a vanishing proportion of total variance. It rules out a single term retaining enough influence for its non-Gaussian shape to persist. A useful stronger condition is Lyapunov's: for some $\delta>0$,
+$$
+\frac{1}{s_n^{2+\delta}}
+\sum_{j=1}^{k_n}E|X_{n,j}|^{2+\delta}\longrightarrow0.
+$$
+Indeed, on $|X_{n,j}|>\varepsilon s_n$,
+$$
+X_{n,j}^2\le
+\frac{|X_{n,j}|^{2+\delta}}{(\varepsilon s_n)^\delta},
+$$
+so Lyapunov's condition implies Lindeberg's condition directly.
+
+The condition also forces the largest individual variance to be negligible relative to total variance. For any fixed $\varepsilon>0$,
+$$
+\frac{\sigma_{n,j}^2}{s_n^2}
+\le \varepsilon^2+
+\frac{1}{s_n^2}E\!\left[X_{n,j}^2
+\mathbf 1_{\{|X_{n,j}|>\varepsilon s_n\}}\right].
+$$
+Taking the maximum over $j$, then the limit superior in $n$, and finally $\varepsilon\downarrow0$ gives
+$$
+\max_{1\le j\le k_n}\frac{\sigma_{n,j}^2}{s_n^2}\longrightarrow0.
+$$
+This necessary negligibility property is weaker than Lindeberg's tail condition: small variances alone do not preclude rare, very large values from carrying a non-vanishing portion of the row variance.
+
+The i.i.d. theorem is contained in @thm-lindeberg-feller. Take $X_{n,j}=X_j-\mu$, $k_n=n$, and $s_n=\sigma\sqrt n$. Then the Lindeberg expression equals
+$$
+\frac{1}{\sigma^2}E\!\left[(X_1-\mu)^2
+\mathbf 1_{\{|X_1-\mu|>\varepsilon\sigma\sqrt n\}}\right],
+$$
+which tends to zero by dominated convergence. The triangular-array formulation is therefore an extension of the classical theorem rather than a separate limiting mechanism.
+
+Centering row terms entails no loss of generality. If the original terms have means $m_{n,j}$, apply the theorem to $X_{n,j}-m_{n,j}$ and center the row sum by $\sum_jm_{n,j}$. Likewise, multiplying every term in row $n$ by the same nonzero constant changes both numerator and $s_n$ by that scale and leaves the standardized conclusion unchanged. What matters is the relative contribution of each term to the row's total variance and tails.
+
+::: {#exm-lindeberg-two-arm-trial .column-margin}
+## 📊 Varying allocation in two-arm trials
+
+Consider row $n$ of a two-arm trial, with $n_1$ independent outcomes from arm $1$ and $n_0=n-n_1$ from arm $0$. Suppose $n_1/n\to\rho\in(0,1)$, the arm means are $\mu_1,\mu_0$, the variances are $\sigma_1^2,\sigma_0^2$, and centered outcomes have uniformly bounded $(2+\delta)$ moments for some $\delta>0$.
+
+The centered difference in means is a triangular-array sum:
+$$
+\sqrt n\{(\bar Y_1-\bar Y_0)-(\mu_1-\mu_0)\}
+=\sum_{j=1}^{n_1}\frac{\sqrt n}{n_1}(Y_{1j}-\mu_1)
+-\sum_{j=1}^{n_0}\frac{\sqrt n}{n_0}(Y_{0j}-\mu_0).
+$$
+Each coefficient is of order $n^{-1/2}$, so Lyapunov's numerator is of order $n\,n^{-(2+\delta)/2}=n^{-\delta/2}\to0$. Hence Lindeberg holds, and
+$$
+\sqrt n\{(\bar Y_1-\bar Y_0)-(\mu_1-\mu_0)\}
+\overset{d}{\longrightarrow}N\!\left(0,
+\frac{\sigma_1^2}{\rho}+\frac{\sigma_0^2}{1-\rho}\right).
+$$
+:::

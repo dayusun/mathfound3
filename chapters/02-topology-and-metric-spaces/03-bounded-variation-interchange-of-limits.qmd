@@ -1,0 +1,579 @@
+# Bounded Variation and the Interchange-of-Limits Question {#sec-II-3}
+
+## Total variation and BV functions {#sec-II-3-1}
+
+For a function that can move both upward and downward, endpoint displacement does not measure the motion accumulated between the endpoints. Total variation does.
+
+:::{#def-total-variation}
+## Total variation and bounded variation
+
+Let $f:[a,b]\to\mathbb R$. For a partition
+
+$$
+P=\{a=x_0<x_1<\cdots<x_n=b\},
+$$
+
+write
+
+$$
+V(f;P)=\sum_{i=1}^n |f(x_i)-f(x_{i-1})|.
+$$
+
+The **total variation** of $f$ on $[a,b]$ is
+
+$$
+V_a^b(f)=\sup_P V(f;P),
+$$
+
+where the supremum is over all finite partitions of $[a,b]$. The function $f$ has **bounded variation** on $[a,b]$, written $f\in BV[a,b]$, if $V_a^b(f)<\infty$.
+
+For $x\in[a,b]$, the function
+
+$$
+v_f(x)=V_a^x(f), \qquad v_f(a)=0,
+$$
+
+is the **variation function** of $f$.
+:::
+
+Refining a partition cannot decrease its variation sum. Indeed, if $x_{i-1}<y<x_i$, the triangle inequality gives
+
+$$
+|f(x_i)-f(x_{i-1})|
+\le |f(y)-f(x_{i-1})|+|f(x_i)-f(y)|.
+$$
+
+It follows that the supremum in @def-total-variation may equivalently be taken over partitions refining any fixed finite partition. Variation is also additive across adjacent intervals: for $a<c<b$,
+
+$$
+V_a^b(f)=V_a^c(f)+V_c^b(f).
+$$
+
+The inequality ``$\ge$'' follows by joining partitions of $[a,c]$ and $[c,b]$; the reverse inequality follows by inserting $c$ into any partition of $[a,b]$. Consequently,
+
+$$
+v_f(y)-v_f(x)=V_x^y(f)\ge |f(y)-f(x)|,
+\qquad a\le x<y\le b. 
+$$ {#eq-variation-dominates-increment}
+
+Thus $v_f$ is non-decreasing, and its increments dominate those of $f$ in absolute value.
+
+The map $f\mapsto V_a^b(f)$ is a seminorm on $BV[a,b]$:
+
+$$
+V_a^b(cf)=|c|V_a^b(f),
+\qquad
+V_a^b(f+g)\le V_a^b(f)+V_a^b(g).
+$$
+
+It is not a norm because every constant function has variation zero. A standard norm is
+
+$$
+\|f\|_{BV}=|f(a)|+V_a^b(f).
+$$
+
+The following elementary classes provide the main examples.
+
+- If $f$ is non-decreasing, then every partition sum telescopes:
+  $$
+  V(f;P)=\sum_{i=1}^n(f(x_i)-f(x_{i-1}))=f(b)-f(a).
+  $$
+  Hence $V_a^b(f)=f(b)-f(a)$. For non-increasing $f$, the variation is $f(a)-f(b)$.
+- If $f$ is Lipschitz with constant $L$, then
+  $$
+  V(f;P)\le \sum_{i=1}^n L(x_i-x_{i-1})=L(b-a),
+  $$
+  so $f\in BV[a,b]$. In particular, a continuously differentiable function with bounded derivative is of bounded variation.
+- If $f$ is piecewise monotone on a finite partition, its total variation is the sum of the absolute changes over the monotonicity intervals.
+
+For continuously differentiable functions, the derivative gives the variation exactly:
+
+$$
+V_a^b(f)=\int_a^b |f'(x)|\,dx.
+$$ {#eq-II3-C1-variation}
+
+For the upper bound, apply the fundamental theorem of calculus on every partition interval:
+
+$$
+\sum_i|f(x_i)-f(x_{i-1})|
+=\sum_i\left|\int_{x_{i-1}}^{x_i}f'(t)\,dt\right|
+\le\int_a^b|f'(t)|\,dt.
+$$
+
+For the reverse bound, uniform continuity of $f'$ permits a partition fine enough that $f'$ varies little on each subinterval. On an interval where $f'$ stays away from zero it has constant sign, so the absolute increment of $f$ equals the integral of $|f'|$. Intervals on which $f'$ is close to zero contribute arbitrarily little. Letting the mesh tend to zero gives the opposite inequality. Thus total variation extends the integral of absolute speed to nonsmooth paths.
+
+Variation is stable under Lipschitz transformations. If $\phi:\mathbb R\to\mathbb R$ is Lipschitz with constant $L$ and $f\in BV[a,b]$, then
+
+$$
+V_a^b(\phi\circ f)\le L V_a^b(f),
+$$
+
+because the same inequality holds term by term in every partition sum. In particular, $|f|$, the positive part $f^+=\max(f,0)$, and the negative part $f^-=\max(-f,0)$ are BV whenever $f$ is BV.
+
+:::{#exm-II3-zigzag}
+## Variation of a piecewise-linear zigzag
+
+Let $f:[0,4]\to\mathbb R$ be linear between consecutive integer points and satisfy
+
+$$
+f(0)=0,\quad f(1)=3,\quad f(2)=1,\quad f(3)=2,\quad f(4)=0.
+$$
+
+On the partition $P_*=(0,1,2,3,4)$,
+
+$$
+V(f;P_*)=|3-0|+|1-3|+|2-1|+|0-2|=8.
+$$
+
+Inserting a point inside any of the four monotone linear pieces leaves the contribution of that piece unchanged. Conversely, refining an arbitrary partition by the four integer points cannot reduce its sum, and the refined sum is $8$. Therefore
+
+$$
+V_0^4(f)=8.
+$$
+
+The endpoint displacement is $|f(4)-f(0)|=0$; total variation records the rises and falls that endpoint displacement loses.
+:::
+
+⚠️ Boundedness and continuity should not be confused with bounded variation. Every BV function is bounded, since @eq-variation-dominates-increment gives
+
+$$
+|f(x)|\le |f(a)|+V_a^b(f).
+$$
+
+:::{#exm-II3-continuous-not-bv}
+## Bounded and continuous functions outside BV
+
+A bounded function need not be BV. For example, extend $f(x)=\sin(1/x)$ to $[0,1]$ by assigning any value at $0$. Partitions through successive extrema near $0$ acquire arbitrarily many increments of size $2$, so their variation sums are unbounded.
+
+Continuity does not suffice either. The function
+
+$$
+g(x)=
+\begin{cases}
+x\sin(1/x),&x>0,\\
+0,&x=0,
+\end{cases}
+$$
+
+is continuous on $[0,1]$, but consecutive extrema have heights comparable to $1/k$ with alternating signs. Partition sums along these extrema dominate a constant multiple of the divergent harmonic series. Thus $g\notin BV[0,1]$.
+:::
+
+:::{#exm-II3-cantor-variation}
+## Variation of the Cantor function
+
+Smoothness is not necessary for bounded variation. The Cantor function is continuous and non-decreasing on $[0,1]$, so its total variation is exactly
+
+$$
+V_0^1(f)=f(1)-f(0)=1.
+$$
+
+It is constant on every interval removed in the construction of the Cantor set and has derivative zero wherever that derivative is determined by one of those intervals. Thus a continuous monotone function may accumulate all its variation without behaving like the integral of its derivative. The identity @eq-II3-C1-variation depends essentially on the regularity assumed there; bounded variation is a substantially larger class than continuously differentiable functions.
+:::
+
+Bounded variation nevertheless imposes strong regularity. To see the mechanism, let $f\in BV[a,b]$ and fix a threshold $\varepsilon>0$. There can be only finitely many disjoint ordered oscillations of size at least $\varepsilon$, because selecting their endpoints in a partition would contribute at least $\varepsilon$ per oscillation while the total contribution is bounded by $V_a^b(f)$. Applying this observation with $\varepsilon=1/m$ shows that $f$ has finite one-sided limits at every interior point. In particular, BV functions are regulated and have at most countably many discontinuities. Values at isolated points may create removable discontinuities; after a conventional one-sided normalization, the remaining discontinuities are jumps.
+
+![A step function whose total variation is the sum of the magnitudes of its jumps.](../../figures/bv-step.svg){#fig-bv-step}
+
+@fig-bv-step shows how the jumps of a step function accumulate as total variation.
+
+:::{#rem-II3-cdf-step .column-margin}
+## 📊 Forward pointer: cumulative step functions
+
+Non-decreasing càdlàg step functions are BV, and each jump contributes its size to total variation. In Part III this identifies jumps of CDFs (see @def-cdf) with point masses; the same bookkeeping applies to Kaplan--Meier-type step estimators. No survival-theoretic machinery is needed here.
+:::
+
+## Jordan decomposition {#sec-II-3-2}
+
+The variation function separates the upward and downward motion of a BV function.
+
+:::{#thm-jordan-decomposition}
+## Jordan decomposition
+
+A function $f:[a,b]\to\mathbb R$ is of bounded variation if and only if it can be written
+
+$$
+f=p-q,
+$$
+
+where $p,q:[a,b]\to\mathbb R$ are non-decreasing.
+
+If $f\in BV[a,b]$, define the positive and negative variation functions by
+
+$$
+p_f(x)=\frac{v_f(x)+f(x)-f(a)}{2},
+\qquad
+q_f(x)=\frac{v_f(x)-f(x)+f(a)}{2}.
+$$
+
+Then $p_f$ and $q_f$ are non-decreasing, vanish at $a$, and
+
+$$
+f(x)=f(a)+p_f(x)-q_f(x),
+\qquad
+v_f(x)=p_f(x)+q_f(x).
+$$
+
+This normalized decomposition is unique among decompositions whose two increasing components have no common increase, equivalently among those satisfying $p(x)+q(x)=v_f(x)$.
+:::
+
+::: {.proof}
+Suppose first that $f\in BV[a,b]$. For $x<y$, additivity of variation and @eq-variation-dominates-increment give
+
+$$
+v_f(y)-v_f(x)\ge |f(y)-f(x)|.
+$$
+
+Hence both
+
+$$
+[v_f(y)-v_f(x)]+[f(y)-f(x)]
+$$
+
+and
+
+$$
+[v_f(y)-v_f(x)]-[f(y)-f(x)]
+$$
+
+are nonnegative. These are twice the respective increments of $p_f$ and $q_f$, so both functions are non-decreasing. Their displayed identities follow by direct algebra.
+
+Conversely, if $f=p-q$ with $p$ and $q$ non-decreasing, then for every partition $P$,
+
+$$
+V(f;P)
+\le \sum_i |p(x_i)-p(x_{i-1})|
+   +\sum_i |q(x_i)-q(x_{i-1})|
+=p(b)-p(a)+q(b)-q(a).
+$$
+
+Thus $f$ has bounded variation. Finally, if normalized non-decreasing $p,q$ satisfy $f-f(a)=p-q$ and $v_f=p+q$, adding and subtracting these identities forces the stated formulas, proving uniqueness under the minimality condition.
+:::
+
+The qualification in the uniqueness statement matters. If $f=p-q$ and $h$ is any non-decreasing function, then
+
+$$
+f=(p+h)-(q+h)
+$$
+
+is another difference of non-decreasing functions. The canonical pair $(p_f,q_f)$ excludes this artificial common increase. An alternative, less symmetric decomposition is
+
+$$
+f=v_f-(v_f-f).
+$$
+
+Both terms are non-decreasing by @eq-variation-dominates-increment, but they count downward motion twice; the positive-negative pair in @thm-jordan-decomposition instead partitions total variation exactly.
+
+:::{#exm-II3-jordan-zigzag}
+## Canonical decomposition of the zigzag
+
+For the zigzag in @exm-II3-zigzag, $f(0)=0$ and the variation function at the turning points is
+
+$$
+v_f(0)=0,\quad v_f(1)=3,\quad v_f(2)=5,\quad
+v_f(3)=6,\quad v_f(4)=8.
+$$
+
+The positive variation $p_f=(v_f+f)/2$ therefore has values
+
+$$
+p_f(0)=0,\quad p_f(1)=3,\quad p_f(2)=3,\quad
+p_f(3)=4,\quad p_f(4)=4,
+$$
+
+whereas the negative variation $q_f=(v_f-f)/2$ has values
+
+$$
+q_f(0)=0,\quad q_f(1)=0,\quad q_f(2)=2,\quad
+q_f(3)=2,\quad q_f(4)=4.
+$$
+
+Thus $p_f$ grows exactly on the rising pieces and $q_f$ exactly on the falling pieces. At the endpoint, $p_f(4)=4$ is the accumulated upward motion, $q_f(4)=4$ is the accumulated downward motion, and their sum is the total variation $8$.
+:::
+
+Several closure properties now follow with little additional work. Sums and scalar multiples of BV functions are BV by the seminorm inequalities. Products are also BV: since BV functions are bounded, for any partition,
+
+$$
+\begin{aligned}
+|f(x_i)g(x_i)-f(x_{i-1})g(x_{i-1})|
+&\le |f(x_i)|\,|g(x_i)-g(x_{i-1})|\\
+&\quad+|g(x_{i-1})|\,|f(x_i)-f(x_{i-1})|.
+\end{aligned}
+$$
+
+After summation and taking suprema,
+
+$$
+V_a^b(fg)
+\le \|f\|_\infty V_a^b(g)+\|g\|_\infty V_a^b(f).
+$$
+
+If $f$ is bounded away from zero, the same calculation applied to
+
+$$
+\left|\frac1{f(x_i)}-\frac1{f(x_{i-1})}\right|
+=\frac{|f(x_i)-f(x_{i-1})|}{|f(x_i)f(x_{i-1})|}
+$$
+
+shows that $1/f$ is BV. These facts make $BV[a,b]$ a vector space and, with pointwise multiplication, an algebra.
+
+Jordan decomposition also explains the one-sided regularity noted above. A non-decreasing function has finite left and right limits at every interior point: for example, its values to the left of $x$ form a bounded set whose supremum is the left limit. A difference of two such functions inherits those limits. Moreover, for each $m\ge1$, a bounded monotone function has only finitely many jumps larger than $1/m$, since the sum of disjoint jumps cannot exceed its total increase. The union over $m$ is countable. Applying this to both components yields countably many discontinuities for a BV function.
+
+Variation also behaves well under pointwise limits provided that the variations, rather than merely the function values, are controlled. Suppose $f_n\in BV[a,b]$, $f_n(x)\to f(x)$ for every $x$, and
+
+$$
+\sup_n V_a^b(f_n)<\infty.
+$$
+
+For any fixed partition $P=(x_0,\ldots,x_k)$, the partition contains only finitely many points, so
+
+$$
+V(f;P)
+=\lim_{n\to\infty}V(f_n;P)
+\le \liminf_{n\to\infty}V_a^b(f_n).
+$$
+
+Taking the supremum over $P$ yields
+
+$$
+V_a^b(f)\le\liminf_{n\to\infty}V_a^b(f_n).
+$$ {#eq-II3-variation-liminf}
+
+Thus $f\in BV[a,b]$. No uniform convergence is required. The variation bound is essential: continuous piecewise-linear functions can converge uniformly to the continuous function $x\sin(1/x)$ considered above while their finite variations grow without bound. Uniform closeness controls vertical error but not accumulated oscillation.
+
+:::{#exm-II3-variation-loss}
+## Uniform convergence can lose variation
+
+Uniform convergence also need not imply convergence of total variations. For example,
+
+$$
+f_n(x)=\frac{\sin(nx)}{n},\qquad 0\le x\le 2\pi,
+$$
+
+converges uniformly to zero, since $\|f_n\|_\infty\le1/n$. By @eq-II3-C1-variation,
+
+$$
+V_0^{2\pi}(f_n)
+=\int_0^{2\pi}|\cos(nx)|\,dx=4,
+$$
+
+whereas $V_0^{2\pi}(0)=0$. This agrees with @eq-II3-variation-liminf: variation may disappear in a limit, but a uniformly variation-bounded sequence cannot produce a limit whose variation exceeds the lower limiting variation.
+:::
+
+## Uniform convergence in metric-space form {#sec-II-3-3}
+
+Uniform convergence is convergence measured simultaneously over the entire domain rather than separately at each point.
+
+:::{#def-II3-uniform-convergence}
+## Uniform convergence
+
+Let $X$ be a set, let $(Y,d_Y)$ be a metric space, and let $f_n,f:X\to Y$. The sequence $(f_n)$ **converges uniformly** to $f$ on $X$ if, for every $\varepsilon>0$, there is $N$ such that
+
+$$
+n\ge N \quad\Longrightarrow\quad
+d_Y(f_n(x),f(x))<\varepsilon
+\quad\text{for every }x\in X.
+$$
+
+Equivalently,
+
+$$
+\sup_{x\in X}d_Y(f_n(x),f(x))\longrightarrow0.
+$$
+:::
+
+The order of the quantifiers distinguishes uniform from pointwise convergence. Pointwise convergence permits the index $N$ to depend on both $x$ and $\varepsilon$; uniform convergence requires one $N$ to work for every $x$. Uniform convergence always implies pointwise convergence, but the converse fails.
+
+:::{#exm-II3-pointwise-not-uniform}
+## Pointwise convergence without uniform convergence
+
+For instance, $f_n(x)=x^n$ converges pointwise on $[0,1]$ to
+
+$$
+f(x)=
+\begin{cases}
+0,&0\le x<1,\\
+1,&x=1.
+\end{cases}
+$$
+
+The convergence is not uniform. Taking $x_n=2^{-1/n}$ gives $x_n<1$ and
+
+$$
+|f_n(x_n)-f(x_n)|=\frac12,
+$$
+
+so the uniform error never falls below $1/2$. The discontinuity of the limit is another indication that uniform convergence has failed.
+:::
+
+When the relevant suprema are finite, define
+
+$$
+D(g,h)=\sup_{x\in X}d_Y(g(x),h(x)).
+$$
+
+Then $D$ is a metric on any class of maps for which all pairwise distances are finite, and uniform convergence is precisely convergence in $D$. On all maps $X\to Y$, $D$ may take the value $+\infty$ and is only an extended metric. A common remedy is to fix a reference map and work in a finite-distance component; for real-valued bounded functions, $D$ is the usual supremum metric. This metric formulation connects the sequence language here to the completeness framework of @sec-II-2.
+
+Completeness transfers from the codomain to the uniform function space. Let $(Y,d_Y)$ be complete, and suppose $(f_n)$ is uniformly Cauchy: for every $\varepsilon>0$ there is $N$ such that
+
+$$
+m,n\ge N
+\quad\Longrightarrow\quad
+\sup_{x\in X}d_Y(f_m(x),f_n(x))<\varepsilon.
+$$
+
+For each fixed $x$, the sequence $(f_n(x))$ is Cauchy in $Y$, so it has a limit $f(x)$. Choose $N$ as above and let $m\to\infty$ in $d_Y(f_n(x),f_m(x))<\varepsilon$. Then
+
+$$
+d_Y(f_n(x),f(x))\le\varepsilon
+$$
+
+for every $x$ and every $n\ge N$. Thus $f_n\to f$ uniformly. Each finite-distance component of the function space is therefore complete under $D$ whenever $Y$ is complete. For bounded real-valued functions, this gives completeness under the supremum metric directly from @def-complete-metric.
+
+Uniform convergence also respects uniformly continuous composition. If $f_n:X\to Y$ converges uniformly to $f$ and $g:Y\to Z$ is uniformly continuous, then $g\circ f_n\to g\circ f$ uniformly. The $\delta$ supplied by uniform continuity works at every pair $f_n(x),f(x)$, and uniform convergence supplies a single index after which all those pairs lie within $\delta$. Mere continuity of $g$ is insufficient on an arbitrary noncompact range; uniform continuity is what preserves the global quantifier.
+
+:::{#thm-II3-uniform-limit}
+## Uniform limits preserve continuity
+
+Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces. If each $f_n:X\to Y$ is continuous and $f_n\to f$ uniformly, then $f:X\to Y$ is continuous.
+:::
+
+::: {.proof}
+Fix $x\in X$ and $\varepsilon>0$. Choose $n$ such that
+
+$$
+d_Y(f_n(z),f(z))<\varepsilon/3
+$$
+
+for every $z\in X$. By continuity of $f_n$ at $x$, some $\delta>0$ satisfies $d_X(x,z)<\delta\Rightarrow d_Y(f_n(x),f_n(z))<\varepsilon/3$. The triangle inequality then gives
+
+$$
+d_Y(f(x),f(z))
+\le d_Y(f(x),f_n(x))+d_Y(f_n(x),f_n(z))+d_Y(f_n(z),f(z))
+<\varepsilon.
+$$
+:::
+
+Uniform convergence also permits interchange with the Riemann integral. If $f_n,f:[a,b]\to\mathbb R$ are Riemann integrable and $f_n\to f$ uniformly, then
+
+$$
+\left|\int_a^b f_n(x)\,dx-\int_a^b f(x)\,dx\right|
+\le \int_a^b|f_n(x)-f(x)|\,dx
+\le (b-a)\|f_n-f\|_\infty,
+$$
+
+and hence
+
+$$
+\lim_{n\to\infty}\int_a^b f_n(x)\,dx
+=\int_a^b\lim_{n\to\infty}f_n(x)\,dx.
+$$
+
+If only the $f_n$ are initially known to be continuous, @thm-II3-uniform-limit makes the uniform limit continuous and therefore Riemann integrable, so the same conclusion applies. This is a robust sufficient condition, but the next section shows why it is not a satisfactory general answer.
+
+## The interchange-of-limits question (the cliffhanger for Part III) {#sec-II-3-4}
+
+An integral is itself obtained by a limiting construction. Moving a sequence limit through an integral therefore asks whether two limiting operations may be exchanged:
+
+$$
+\lim_{n\to\infty}\int_a^b f_n(x)\,dx
+\stackrel{?}{=}
+\int_a^b\lim_{n\to\infty}f_n(x)\,dx.
+$$ {#eq-II3-interchange}
+
+Uniform convergence gives one affirmative answer, as shown above. Pointwise convergence alone gives none. There are two distinct ways in which @eq-II3-interchange can fail: the pointwise limit may cease to be Riemann integrable, or it may remain integrable while its integral differs from the limit of the integrals.
+
+:::{#exm-II3-iterated-limits}
+## Two orders of limits
+
+The fragility is already visible for an array of numbers, before functions or integrals enter. Let
+
+$$
+a_{m,n}=\frac{m}{m+n}.
+$$
+
+Holding $m$ fixed and sending $n\to\infty$ gives zero, whereas holding $n$ fixed and sending $m\to\infty$ gives one. Consequently,
+
+$$
+\lim_{m\to\infty}\lim_{n\to\infty}a_{m,n}=0,
+\qquad
+\lim_{n\to\infty}\lim_{m\to\infty}a_{m,n}=1.
+$$
+
+An interchange theorem is therefore a substantive result whose hypotheses control two limiting processes; equality cannot be inferred merely because both iterated expressions are meaningful.
+:::
+
+:::{#exm-II3-dirichlet-limit}
+## An integrable sequence with a nonintegrable pointwise limit
+
+Enumerate the rationals in $[0,1]$ as $\mathbb Q\cap[0,1]=\{r_1,r_2,\ldots\}$ and set
+
+$$
+f_n=\mathbf 1_{\{r_1,\ldots,r_n\}}.
+$$
+
+Each $f_n$ differs from zero at only finitely many points. It is Riemann integrable and
+
+$$
+\int_0^1 f_n(x)\,dx=0.
+$$
+
+For a rational $x=r_k$, one has $f_n(x)=1$ for every $n\ge k$; for irrational $x$, one has $f_n(x)=0$ for every $n$. Hence
+
+$$
+f_n(x)\longrightarrow \mathbf 1_{\mathbb Q\cap[0,1]}(x)
+$$
+
+pointwise. The limit is discontinuous at every point because every nonempty interval contains both rational and irrational numbers. Its upper Riemann sums are always $1$ and its lower Riemann sums are always $0$, so it is not Riemann integrable. In @eq-II3-interchange, the expression on the right is not defined in the Riemann theory.
+:::
+
+The obstruction is not merely that the limiting function might be nonintegrable.
+
+:::{#exm-II3-moving-spike}
+## A pointwise limit with the wrong integral
+
+For $n\ge1$, define the continuous triangular spike $f_n:[0,1]\to\mathbb R$ by
+
+$$
+f_n(x)=
+\begin{cases}
+2n^2x,&0\le x\le \dfrac{1}{2n},\\[4pt]
+2n-2n^2x,&\dfrac{1}{2n}<x\le \dfrac{1}{n},\\[4pt]
+0,&\dfrac{1}{n}<x\le1.
+\end{cases}
+$$
+
+The graph is a triangle with base $1/n$ and height $n$, so
+
+$$
+\int_0^1 f_n(x)\,dx=\frac12\cdot\frac1n\cdot n=\frac12.
+$$
+
+For each fixed $x>0$, eventually $1/n<x$, and then $f_n(x)=0$; also $f_n(0)=0$. Thus $f_n\to0$ pointwise, while
+
+$$
+\lim_{n\to\infty}\int_0^1 f_n(x)\,dx=\frac12
+\ne 0
+=\int_0^1\lim_{n\to\infty}f_n(x)\,dx.
+$$
+
+The mass remains constant while concentrating into a narrowing interval. Pointwise convergence observes each fixed location but does not control this concentration.
+:::
+
+Even a common pointwise bound by a constant does not repair every Riemann-theoretic defect: the sequence in @exm-II3-dirichlet-limit satisfies $0\le f_n\le1$. Conversely, @exm-II3-moving-spike makes clear why some control beyond pointwise behavior is needed to prevent mass from concentrating. Uniform convergence supplies that control through the estimate
+
+$$
+\left|\int_a^b(f_n-f)\right|
+\le(b-a)\|f_n-f\|_\infty,
+$$
+
+but it rejects many sequences for which interchange should still be possible.
+
+The problem is therefore not to find a single stronger notion of convergence and use it everywhere. It is to construct an integral compatible with pointwise limiting operations under checkable hypotheses that are weaker than uniform convergence. The Riemann integral, organized through partitions of the domain into intervals, is poorly adapted to pointwise limits: a limit may have discontinuities on a set too complicated for Riemann integrability, even when each approximating function is elementary.
+
+Part III changes the organizing language. Sets on which functions are large or small become measurable objects, negligible sets may be ignored, and nonnegative functions can be approximated from below. In that setting, three complementary principles answer the question posed by @eq-II3-interchange: increasing nonnegative sequences permit direct passage to the limit; lower bounds survive through a one-sided limit inequality; and a common integrable envelope controls cancellation and concentration. These become the monotone convergence theorem (@thm-mct), Fatou's lemma (@lem-fatou), and the dominated convergence theorem (@thm-dct) of @sec-III-3.
+
+The two counterexamples above also foreshadow what the new theory must accomplish. It should integrate $\mathbf 1_{\mathbb Q\cap[0,1]}$ consistently with the fact that the rationals are negligible, resolving the first failure. It should reject the moving spike interchange because the spikes lack a fixed integrable envelope strong enough to contain their growing heights, explaining the second failure rather than concealing it. The desired theory must therefore enlarge the class of integrable functions and, at the same time, state exact licenses for exchanging limits.
+
+Bounded variation and the interchange question meet at this handoff. Jordan decomposition reduces signed variation to two monotone components; measure theory will turn monotone cumulative functions into positive measures and their differences into signed objects. Uniform convergence remains an efficient sufficient condition, but measure and integration will provide the more flexible limit theorems required when uniform control is unavailable.
+
+The governing lesson is concise. Pointwise convergence describes what happens at each fixed argument, but integration aggregates behavior across the entire domain. Passing between them requires a theorem that controls this aggregation. The next Part builds the language in which negligible sets, concentration, monotonicity, and domination can be distinguished precisely.

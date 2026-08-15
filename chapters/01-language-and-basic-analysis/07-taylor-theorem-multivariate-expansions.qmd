@@ -1,0 +1,523 @@
+# Taylor's Theorem, Multivariate Expansions, and o/O Bookkeeping {#sec-I-7}
+
+## Taylor's theorem with Lagrange and integral remainders {#sec-I-7-1}
+
+For a function with sufficiently many derivatives, the Taylor polynomial records the local polynomial part and the remainder records exactly what has been discarded. For $f$ defined near $a$, write
+$$
+T_n(x;a)=\sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x-a)^k.
+$$
+
+:::{#thm-taylor-lagrange}
+## Taylor's theorem with Lagrange remainder
+
+Let $I\subseteq\mathbb R$ be an interval, let $a,x\in I$, and suppose $f\in C^{n+1}(I)$. There exists a point $\xi$ strictly between $a$ and $x$ when $x\ne a$ such that
+$$
+f(x)=T_n(x;a)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.
+$$
+Equivalently, the remainder $R_n(x;a)=f(x)-T_n(x;a)$ has the displayed final term.
+:::
+
+::: {.proof}
+Fix $x\ne a$ and choose $K$ so that
+$$
+F(t)=f(t)-T_n(t;a)-K(t-a)^{n+1}
+$$
+vanishes at both $a$ and $x$. Repeated application of Rolle's theorem gives a point $\xi$ between them with $F^{(n+1)}(\xi)=0$. Since $T_n^{(n+1)}=0$, this identity determines $K=f^{(n+1)}(\xi)/(n+1)!$.
+:::
+
+The unknown point $\xi$ is usually less important than the bound it supplies. If
+$$
+|f^{(n+1)}(t)|\le M
+$$
+throughout the interval joining $a$ and $x$, then
+$$
+|R_n(x;a)|\le \frac{M}{(n+1)!}|x-a|^{n+1}. \tag{1}
+$$
+This is a finite-order statement: it neither assumes nor implies that the infinite Taylor series converges to $f$. For example, a smooth function may have every derivative equal to zero at one point without being identically zero near that point.
+
+@fig-taylor-approx compares two finite-order approximations with the function they approximate near the expansion point.
+
+![The first- and second-order Taylor polynomials for $e^x$ approximate the function near the expansion point $0$.](../../figures/taylor-approx.svg){#fig-taylor-approx}
+
+The regularity assumptions can be weakened slightly, but the stated $C^{n+1}$ form is stable and easy to apply. What matters for the Lagrange conclusion is continuity through order $n$ on the closed interval between $a$ and $x$ and existence of the $(n+1)$st derivative in its interior. The conclusion identifies one value of the highest derivative, not a point that can generally be computed or chosen independently of $x$. Consequently, the formula should normally be used through a bound on $f^{(n+1)}$, not by treating $\xi$ as fixed.
+
+The remainder bound is uniform on a neighborhood when the derivative bound is uniform there. If $|f^{(n+1)}(t)|\le M$ for $|t-a|\le r$, then for every $|h|\le r$,
+$$
+\sup_{|u|\le |h|}|R_n(a+u;a)|
+\le \frac{M}{(n+1)!}|h|^{n+1}.
+$$
+This uniform form is stronger than a separate assertion for each $h$ and is useful whenever the expansion is inserted into another limit.
+
+The integral form keeps the variation of the highest derivative visible rather than replacing it by its value at an unspecified point.
+
+:::{#thm-taylor-integral-remainder}
+## Taylor's theorem with integral remainder
+
+Under the hypotheses of @thm-taylor-lagrange,
+$$
+f(x)=T_n(x;a)+\frac{1}{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt.
+$$
+The integral is oriented in the usual way when $x<a$.
+:::
+
+::: {.proof}
+For $n=0$, this is the Fundamental Theorem of Calculus. Integrating by parts gives
+$$
+\frac1{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt
+=-\frac{f^{(n)}(a)}{n!}(x-a)^n
++\frac1{(n-1)!}\int_a^x f^{(n)}(t)(x-t)^{n-1}\,dt.
+$$
+Iterating terminates with $f(x)$ and yields the stated identity.
+:::
+
+The two forms support different estimates. From the integral form,
+$$
+|R_n(x;a)|
+\le \frac1{n!}\int_{\min(a,x)}^{\max(a,x)}
+|f^{(n+1)}(t)|\,|x-t|^n\,dt,
+$$
+which yields (1) under a uniform bound. It also allows nonuniform control: if $1\le p,q\le\infty$ are conjugate exponents, Hölder's inequality bounds the remainder by the $L^p$ norm of $f^{(n+1)}$ times the $L^q$ norm of $t\mapsto |x-t|^n$ on the intervening interval.
+
+More explicitly, for $x>a$,
+$$
+|R_n(x;a)|
+\le \frac{1}{n!}
+\left(\int_a^x|f^{(n+1)}(t)|^p\,dt\right)^{1/p}
+\left(\int_a^x(x-t)^{nq}\,dt\right)^{1/q},
+$$
+with the usual changes when $p$ or $q$ is infinity. Since the second factor equals
+$$
+\frac{(x-a)^{n+1/q}}{(nq+1)^{1/q}}
+$$
+when $q<\infty$, the integral form records precisely how integrability of the derivative translates into decay of the error.
+
+Three low-order cases recur constantly. With $h=x-a$,
+$$
+f(a+h)=f(a)+f'(a)h+\frac12f''(\xi)h^2,
+$$
+provided $f\in C^2$, and
+$$
+f(a+h)=f(a)+f'(a)h+\frac12f''(a)h^2+\frac16f^{(3)}(\xi)h^3,
+$$
+provided $f\in C^3$. The integral counterpart of the first formula is
+$$
+f(a+h)=f(a)+f'(a)h+\int_0^1(1-t)f''(a+th)h^2\,dt.
+$$
+The substitution $t=a+sh$ gives this normalized form for either sign of $h$.
+
+:::{#exm-I5-exponential-remainder}
+## Bounding the exponential remainder
+
+For $f(x)=e^x$ at $a=0$, every Taylor coefficient is $1/k!$, and for $|x|\le r$,
+$$
+\left|e^x-\sum_{k=0}^n\frac{x^k}{k!}\right|
+\le \frac{e^r}{(n+1)!}|x|^{n+1}.
+$$
+Here the estimate proves convergence of the Taylor polynomials on each bounded interval because the right-hand side tends to zero. Taylor's theorem itself, however, remains useful even when $n$ is fixed and no infinite series is considered.
+:::
+
+:::{#exm-I5-log-remainder}
+## A fixed-order logarithmic remainder
+
+Take $f(x)=\log(1+x)$ on $|x|<1$. Expanding at zero through degree two gives
+$$
+\log(1+x)=x-\frac{x^2}{2}+R_2(x;0),
+\qquad
+R_2(x;0)=\frac{f^{(3)}(\xi)}{6}x^3
+=\frac{x^3}{3(1+\xi)^3}.
+$$
+If $|x|\le1/2$, then $|1+\xi|\ge1/2$, and hence
+$$
+|R_2(x;0)|\le\frac83|x|^3.
+$$
+The numerical constant is not sharp, but the cubic order is. This is the standard pattern: choose a neighborhood on which the required derivative is bounded, then keep the power of the increment explicit.
+:::
+
+## Deterministic o(·) and O(·) bookkeeping {#sec-I-7-2}
+
+Remainder notation suppresses an inessential constant or a vanishing factor while retaining the scale against which an error is measured.
+
+:::{#def-little-o-big-O}
+## Little-o and big-O
+
+Let $r$ be a real- or finite-dimensional vector-valued function and let $s$ be a real-valued function, both defined near a limit point $a$, with $s(x)>0$ for $x\ne a$ sufficiently near $a$.
+
+- The relation $r(x)=o(s(x))$ as $x\to a$ means
+  $$
+  \frac{\|r(x)\|}{s(x)}\longrightarrow 0.
+  $$
+- The relation $r(x)=O(s(x))$ as $x\to a$ means that there exist $C<\infty$ and $\delta>0$ such that
+  $$
+  \|r(x)\|\le C s(x)
+  $$
+  whenever $0<\|x-a\|<\delta$.
+
+For sequences, $r_n=o(s_n)$ and $r_n=O(s_n)$ have the analogous meanings as $n\to\infty$, with $s_n>0$ eventually.
+:::
+
+Thus $o(s)$ is a quantity negligible relative to $s$, whereas $O(s)$ is only bounded at that scale. In particular,
+$$
+o(s)\subseteq O(s),
+$$
+but the reverse inclusion fails: $2s=O(s)$ and is not $o(s)$. The symbols denote classes of remainders, not numerical quantities; an identity such as $r=o(s)$ is shorthand for a limit statement.
+
+The quantifiers are worth making explicit. The assertion $r(x)=o(s(x))$ says that for every $\varepsilon>0$ there is a $\delta>0$ such that
+$$
+\|r(x)\|\le\varepsilon s(x)
+$$
+whenever $0<\|x-a\|<\delta$. By contrast, $r(x)=O(s(x))$ requires only one finite constant $C$ that works eventually. For sequences, replace the punctured neighborhood by all $n\ge N$. These formulations make clear why little-o estimates survive multiplication by a fixed constant and why big-O estimates do not imply convergence unless the reference scale itself converges to zero.
+
+For a fixed limit regime, the following rules follow directly from the definition. Scalar or compatible vector quantities may be used wherever the displayed products make sense:
+$$
+\begin{aligned}
+O(s)+O(s)&=O(s), & o(s)+o(s)&=o(s),\\
+O(s)\,O(t)&=O(st), & o(s)\,O(t)&=o(st),\\
+c\,O(s)&=O(s), & c\,o(s)&=o(s).
+\end{aligned}
+$$
+If $s=O(t)$, then $O(s)\subseteq O(t)$ and $o(s)\subseteq o(t)$. If $s=o(t)$, then $O(s)\subseteq o(t)$. These inclusions are often the cleanest way to combine estimates.
+
+⚠️ Cancellation must be handled before assigning an order. From $u=O(s)$ and $v=O(s)$ one may infer $u-v=O(s)$, but not a matching lower bound; the leading terms could cancel exactly. Nor may one divide an $O$ relation by a function that can vanish without first establishing a lower bound for the denominator.
+
+Several frequently used consequences are immediate. If $r=o(1)$, then $r\to0$. If $r=c+o(1)$, then $r\to c$. If $r=O(s)$ and $s\to0$, then $r\to0$. If $u=u_0+o(1)$ with $u_0\ne0$, then $u$ is bounded away from zero eventually and
+$$
+\frac1u=\frac1{u_0}+o(1).
+$$
+Indeed,
+$$
+\frac1u-\frac1{u_0}=\frac{u_0-u}{uu_0},
+$$
+whose numerator is $o(1)$ and whose denominator is bounded away from zero. This small argument is the safe way to manipulate reciprocals; formal cancellation of remainder symbols is not.
+
+Orders must always name or make clear their limiting variable. For example, $x^2=O(x)$ as $x\to0$, but not as $x\to\infty$; at infinity the reverse relation $x=O(x^2)$ holds. Likewise, constants are $O(1)$ in either regime, while $o(1)$ always denotes a quantity that tends to zero in the stated regime.
+
+The notation also behaves naturally under substitution. If $r(h)=o(\|h\|^k)$ as $h\to0$ and $h(t)=O(t^\alpha)$ as $t\to0$, then
+$$
+r(h(t))=o(t^{\alpha k}),
+$$
+provided $h(t)\to0$. Indeed, write $r(h)=\varepsilon(h)\|h\|^k$ with $\varepsilon(h)\to0$ and combine the factors. More generally, matrices and vectors may be estimated in any fixed compatible norm because all norms on a finite-dimensional space are equivalent by @thm-norm-equivalence-finite.
+
+Taylor's remainder forms translate into deterministic order statements. If $f^{(n+1)}$ is bounded near $a$, then
+$$
+f(a+h)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}h^k+O(|h|^{n+1}).
+$$
+If $f$ is $n$ times continuously differentiable near $a$, the Peano form is
+$$
+f(a+h)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}h^k+o(|h|^n).
+$$
+The latter requires no $(n+1)$st derivative. For $n=1$, it is precisely differentiability:
+$$
+f(a+h)=f(a)+f'(a)h+o(|h|).
+$$
+
+The Peano form follows inductively from the Fundamental Theorem of Calculus when the relevant derivatives are continuous. At second order, write
+$$
+f(a+h)-f(a)-f'(a)h
+=\int_0^h\{f'(a+t)-f'(a)\}\,dt.
+$$
+If $f''$ is continuous at $a$, then
+$$
+f'(a+t)-f'(a)=f''(a)t+o(|t|)
+$$
+uniformly for $t$ between $0$ and $h$. Integration yields
+$$
+f(a+h)=f(a)+f'(a)h+\frac12f''(a)h^2+o(h^2).
+$$
+This derivation also explains why continuity of the final retained derivative is enough for a little-o remainder of the same order.
+
+To see the distinction, suppose
+$$
+f(a+h)=f(a)+Ah+Bh^2+o(h^2).
+$$
+Then $f(a+h)-f(a)-Ah=O(h^2)=o(|h|)$, but the sharper statement after subtracting both displayed terms is $o(h^2)$. Keeping the polynomial terms and the remainder scale together prevents the common error of discarding a term before checking it against the scale of the eventual expression.
+
+:::{#exm-taylor-delta-method .column-margin}
+## 📊 Taylor's theorem as the foundation of the delta method
+
+Let $T_n\to\theta$, and let $g$ be twice continuously differentiable near $\theta$. Taylor's theorem gives
+$$
+g(T_n)-g(\theta)
+=g'(\theta)(T_n-\theta)
++\frac12g''(\xi_n)(T_n-\theta)^2,
+$$
+where $\xi_n$ lies between $T_n$ and $\theta$. If $T_n-\theta=O(n^{-1/2})$ and $g''$ is bounded near $\theta$, multiplication by $\sqrt n$ gives
+$$
+\sqrt n\{g(T_n)-g(\theta)\}
+=g'(\theta)\sqrt n(T_n-\theta)+O(n^{-1/2}).
+$$
+Thus the transformed error has the same first-order behavior as the linearized error. The probabilistic step appears in @thm-delta-method.
+:::
+
+## Gradient, Jacobian, Hessian, and the multivariable chain rule {#sec-I-7-3}
+
+In several variables, differentiability means approximation by one linear map in all directions simultaneously.
+
+:::{#def-multivariable-differentiability}
+## Total differentiability
+
+Let $U\subseteq\mathbb R^n$ be open and $f:U\to\mathbb R^m$. The function $f$ is **differentiable at $x\in U$** if there is a linear map $Df(x):\mathbb R^n\to\mathbb R^m$ such that
+$$
+f(x+h)=f(x)+Df(x)h+o(\|h\|)
+$$
+as $h\to0$. The linear map $Df(x)$ is the **total derivative**.
+:::
+
+Uniqueness follows by evaluating the difference of two proposed derivatives along $h=tv$ and letting $t\to0$. Total differentiability implies continuity.
+
+:::{#exm-I5-partials-without-continuity}
+## Partial derivatives without continuity
+
+The existence of every coordinate partial derivative alone does not imply total differentiability or continuity. For
+$$
+f(x,y)=
+\begin{cases}
+xy/(x^2+y^2),&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0),
+\end{cases}
+$$
+both partial derivatives at the origin are zero, yet $f(t,t)=1/2$, so $f$ is not continuous there. Continuous partial derivatives on a neighborhood are a standard sufficient condition for total differentiability.
+:::
+
+To see that sufficient condition, change the coordinates one at a time between $x$ and $x+h$. The one-dimensional Mean Value Theorem expresses the total increment as a sum of partial derivatives, each evaluated at a nearby intermediate point, times the corresponding $h_j$. Continuity replaces those nearby derivatives by their values at $x$ with an error $o(1)$; summing finitely many terms gives
+$$
+f(x+h)-f(x)=J_f(x)h+o(\|h\|).
+$$
+For vector-valued $f$, apply the same argument componentwise.
+
+:::{#def-jacobian-hessian}
+## Gradient, Jacobian, and Hessian
+
+For $f=(f_1,\ldots,f_m):U\subseteq\mathbb R^n\to\mathbb R^m$ differentiable at $x$, the **Jacobian matrix** is the matrix of $Df(x)$ in the standard bases,
+$$
+J_f(x)=\bigl(\partial_j f_i(x)\bigr)_{1\le i\le m,\,1\le j\le n}.
+$$
+When $m=1$, the **gradient** is the column vector
+$$
+\nabla f(x)=\bigl(\partial_1f(x),\ldots,\partial_nf(x)\bigr)^T,
+$$
+so $Df(x)h=\nabla f(x)^T h$. If $f:U\to\mathbb R$ is twice differentiable, its **Hessian** is
+$$
+H_f(x)=\bigl(\partial_i\partial_j f(x)\bigr)_{1\le i,j\le n}.
+$$
+For $f\in C^2(U)$, equality of mixed partial derivatives makes $H_f(x)$ symmetric.
+:::
+
+If $f$ is differentiable at $x$, its directional derivative along $v$ exists and equals
+$$
+D_vf(x)=\lim_{t\to0}\frac{f(x+tv)-f(x)}t=Df(x)v.
+$$
+For scalar $f$, this is $\nabla f(x)^Tv$. Hence the gradient points in a direction of steepest increase when nonzero, by Cauchy–Schwarz. The converse is false: existence of all directional derivatives need not give a single linear approximation.
+
+Under the column-gradient convention, a scalar-valued derivative is represented by the row $\nabla f(x)^T$. This distinction prevents silent transposition errors. For $f:\mathbb R^n\to\mathbb R^m$, the $i$th row of $J_f$ is $\nabla f_i(x)^T$, and the $j$th column records the response of every output coordinate to the input direction $e_j$.
+
+:::{#thm-multivariable-chain-rule-I5}
+## Multivariable chain rule
+
+Let $g:U\subseteq\mathbb R^n\to V\subseteq\mathbb R^m$ be differentiable at $x$, and let $f:V\to\mathbb R^k$ be differentiable at $g(x)$. Then $f\circ g$ is differentiable at $x$, and
+$$
+D(f\circ g)(x)=Df(g(x))\circ Dg(x).
+$$
+In coordinates,
+$$
+J_{f\circ g}(x)=J_f(g(x))J_g(x).
+$$
+:::
+
+::: {.proof}
+Write $g(x+h)=g(x)+Ah+r(h)$ with $r(h)=o(\|h\|)$ and $f(g(x)+u)=f(g(x))+Bu+s(u)$ with $s(u)=o(\|u\|)$. Since $u=Ah+r(h)=O(\|h\|)$, substitution gives $s(u)=o(\|h\|)$. Therefore
+$$
+f(g(x+h))=f(g(x))+BAh+Br(h)+s(u),
+$$
+and the last two terms are $o(\|h\|)$.
+:::
+
+:::{#exm-I5-chain-rule}
+## A chain-rule matrix product
+
+Let $g(t)=(\cos t,\sin t)$ and $f(x,y)=x^2+xy$. Then
+$$
+J_g(t)=\begin{pmatrix}-\sin t\\ \cos t\end{pmatrix},
+\qquad
+J_f(x,y)=\begin{pmatrix}2x+y&x\end{pmatrix},
+$$
+and the derivative of $f(g(t))$ is their matrix product. Dimensions are part of the bookkeeping: $J_fJ_g$ is $1\times1$, whereas the reversed product is a different object.
+:::
+
+## Second-order multivariate Taylor expansion {#sec-I-7-4}
+
+The second derivative of a scalar-valued function is the quadratic form represented by its Hessian.
+
+:::{#thm-multivariate-taylor}
+## Second-order multivariate Taylor theorem
+
+Let $U\subseteq\mathbb R^n$ be open, let $f\in C^2(U)$, and let the line segment $\{x+th:0\le t\le1\}$ lie in $U$. Then
+$$
+f(x+h)=f(x)+\nabla f(x)^Th+\frac12h^TH_f(x)h+o(\|h\|^2)
+$$
+as $h\to0$. More precisely,
+$$
+f(x+h)=f(x)+\nabla f(x)^Th
++\int_0^1(1-t)h^TH_f(x+th)h\,dt.
+$$
+:::
+
+::: {.proof}
+Apply the single-variable integral formula to $\phi(t)=f(x+th)$ on $[0,1]$. The chain rule gives $\phi'(t)=\nabla f(x+th)^Th$ and $\phi''(t)=h^TH_f(x+th)h$. Subtracting $\tfrac12h^TH_f(x)h$ from the integral remainder leaves
+$$
+\int_0^1(1-t)h^T\{H_f(x+th)-H_f(x)\}h\,dt=o(\|h\|^2)
+$$
+by continuity of the Hessian.
+:::
+
+The theorem separates three scales: a constant term, a linear term of order $O(\|h\|)$, and a quadratic term of order $O(\|h\|^2)$, followed by a smaller remainder. If the third derivatives are continuous and bounded along the segment, applying the one-dimensional Lagrange theorem to $\phi$ gives the stronger bound
+$$
+f(x+h)=f(x)+\nabla f(x)^Th+\frac12h^TH_f(x)h+O(\|h\|^3).
+$$
+The hidden constant depends on a bound for the third derivative tensor in a neighborhood of $x$.
+
+There is also a first-order vector-valued version. If $F:U\to\mathbb R^m$ is differentiable at $x$, then by definition
+$$
+F(x+h)=F(x)+J_F(x)h+o(\|h\|).
+$$
+If $F\in C^2$ and its second derivatives are bounded near $x$, applying the scalar first-order remainder bound to each component gives
+$$
+F(x+h)=F(x)+J_F(x)h+O(\|h\|^2).
+$$
+For scalar $f$, the second-order term is naturally coordinate-free: $h^TH_f(x)h$ is the second directional derivative along $h$. Under an orthogonal change of coordinates $h=Qz$, it becomes $z^T(Q^TH_f(x)Q)z$, so its value does not depend on the chosen orthonormal basis.
+
+At a critical point $x$, where $\nabla f(x)=0$, the Hessian supplies the leading nonconstant term. If $H_f(x)$ is positive definite, then continuity and the quadratic lower bound imply that $x$ is a strict local minimum. A negative-definite Hessian gives a strict local maximum, and an indefinite Hessian gives directions of both increase and decrease. A semidefinite Hessian is inconclusive because the quadratic term may vanish in some directions.
+
+:::{#exm-I5-quadratic-hessian}
+## An exact quadratic expansion
+
+For $f(x,y)=x^2+xy+y^2$ at the origin,
+$$
+\nabla f(0,0)=0,
+\qquad
+H_f(0,0)=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+$$
+Since the function is itself quadratic, the Taylor formula is exact: for $h=(h_1,h_2)^T$,
+$$
+f(h)=\frac12h^TH_f(0,0)h=h_1^2+h_1h_2+h_2^2.
+$$
+:::
+
+::: {#rem-lagrange-multipliers-forward .margin}
+## Constrained expansions
+
+Lagrange multipliers use gradients to impose smooth equality constraints. Their rigorous optimization role, together with second-order conditions, is developed in @thm-lagrange-multipliers.
+:::
+
+## Inverse and Implicit Function Theorems (statements) {#sec-I-7-5}
+
+An invertible derivative permits a nonlinear map to be inverted locally; an invertible partial derivative permits an equation to be solved locally for a selected block of variables.
+
+:::{#thm-inverse-function}
+## Inverse Function Theorem
+
+Let $U\subseteq\mathbb R^n$ be open and let $f:U\to\mathbb R^n$ be $C^1$. If $x_0\in U$ and $J_f(x_0)$ is invertible, then there are open neighborhoods $V\subseteq U$ of $x_0$ and $W$ of $f(x_0)$ such that $f|_V:V\to W$ is bijective and has a $C^1$ inverse. For every $x\in V$,
+$$
+J_{f^{-1}}(f(x))=J_f(x)^{-1}.
+$$
+:::
+
+⚠️ The conclusion is local. A nonzero Jacobian determinant everywhere need not make a map globally one-to-one; global invertibility requires additional hypotheses.
+
+The derivative formula is forced by the chain rule. On $W$, the identity $f^{-1}(f(x))=x$ gives
+$$
+J_{f^{-1}}(f(x))J_f(x)=I_n,
+$$
+and invertibility of $J_f(x)$ on a sufficiently small neighborhood yields the stated inverse matrix. The substantive content of the theorem is the existence and regularity of the local inverse, not this algebraic consequence.
+
+:::{#thm-implicit-function}
+## Implicit Function Theorem
+
+Let $U\subseteq\mathbb R^n\times\mathbb R^m$ be open and let $F:U\to\mathbb R^m$ be $C^1$. Suppose
+$$
+F(x_0,y_0)=0
+$$
+and the partial Jacobian $D_yF(x_0,y_0)\in\mathbb R^{m\times m}$ is invertible. Then there are open neighborhoods $V$ of $x_0$ and $W$ of $y_0$, and a unique $C^1$ map $\varphi:V\to W$, such that, after possibly shrinking $V$ and $W$,
+$$
+F(x,y)=0\quad\Longleftrightarrow\quad y=\varphi(x)
+$$
+for $(x,y)\in V\times W$. Moreover,
+$$
+D\varphi(x)=-\{D_yF(x,\varphi(x))\}^{-1}D_xF(x,\varphi(x)).
+$$
+:::
+
+The derivative formula follows by differentiating $F(x,\varphi(x))=0$ and applying the chain rule.
+
+:::{#exm-I5-implicit-circle}
+## Solving the circle locally
+
+Take
+$$
+F(x,y)=x^2+y^2-1.
+$$
+At $(0,1)$, $D_yF=2$ is invertible, so the zero set is locally the graph $y=\varphi(x)=\sqrt{1-x^2}$, and
+$$
+\varphi'(x)=-(2\varphi(x))^{-1}(2x)=-\frac{x}{\varphi(x)}.
+$$
+At $(1,0)$ the corresponding derivative $D_yF$ vanishes, and the circle is not locally the graph of a single-valued function of $x$. Interchanging the variables restores the hypothesis there.
+:::
+
+## Multiple integrals and the Jacobian change of variables {#sec-I-7-6}
+
+For a rectangle $R=\prod_{j=1}^n[a_j,b_j]$, a partition into subrectangles defines upper and lower Darboux sums exactly as in one dimension, using subrectangle volumes. A bounded function is Riemann integrable when the upper and lower integrals agree. In particular, every continuous $f:R\to\mathbb R$ is Riemann integrable.
+
+For continuous $f$ on $R$, repeated one-dimensional integration computes the multiple integral, and the order may be permuted:
+$$
+\int_R f(x)\,dx
+=\int_{a_1}^{b_1}\cdots\int_{a_n}^{b_n}
+f(x_1,\ldots,x_n)\,dx_n\cdots dx_1.
+$$
+This is the Riemann form of Fubini's theorem. Its measure-theoretic extension is @thm-fubini-tonelli.
+
+:::{#thm-change-of-variables-jacobian}
+## Jacobian change-of-variables theorem
+
+Let $U,V\subseteq\mathbb R^n$ be open and let $\Phi:U\to V$ be a $C^1$ diffeomorphism. If $f:V\to\mathbb R$ is continuous with compact support, then
+$$
+\int_V f(y)\,dy
+=\int_U f(\Phi(x))\,|\det J_\Phi(x)|\,dx.
+$$
+The same identity holds for continuous integrands on bounded Jordan-measurable regions under the corresponding boundary regularity assumptions.
+:::
+
+The determinant is the signed local volume factor of the linear approximation
+$$
+\Phi(x+h)=\Phi(x)+J_\Phi(x)h+o(\|h\|).
+$$
+Taking its absolute value removes orientation. The one-dimensional substitution rule is the case $n=1$.
+
+The compact-support assumption keeps boundary and convergence issues separate from the geometric formula. Cover the support by small boxes on which $J_\Phi$ varies little. The differentiability expansion makes $\Phi$ nearly affine on each box, and an affine map scales box volume by $|\det J_\Phi|$. Summing over boxes and passing to the Riemann limit gives the formula; injectivity prevents different boxes from contributing repeatedly to the same part of $V$.
+
+:::{#exm-I5-polar-affine-jacobians}
+## Jacobians in polar and affine coordinates
+
+For polar coordinates,
+$$
+\Phi(r,\theta)=(r\cos\theta,r\sin\theta),
+\qquad
+J_\Phi(r,\theta)=
+\begin{pmatrix}
+\cos\theta&-r\sin\theta\\
+\sin\theta&r\cos\theta
+\end{pmatrix},
+$$
+so $|\det J_\Phi|=r$. Apart from the usual boundary identifications, the formula becomes
+$$
+\int_{\mathbb R^2} f(x,y)\,dx\,dy
+=\int_0^\infty\int_0^{2\pi}
+f(r\cos\theta,r\sin\theta)r\,d\theta\,dr.
+$$
+For a linear change of variables $\Phi(x)=Ax+b$ with invertible $A$, the volume factor is the constant $|\det A|$:
+$$
+\int_{A(U)+b}f(y)\,dy
+=\int_U f(Ax+b)|\det A|\,dx.
+$$
+:::
+
+These formulas connect the local linear approximation of @def-multivariable-differentiability to global integration: each sufficiently small region is scaled, to first order, by the determinant of its Jacobian.
+Together, differentiation supplies the local scale factor and integration accumulates those local contributions over the entire transformed region.

@@ -1,0 +1,127 @@
+project:
+  type: book
+  output-dir: _book
+
+# Chapter list is populated by the outline pass. v3 backbone (syllabus §5):
+# Part 0 (undergrad calculus + LA) opens the book, then Parts I–VII
+# (v2's Calculus Part is dissolved; everything renumbers), then optional
+# appendix back matter.
+book:
+  title: "Mathematical Foundations of Statistics and Data Science"
+  subtitle: "Reference notes for PhD students in biostatistics"
+  author: "Dayu Sun, Ph.D."
+  date: today
+  chapters:
+    - index.qmd
+    - part: "Part 0 — Undergraduate Calculus and Linear Algebra"
+      chapters:
+        - chapters/00-prerequisites/01-numbers-functions-and-formulas.qmd
+        - chapters/00-prerequisites/02-limits-continuity-derivatives.qmd
+        - chapters/00-prerequisites/03-integration-one-variable.qmd
+        - chapters/00-prerequisites/04-taylor-and-multivariable-calculus.qmd
+        - chapters/00-prerequisites/05-matrices-and-linear-systems.qmd
+        - chapters/00-prerequisites/06-determinants-inverses-and-rank.qmd
+    - part: "Part I — Mathematical Language and Basic Analysis"
+      chapters:
+        - chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.qmd
+        - chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.qmd
+        - chapters/01-language-and-basic-analysis/03-series-and-countability.qmd
+        - chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.qmd
+        - chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.qmd
+        - chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.qmd
+        - chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.qmd
+    - part: "Part II — Topology and Metric Spaces"
+      chapters:
+        - chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.qmd
+        - chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.qmd
+        - chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.qmd
+    - part: "Part III — Measure, Integration, and Convergence Theorems"
+      chapters:
+        - chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.qmd
+        - chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.qmd
+        - chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.qmd
+        - chapters/03-measure-theory/04-product-measures-fubini-pushforward.qmd
+        - chapters/03-measure-theory/05-radon-nikodym-change-of-variables.qmd
+    - part: "Part IV — Linear Algebra: Matrices, Geometry, and Decompositions"
+      chapters:
+        - chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.qmd
+        - chapters/04-linear-algebra/02-determinants-rank-four-subspaces.qmd
+        - chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.qmd
+        - chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.qmd
+        - chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.qmd
+        - chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.qmd
+    - part: "Part V — Functional Analysis: From Finite to Infinite Dimensions"
+      chapters:
+        - chapters/05-functional-analysis/01-from-rn-to-function-spaces.qmd
+        - chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.qmd
+        - chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.qmd
+        - chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.qmd
+        - chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.qmd
+    - part: "Part VI — Probability on Measure Spaces"
+      chapters:
+        - chapters/06-probability/01-probability-spaces-random-variables-expectation.qmd
+        - chapters/06-probability/02-independence-modes-of-convergence.qmd
+        - chapters/06-probability/03-laws-of-large-numbers.qmd
+        - chapters/06-probability/04-levy-continuity-and-clt.qmd
+        - chapters/06-probability/05-multivariate-normal-and-delta-method.qmd
+        - chapters/06-probability/06-concentration-inequalities.qmd
+        - chapters/06-probability/07-conditional-expectation-and-martingales.qmd
+        - chapters/06-probability/08-information-measures-and-distances.qmd
+    - part: "Part VII — Convex Analysis and Optimization 🔭"
+      chapters:
+        - chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.qmd
+        - chapters/07-convex-optimization/02-subdifferentials-and-lasso.qmd
+        - chapters/07-convex-optimization/03-lagrangian-duality-kkt.qmd
+        - chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.qmd
+  search: true
+  repo-url: ""
+  page-navigation: true
+
+bibliography: references.bib
+biblio-style: apalike
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    css: styles.css
+  pdf:
+    documentclass: scrbook
+    papersize: letter
+    keep-tex: true
+    include-in-header:
+      text: |
+        \usepackage{amsmath,amsthm,amssymb,amsfonts}
+        \usepackage{bm}
+        % Emoji signposts fall back to text tags in PDF (xelatex has no color-emoji font)
+        \usepackage{newunicodechar}
+        \newunicodechar{📊}{{\small\textbf{[stat]}}}
+        \newunicodechar{💡}{{\small\textbf{[idea]}}}
+        \newunicodechar{⚠}{{\small\textbf{[caution]}}}
+        \newunicodechar{️}{}% U+FE0F variation selector: drop in PDF
+        \newunicodechar{🔭}{{\small\textbf{[optional]}}}
+
+crossref:
+  chapters: true
+  def-prefix: "Definition"
+  thm-prefix: "Theorem"
+  prp-prefix: "Proposition"
+  lem-prefix: "Lemma"
+  cor-prefix: "Corollary"
+  exm-prefix: "Example"
+  eq-prefix: ""
+  sec-prefix: "Section"
+  # Note: Quarto does not natively support a `rem-prefix` setting. Remarks
+  # (`rem-` labelled fenced divs) still render as Quarto callouts; they
+  # just are not auto-numbered with "Remark X.Y". The skill writes them
+  # as fenced divs with explicit `## Remark` headings inside, which is
+  # sufficient for cross-referencing via `@rem-foo`.
+
+execute:
+  echo: true
+  warning: false
+  message: false

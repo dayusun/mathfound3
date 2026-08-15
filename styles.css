@@ -1,0 +1,85 @@
+/* MathFound3 — Axler-style theorem environments (cf. measure.axler.net)
+   Definitions: warm yellow. Results (thm/prp/lem/cor): blue. Examples: green.
+   Quarto gives native theorem divs the classes .definition/.theorem/... */
+
+.definition,
+.theorem, .proposition, .lemma, .corollary,
+.example {
+  border-radius: 6px;
+  padding: 0.75rem 1rem 0.5rem 1rem;
+  margin: 1.2rem 0;
+  border-left: 5px solid;
+}
+
+.theorem, .proposition, .lemma, .corollary {
+  background: #e8f0fb;           /* Axler result blue */
+  border-left-color: #3b6fb6;
+}
+
+/* Quarto emits class="theorem definition" etc. — the compound selectors
+   must outrank the plain .theorem rule above. */
+.definition, .theorem.definition {
+  background: #fdf6dd;           /* Axler definition yellow */
+  border-left-color: #e0b400;
+}
+
+.example, .theorem.example {
+  background: #eaf6ea;
+  border-left-color: #4d9a4d;
+}
+
+.definition .theorem-title,
+.theorem .theorem-title, .proposition .theorem-title,
+.lemma .theorem-title, .corollary .theorem-title,
+.example .theorem-title {
+  font-weight: 700;
+}
+
+/* Proofs: quiet left rule, no box */
+.proof {
+  border-left: 2px solid #c9c9c9;
+  padding-left: 0.9rem;
+  margin: 1rem 0;
+}
+
+/* Remarks (rem- divs are not native Quarto envs; match by id prefix) */
+div[id^="rem-"] {
+  font-size: 0.92em;
+  color: #444;
+  border-left: 3px solid #bbb;
+  padding: 0.3rem 0.8rem;
+  margin: 1rem 0;
+  background: #f7f7f7;
+  border-radius: 4px;
+}
+div[id^="rem-"] h2, div[id^="rem-"] h3 {
+  font-size: 1em;
+  font-weight: 700;
+  margin-top: 0.1rem;
+  border-bottom: none;
+}
+
+/* Margin content (Tufte-style bridges and margin remarks) */
+.column-margin {
+  font-size: 0.85em;
+  line-height: 1.45;
+}
+.column-margin.example, .column-margin .example,
+div[id^="exm-"].column-margin {
+  background: #eaf6ea;
+  border-left: 3px solid #4d9a4d;
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+}
+div[id^="rem-"].column-margin {
+  background: #f7f7f7;
+}
+
+/* Figures */
+figure figcaption {
+  font-size: 0.88em;
+  color: #555;
+}
+
+/* Keep display math scrollable rather than overflowing on narrow screens */
+.math.display { overflow-x: auto; }

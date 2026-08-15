@@ -1,0 +1,341 @@
+# Conditional Expectation and a Brief Look at Martingales {#sec-VI-7}
+
+Conditional expectation averages a random variable while preserving specified information. It is simultaneously a measure-theoretic construction, an operator on integrable random variables, and, in $L^2$, an orthogonal projection. These views lead to a compact account of martingales and to several ways of comparing probability laws.
+
+## What $E[Y \mid X]$ means: the measure-theoretic definition {#sec-VI-7-1}
+
+Let $(\Omega,\mathcal F,P)$ be a probability space. If $A\in\mathcal F$ and $P(A)>0$, the elementary conditional mean is the number
+$$
+E[Y\mid A]=\frac{E[Y\mathbf 1_A]}{P(A)}.
+$$
+Conditioning on a random variable or on a collection of observable events produces a random variable rather than a number. The relevant collection of events is a sub-$\sigma$-algebra $\mathcal G\subseteq\mathcal F$, interpreted as the information available to an observer. A random variable computable from that information must be $\mathcal G$-measurable.
+
+@fig-conditional-partition shows the coarsening: within each cell the best prediction is the cell average.
+
+![Conditional expectation given a finite partition replaces Y by its average on each cell.](../../figures/conditional-partition.svg){#fig-conditional-partition}
+
+::: {#def-conditional-expectation}
+## Conditional expectation
+
+Let $Y\in L^1(\Omega,\mathcal F,P)$ and let $\mathcal G\subseteq\mathcal F$ be a sub-$\sigma$-algebra. A **conditional expectation of $Y$ given $\mathcal G$** is a $\mathcal G$-measurable random variable $Z\in L^1$ satisfying
+$$
+\int_A Z\,dP=\int_A Y\,dP
+\qquad\text{for every }A\in\mathcal G.
+$$
+It is denoted by $E[Y\mid\mathcal G]$ and is unique up to almost-sure equality.
+
+For a random variable $X$, conditioning on $X$ means conditioning on the information it generates:
+$$
+E[Y\mid X]:=E[Y\mid\sigma(X)].
+$$
+More generally, $E[Y\mid X_1,\ldots,X_k]$ denotes $E[Y\mid\sigma(X_1,\ldots,X_k)]$.
+:::
+
+The defining equality says that $E[Y\mid\mathcal G]$ and $Y$ have the same integral over every event distinguishable using $\mathcal G$. It does not prescribe pointwise values on null sets, which explains why uniqueness is only almost sure.
+
+An equivalent testing formulation is often more convenient. If $Z$ is $\mathcal G$-measurable and integrable, then $Z=E[Y\mid\mathcal G]$ exactly when
+$$
+E[HZ]=E[HY]
+$$
+for every bounded $\mathcal G$-measurable random variable $H$. The definition gives this equality first for indicators $H=\mathbf 1_A$, then for simple functions by linearity, and finally for bounded measurable functions by approximation. Conversely, choosing indicators recovers the definition. Thus the conditional expectation matches $Y$ against every bounded quantity computable from the conditioning information.
+
+Existence follows from the Radon--Nikodym theorem (@thm-radon-nikodym). For $Y\geq0$, define a finite measure on $(\Omega,\mathcal G)$ by
+$$
+\nu(A)=\int_A Y\,dP.
+$$
+Because $\nu\ll P|_{\mathcal G}$, there is a $\mathcal G$-measurable derivative $Z=d\nu/d(P|_{\mathcal G})$ having the required integral identity. For general $Y\in L^1$, apply the construction to $Y^+$ and $Y^-$ and take their difference. If $Z_1$ and $Z_2$ both satisfy the definition, then their integrals agree on all events in $\mathcal G$. Applying this fact to $\{Z_1>Z_2\}$ and $\{Z_2>Z_1\}$ gives $Z_1=Z_2$ a.s.
+
+::: {#exm-ce-finite-partition}
+## Conditional expectation on a finite partition
+
+Let $\Omega=\{HH,HT,TH,TT\}$ with equal point probabilities, and let $Y$ be the number of heads. Suppose only the first toss is observed. Its information is
+$$
+\mathcal G=\{\varnothing,\{HH,HT\},\{TH,TT\},\Omega\}.
+$$
+Any $\mathcal G$-measurable random variable is constant on the two nontrivial atoms. Direct averaging within them gives
+$$
+E[Y\mid\mathcal G](\omega)=
+\begin{cases}
+3/2,&\omega\in\{HH,HT\},\\
+1/2,&\omega\in\{TH,TT\}.
+\end{cases}
+$$
+For example, on $A=\{HH,HT\}$ both $\int_A E[Y\mid\mathcal G]\,dP$ and $\int_A Y\,dP$ equal $3/4$; on the other atom both equal $1/4$. Thus the displayed random variable satisfies the definition. Averaging it over $\Omega$ gives $E[Y]=1$.
+:::
+
+For a countable measurable partition $(A_j)$ whose atoms have positive probability, the same calculation yields
+$$
+E[Y\mid\sigma(A_1,A_2,\ldots)]
+=\sum_j \frac{E[Y\mathbf 1_{A_j}]}{P(A_j)}\mathbf 1_{A_j}.
+$$
+The general definition remains meaningful when the available information has no positive-probability atoms, as happens when conditioning on a continuously distributed random variable.
+
+If $E[Y\mid X]=m(X)$, then $m$ is determined only up to the distribution of $X$: changing $m(x)$ on a set having $P_X$-measure zero does not change the conditional expectation. Expressions such as $E[Y\mid X=x]$ therefore refer to a suitable version of the function $m(x)$, not to the event formula above when $P(X=x)=0$.
+
+When $(X,Y)$ has a joint density $f_{X,Y}$ and the marginal density
+$$
+f_X(x)=\int f_{X,Y}(x,y)\,dy
+$$
+is positive, a familiar version is
+$$
+m(x)=E[Y\mid X=x]
+=\int y\frac{f_{X,Y}(x,y)}{f_X(x)}\,dy.
+$$
+Indeed, for every Borel set $B$,
+$$
+\int_{\{X\in B\}}m(X)\,dP
+=\int_B\int y f_{X,Y}(x,y)\,dy\,dx
+=\int_{\{X\in B\}}Y\,dP.
+$$
+This density formula is a representation of the measure-theoretic object, not its definition; @def-conditional-expectation also covers singular, mixed, and infinite-dimensional distributions.
+
+## Properties: tower, taking out what is known, Jensen {#sec-VI-7-2}
+
+The defining integral identity gives the standard calculus of conditional expectation.
+
+::: {#thm-ce-properties}
+## Properties of conditional expectation
+
+Let $X,Y\in L^1$, let $a,b\in\mathbb R$, and let $\mathcal G\subseteq\mathcal H\subseteq\mathcal F$.
+
+1. **Linearity.** If $aX+bY\in L^1$, then
+   $$
+   E[aX+bY\mid\mathcal G]
+   =aE[X\mid\mathcal G]+bE[Y\mid\mathcal G].
+   $$
+2. **Positivity and monotonicity.** If $X\geq0$ a.s., then $E[X\mid\mathcal G]\geq0$ a.s.; if $X\leq Y$ a.s., then
+   $E[X\mid\mathcal G]\leq E[Y\mid\mathcal G]$ a.s.
+3. **Known quantities.** If $X$ is $\mathcal G$-measurable, then $E[X\mid\mathcal G]=X$ a.s. If $W$ is $\mathcal G$-measurable and $WX\in L^1$, then
+   $$
+   E[WX\mid\mathcal G]=W E[X\mid\mathcal G].
+   $$
+4. **Tower property.** One has
+   $$
+   E[E[X\mid\mathcal H]\mid\mathcal G]=E[X\mid\mathcal G]
+   $$
+   and
+   $$
+   E[E[X\mid\mathcal G]\mid\mathcal H]=E[X\mid\mathcal G].
+   $$
+   In particular, $E[E[X\mid\mathcal G]]=E[X]$.
+5. **Independence.** If $X$ is independent of $\mathcal G$, then
+   $E[X\mid\mathcal G]=E[X]$ a.s.
+6. **Conditional Jensen inequality.** If $\varphi:\mathbb R\to\mathbb R$ is convex and both $X$ and $\varphi(X)$ are integrable, then
+   $$
+   \varphi(E[X\mid\mathcal G])
+   \leq E[\varphi(X)\mid\mathcal G]
+   \quad\text{a.s.}
+   $$
+:::
+
+::: {.proof}
+Linearity, positivity, and monotonicity follow by checking measurability and the defining integrals. For the pull-out identity, first take $W=\mathbf 1_B$ with $B\in\mathcal G$, then a $\mathcal G$-simple function, and finally use approximation under the stated integrability assumption. For the tower property, $E[X\mid\mathcal H]$ and $X$ have the same integrals over every $A\in\mathcal G$, while $E[X\mid\mathcal G]$ is already $\mathcal H$-measurable. Independence makes the constant $E[X]$ satisfy the definition. Conditional Jensen follows from the supporting-line characterization of convexity, followed by conditioning.
+:::
+
+The second tower identity is sometimes overlooked: conditioning a $\mathcal G$-measurable quantity on the richer $\mathcal H$ changes nothing. In both tower identities, the coarser information ultimately determines the result.
+
+::: {#exm-tower-sequential-design .column-margin}
+## 📊 Tower property in a sequential design
+
+Suppose $Y\in L^1$ is measured after two observation stages, with $\mathcal F_1\subseteq\mathcal F_2$. Writing $m_j=E[Y\mid\mathcal F_j]$, the tower property gives
+$$
+E[m_2\mid\mathcal F_1]
+=E[E[Y\mid\mathcal F_2]\mid\mathcal F_1]
+=E[Y\mid\mathcal F_1]=m_1.
+$$
+Thus, from the stage-one perspective, the refined prediction remains centered at the current one, even when second-stage observations or decisions depend on the first-stage history.
+:::
+
+Taking $\varphi(t)=|t|^p$ for $p\geq1$ gives
+$$
+|E[X\mid\mathcal G]|^p\leq E[|X|^p\mid\mathcal G],
+$$
+whenever the quantities are integrable. After taking expectations,
+$$
+\|E[X\mid\mathcal G]\|_p\leq\|X\|_p.
+$$
+Thus conditional expectation is a contraction on each $L^p$, $1\leq p<\infty$.
+
+Conditional expectation also respects standard limiting operations under their usual hypotheses. If $0\leq X_n\uparrow X$ a.s., conditional monotone convergence gives
+$$
+E[X_n\mid\mathcal G]\uparrow E[X\mid\mathcal G]
+\quad\text{a.s.}
+$$
+If $X_n\to X$ a.s. and $|X_n|\leq Y$ for some $Y\in L^1$, conditional dominated convergence gives
+$$
+E[X_n\mid\mathcal G]\to E[X\mid\mathcal G]
+\quad\text{a.s.}
+$$
+These follow by applying the corresponding integral convergence theorem on every event $A\in\mathcal G$ and invoking uniqueness. They allow conditional identities to be proved first for simple or bounded variables and then extended by approximation.
+
+## Conditional expectation as $L^2$ projection {#sec-VI-7-3}
+
+When $Y\in L^2(\Omega,\mathcal F,P)$, conditional expectation has a geometric characterization. The space
+$$
+L^2(\mathcal G):=L^2(\Omega,\mathcal G,P)
+$$
+is a closed linear subspace of the Hilbert space $L^2(\mathcal F)$. Closedness follows because an $L^2$-convergent sequence has an almost-surely convergent subsequence, and an almost-sure limit of $\mathcal G$-measurable functions is $\mathcal G$-measurable after modification on a null set.
+
+@fig-projection shows the orthogonal decomposition of $Y$ into its conditional expectation and residual.
+
+![Conditional expectation projects a random variable onto the subspace determined by the available information.](../../figures/projection.svg){#fig-projection}
+
+::: {#thm-ce-l2-projection}
+## Conditional expectation is an orthogonal projection
+
+For $Y\in L^2(\mathcal F)$, the random variable $E[Y\mid\mathcal G]$ is the orthogonal projection of $Y$ onto $L^2(\mathcal G)$. Equivalently,
+$$
+E\big[(Y-E[Y\mid\mathcal G])Z\big]=0
+\qquad\text{for every }Z\in L^2(\mathcal G),
+$$
+and
+$$
+E[Y\mid\mathcal G]
+=\underset{Z\in L^2(\mathcal G)}{\operatorname{argmin}}
+E[(Y-Z)^2].
+$$
+The minimizer is unique up to almost-sure equality.
+:::
+
+::: {.proof}
+Put $M=E[Y\mid\mathcal G]$. The defining identity gives $E[(Y-M)\mathbf 1_A]=0$ for every $A\in\mathcal G$. By linearity this holds for $\mathcal G$-simple functions, and approximation extends it to every $Z\in L^2(\mathcal G)$. Thus $Y-M$ is orthogonal to the subspace. Conversely, orthogonality to all indicators gives the defining integral identity, so the projection theorem of Chapter V.3 (@thm-hilbert-projection) identifies the same random variable. Finally, for any $Z\in L^2(\mathcal G)$, orthogonality yields
+$$
+\|Y-Z\|_2^2
+=\|Y-M\|_2^2+\|M-Z\|_2^2,
+$$
+which proves the minimizing claim.
+:::
+
+Two useful decompositions follow immediately. Taking $Z=0$ in the orthogonal splitting gives
+$$
+E[Y^2]
+=E\!\left[(Y-E[Y\mid\mathcal G])^2\right]
++E\!\left[E[Y\mid\mathcal G]^2\right].
+$$
+Applying this identity to $Y-E[Y]$ gives the variance decomposition
+$$
+\operatorname{Var}(Y)
+=E[\operatorname{Var}(Y\mid\mathcal G)]
++\operatorname{Var}(E[Y\mid\mathcal G]),
+$$
+where
+$$
+\operatorname{Var}(Y\mid\mathcal G)
+:=E\!\left[(Y-E[Y\mid\mathcal G])^2\mid\mathcal G\right].
+$$
+The first term measures residual variation after the information in $\mathcal G$ is used; the second measures variation explained by that information.
+
+The projection picture also makes nested conditioning transparent. If $\mathcal G\subseteq\mathcal H$, then
+$$
+L^2(\mathcal G)\subseteq L^2(\mathcal H)\subseteq L^2(\mathcal F).
+$$
+Projecting $Y$ first onto the larger space and then onto the smaller one gives the same point as projecting directly onto the smaller space. This is the first tower identity in @thm-ce-properties. Moreover,
+$$
+Y-E[Y\mid\mathcal G]
+=\bigl(Y-E[Y\mid\mathcal H]\bigr)
++\bigl(E[Y\mid\mathcal H]-E[Y\mid\mathcal G]\bigr),
+$$
+and the two terms on the right are orthogonal. Consequently
+$$
+E[(Y-E[Y\mid\mathcal G])^2]
+=E[(Y-E[Y\mid\mathcal H])^2]
++E[(E[Y\mid\mathcal H]-E[Y\mid\mathcal G])^2].
+$$
+More information therefore cannot increase the minimum mean-square error.
+
+::: {#def-VI6-regression-function}
+## Regression function
+
+For a covariate $X$ and an integrable outcome $Y$, a **regression function** is a measurable function $m$ such that
+$$
+m(X)=E[Y\mid X]\quad\text{a.s.}
+$$
+It is determined up to $P_X$-almost-everywhere equality.
+:::
+
+::: {#exm-regression-function-projection .column-margin}
+## 📊 Regression as projection
+
+Let $Y\in L^2$ and let $m$ be a regression function for $Y$ on $X$. Since each square-integrable $f(X)$ lies in $L^2(\sigma(X))$, @thm-ce-l2-projection gives
+$$
+E[(Y-f(X))^2]
+=E[(Y-m(X))^2]+E[(m(X)-f(X))^2].
+$$
+Thus $m(X)$ minimizes mean-squared prediction error among functions of $X$. Its residual $\varepsilon=Y-m(X)$ satisfies
+$$
+E[\varepsilon\mid X]=0
+\quad\text{and}\quad
+E[\varepsilon f(X)]=0
+$$
+for every square-integrable $f(X)$.
+:::
+
+## A brief look at filtrations and martingales {#sec-VI-7-4}
+
+A filtration records information that grows with an index, usually interpreted as discrete time.
+
+@fig-martingale-paths shows the defining property visually: from any time point, the expected future position equals the current one.
+
+![Six symmetric random-walk paths: a martingale has no drift given its past.](../../figures/martingale-paths.svg){#fig-martingale-paths}
+
+::: {#def-filtration}
+## Filtration and adapted process
+
+A **filtration** on $(\Omega,\mathcal F,P)$ is an increasing sequence of sub-$\sigma$-algebras
+$$
+\mathcal F_0\subseteq\mathcal F_1\subseteq\cdots\subseteq\mathcal F.
+$$
+A process $(M_n)_{n\geq0}$ is **adapted** to $(\mathcal F_n)$ if $M_n$ is $\mathcal F_n$-measurable for every $n$.
+:::
+
+Adaptedness formalizes the requirement that $M_n$ be determined by information available at index $n$.
+
+::: {#def-martingale}
+## Martingale
+
+An adapted process $(M_n)_{n\geq0}$ is a **martingale** with respect to $(\mathcal F_n)$ if $M_n\in L^1$ and
+$$
+E[M_{n+1}\mid\mathcal F_n]=M_n
+\quad\text{a.s. for every }n\geq0.
+$$
+A **submartingale** satisfies the same conditions with $\geq$ in place of equality, and a **supermartingale** satisfies them with $\leq$.
+:::
+
+::: {#exm-random-walk-martingale}
+## A centered random walk
+
+Let $\xi_1,\xi_2,\ldots$ be independent integrable random variables with $E[\xi_n]=0$, and set
+$$
+S_0=0,
+\qquad
+S_n=\sum_{j=1}^n\xi_j,
+\qquad
+\mathcal F_n=\sigma(\xi_1,\ldots,\xi_n).
+$$
+Then $(S_n)$ is adapted and integrable. Since $\xi_{n+1}$ is independent of $\mathcal F_n$,
+$$
+E[S_{n+1}\mid\mathcal F_n]
+=S_n+E[\xi_{n+1}\mid\mathcal F_n]
+=S_n.
+$$
+Thus a sum of known past increments and a mean-zero new increment is a martingale.
+:::
+
+::: {#exm-conditional-expectation-martingale}
+## Successive conditional expectations
+
+For $Y\in L^1$, define $M_n=E[Y\mid\mathcal F_n]$. The tower property gives
+$$
+E[M_{n+1}\mid\mathcal F_n]
+=E[E[Y\mid\mathcal F_{n+1}]\mid\mathcal F_n]
+=E[Y\mid\mathcal F_n]
+=M_n.
+$$
+Hence the successive best predictions of a fixed integrable quantity form a martingale as information grows.
+:::
+
+::: {#rem-martingale-sequential-monitoring .column-margin}
+## 📊 Sequential monitoring
+
+In a sequentially monitored trial, a martingale models a quantity whose next conditional mean, given the accumulated trial information, equals its current value. The definition is the relevant bridge here; inferential monitoring rules require additional theory outside this chapter.
+:::

@@ -1,0 +1,484 @@
+# Probability Spaces, Random Variables, and Expectation {#sec-VI-1}
+
+#### Why This Part {.unnumbered}
+
+Probability theory is measure theory with total mass one. A probability space is a measure space, a random variable is a measurable function, its law is a push-forward measure, and expectation is a Lebesgue integral. This Part adds the specifically probabilistic structures built on that dictionary: independence, modes of stochastic convergence, laws of large numbers, central limit theory, conditional expectation, and information measures.
+
+This chapter establishes the common language. The same two-coin experiment will illustrate the sample space, a random variable, its law and distribution function, its moments, and its transforms. The example is finite, but every definition is stated in the form used on general probability spaces.
+
+The construction rests on the measure-theoretic material of Chapters @sec-III-1 through @sec-III-5: sigma-algebras and measures, measurable functions, Lebesgue integration, product measures, push-forward measures, and the Radon--Nikodym theorem. Probability introduces new terminology for these objects but does not alter their mathematical content.
+
+The remaining chapters of Part VI use laws, expectations, and transforms to formulate independence and convergence, prove laws of large numbers, establish central limit theorems and the delta method, and construct conditional expectations. These tools supply the probabilistic foundation for the statistical arguments developed later in the book.
+
+## Probability spaces {#sec-VI-1-1}
+
+The normalization $P(\Omega)=1$ turns a measure into a probability measure.
+
+::: {#def-probability-space}
+## Probability space
+
+A **probability space** is a triple $(\Omega,\mathcal F,P)$ such that $\Omega$ is a set, $\mathcal F$ is a sigma-algebra on $\Omega$, and $P$ is a measure on $(\Omega,\mathcal F)$ satisfying
+$$
+P(\Omega)=1.
+$$
+The points $\omega\in\Omega$ are **outcomes**, the sets $A\in\mathcal F$ are **events**, and $P(A)$ is the probability of $A$. A property holds **almost surely**, abbreviated a.s., if the set on which it holds has probability one.
+:::
+
+Thus all general facts about finite measures apply. In particular, $P(\varnothing)=0$; if $A\subseteq B$, then $P(A)\leq P(B)$; and
+$$
+P(A^c)=1-P(A),\qquad
+P(A\cup B)=P(A)+P(B)-P(A\cap B).
+$$
+For events $A_n\uparrow A$ or $A_n\downarrow A$, continuity of measure gives $P(A_n)\to P(A)$. Countable subadditivity gives
+$$
+P\left(\bigcup_{n=1}^{\infty}A_n\right)
+\leq \sum_{n=1}^{\infty}P(A_n).
+$$
+These are measure-theoretic consequences rather than additional probability axioms.
+
+For pairwise disjoint events $(A_n)$, countable additivity reads
+$$
+P\left(\bigsqcup_{n=1}^{\infty}A_n\right)
+=\sum_{n=1}^{\infty}P(A_n).
+$$
+This identity also explains why probabilities are necessarily bounded by one: every event $A$ is disjoint from $A^c$, and their union is $\Omega$.
+
+::: {#def-VI1-null-event}
+## Null event
+
+An event $A$ is **null** if $P(A)=0$.
+:::
+
+A statement may fail on a null event and still hold almost surely. Almost-sure equality therefore identifies random variables that differ only on a probabilistically negligible set, just as almost-everywhere equality does in integration theory.
+
+The correspondence between the two vocabularies is exact:
+
+| Measure theory | Probability theory |
+|---|---|
+| measure space $(S,\mathcal A,\mu)$ | probability space $(\Omega,\mathcal F,P)$ |
+| measurable set | event |
+| measurable function | random variable |
+| integral $\int f\,d\mu$ | expectation $E[X]$ |
+| almost everywhere | almost surely |
+| push-forward measure | distribution or law |
+| Radon--Nikodym derivative | density or mass function |
+
+: The measure-theory/probability dictionary.
+
+::: {#exm-VI1-two-coins-space}
+## Two fair coin tosses
+
+Let
+$$
+\Omega=\{HH,HT,TH,TT\},\qquad \mathcal F=2^\Omega,
+$$
+and give every singleton probability $1/4$. Additivity then gives $P(A)=|A|/4$ for every $A\subseteq\Omega$. The event of at least one head is $\{HH,HT,TH\}$ and has probability $3/4$; the event that the tosses agree is $\{HH,TT\}$ and has probability $1/2$.
+
+The smaller sigma-algebra
+$$
+\mathcal G=\{\varnothing,\{HH,HT\},\{TH,TT\},\Omega\}
+$$
+records only the first toss. An observer restricted to $\mathcal G$ can distinguish a first-toss head from a first-toss tail but cannot distinguish $HH$ from $HT$. Sigma-algebras therefore encode available information.
+:::
+
+The sample space is often left implicit. A model may instead be specified through distributions, densities, or a stochastic construction. Nevertheless, a common space $\Omega$ is essential when several random variables must be compared pointwise or their joint behavior matters: marginal distributions alone do not determine dependence.
+
+Specification of $P$ on every event is rarely done one event at a time. On a finite or countable space, singleton masses suffice. On an uncountable space, one typically assigns probabilities on a smaller generating collection and extends the assignment to the generated sigma-algebra. The Carathéodory extension theorem (@thm-caratheodory-extension) is therefore part of the construction of probability measures, not merely a technical supplement.
+
+## Random variables are functions {#sec-VI-1-2}
+
+Measurability ensures that inverse images of numerical questions are events to which $P$ can assign probabilities.
+
+::: {#def-random-variable}
+## Random variable
+
+A **real-valued random variable** on $(\Omega,\mathcal F,P)$ is a measurable function
+$$
+X:(\Omega,\mathcal F)\longrightarrow(\mathbb R,\mathcal B(\mathbb R)).
+$$
+A **random vector** is a measurable map from $\Omega$ to $\mathbb R^d$ equipped with its Borel sigma-algebra. The sigma-algebra generated by $X$ is
+$$
+\sigma(X)=\{X^{-1}(B):B\in\mathcal B(\mathbb R)\}\subseteq\mathcal F.
+$$
+It consists precisely of the events whose occurrence can be determined from the value of $X$.
+:::
+
+The terminology can obscure the elementary point: $X$ is a fixed function. Randomness enters through the outcome supplied as its argument.
+
+::: {#exm-VI1-head-count-information}
+## The information recorded by a head count
+
+On the two-coin space, let $X$ count heads. Then
+$$
+X(HH)=2,\qquad X(HT)=X(TH)=1,\qquad X(TT)=0.
+$$
+The fibers $\{TT\}$, $\{HT,TH\}$, and $\{HH\}$ form the partition observed by $X$. Hence $\sigma(X)$ contains the eight unions of these three fibers. It does not contain $\{HH,HT\}$, because knowing the total number of heads does not always reveal the first toss.
+:::
+
+::: {#def-VI1-law}
+## Law of a random variable
+
+The **law** or **distribution** of $X$ is the push-forward probability measure
+$$
+P_X=X_*P,qquad P_X(B)=P(X^{-1}(B))=P(X\in B),quad B\in\mathcal B(\mathbb R).
+$$
+For a random vector, the same definition gives a probability measure on $\mathbb R^d$.
+:::
+
+For the head count,
+$$
+P_X(\{0\})=\frac14,qquad
+P_X(\{1\})=\frac12,qquad
+P_X(\{2\})=\frac14.
+$$
+Thus $P_X$ is the $\operatorname{Binomial}(2,1/2)$ law. The push-forward integration formula gives, for every measurable $g$ for which either side is defined,
+$$
+\int_\Omega g(X(\omega))\,dP(\omega)
+=\int_{\mathbb R}g(x)\,dP_X(x).
+$$ {#eq-VI1-pushforward-integration}
+Consequently, the law of $X$ determines every integral depending on $X$ alone.
+
+::: {#rem-VI1-function-versus-law .margin}
+## 💡 Function versus law
+
+The assertion $X=Y$ a.s. compares two functions on a common probability space. The assertion $X\stackrel d=Y$ only says $P_X=P_Y$; the variables may live on different spaces and need not agree pointwise anywhere.
+:::
+
+The distinction between a variable and its law becomes important for joint statements. If $X$ and $Y$ share a probability space, the map $(X,Y)$ has a joint law on $\mathbb R^2$. Its two marginal laws do not, by themselves, specify how $X$ and $Y$ vary together.
+
+Measurable transformations produce new random variables without changing the underlying experiment. If $g:\mathbb R\to\mathbb R$ is Borel measurable, then $g(X)=g\circ X$ is measurable because
+$$
+(g\circ X)^{-1}(B)=X^{-1}(g^{-1}(B))\in\mathcal F
+$$
+for every Borel set $B$. Its law is the further push-forward $P_{g(X)}=g_*P_X$. This observation is the formal basis for computing the distributions and expectations of functions of a random variable: one can work entirely on the value space once $P_X$ is known.
+
+## The distribution function {#sec-VI-1-3}
+
+On the real line, probabilities of lower half-lines determine the entire law.
+
+::: {#def-cdf}
+## Cumulative distribution function
+
+The **cumulative distribution function** (CDF) of a real-valued random variable $X$ is
+$$
+F_X(x)=P(X\leq x)=P_X(( -\infty,x]),\qquad x\in\mathbb R.
+$$
+Every CDF is nondecreasing and right-continuous, with
+$$
+\lim_{x\to-\infty}F_X(x)=0,
+\qquad
+\lim_{x\to\infty}F_X(x)=1.
+$$
+Conversely, every function with these three properties is the CDF of a unique probability measure on $\mathbb R$.
+:::
+
+Monotonicity follows from inclusion of half-lines. If $x_n\downarrow x$, then $( -\infty,x_n]\downarrow( -\infty,x]$, so continuity from above proves right-continuity. The limits at infinity follow by applying continuity of measure to half-lines increasing to $\mathbb R$ or decreasing to $\varnothing$.
+
+The left limit also has a direct interpretation:
+$$
+F_X(x^-):=\lim_{y\uparrow x}F_X(y)=P(X<x),qquad
+F_X(x)-F_X(x^-)=P(X=x).
+$$
+Thus a jump is exactly an atom of the distribution. For the two-coin head count,
+$$
+F_X(x)=
+\begin{cases}
+0,&x<0,\\
+1/4,&0\leq x<1,\\
+3/4,&1\leq x<2,\\
+1,&x\geq2.
+\end{cases}
+$$
+Its jumps at $0$, $1$, and $2$ reproduce the three point masses (compare the step-function bookkeeping of @rem-II3-cdf-step; integrals against such an $F_X$ are Riemann–Stieltjes integrals in the sense of @def-riemann-stieltjes).
+
+More generally, interval probabilities can be recovered from the CDF by subtraction:
+$$
+P(a<X\leq b)=F_X(b)-F_X(a),
+$$
+with endpoint variants obtained by replacing $F_X(a)$ or $F_X(b)$ by the appropriate left limit. Hence the CDF supplies not only half-line probabilities but all interval probabilities. Since intervals generate the Borel sigma-algebra, it is plausible even before the formal uniqueness argument that no information about the one-dimensional law has been lost.
+
+::: {#prp-VI1-cdf-determines-law}
+## A CDF determines its law
+
+If two probability measures on $\mathbb R$ have the same CDF, then they agree on every Borel set.
+:::
+
+::: {.proof}
+The half-lines $( -\infty,x]$ form a pi-system generating $\mathcal B(\mathbb R)$. Equality of the CDFs is equality of the two finite measures on this generating class; the pi-lambda uniqueness argument extends the equality to all Borel sets.
+:::
+
+A purely discrete law produces a step CDF whose jumps sum to one. An absolutely continuous law has
+$$
+F_X(x)=\int_{-\infty}^x f_X(u)\,du
+$$
+for some density $f_X$, and $F_X'=f_X$ almost everywhere. A general law may mix atoms and an absolutely continuous component, and may also possess a singular continuous component. The Lebesgue decomposition of measures separates these pieces. The CDF represents them all, whereas a pmf alone or a Lebesgue density alone does not represent every probability law.
+
+Mass functions and densities are two forms of the same measure-theoretic object.
+
+::: {#exm-pdf-pmf-as-rn}
+## Density and mass functions as Radon--Nikodym derivatives
+
+For the head-count variable, let $\nu$ be counting measure on $S=\{0,1,2\}$. Then $P_X\ll\nu$ and
+$$
+p(x)=\frac{dP_X}{d\nu}(x),\qquad
+p(0)=\frac14,\quad p(1)=\frac12,\quad p(2)=\frac14.
+$$
+Therefore, for $B\in\mathcal B(\mathbb R)$,
+$$
+P(X\in B)=\int_{B\cap S}p\,d\nu
+=\sum_{x\in B\cap S}p(x).
+$$
+The function $p$ is the probability mass function.
+
+For a standard normal variable, $P_X$ is absolutely continuous with respect to Lebesgue measure $\lambda$, and
+$$
+f(x)=\frac{dP_X}{d\lambda}(x)
+=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}.
+$$
+Hence
+$$
+P(X\in B)=\int_B f(x)\,dx.
+$$
+The function $f$ is the probability density function. Both cases have the single form
+$$
+P_X(B)=\int_B\frac{dP_X}{d\mu}\,d\mu;
+$$
+only the dominating measure $\mu$ changes. This common formulation is why discrete and continuous likelihoods can both be written using densities relative to a chosen dominating measure.
+:::
+
+::: {#rem-VI1-density-not-mass .margin}
+## ⚠️ Density is not point mass
+
+A mass value $p(x)$ equals $P(X=x)$, but a Lebesgue density value $f(x)$ generally does not. A density may exceed one; only its integral over an event must lie in $[0,1]$.
+:::
+
+## Expectation, variance, moments {#sec-VI-1-4}
+
+Expectation is integration with respect to the underlying probability measure, equivalently with respect to the law.
+
+::: {#def-expectation}
+## Expectation, variance, and moments
+
+For a nonnegative random variable $X$, its **expectation** is the extended Lebesgue integral
+$$
+E[X]=\int_\Omega X\,dP\in[0,\infty].
+$$
+For a general real-valued $X$, the expectation is defined by
+$$
+E[X]=E[X^+]-E[X^-]
+$$
+whenever at least one of $E[X^+]$ and $E[X^-]$ is finite. The variable is **integrable** if $E[|X|]<\infty$; in that case $E[X]$ is finite. By @eq-VI1-pushforward-integration,
+$$
+E[g(X)]=\int_{\mathbb R}g(x)\,dP_X(x)
+$$
+whenever the integral is defined.
+
+If $E[|X|^k]<\infty$, the quantity $E[X^k]$ is the **$k$th raw moment**. If $E[X^2]<\infty$, then
+$$
+\operatorname{Var}(X)=E[(X-E[X])^2]
+=E[X^2]-(E[X])^2,
+$$
+and $\sqrt{\operatorname{Var}(X)}$ is the standard deviation.
+:::
+
+The definition immediately imports the basic integral laws. For integrable $X,Y$ and constants $a,b$,
+$$
+E[aX+bY]=aE[X]+bE[Y].
+$$
+If $X\leq Y$ a.s. and both expectations are defined, then $E[X]\leq E[Y]$. Moreover,
+$$
+|E[X]|\leq E[|X|].
+$$
+The monotone convergence theorem (@thm-mct), Fatou's lemma (@lem-fatou), and the dominated convergence theorem (@thm-dct) apply directly to expectations. Independence is not required for linearity of expectation.
+
+For example, if $0\leq X_n\uparrow X$ a.s., monotone convergence (@thm-mct) gives $E[X_n]\uparrow E[X]$, allowing an unbounded nonnegative variable to be approximated by bounded ones. If $X_n\to X$ a.s. and $|X_n|\leq Y$ for an integrable $Y$, dominated convergence (@thm-dct) gives $E[X_n]\to E[X]$. These are the standard mechanisms for exchanging a limit with expectation; pointwise or almost-sure convergence by itself is not enough.
+
+::: {#exm-VI1-head-count-moments}
+## Moments of the two-coin head count
+
+For the two-coin head count, integration over the original space gives
+$$
+E[X]=2\cdot\frac14+1\cdot\frac14+1\cdot\frac14+0\cdot\frac14=1.
+$$
+Integration against its law gives the same result in collected form:
+$$
+E[X]=0\cdot\frac14+1\cdot\frac12+2\cdot\frac14=1.
+$$
+Similarly,
+$$
+E[X^2]=0\cdot\frac14+1\cdot\frac12+4\cdot\frac14=\frac32,
+\qquad
+\operatorname{Var}(X)=\frac32-1=\frac12.
+$$
+:::
+
+If $P_X$ has a density $f_X$ with respect to Lebesgue measure, then
+$$
+E[g(X)]=\int_{\mathbb R}g(x)f_X(x)\,dx.
+$$
+If it has mass function $p$ on a countable set $S$, then
+$$
+E[g(X)]=\sum_{x\in S}g(x)p(x).
+$$
+Neither expression is a separate definition: both are instances of integration against $P_X$.
+
+::: {#prp-VI1-affine-variance}
+## Variance under affine transformation
+
+If $E[X^2]<\infty$, then for $a,b\in\mathbb R$,
+$$
+\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X).
+$$
+:::
+
+::: {.proof}
+Since $E[aX+b]=aE[X]+b$, centering gives $(aX+b)-E[aX+b]=a(X-E[X])$. Square and integrate.
+:::
+
+Expectation generally does not commute with nonlinear functions. If $g$ is convex and the relevant expectations are finite, Jensen's inequality (@thm-jensen) gives
+$$
+g(E[X])\leq E[g(X)].
+$$
+For $g(x)=x^2$, this says $(E[X])^2\leq E[X^2]$; the difference is precisely $\operatorname{Var}(X)$.
+
+Moments need not exist merely because a distribution exists. A Cauchy random variable has no finite first absolute moment, so its expectation is not defined as a Lebesgue integral despite the symmetry of its density. Higher moments impose progressively stronger tail conditions: if $E[|X|^q]<\infty$ and $0<p<q$, then $E[|X|^p]<\infty$ on a probability space. Thus moment assumptions are substantive restrictions on the law, not automatic algebraic conveniences.
+
+## MGF and characteristic function {#sec-VI-1-5}
+
+Transforms encode a law in a function and turn sums of independent variables into products.
+
+::: {#def-mgf-cf}
+## Moment generating and characteristic functions
+
+The **moment generating function** (MGF) of a real-valued random variable $X$ is
+$$
+M_X(t)=E[e^{tX}]
+$$
+at those $t\in\mathbb R$ for which the expectation is finite. If $M_X$ is finite on an open interval containing zero, it determines the law of $X$ and is analytic there; whenever differentiation under the integral is justified,
+$$
+M_X^{(k)}(0)=E[X^k].
+$$
+
+The **characteristic function** (CF) of $X$ is
+$$
+\varphi_X(t)=E[e^{itX}]
+=\int_{\mathbb R}e^{itx}\,dP_X(x),\qquad t\in\mathbb R.
+$$
+It is the Fourier transform of $P_X$. Since $|e^{itX}|=1$, the CF always exists, satisfies $\varphi_X(0)=1$ and $|\varphi_X(t)|\leq1$, and is uniformly continuous. It uniquely determines the law.
+:::
+
+::: {#exm-VI1-head-count-transforms}
+## Transforms of the two-coin head count
+
+For the head count,
+$$
+M_X(t)=\frac14+\frac12e^t+\frac14e^{2t}
+=\left(\frac{1+e^t}{2}\right)^2.
+$$
+Direct differentiation gives $M_X'(0)=1=E[X]$ and $M_X''(0)=3/2=E[X^2]$. Its characteristic function is obtained by replacing $t$ with $it$:
+$$
+\varphi_X(t)=\left(\frac{1+e^{it}}{2}\right)^2.
+$$
+:::
+
+The MGF need not exist away from zero. For example, a Cauchy variable has $E[e^{tX}]=\infty$ for every $t\neq0$. The CF avoids this problem because its integrand is bounded. This universal existence is why characteristic functions, rather than MGFs, provide the standard transform method for convergence in distribution.
+
+Uniform continuity of $\varphi_X$ follows from dominated convergence. If $h\to0$, then $e^{i(t+h)X}-e^{itX}\to0$ pointwise and its modulus is at most two, so
+$$
+\varphi_X(t+h)-\varphi_X(t)
+=E\left[e^{itX}(e^{ihX}-1)\right]\longrightarrow0.
+$$
+The bound does not depend on $t$, which yields uniform rather than merely pointwise continuity.
+
+::: {#prp-VI1-transform-rules}
+## Transform rules
+
+For constants $a,b$,
+$$
+M_{aX+b}(t)=e^{bt}M_X(at),
+\qquad
+\varphi_{aX+b}(t)=e^{ibt}\varphi_X(at),
+$$
+where the MGF expression is finite. If $X$ and $Y$ are independent, then
+$$
+M_{X+Y}(t)=M_X(t)M_Y(t),
+\qquad
+\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t).
+$$
+:::
+
+::: {.proof}
+The affine rules follow by factoring the constant exponential. Under independence, integration of $e^{tX}e^{tY}$ or $e^{itX}e^{itY}$ against the joint product law factors into the product of the two marginal integrals.
+:::
+
+::: {#prp-VI1-fourier-inversion}
+## Fourier inversion for an integrable characteristic function
+
+If $\varphi_X\in L^1(\mathbb R)$, then $P_X$ is absolutely continuous with a bounded continuous density
+$$
+f_X(x)=\frac{1}{2\pi}\int_{\mathbb R}e^{-itx}\varphi_X(t)\,dt.
+$$
+:::
+
+This sufficient condition is not necessary for the existence of a density, but it displays the analytic relation clearly: the CF transforms a probability measure into frequency space, and inversion reconstructs its density when integrability permits. Even without an integrable CF, the uniqueness theorem ensures that two variables with the same characteristic function have the same distribution.
+
+For $X\sim N(\mu,\sigma^2)$, completing the square in the Gaussian integral yields
+$$
+M_X(t)=\exp\left(\mu t+\frac12\sigma^2t^2\right),
+\qquad
+\varphi_X(t)=\exp\left(i\mu t-\frac12\sigma^2t^2\right).
+$$
+For a Bernoulli variable with success probability $p$,
+$$
+\varphi_X(t)=1-p+pe^{it}.
+$$
+The product rule therefore gives $\varphi(t)=(1-p+pe^{it})^n$ for a binomial sum of $n$ independent Bernoulli variables. Likewise, a Poisson variable with mean $\lambda$ has
+$$
+\varphi_X(t)=\exp\{\lambda(e^{it}-1)\}.
+$$
+
+The MGF also converts exponential moments into tail bounds.
+
+::: {#exm-VI1-chernoff .column-margin}
+## 📊 A Chernoff bound from the MGF
+
+Suppose $M_X(t)<\infty$ for some $t>0$. Since the exponential is increasing, Markov's inequality (@thm-markov) applied to the nonnegative variable $e^{tX}$ gives
+$$
+\begin{aligned}
+P(X\geq a)&\leq e^{-ta}E[e^{tX}]=e^{-ta}M_X(t),\\
+P(X\geq a)&\leq \inf_{t>0}\exp\{\log M_X(t)-ta\}=e^{-I(a)},
+\qquad I(a)=\sup_{t>0}[ta-\log M_X(t)].
+\end{aligned}
+$$
+Thus the Legendre transform of the log-MGF controls the upper tail.
+
+For a sum $S_n=X_1+\cdots+X_n$ of independent variables with common MGF $M_X$, the product rule gives $M_{S_n}(t)=M_X(t)^n$. Hence
+$$
+P(S_n\geq a)
+\leq\inf_{t>0}\exp\{n\log M_X(t)-ta\},
+$$
+reducing a probability bound to a one-dimensional optimization problem.
+:::
+
+## A statistical primer on this Part's machinery {#sec-VI-1-6}
+
+This chapter's objects recur throughout statistical probability. A statistical model is a family of probability laws; observed quantities and estimators are random variables or random vectors; their finite-sample behavior is described by distributions, expectations, variances, and transforms. The abstract sample space is usually suppressed, but measurability and a common underlying probability space remain part of every rigorous statement.
+
+Chapter @sec-VI-2 adds independence and the principal modes of convergence: almost sure convergence, convergence in probability, convergence in $L^p$, and convergence in distribution. It also develops the continuous mapping principle, Slutsky's theorem, and stochastic order notation. These distinctions matter because different statistical arguments require different strengths of approximation.
+
+Chapter @sec-VI-3 develops laws of large numbers. Sample averages are measurable functions on a common probability space, their means are expectations, and their limiting behavior is expressed through the convergence modes introduced in Chapter @sec-VI-2. The weak and strong laws explain when averaging stabilizes repeated observations and also identify hypotheses under which that stabilization can fail.
+
+Chapter @sec-VI-4 uses characteristic functions to connect sums of random variables with Gaussian limits. The multiplication rule for independent sums changes convolution into ordinary multiplication, while continuity of Fourier transforms turns transform convergence into convergence in distribution. Chapter @sec-VI-5 then extends these results to multivariate limits and the delta method, carrying the approximations through linear combinations and smooth maps.
+
+Chapter @sec-VI-7 constructs conditional expectation from the measure-theoretic machinery of Part III and interprets it through Hilbert-space projection. Conditioning replaces the original probability law by information-indexed averages and supplies the language for sequential dependence without changing the underlying definition of expectation.
+
+Chapter @sec-VI-8 develops information measures and related probability inequalities. Densities understood as Radon--Nikodym derivatives make comparisons between laws independent of whether the models are discrete or continuous, provided a suitable dominating measure is chosen.
+
+The chain of ideas is therefore short:
+$$
+(\Omega,\mathcal F,P)
+\longrightarrow X
+\longrightarrow P_X
+\longrightarrow F_X,\ E[g(X)],\ M_X,\ \varphi_X.
+$$
+The first arrow selects a measurable quantity from outcomes; the second pushes probability onto its value space; the final arrow gives complementary descriptions of that law. CDFs describe all one-dimensional event probabilities, expectations summarize integrable functions of the variable, MGFs encode moments and exponential tails when finite, and CFs provide an always-defined Fourier representation. The rest of Part VI builds on these same objects rather than replacing them.

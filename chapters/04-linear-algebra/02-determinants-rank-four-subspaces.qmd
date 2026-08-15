@@ -1,0 +1,302 @@
+# Determinants, Rank, and the Four Fundamental Subspaces {#sec-IV-2}
+
+For a matrix regarded as a linear map, three questions are fundamental: which vectors can it reach, which vectors does it send to zero, and when can its action be reversed? Determinants answer these questions for square matrices; rank and the four fundamental subspaces answer them for arbitrary rectangular matrices. Generalized inverses then provide a uniform way to describe solutions when an ordinary inverse does not exist.
+
+## The determinant and signed volume {#sec-IV-2-1}
+
+The determinant is the oriented volume factor of a square linear transformation.
+
+:::{#def-determinant}
+## Determinant
+
+For $A\in\mathbb R^{n\times n}$, the **determinant** $\det(A)$ is the unique real-valued function of the rows of $A$ that is:
+
+1. linear in each row while the other rows are held fixed;
+2. alternating, so interchanging two rows changes its sign; and
+3. normalized by $\det(I_n)=1$.
+
+Equivalently,
+$$
+\det(A)=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)
+\prod_{i=1}^n a_{i,\sigma(i)},
+$$
+where $S_n$ is the set of permutations of $\{1,\ldots,n\}$.
+:::
+
+If $a_1,\ldots,a_n$ are the columns of $A$, then $|\det(A)|$ is the $n$-dimensional volume of the parallelepiped
+$$
+\left\{\sum_{j=1}^n t_j a_j:0\leq t_j\leq 1\right\}.
+$$
+The sign records orientation. Thus $\det(A)=0$ precisely when the columns lie in a proper subspace and the parallelepiped has zero $n$-dimensional volume.
+
+:::{#exm-IV2-signed-area}
+## Determinant as an area factor
+
+For example,
+$$
+A=\begin{pmatrix}2&1\\0&3\end{pmatrix}
+$$
+sends the unit square to the parallelogram spanned by $(2,0)^T$ and $(1,3)^T$. Its area is $6$, agreeing with $\det(A)=6$. For a $2\times2$ matrix,
+$$
+\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc.
+$$
+:::
+
+The Leibniz formula is conceptually complete but inefficient for hand calculation.
+
+:::{#def-IV2-minors-cofactors}
+## Minors and cofactors
+
+Deleting row $i$ and column $j$ from $A$ gives the **minor matrix** $A_{ij}$ and the **cofactor**
+$$
+C_{ij}=(-1)^{i+j}\det(A_{ij}).
+$$
+:::
+
+Expansion along any fixed row $i$ or column $j$ gives
+$$
+\det(A)=\sum_{k=1}^n a_{ik}C_{ik}
+=\sum_{k=1}^n a_{kj}C_{kj}.
+$$
+
+:::{#exm-IV2-cofactor-expansion}
+## Cofactor expansion along a sparse row
+
+For instance, expanding along the first row,
+$$
+\det\begin{pmatrix}
+1&2&0\\
+3&1&4\\
+0&2&5
+\end{pmatrix}
+=1(5-8)-2(15-0)=-33.
+$$
+Expansion is especially convenient along a row or column containing many zeros. For larger numerical problems, elimination is preferable: reduce to triangular form while recording the effect of each row operation.
+:::
+
+:::{#prp-determinant-identities}
+## Basic determinant identities
+
+For $A,B\in\mathbb R^{n\times n}$:
+
+1. $\det(AB)=\det(A)\det(B)$;
+2. $\det(A^T)=\det(A)$;
+3. if $A$ is triangular, then $\det(A)=\prod_{i=1}^n a_{ii}$;
+4. $A$ is invertible if and only if $\det(A)\ne0$, in which case
+   $\det(A^{-1})=\det(A)^{-1}$.
+:::
+
+::: {.proof}
+Multilinearity and alternation show that elementary row replacement leaves the determinant unchanged, a row interchange changes its sign, and scaling a row scales it by the same factor. Row reduction therefore gives the triangular formula and shows that the determinant vanishes exactly when no pivot occurs in every column. Multiplicativity follows by applying the defining properties to the rows of $AB$ with $B$ fixed. Transposition leaves the Leibniz formula unchanged after replacing each permutation by its inverse. Finally, $AA^{-1}=I_n$ and multiplicativity give the inverse identity.
+:::
+
+These identities also explain the geometry. Composition multiplies volume factors, while transposition preserves the factor. A zero determinant is not a statement that the entries are small: the matrix
+$$
+\begin{pmatrix}1000&2000\\500&1000\end{pmatrix}
+$$
+has large entries but determinant zero because its second column is twice its first.
+
+The determinant's behavior under elementary row operations is worth recording explicitly. Replacing one row by itself plus a multiple of another leaves the determinant unchanged; multiplying a row by $c$ multiplies the determinant by $c$; and interchanging two rows changes its sign. Thus if elimination transforms $A$ to an upper-triangular matrix $U$ using $s$ row interchanges and row scalings $c_1,\ldots,c_k$, then
+$$
+\det(A)=\frac{(-1)^s\prod_i u_{ii}}{\prod_{j=1}^k c_j}.
+$$
+This calculation simultaneously detects singularity: a missing pivot produces a zero diagonal entry in $U$ and hence a zero determinant.
+
+## Trace, transpose, and basic identities {#sec-IV-2-2}
+
+:::{#def-IV2-transpose}
+## Transpose
+
+For $A=(a_{ij})\in\mathbb R^{m\times n}$, its **transpose** is the matrix $A^T\in\mathbb R^{n\times m}$ with $(A^T)_{ij}=a_{ji}$.
+:::
+
+Whenever the products and inverses involved are defined,
+$$
+(A+B)^T=A^T+B^T,\qquad (AB)^T=B^TA^T,
+$$
+$$
+(A^T)^T=A,\qquad (A^{-1})^T=(A^T)^{-1}.
+$$
+Relative to the Euclidean inner product, transposition transfers a linear map from one argument to the other:
+$$
+\langle Ax,y\rangle=\langle x,A^Ty\rangle.
+$$
+This adjoint identity is the source of the orthogonality relations in @thm-four-subspaces.
+
+:::{#def-IV2-trace}
+## Trace
+
+For a square matrix $A\in\mathbb R^{n\times n}$, the **trace** is
+$$
+\operatorname{tr}(A)=\sum_{i=1}^n a_{ii}.
+$$
+:::
+
+It is linear, and for $A\in\mathbb R^{m\times n}$ and $B\in\mathbb R^{n\times m}$ it satisfies the cyclic identity
+$$
+\operatorname{tr}(AB)=\operatorname{tr}(BA).
+$$
+Indeed,
+$$
+\operatorname{tr}(AB)=\sum_{i=1}^m\sum_{j=1}^n a_{ij}b_{ji}
+=\sum_{j=1}^n\sum_{i=1}^m b_{ji}a_{ij}
+=\operatorname{tr}(BA).
+$$
+Repeated application gives $\operatorname{tr}(ABC)=\operatorname{tr}(BCA)=\operatorname{tr}(CAB)$ for compatible factors, but generally not $\operatorname{tr}(ABC)=\operatorname{tr}(ACB)$: cyclic rearrangement does not permit arbitrary reordering.
+
+Other useful identities are
+$$
+\operatorname{tr}(A^T)=\operatorname{tr}(A),\qquad
+\operatorname{tr}(xx^T)=x^Tx,
+$$
+and, for compatible $x$ and $A$,
+$$
+x^TAx=\operatorname{tr}(x^TAx)=\operatorname{tr}(Axx^T).
+$$
+Unlike the determinant, the trace is defined only from the diagonal and is linear in the entire matrix. Both quantities are invariant under similarity: if $S$ is invertible, then
+$$
+\det(S^{-1}AS)=\det(A),\qquad
+\operatorname{tr}(S^{-1}AS)=\operatorname{tr}(A).
+$$
+Thus they do not depend on the choice of basis used to represent a linear operator.
+
+The trace also expresses the standard inner product on matrix space. For $A,B\in\mathbb R^{m\times n}$, define
+$$
+\langle A,B\rangle_F=\operatorname{tr}(A^TB)
+=\sum_{i=1}^m\sum_{j=1}^n a_{ij}b_{ij}.
+$$
+The associated Frobenius norm is
+$$
+\|A\|_F=\sqrt{\operatorname{tr}(A^TA)}.
+$$
+These formulas are direct consequences of the trace definition, not new matrix operations. In particular, $\operatorname{tr}(A^TA)=0$ if and only if $A=0$. For vectors regarded as one-column matrices, the Frobenius inner product reduces to the Euclidean inner product.
+
+## Rank and the four fundamental subspaces {#sec-IV-2-3}
+
+For $A\in\mathbb R^{m\times n}$, the map $x\mapsto Ax$ has an input space $\mathbb R^n$ and an output space $\mathbb R^m$. Its four fundamental subspaces record the directions used, destroyed, reached, and missed.
+
+@fig-four-subspaces displays the orthogonal decompositions of the input and output spaces.
+
+![The row and null spaces decompose the input space, while the column and left null spaces decompose the output space.](../../figures/four-subspaces.svg){#fig-four-subspaces}
+
+:::{#def-four-subspaces}
+## Rank and the four fundamental subspaces
+
+For $A\in\mathbb R^{m\times n}$:
+
+- the **column space** is $\operatorname{Col}(A)=\{Ax:x\in\mathbb R^n\}\subseteq\mathbb R^m$;
+- the **null space** is $\operatorname{Null}(A)=\{x\in\mathbb R^n:Ax=0\}$;
+- the **row space** is $\operatorname{Row}(A)=\operatorname{Col}(A^T)\subseteq\mathbb R^n$;
+- the **left null space** is $\operatorname{Null}(A^T)\subseteq\mathbb R^m$.
+
+The **rank** is $\operatorname{rank}(A)=\dim\operatorname{Col}(A)$, and the **nullity** is $\dim\operatorname{Null}(A)$.
+:::
+
+Row reduction identifies these spaces efficiently. Pivot columns of the original matrix form a basis of the column space; nonzero rows of an echelon form give a basis of the row space; and free variables parameterize the null space. Row operations preserve the row space and null space but need not preserve the column space, which is why its basis must be selected from the original columns.
+
+:::{#thm-rank-nullity}
+## Rank--nullity theorem
+
+If $A\in\mathbb R^{m\times n}$, then
+$$
+\operatorname{rank}(A)+\dim\operatorname{Null}(A)=n.
+$$
+Applied to $A^T$, the theorem gives
+$$
+\operatorname{rank}(A^T)+\dim\operatorname{Null}(A^T)=m.
+$$
+:::
+
+::: {.proof}
+In reduced echelon form, each of the $n$ variables is either a pivot variable or a free variable. The pivot count is the rank, and assigning one free variable at a time produces a basis of the null space. Hence the two dimensions sum to $n$. Applying the same argument to $A^T$ gives the second identity.
+:::
+
+:::{#thm-four-subspaces}
+## Four fundamental subspaces theorem
+
+For $A\in\mathbb R^{m\times n}$,
+$$
+\mathbb R^n=\operatorname{Row}(A)\mathbin{\oplus^{\perp}}\operatorname{Null}(A),
+$$
+$$
+\mathbb R^m=\operatorname{Col}(A)\mathbin{\oplus^{\perp}}\operatorname{Null}(A^T).
+$$
+Moreover,
+$$
+\operatorname{rank}(A)=\operatorname{rank}(A^T),
+$$
+so the row and column spaces have the same dimension. If this common rank is $r$, the dimensions of the four subspaces are respectively $r$, $n-r$, $r$, and $m-r$.
+:::
+
+::: {.proof}
+If $x\in\operatorname{Null}(A)$ and $y=A^Tz\in\operatorname{Row}(A)$, then
+$$
+\langle x,y\rangle=\langle x,A^Tz\rangle=\langle Ax,z\rangle=0.
+$$
+Thus $\operatorname{Null}(A)=\operatorname{Row}(A)^\perp$. The analogous argument gives $\operatorname{Null}(A^T)=\operatorname{Col}(A)^\perp$. Rank--nullity supplies the complementary dimensions, and row reduction shows that the number of pivots, whether counted by nonzero rows or pivot columns, is the same. The stated orthogonal direct sums follow.
+:::
+
+:::{#exm-IV2-four-subspaces}
+## Four subspaces of a rank-one matrix
+
+For a concrete computation, let
+$$
+A=\begin{pmatrix}1&2\\2&4\\3&6\end{pmatrix}.
+$$
+Its rank is one. The four spaces are
+$$
+\operatorname{Col}(A)=\operatorname{span}\{(1,2,3)^T\},
+$$
+$$
+\operatorname{Null}(A)=\operatorname{span}\{(2,-1)^T\},\qquad
+\operatorname{Row}(A)=\operatorname{span}\{(1,2)^T\},
+$$
+and
+$$
+\operatorname{Null}(A^T)
+=\operatorname{span}\{(2,-1,0)^T,(3,0,-1)^T\}.
+$$
+The row-space and null-space generators have inner product zero, while each displayed left-null vector is orthogonal to $(1,2,3)^T$. Their dimensions $1,1,1,2$ agree with @thm-four-subspaces.
+:::
+
+Several rank identities follow directly from the subspace interpretation. For compatible matrices,
+$$
+\operatorname{rank}(AB)\leq
+\min\{\operatorname{rank}(A),\operatorname{rank}(B)\},
+$$
+because $\operatorname{Col}(AB)\subseteq\operatorname{Col}(A)$ and because the image under $A$ of $\operatorname{Col}(B)$ cannot have dimension exceeding $\operatorname{rank}(B)$. Also,
+$$
+\operatorname{rank}(A+B)
+\leq \operatorname{rank}(A)+\operatorname{rank}(B),
+$$
+since every column of $A+B$ belongs to $\operatorname{Col}(A)+\operatorname{Col}(B)$. Multiplication by invertible matrices does not change rank:
+$$
+\operatorname{rank}(PAQ)=\operatorname{rank}(A)
+$$
+whenever $P$ and $Q$ are invertible. The matrices $P$ and $Q$ merely change bases in the output and input spaces.
+
+Rank also controls factorizations.
+
+:::{#def-IV2-rank-factorization}
+## Rank factorization
+
+A matrix has rank at most $r$ if and only if it can be written $A=FG$ with $F\in\mathbb R^{m\times r}$ and $G\in\mathbb R^{r\times n}$. If $\operatorname{rank}(A)=r$, one may take the columns of $F$ to be $r$ independent columns of $A$; each column of $A$ is then a linear combination of those basis columns, and the corresponding coefficient vectors form the columns of $G$. Such a **rank factorization** has $F$ of full column rank and $G$ of full row rank.
+:::
+
+It will give a short construction of a generalized inverse in @thm-generalized-inverse-existence.
+
+:::{#exm-IV2-rank-factorization}
+## A rank factorization
+
+For example,
+$$
+B=\begin{pmatrix}1&0&1\\0&1&1\\1&1&2\end{pmatrix}
+=\underbrace{\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}}_{F}
+\underbrace{\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}}_{G}.
+$$
+The third column is the sum of the first two, so $\operatorname{rank}(B)=2$. Solving $Bx=0$ gives
+$$
+\operatorname{Null}(B)=\operatorname{span}\{(1,1,-1)^T\},
+$$
+and @thm-rank-nullity reads $2+1=3$. The factorization separates a basis $F$ for the reachable plane from the coefficient map $G$ that expresses all three original columns in that basis.
+:::

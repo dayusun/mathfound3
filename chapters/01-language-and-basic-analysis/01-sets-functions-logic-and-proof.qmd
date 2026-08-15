@@ -1,0 +1,513 @@
+# Sets, Functions, Logic, and Proof {#sec-I-1}
+
+#### Why This Part {.unnumbered}
+
+Part I develops the language of sets, functions, quantifiers, and proof alongside the foundations of rigorous analysis. Its aim is not to repeat computational calculus, but to state hypotheses exactly, control quantifiers, and prove the analytic facts on which later constructions depend. The remaining chapters add the precise language of limits and distinguish finite, countable, and uncountable sets.
+
+The discussion builds on the undergraduate recall and notation of Part 0 and assumes familiarity with elementary algebra and calculus, but not prior fluency with proofs. Definitions and standard proof patterns are therefore made explicit so that later chapters can use them without interruption.
+
+Every later Part relies on this working grammar. Images and preimages organize maps between structured spaces, indexed unions and intersections underlie topology and measure, and quantifier order controls convergence, continuity, and approximation. The proof techniques developed here recur whenever a definition must be turned into an argument.
+
+## Sets and operations {#sec-I-1-1}
+
+:::{#def-set-operations}
+## Sets and their operations
+
+A **set** is a collection of distinct objects, called its **elements**. Membership and non-membership are written $x\in A$ and $x\notin A$. For sets $A$ and $B$, one writes $A\subseteq B$ when
+$$
+x\in A \implies x\in B
+$$
+for every $x$. The sets are equal precisely when $A\subseteq B$ and $B\subseteq A$. The **empty set** $\varnothing$ has no elements.
+
+If $A,B\subseteq X$, where $X$ is a fixed universe, define
+$$
+\begin{aligned}
+A\cup B&=\{x\in X:x\in A\text{ or }x\in B\},\\
+A\cap B&=\{x\in X:x\in A\text{ and }x\in B\},\\
+A^c&=\{x\in X:x\notin A\},\\
+A\setminus B&=\{x\in A:x\notin B\},\\
+A\mathbin{\triangle}B&=(A\setminus B)\cup(B\setminus A).
+\end{aligned}
+$$
+The sets $A$ and $B$ are **disjoint** when $A\cap B=\varnothing$.
+:::
+
+Roster notation lists elements, as in $\{1,2,3\}$. Set-builder notation specifies a property within a previously fixed universe:
+$$
+\{x\in X:P(x)\}.
+$$
+For example, $\{1,2,3\}=\{n\in\mathbb N:1\leq n\leq3\}$. Throughout, $\mathbb N=\{1,2,3,\ldots\}$ unless stated otherwise; $\mathbb Z$, $\mathbb Q$, $\mathbb R$, and $\mathbb C$ denote the integers, rationals, reals, and complex numbers.
+
+The universe in a complement is essential. If $A=\{1,2,3\}$, its complement is $\{4,5,6\}$ in $X=\{1,\ldots,6\}$, but it is $\{4,5,\ldots\}$ in $X=\mathbb N$. The notation $A^c$ is meaningful only after $X$ is understood.
+
+:::{#rem-I1-restricted-builder}
+## ⚠️ Restricted set formation
+
+Writing $\{x\in X:P(x)\}$ forms a subset of an already specified set $X$. Unrestricted expressions such as $\{x:x\notin x\}$ lead to Russell's paradox and are not legitimate set definitions.
+:::
+
+The following identities hold for $A,B,C\subseteq X$:
+$$
+\begin{aligned}
+A\cup B&=B\cup A, & A\cap B&=B\cap A,\\
+A\cup(B\cup C)&=(A\cup B)\cup C,
+&A\cap(B\cap C)&=(A\cap B)\cap C,\\
+A\cap(B\cup C)&=(A\cap B)\cup(A\cap C),
+&A\cup(B\cap C)&=(A\cup B)\cap(A\cup C),\\
+A\cap A^c&=\varnothing, & A\cup A^c&=X, & (A^c)^c&=A.
+\end{aligned}
+$$
+These are proved by **element chasing**.
+
+:::{#exm-I1-distributive-law}
+## Element chasing for a distributive law
+
+For instance,
+$$
+\begin{aligned}
+x\in A\cap(B\cup C)
+&\iff x\in A\text{ and }(x\in B\text{ or }x\in C)\\
+&\iff (x\in A\text{ and }x\in B)\text{ or }(x\in A\text{ and }x\in C)\\
+&\iff x\in(A\cap B)\cup(A\cap C).
+\end{aligned}
+$$
+Because the equivalence holds for every $x$, the two sets are equal. More generally, to prove $A=B$, prove the two containments separately. To disprove equality, it is enough to find an element belonging to exactly one side.
+:::
+
+Containment also interacts predictably with the operations. If $A\subseteq B$, then $A\cup C\subseteq B\cup C$ and $A\cap C\subseteq B\cap C$. Complement reverses containment:
+$$
+A\subseteq B\implies B^c\subseteq A^c.
+$$
+Indeed, if $x\in B^c$, then $x\notin B$; since every element of $A$ belongs to $B$, this forces $x\notin A$. Set difference is not symmetric: $A\setminus B$ records elements of $A$ removed by $B$, whereas $B\setminus A$ reverses those roles. Symmetric difference consists exactly of elements belonging to one, but not both, of the sets.
+
+## Indexed families, products, and De Morgan's laws {#sec-I-1-2}
+
+:::{#def-I1-indexed-family}
+## Indexed family
+
+An **indexed family** of sets is an assignment $i\mapsto A_i$ for $i$ in an index set $I$, written $\{A_i\}_{i\in I}$. Its union and intersection are
+$$
+\bigcup_{i\in I}A_i=\{x:x\in A_i\text{ for some }i\in I\},
+\qquad
+\bigcap_{i\in I}A_i=\{x:x\in A_i\text{ for every }i\in I\}.
+$$
+The index set may be finite, countably infinite, or uncountable. When $I=\mathbb N$, one often writes $\bigcup_{n=1}^{\infty}A_n$ and $\bigcap_{n=1}^{\infty}A_n$.
+:::
+
+:::{#exm-I1-shrinking-intervals}
+## A union and intersection of shrinking intervals
+
+For $A_n=(-1/n,1/n)$,
+$$
+\bigcup_{n=1}^{\infty}A_n=(-1,1),
+\qquad
+\bigcap_{n=1}^{\infty}A_n=\{0\}.
+$$
+The first equality follows because $A_n\subseteq A_1$ for every $n$. For the second, $0$ belongs to every $A_n$, whereas for $x\neq0$ an integer $n>1/|x|$ gives $x\notin A_n$. In particular, an infinite intersection of open intervals need not be open; @sec-II-1 places this observation in its topological setting.
+:::
+
+:::{#def-I1-empty-indexed-operations}
+## Empty indexed unions and intersections
+
+The indexed notation includes empty families. Relative to a fixed universe $X$, the conventions
+$$
+\bigcup_{i\in\varnothing}A_i=\varnothing,
+\qquad
+\bigcap_{i\in\varnothing}A_i=X
+$$
+make the membership characterizations above valid without exceptions.
+:::
+
+An indexed family may repeat sets: $A_i=A_j$ is allowed when $i\neq j$. The indices, rather than the displayed values alone, identify its members. This matters for products, whose coordinates retain their indices. Unions and intersections ignore repetition, since membership depends only on whether at least one, or every, indexed condition holds.
+
+:::{#def-I1-cartesian-product}
+## Cartesian product
+
+For sets $A$ and $B$, their **Cartesian product** is
+$$
+A\times B=\{(a,b):a\in A,\ b\in B\},
+$$
+where $(a,b)=(a',b')$ exactly when $a=a'$ and $b=b'$. More generally,
+$$
+\prod_{i\in I}A_i
+=\{(x_i)_{i\in I}:x_i\in A_i\text{ for every }i\in I\}.
+$$
+The notation $A^n$ denotes the product of $n$ copies of $A$. Thus $\mathbb R^2$ is the plane, $\mathbb R^p$ consists of real $p$-tuples, and $\mathbb R^{\mathbb N}$ consists of real sequences.
+:::
+
+Products are order-sensitive in a way unions are not. The sets $A\times B$ and $B\times A$ need not be equal, although $(a,b)\mapsto(b,a)$ is a bijection between them. If either factor is empty, then $A\times B=\varnothing$. For finite sets, $|A\times B|=|A|\,|B|$: each first coordinate can be paired with every second coordinate.
+
+:::{#thm-de-morgan}
+## De Morgan's laws
+
+For any family $\{A_i\}_{i\in I}$ of subsets of a universe $X$,
+$$
+\left(\bigcup_{i\in I}A_i\right)^c
+=\bigcap_{i\in I}A_i^c,
+\qquad
+\left(\bigcap_{i\in I}A_i\right)^c
+=\bigcup_{i\in I}A_i^c.
+$$
+:::
+
+::: {.proof}
+For the first identity, $x$ lies outside $\bigcup_iA_i$ exactly when no $i$ satisfies $x\in A_i$, equivalently when $x\in A_i^c$ for every $i$. For the second, $x$ lies outside $\bigcap_iA_i$ exactly when at least one $i$ satisfies $x\notin A_i$. These elementwise equivalences prove both equalities.
+:::
+
+De Morgan's laws are set-theoretic forms of quantifier negation: “not for some $i$” becomes “for every $i$, not,” and “not for every $i$” becomes “for some $i$, not.” This connection is made explicit in @def-I1-quantifiers.
+
+## Functions, images, and preimages {#sec-I-1-3}
+
+:::{#def-function}
+## Function
+
+A **function** $f$ from a set $A$, its **domain**, to a set $B$, its **codomain**, assigns to each $a\in A$ exactly one value $f(a)\in B$. It is written $f:A\to B$. Its **graph** is
+$$
+\{(a,f(a)):a\in A\}\subseteq A\times B.
+$$
+Two functions are equal when their domains and codomains agree and their values agree at every point of the domain.
+:::
+
+The codomain is part of the data. The rules
+$$
+f:\mathbb R\to\mathbb R,\quad f(x)=x^2,
+\qquad
+g:\mathbb R\to[0,\infty),\quad g(x)=x^2
+$$
+give different functions even though their pointwise formulas and domains agree. This distinction matters for surjectivity and invertibility.
+
+:::{#def-I1-restriction}
+## Restriction
+
+If $E\subseteq A$, the **restriction** of $f$ to $E$ is
+$$
+f|_E:E\to B,\qquad f|_E(x)=f(x).
+$$
+:::
+
+Restricting the domain can change injectivity. The map $x\mapsto x^2$ is not injective on $\mathbb R$, but its restriction to $[0,\infty)$ is injective. Replacing a codomain by the range similarly makes a function surjective without changing any of its values.
+
+:::{#def-image-preimage}
+## Image and preimage
+
+Let $f:A\to B$, $E\subseteq A$, and $F\subseteq B$. The **image** of $E$ and **preimage** of $F$ are
+$$
+f(E)=\{f(a):a\in E\}\subseteq B,
+\qquad
+f^{-1}(F)=\{a\in A:f(a)\in F\}\subseteq A.
+$$
+The **range** of $f$ is $f(A)$. The preimage $f^{-1}(F)$ is defined for every function; this notation does not assert that an inverse function exists.
+:::
+
+:::{#exm-I1-image-preimage-square}
+## Image and preimage under the squaring map
+
+For $f:\mathbb R\to\mathbb R$ defined by $f(x)=x^2$,
+$$
+f([-1,2])=[0,4],
+\qquad
+f^{-1}([1,4])=[-2,-1]\cup[1,2].
+$$
+The first computation pushes each input forward. The second solves the membership condition $1\leq x^2\leq4$. Notice that $f$ has no inverse function on $\mathbb R$, although every subset of its codomain has a well-defined preimage.
+:::
+
+Preimages commute with all set operations. For $F,F_i\subseteq B$,
+$$
+\begin{aligned}
+f^{-1}\left(\bigcup_{i\in I}F_i\right)&=\bigcup_{i\in I}f^{-1}(F_i),\\
+f^{-1}\left(\bigcap_{i\in I}F_i\right)&=\bigcap_{i\in I}f^{-1}(F_i),\\
+f^{-1}(F^c)&=(f^{-1}(F))^c.
+\end{aligned}
+$$
+Indeed, $a$ belongs to the preimage on the first line precisely when $f(a)$ belongs to at least one $F_i$, which is equivalent to $a$ belonging to at least one $f^{-1}(F_i)$. The other identities follow from “every” and “not” in the same way.
+
+Images commute with unions:
+$$
+f\left(\bigcup_{i\in I}E_i\right)=\bigcup_{i\in I}f(E_i),
+$$
+but generally not with intersections or complements.
+
+:::{#exm-I1-image-intersection}
+## Images need not preserve intersections
+
+If $f:\{1,2\}\to\{0\}$ is constant and $E_1=\{1\}$, $E_2=\{2\}$, then
+$$
+f(E_1\cap E_2)=\varnothing
+\quad\text{but}\quad
+f(E_1)\cap f(E_2)=\{0\}.
+$$
+In general,
+$$
+f(E_1\cap E_2)\subseteq f(E_1)\cap f(E_2),
+$$
+and equality holds for all pairs $E_1,E_2\subseteq A$ if $f$ is injective.
+:::
+
+::: {#rem-I1-preimage-measurability .margin}
+## 💡 Preimages and measurability
+
+Measurability in @def-measurable-function is defined by pulling sets back through a function. Preimages are used because they preserve complements and arbitrary unions and intersections exactly.
+:::
+
+## Bijections, composition, and inverses {#sec-I-1-4}
+
+:::{#def-injection-surjection}
+## Injection, surjection, and bijection
+
+A function $f:A\to B$ is
+
+- **injective** if $f(a_1)=f(a_2)$ implies $a_1=a_2$;
+- **surjective** if for every $b\in B$ there exists $a\in A$ with $f(a)=b$, equivalently $f(A)=B$;
+- **bijective** if it is both injective and surjective.
+:::
+
+Injectivity says that each attained value comes from at most one input; surjectivity says that each codomain value comes from at least one input. Thus bijectivity says that each codomain value comes from exactly one input.
+
+For functions $\mathbb R\to\mathbb R$, $x\mapsto x^3$ is bijective, $x\mapsto x^2$ is neither injective nor surjective, and $x\mapsto e^x$ is injective but not surjective. Changing the codomain of the last map to $(0,\infty)$ makes it bijective.
+
+:::{#def-I1-composition}
+## Composition
+
+Given $f:A\to B$ and $g:B\to C$, their **composition** is
+$$
+g\circ f:A\to C,
+\qquad
+(g\circ f)(a)=g(f(a)).
+$$
+Composition is associative: whenever the domains and codomains match,
+$$
+h\circ(g\circ f)=(h\circ g)\circ f.
+$$
+The identity map on $A$ is $\operatorname{id}_A(a)=a$.
+:::
+
+:::{#def-I1-inverse-function}
+## Inverse function
+
+If $f:A\to B$ is bijective, its **inverse function** is the map $f^{-1}:B\to A$ that assigns to $b$ the unique $a$ satisfying $f(a)=b$. It obeys
+$$
+f^{-1}\circ f=\operatorname{id}_A,
+\qquad
+f\circ f^{-1}=\operatorname{id}_B.
+$$
+Conversely, if a function $g:B\to A$ satisfies both identities, then $f$ is bijective and $g=f^{-1}$. If $f$ is only injective, it is nevertheless a bijection from $A$ onto its range $f(A)$ and therefore has an inverse $f^{-1}:f(A)\to A$.
+:::
+
+The inverse-function notation and preimage notation are related but distinct. When $f$ is bijective and $F\subseteq B$,
+$$
+f^{-1}(F)=\{f^{-1}(b):b\in F\};
+$$
+the left side denotes a preimage and the occurrences on the right denote values of the inverse function. The left side remains meaningful even when no inverse function exists.
+
+If $f:A\to B$ and $g:B\to C$ are injective, then $g\circ f$ is injective: equality $g(f(a_1))=g(f(a_2))$ first gives $f(a_1)=f(a_2)$ and then $a_1=a_2$. If both maps are surjective, then $g\circ f$ is surjective: for $c\in C$, choose $b\in B$ with $g(b)=c$, then $a\in A$ with $f(a)=b$. Consequently, a composition of bijections is bijective, with
+$$
+(g\circ f)^{-1}=f^{-1}\circ g^{-1}.
+$$
+Bijections provide the precise sense in which two sets have the same cardinality, a theme developed in @sec-I-3.
+
+## Logic, quantifiers, and negation {#sec-I-1-5}
+
+:::{#def-I1-statements-connectives}
+## Statements and logical connectives
+
+A **statement** is a sentence having a definite truth value. For statements $P$ and $Q$:
+
+- $P\wedge Q$ means “$P$ and $Q$” and is true exactly when both are true.
+- $P\vee Q$ means inclusive “$P$ or $Q$” and is true when at least one is true.
+- $\neg P$ means “not $P$.”
+- $P\implies Q$ is false exactly when $P$ is true and $Q$ is false.
+- $P\iff Q$ abbreviates $(P\implies Q)\wedge(Q\implies P)$.
+:::
+
+:::{#def-I1-vacuous-truth}
+## Vacuous truth
+
+Because an implication with false premise is true, universal statements over the empty set are **vacuously true**. This explains both $\varnothing\subseteq A$ for every set $A$ and the empty-intersection convention in @def-I1-empty-indexed-operations.
+:::
+
+:::{#def-I1-quantifiers}
+## Quantifiers and scope
+
+If $P(x)$ is a statement depending on $x\in X$, then
+$$
+\forall x\in X\;P(x)
+$$
+asserts that $P(x)$ holds for every $x$, while
+$$
+\exists x\in X\;P(x)
+$$
+asserts that it holds for at least one $x$. Quantifier order matters. The statement
+$$
+\forall x\in X\ \exists y\in Y\;P(x,y)
+$$
+allows the choice of $y$ to depend on $x$, whereas
+$$
+\exists y\in Y\ \forall x\in X\;P(x,y)
+$$
+requires one $y$ that works for all $x$. The second statement implies the first when $X$ is nonempty, but the converse generally fails.
+
+Parentheses make logical scope explicit. A variable is **bound** when it lies within the scope of its quantifier and **free** otherwise. Thus
+$$
+\forall x\in X\,[P(x)\implies Q(x)]
+$$
+is a complete statement, whereas a formula containing an unquantified $x$ is a predicate whose truth may depend on $x$. Tracking scope prevents a witness chosen under one quantifier from being used as though it were independent of that choice.
+:::
+
+Negation reverses each quantifier and negates the predicate:
+$$
+\neg(\forall x\in X\;P(x))
+\iff \exists x\in X\;\neg P(x),
+$$
+$$
+\neg(\exists x\in X\;P(x))
+\iff \forall x\in X\;\neg P(x).
+$$
+For nested quantifiers, work from the outside inward and reverse inequalities when negating comparisons.
+
+:::{#exm-I1-negating-convergence}
+## Negating convergence of a sequence
+
+For example, the statement
+$$
+\forall \varepsilon>0\ \exists N\in\mathbb N\ \forall n\geq N:
+|a_n-L|<\varepsilon
+$$
+has negation
+$$
+\exists \varepsilon>0\ \forall N\in\mathbb N\ \exists n\geq N:
+|a_n-L|\geq\varepsilon.
+$$
+The original is the standard quantified form of $a_n\to L$; its negation says that some fixed tolerance is violated beyond every proposed cutoff. Quantifier discipline of this kind is central to the basic analysis developed later in Part I.
+:::
+
+:::{#def-I1-implication-variants}
+## Contrapositive, converse, and inverse
+
+For an implication $P\implies Q$, its **contrapositive** is $\neg Q\implies\neg P$, and the two statements are logically equivalent. Its **converse** is $Q\implies P$, and its **inverse** is $\neg P\implies\neg Q$. The converse and inverse are equivalent to each other, but neither is generally equivalent to the original implication. Thus proving $Q\implies P$ does not prove $P\implies Q$.
+:::
+
+Useful propositional equivalences include
+$$
+P\implies Q\iff\neg P\vee Q,
+\qquad
+\neg(P\wedge Q)\iff\neg P\vee\neg Q,
+$$
+and the dual $\neg(P\vee Q)\iff\neg P\wedge\neg Q$. The latter two are the finite logical counterparts of @thm-de-morgan.
+
+## Proof techniques: direct, contrapositive, contradiction, induction {#sec-I-1-6}
+
+A proof is a finite chain of statements, each justified by a hypothesis, a definition, or an established result. The following patterns organize most elementary arguments.
+
+### Direct proof
+
+To prove $P\implies Q$ directly, assume $P$ and derive $Q$. Definitions usually determine the first useful step.
+
+:::{#exm-I1-sum-even-integers}
+## A direct proof about even integers
+
+For example, if $m$ and $n$ are even integers, write $m=2r$ and $n=2s$ for integers $r,s$. Then
+$$
+m+n=2(r+s),
+$$
+so $m+n$ is even. The argument is short because “even” was immediately replaced by its definition.
+:::
+
+Set equality is another direct pattern. To prove $A=B$, take an arbitrary $x\in A$ and show $x\in B$, then reverse the roles. Equivalently, transform $x\in A$ into $x\in B$ through a chain of biconditionals, as in the distributive-law calculation of @exm-I1-distributive-law.
+
+:::{#def-I1-construction-counterexample}
+## Construction and counterexample
+
+An existential statement is proved directly by **construction**: exhibit a witness and verify the required property. A universal statement is disproved by a **counterexample**: exhibit an object for which the asserted property fails.
+:::
+
+For example, for every real $x$ there exists a real $y>x$; the choice $y=x+1$ is a witness. The logical basis for counterexamples is
+$$
+\neg(\forall x\;P(x))\iff\exists x\;\neg P(x).
+$$
+Thus the claim that $f(E_1\cap E_2)=f(E_1)\cap f(E_2)$ for every function is refuted by the constant-function example in @exm-I1-image-intersection.
+
+### Proof by contrapositive
+
+To prove $P\implies Q$, one may instead prove its equivalent contrapositive $\neg Q\implies\neg P$. This is useful when $\neg Q$ supplies a concrete algebraic condition.
+
+:::{#exm-I1-parity-contrapositive}
+## A parity proof by contrapositive
+
+For example, suppose $n\in\mathbb Z$ and one wants to prove that if $n^2$ is even, then $n$ is even. The contrapositive states that if $n$ is odd, then $n^2$ is odd. Write $n=2k+1$. Then
+$$
+n^2=4k^2+4k+1=2(2k^2+2k)+1,
+$$
+which is odd. Therefore the original implication holds.
+:::
+
+Contrapositive reasoning must not be confused with proving the converse. Starting from $\neg Q$ is legitimate because the target becomes $\neg P$; starting from $Q$ would address a different statement.
+
+### Proof by contradiction
+
+To prove a statement $P$ by contradiction, assume $\neg P$ and deduce an impossibility, such as $R\wedge\neg R$. It then follows that $\neg P$ is false and hence that $P$ is true.
+
+:::{#exm-I1-sqrt2-irrational}
+## The irrationality of $\sqrt{2}$
+
+Suppose $\sqrt2=p/q$ for positive integers $p,q$ with no common factor. Squaring gives
+$$
+p^2=2q^2,
+$$
+so $p^2$ is even. The contrapositive result in @exm-I1-parity-contrapositive implies that $p$ is even, say $p=2r$. Substitution yields
+$$
+4r^2=2q^2,
+\qquad q^2=2r^2,
+$$
+so $q$ is also even. Then $p$ and $q$ share the factor $2$, contradicting the choice of the fraction in lowest terms. Hence $\sqrt2\notin\mathbb Q$.
+:::
+
+Contradiction is especially natural for nonexistence and irrationality arguments. When a direct or contrapositive proof is equally short, it often exposes the dependence on the hypotheses more clearly.
+
+### Mathematical induction
+
+:::{#def-I1-mathematical-induction}
+## Mathematical induction
+
+Let $P(n)$ be a statement for $n\in\mathbb N$. The **principle of mathematical induction** says that $P(n)$ holds for every $n\geq1$ if
+
+1. $P(1)$ holds, and
+2. for every $k\geq1$, the implication $P(k)\implies P(k+1)$ holds.
+
+The assumption $P(k)$ in the second step is the **induction hypothesis**. It is assumed for one arbitrary $k$, not for all $k$ without proof.
+:::
+
+:::{#exm-I1-sum-first-integers}
+## The sum of the first $n$ positive integers
+
+For every $n\geq1$,
+$$
+1+2+\cdots+n=\frac{n(n+1)}2.
+$$
+The formula is true at $n=1$. If it holds at $n=k$, then
+$$
+1+\cdots+k+(k+1)
+=\frac{k(k+1)}2+(k+1)
+=\frac{(k+1)(k+2)}2,
+$$
+which is the formula at $k+1$. Induction proves it for every positive integer.
+:::
+
+The justification is the well-ordering property of $\mathbb N$. If the two induction conditions held but $P(n)$ failed somewhere, there would be a least failure $n_0$. The base case gives $n_0>1$, so $P(n_0-1)$ holds; the induction step then gives $P(n_0)$, a contradiction.
+
+:::{#def-I1-strong-induction}
+## Strong induction
+
+In **strong induction**, the induction step assumes $P(j)$ for every $1\leq j\leq k$ and derives $P(k+1)$. Strong and ordinary induction are logically equivalent. Strong induction is convenient when the case $k+1$ depends on several earlier cases rather than only on case $k$.
+:::
+
+:::{#exm-I1-prime-factorization}
+## Prime factorization by strong induction
+
+For example, every integer $n\geq2$ is a product of primes. Assume this holds from $2$ through $k$. If $k+1$ is prime, the claim is immediate. Otherwise $k+1=ab$ for integers $2\leq a,b\leq k$. By the strong induction hypothesis, both $a$ and $b$ are products of primes, and multiplying those factorizations gives one for $k+1$.
+:::
+
+The proof method should follow the logical form of the claim. Begin by expanding the definitions and attempting a direct argument. Use the contrapositive when the negated conclusion is more informative, contradiction when denial of the claim forces an impossibility, and induction for assertions indexed by the positive integers. For existence, seek a witness; for a false universal claim, seek one counterexample. These are not separate kinds of mathematics, but reusable ways to organize definitions, quantifiers, and previously proved facts.
+
+## Sources and further reading {.unnumbered}
+
+Standard references for the material of this chapter include @tao-measure and @schilling.

@@ -1,0 +1,295 @@
+# Real Numbers, Sequences, and the ε–δ Language {#sec-I-2}
+
+## Completeness of the real line: sup, inf, and the axiom {#sec-I-2-1}
+
+This book does not construct the real numbers. We take $\mathbb R$ as given: a set with the familiar arithmetic ($+$, $\cdot$) and order ($\leq$) satisfying the ordered-field laws of school algebra, containing $\mathbb Q$. Constructions that build $\mathbb R$ from $\mathbb Q$ (Dedekind cuts, equivalence classes of Cauchy sequences) exist and justify this stance, but they are never needed in statistics and are omitted. What analysis genuinely requires is the single property that separates $\mathbb R$ from $\mathbb Q$, and that property is taken here as an axiom: completeness — the existence of least upper bounds.
+
+::: {.column-margin}
+::: {#rem-I2-axiomatic-reals}
+## 💡 The reals are axioms, not a construction
+Everything in this book uses only the ordered-field laws plus the least-upper-bound axiom (@thm-completeness-real-line). Any model of these axioms would serve equally well; which construction realizes them is irrelevant downstream.
+:::
+:::
+
+:::{#def-sup-inf}
+## Upper bounds, supremum, and infimum
+
+Let $S\subseteq\mathbb R$.
+
+- A number $M\in\mathbb R$ is an **upper bound** for $S$ if $s\leq M$ for every $s\in S$; the set is **bounded above** if it has an upper bound.
+- The **supremum** of $S$, denoted $\sup S$, is its least upper bound: $L=\sup S$ if $s\leq L$ for every $s\in S$, and every upper bound $M$ satisfies $L\leq M$.
+- A **lower bound** and the **infimum** $\inf S$ are defined by reversing the inequalities.
+
+Equivalently, if $S$ is nonempty and bounded above, then $L=\sup S$ precisely when $L$ is an upper bound and, for every $\varepsilon>0$, some $s\in S$ satisfies $L-\varepsilon<s$. The analogous characterization of $l=\inf S$ requires some $s\in S$ with $s<l+\varepsilon$.
+
+In the extended real line it is customary to set $\sup\varnothing=-\infty$ and $\inf\varnothing=+\infty$.
+:::
+
+@fig-sup-inf shows how an infimum may be attained while a supremum need not be.
+
+![A set of real numbers with an attained infimum and an unattained supremum](../../figures/sup-inf.svg){#fig-sup-inf}
+
+A maximum must belong to the set; a supremum need not. For
+$$S=\left\{1-\frac1n:n\in\mathbb N\right\},$$
+one has $\sup S=1$ although $1\notin S$, while $\inf S=0$ and $0\in S$ (with $\mathbb N=\{1,2,\ldots\}$).
+
+:::{#thm-completeness-real-line}
+## Least-upper-bound axiom
+
+Every nonempty subset of $\mathbb R$ that is bounded above has a supremum in $\mathbb R$. Equivalently, every nonempty subset of $\mathbb R$ that is bounded below has an infimum in $\mathbb R$.
+:::
+
+:::{#exm-I2-rational-incompleteness}
+## Completeness fails in the rationals
+
+This completeness axiom is not a consequence of the ordered-field laws. It fails in $\mathbb Q$: the set
+$$S=\{q\in\mathbb Q:q^2<2\}$$
+is bounded above in $\mathbb Q$ but has no rational supremum. If a proposed rational supremum $q$ satisfies $q^2<2$, a slightly larger rational remains in $S$; if $q^2>2$, a slightly smaller rational is still an upper bound. The missing boundary is $\sqrt2$.
+:::
+
+The upper- and lower-bound forms of completeness are equivalent. If every nonempty set bounded above has a supremum and $S$ is nonempty and bounded below, then $-S=\{-s:s\in S\}$ is nonempty and bounded above. Consequently
+$$
+\inf S=-\sup(-S).
+$$
+The reverse implication is identical. This identity also gives the familiar order rules $\sup(c+S)=c+\sup S$ and, for $c>0$, $\sup(cS)=c\sup S$. Completeness is therefore a single axiom with several interchangeable forms, including the Cauchy criterion proved in @thm-cauchy-criterion.
+
+Two standard consequences will be used repeatedly.
+
+:::{#prp-I2-archimedean}
+## Archimedean property
+
+For every $x\in\mathbb R$ there is an $n\in\mathbb N$ such that $n>x$. Equivalently, for every $\varepsilon>0$ there is an $n\in\mathbb N$ such that $1/n<\varepsilon$.
+:::
+
+::: {.proof}
+If $\mathbb N$ were bounded above, completeness would give $L=\sup\mathbb N$. Since $L-1$ is not an upper bound, some $n\in\mathbb N$ would satisfy $n>L-1$, whence $n+1>L$, contradicting that $L$ is an upper bound.
+:::
+
+:::{#prp-I2-rational-density}
+## Density of the rationals
+
+If $x,y\in\mathbb R$ and $x<y$, then some $q\in\mathbb Q$ satisfies $x<q<y$.
+:::
+
+::: {.proof}
+Choose $n\in\mathbb N$ with $1/n<y-x$. Let $m$ be the least integer with $m/n>x$. Then $(m-1)/n\leq x$, so $m/n\leq x+1/n<y$.
+:::
+
+## Sequence limits and the $\varepsilon$–$N$ language {#sec-I-2-2}
+
+A real sequence is a function $a:\mathbb N\to\mathbb R$, written $(a_n)$.
+
+:::{#def-limit-sequence}
+## Limit of a sequence
+
+A sequence $(a_n)$ **converges** to $L\in\mathbb R$, written $a_n\to L$ or $\lim_{n\to\infty}a_n=L$, if
+$$
+\forall\varepsilon>0\;\exists N\in\mathbb N\;\forall n\geq N:
+|a_n-L|<\varepsilon.
+$$ {#eq-I2-sequence-limit}
+A sequence that has no real limit is **divergent**.
+:::
+
+The quantifier order in @eq-I2-sequence-limit is essential: the threshold $N$ may depend on $\varepsilon$, but once $N$ is chosen the inequality must hold for every $n\geq N$. For example, $1/n\to0$: given $\varepsilon>0$, choose $N$ with $1/N<\varepsilon$ by the Archimedean property; then $n\geq N$ implies $1/n\leq1/N<\varepsilon$.
+
+:::{#thm-I2-limit-unique}
+## Uniqueness of sequential limits
+
+If $a_n\to L$ and $a_n\to L'$, then $L=L'$.
+:::
+
+::: {.proof}
+If $L\neq L'$, take $\varepsilon=|L-L'|/3$. Eventually $a_n$ lies within $\varepsilon$ of both $L$ and $L'$, but the two corresponding intervals are disjoint.
+:::
+
+The usual limit laws follow from the triangle inequality. If $a_n\to a$, $b_n\to b$, and $c\in\mathbb R$, then
+$$
+a_n+b_n\to a+b,\qquad ca_n\to ca,
+\qquad a_nb_n\to ab.
+$$
+If additionally $b\neq0$, then $b_n\neq0$ eventually and $a_n/b_n\to a/b$. Every convergent sequence is bounded, and inequalities pass to limits: if $a_n\leq b_n$ eventually, then $a\leq b$.
+
+For the product law, first note that convergence makes $(a_n)$ bounded, say $|a_n|\leq M$. Then
+$$
+|a_nb_n-ab|
+\leq |a_n||b_n-b|+|b||a_n-a|
+\leq M|b_n-b|+|b||a_n-a|,
+$$
+and both terms can be made arbitrarily small. For reciprocals, $b_n\to b\neq0$ implies $|b_n|\geq|b|/2$ eventually, so
+$$
+\left|\frac1{b_n}-\frac1b\right|
+=\frac{|b_n-b|}{|b_n||b|}
+\leq\frac{2|b_n-b|}{|b|^2}\longrightarrow0.
+$$
+These estimates supply the quotient law without any new principle.
+
+:::{#prp-I2-squeeze}
+## Squeeze theorem for sequences
+
+If $a_n\leq b_n\leq c_n$ eventually and $a_n\to L$ and $c_n\to L$, then $b_n\to L$.
+:::
+
+::: {.proof}
+For each $\varepsilon>0$, both outer sequences eventually lie in $(L-\varepsilon,L+\varepsilon)$; the inequalities place $b_n$ in the same interval.
+:::
+
+:::{#rem-I2-quantifier-order .margin}
+## 💡 Thresholds depend on accuracy
+
+Replacing $\forall\varepsilon\,\exists N$ by $\exists N\,\forall\varepsilon$ would force $a_n=L$ for every $n\geq N$; it would describe eventual constancy, not convergence.
+:::
+
+## Function limits and the $\varepsilon$–$\delta$ language {#sec-I-2-3}
+
+:::{#def-I2-function-limit}
+## Limit of a function at a point
+
+Let $f:D\to\mathbb R$, where $D\subseteq\mathbb R$, and suppose $a$ is a limit point of $D$: every neighbourhood of $a$ contains a point of $D\setminus\{a\}$. Then
+$$
+\lim_{x\to a}f(x)=L
+$$
+means
+$$
+\forall\varepsilon>0\;\exists\delta>0\;\forall x\in D:
+0<|x-a|<\delta\ \Longrightarrow\ |f(x)-L|<\varepsilon.
+$$ {#eq-I2-function-limit}
+:::
+
+@fig-eps-delta shows how a $\delta$-window about $a$ maps into an $\varepsilon$-band about $L$.
+
+![The epsilon band and delta window in the definition of a function limit](../../figures/eps-delta.svg){#fig-eps-delta}
+
+The exclusion $0<|x-a|$ makes the limit independent of $f(a)$. Thus the function defined by $f(x)=1$ for $x\neq0$ and $f(0)=5$ satisfies $\lim_{x\to0}f(x)=1$, and $(\sin x)/x$ has limit $1$ at zero despite being undefined there. Equality $\lim_{x\to a}f(x)=f(a)$ is the additional property of continuity at $a$, treated in @def-I3-continuity.
+
+:::{#exm-I2-quadratic-limit}
+## The limit of a quadratic at a point
+
+As a direct $\varepsilon$–$\delta$ calculation, consider $f(x)=x^2$ at $a=2$. Factorization gives
+$$
+|x^2-4|=|x-2||x+2|.
+$$
+First restrict $\delta\leq1$; then $|x-2|<\delta$ implies $1<x<3$ and hence $|x+2|<5$. Given $\varepsilon>0$, choosing
+$$
+\delta=\min\{1,\varepsilon/5\}
+$$
+therefore yields $|x^2-4|<5\delta\leq\varepsilon$. The preliminary bound on $x$ is the standard device when the desired error contains both $|x-a|$ and another factor depending on $x$.
+:::
+
+:::{#prp-I2-sequential-function-limit}
+## Sequential characterization of a function limit
+
+Under the hypotheses of @def-I2-function-limit, $\lim_{x\to a}f(x)=L$ if and only if $f(x_n)\to L$ for every sequence $(x_n)$ in $D\setminus\{a\}$ satisfying $x_n\to a$.
+:::
+
+::: {.proof}
+The forward direction applies @eq-I2-function-limit to each sufficiently large $x_n$. Conversely, if the $\varepsilon$–$\delta$ condition fails, some $\varepsilon_0>0$ permits, for every $n$, a choice $x_n\in D$ with $0<|x_n-a|<1/n$ but $|f(x_n)-L|\geq\varepsilon_0$. Then $x_n\to a$ while $f(x_n)\not\to L$.
+:::
+
+The sequential form is especially efficient for disproving a proposed limit: one counterexample sequence suffices.
+
+:::{#exm-I2-sign-function-limit}
+## Nonexistence of the sign-function limit
+
+For $f(x)=x/|x|$ on $\mathbb R\setminus\{0\}$, the sequences $x_n=1/n$ and $y_n=-1/n$ both approach zero, whereas $f(x_n)=1$ and $f(y_n)=-1$; hence no limit at zero exists.
+:::
+
+## Monotone and Cauchy criteria {#sec-I-2-4}
+
+:::{#def-I2-monotone-sequence}
+## Monotone and bounded sequences
+
+A sequence $(a_n)$ is **nondecreasing** if $a_n\leq a_{n+1}$ for every $n$, and **nonincreasing** if $a_n\geq a_{n+1}$ for every $n$. It is **monotone** if it has either property. It is **bounded** if some $M<\infty$ satisfies $|a_n|\leq M$ for every $n$.
+:::
+
+:::{#thm-monotone-convergence-seq}
+## Monotone convergence theorem for sequences
+
+Every bounded monotone real sequence converges. More precisely, if $(a_n)$ is nondecreasing and bounded above, then
+$$\lim_{n\to\infty}a_n=\sup\{a_n:n\in\mathbb N\};$$
+if it is nonincreasing and bounded below, its limit is the corresponding infimum.
+:::
+
+::: {.proof}
+For the nondecreasing case let $L=\sup\{a_n:n\in\mathbb N\}$. Given $\varepsilon>0$, $L-\varepsilon$ is not an upper bound, so $a_N>L-\varepsilon$ for some $N$. Monotonicity gives $L-\varepsilon<a_N\leq a_n\leq L$ for all $n\geq N$. The decreasing case follows by applying this argument to $(-a_n)$.
+:::
+
+:::{#def-I2-cauchy-sequence}
+## Cauchy sequence
+
+A sequence $(a_n)$ is **Cauchy** if
+$$
+\forall\varepsilon>0\;\exists N\in\mathbb N\;\forall m,n\geq N:
+|a_m-a_n|<\varepsilon.
+$$ {#eq-I2-cauchy}
+:::
+
+Unlike convergence, the Cauchy condition names no candidate limit; it asks only that sufficiently late terms be mutually close.
+
+:::{#def-I2-subsequence}
+## Subsequence
+
+A **subsequence** of $(a_n)$ is a sequence $(a_{n_k})$ whose indices satisfy $n_1<n_2<\cdots$. Every subsequence of a sequence converging to $L$ also converges to $L$.
+:::
+
+The converse need not hold: $(-1)^n$ has subsequences converging to $1$ and to $-1$ but does not converge. The compactness property needed in the Cauchy argument is that every bounded real sequence has at least one convergent subsequence. One proof repeatedly bisects a bounded interval containing infinitely many terms and retains a half that still contains infinitely many terms. Completeness gives a common point to the resulting nested intervals, whose lengths tend to zero; terms chosen from them with successively increasing indices converge to that point.
+
+:::{#thm-cauchy-criterion}
+## Cauchy criterion in $\mathbb R$
+
+A real sequence converges if and only if it is Cauchy.
+:::
+
+::: {.proof}
+If $a_n\to L$, then $|a_m-a_n|\leq|a_m-L|+|a_n-L|$, proving the Cauchy property. Conversely, a Cauchy sequence is bounded. Completeness of $\mathbb R$ yields a convergent subsequence (equivalently, one may construct nested intervals containing tails); if that subsequence tends to $L$, the Cauchy property forces every sufficiently late $a_n$ to be close to the same $L$.
+:::
+
+The converse is another form of completeness. Rational truncations $1,1.4,1.41,1.414,\ldots$ form a Cauchy sequence in $\mathbb Q$ but have no limit there. In later chapters, a metric or normed space in which every Cauchy sequence converges is likewise called complete.
+
+## $\limsup$ and $\liminf$ {#sec-I-2-5}
+
+Tail suprema and infima record the persistent upper and lower edges of a sequence.
+
+:::{#def-limsup-liminf}
+## Limit superior and limit inferior
+
+For a real sequence $(a_n)$ define, in the extended real line,
+$$
+\limsup_{n\to\infty}a_n
+=\lim_{N\to\infty}\sup_{n\geq N}a_n,
+\qquad
+\liminf_{n\to\infty}a_n
+=\lim_{N\to\infty}\inf_{n\geq N}a_n.
+$$ {#eq-I2-limsup-liminf}
+For a bounded sequence both values are finite. The first limit exists because the tail suprema decrease with $N$; the second exists because the tail infima increase.
+:::
+
+For $a_n=(-1)^n$, every tail has supremum $1$ and infimum $-1$, so $\limsup a_n=1$ and $\liminf a_n=-1$. More generally, for a bounded sequence the limit superior is the greatest subsequential limit and the limit inferior is the least. In the unbounded case these statements use the extended values $\pm\infty$ where appropriate.
+
+To see the subsequential assertion, put $s_N=\sup_{n\geq N}a_n$ and let $s_N\downarrow s=\limsup a_n$. For every $k$, choose $n_k>n_{k-1}$ with $a_{n_k}>s_{n_{k-1}+1}-1/k$; boundedness and $s_N\to s$ then give $a_{n_k}\to s$. Any convergent subsequence with limit $l$ satisfies $l\leq s_N$ after it enters the $N$th tail, hence $l\leq s$. The argument for $\liminf$ reverses the inequalities.
+
+:::{#thm-I2-limsup-convergence}
+## Convergence through tail bounds
+
+A bounded real sequence $(a_n)$ converges if and only if
+$$
+\limsup_{n\to\infty}a_n=\liminf_{n\to\infty}a_n.
+$$
+When equality holds, the common value is $\lim_n a_n$.
+:::
+
+::: {.proof}
+If $a_n\to L$, every tail eventually lies in any prescribed neighbourhood of $L$, so its supremum and infimum tend to $L$. Conversely, if both tail limits equal $L$, then for every $\varepsilon>0$ the tail infimum eventually exceeds $L-\varepsilon$ and the tail supremum is eventually below $L+\varepsilon$; hence all sufficiently late terms lie within $\varepsilon$ of $L$.
+:::
+
+Useful identities, valid whenever the extended-real expressions are defined without an indeterminate form, include
+$$
+\liminf a_n\leq\limsup a_n,
+\qquad
+\limsup(-a_n)=-\liminf a_n,
+$$
+and, for bounded sequences,
+$$
+\limsup(a_n+b_n)\leq\limsup a_n+\limsup b_n,
+\qquad
+\liminf(a_n+b_n)\geq\liminf a_n+\liminf b_n.
+$$

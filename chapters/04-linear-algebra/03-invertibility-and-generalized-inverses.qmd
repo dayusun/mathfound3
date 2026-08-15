@@ -1,0 +1,210 @@
+# Invertibility and Generalized Inverses {#sec-IV-3}
+
+When is a linear system uniquely solvable, and what replaces the inverse when it is not? This chapter collects the equivalent characterizations of invertibility and develops generalized inverses for the rank-deficient case.
+
+## Invertibility: the equivalent conditions {#sec-IV-3-1}
+
+For a square matrix, injectivity, surjectivity, full rank, and nonzero determinant are the same property.
+
+:::{#thm-invertibility-equivalences}
+## Invertibility equivalences
+
+For $A\in\mathbb R^{n\times n}$, the following conditions are equivalent:
+
+1. $A$ is invertible: there exists $A^{-1}$ with $A^{-1}A=AA^{-1}=I_n$.
+2. For every $b\in\mathbb R^n$, the equation $Ax=b$ has a unique solution.
+3. For every $b\in\mathbb R^n$, the equation $Ax=b$ has at least one solution.
+4. The equation $Ax=0$ has only the solution $x=0$.
+5. The columns of $A$ form a basis of $\mathbb R^n$.
+6. The rows of $A$ form a basis of $\mathbb R^n$.
+7. $\operatorname{rank}(A)=n$.
+8. Every row and every column contains a pivot in an echelon form of $A$.
+9. $\det(A)\ne0$.
+10. $0$ is not an eigenvalue of $A$.
+:::
+
+::: {.proof}
+The homogeneous equation has only the zero solution exactly when the columns are linearly independent. For $n$ vectors in $\mathbb R^n$, linear independence is equivalent to spanning, hence to full rank and to solvability of $Ax=b$ for every $b$. In echelon form these conditions say that every column is a pivot column; because the matrix is square, every row is then also a pivot row. Back substitution gives a unique solution for every $b$, and solving $Ax=e_j$ for each standard basis vector constructs the columns of $A^{-1}$. Conversely, an inverse makes $Ax=b$ uniquely solvable by $x=A^{-1}b$. The determinant criterion follows from @prp-determinant-identities, and $Ax=0$ has a nonzero solution exactly when $0$ is an eigenvalue.
+:::
+
+⚠️ The square hypothesis is essential. A matrix in $\mathbb R^{m\times n}$ with $m>n$ may be injective but cannot map onto all of $\mathbb R^m$; one with $m<n$ may be surjective but cannot be injective. Rank--nullity makes this asymmetry explicit.
+
+The theorem also shows that a one-sided inverse of a square matrix is automatically a two-sided inverse. If $BA=I_n$, then $Ax=0$ implies $x=BAx=0$, so $A$ is injective and hence invertible by @thm-invertibility-equivalences; necessarily $B=A^{-1}$ and therefore $AB=I_n$. The argument for $AB=I_n$ is analogous. This conclusion fails for rectangular matrices: a full-column-rank matrix can have a left inverse without having a right inverse, and a full-row-rank matrix can have a right inverse without having a left inverse.
+
+For any compatible $A$ and $b$, exact solvability has the simpler criterion
+$$
+Ax=b\text{ is solvable}\quad\Longleftrightarrow\quad b\in\operatorname{Col}(A).
+$$
+If $x_0$ is one solution, every solution is $x_0+z$ with $z\in\operatorname{Null}(A)$. Therefore an exact solution is unique precisely when $\operatorname{Null}(A)=\{0\}$.
+
+⚠️ Invertibility is an exact algebraic property, not a guarantee of stable numerical inversion. A matrix can have nonzero determinant yet lie very close to a singular matrix, so small perturbations of $b$ may cause large changes in the solution of $Ax=b$. The equivalences above decide whether a unique solution exists; quantitative sensitivity requires additional information about how strongly $A$ contracts its least-preserved directions.
+
+## Generalized inverses: definition, existence, and non-uniqueness {#sec-IV-3-2}
+
+An ordinary inverse reverses a bijection. A generalized inverse instead reverses a matrix only on the outputs the matrix can actually produce.
+
+:::{#def-generalized-inverse}
+## Generalized inverse
+
+Let $A\in\mathbb R^{m\times n}$. A matrix $A^-\in\mathbb R^{n\times m}$ is a **generalized inverse** (or **$g$-inverse**) of $A$ if
+$$
+AA^-A=A.
+$$
+No symmetry or uniqueness is required by this definition.
+:::
+
+The defining identity says that if $b=Ax$ lies in $\operatorname{Col}(A)$, then
+$$
+A(A^-b)=AA^-Ax=Ax=b.
+$$
+Thus $A^-b$ supplies one preimage of every reachable $b$. Equivalently, $AA^-$ acts as the identity on $\operatorname{Col}(A)$. Both $AA^-$ and $A^-A$ are idempotent:
+$$
+(AA^-)^2=AA^-AA^-=AA^-,\qquad
+(A^-A)^2=A^-AA^-A=A^-A.
+$$
+They are projections, but generally oblique rather than orthogonal.
+
+:::{#thm-generalized-inverse-existence}
+## Existence of generalized inverses
+
+Every real matrix has a generalized inverse.
+:::
+
+::: {.proof}
+If $A$ has rank $r$, choose a rank factorization $A=FG$, where $F\in\mathbb R^{m\times r}$ has full column rank and $G\in\mathbb R^{r\times n}$ has full row rank. There are matrices $L\in\mathbb R^{r\times m}$ and $R\in\mathbb R^{n\times r}$ satisfying $LF=I_r$ and $GR=I_r$. Setting $A^-=RL$ gives
+$$
+AA^-A=FGRLFG=F(GR)(LF)G=FG=A.
+$$
+For the zero matrix, the same conclusion holds with any conformable $A^-$.
+:::
+
+The rank-factorization proof can be made completely explicit. Because $F$ has full column rank, $F^TF$ is invertible and
+$$
+L=(F^TF)^{-1}F^T
+$$
+is a left inverse of $F$. Because $G$ has full row rank, $GG^T$ is invertible and
+$$
+R=G^T(GG^T)^{-1}
+$$
+is a right inverse of $G$. Hence
+$$
+A^-=G^T(GG^T)^{-1}(F^TF)^{-1}F^T
+$$
+is one generalized inverse of $A=FG$. Different rank factorizations and different choices of one-sided inverses may lead to different generalized inverses, consistent with the non-uniqueness below.
+
+There is also a coordinate description. In suitable input and output bases, every rank-$r$ matrix has the form
+$$
+PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}
+$$
+for invertible $P$ and $Q$. Reverse the nonzero identity block and assign arbitrary values elsewhere; transforming back yields a generalized inverse. This form makes the essential action transparent: $A$ is an isomorphism between an $r$-dimensional complement of its null space and its $r$-dimensional column space, and a generalized inverse reverses precisely that restricted isomorphism.
+
+When $A$ is square and invertible, its generalized inverse is necessarily $A^{-1}$: multiplying $AA^-A=A$ on the left and right by $A^{-1}$ yields $A^-=A^{-1}$. Rank deficiency usually destroys uniqueness.
+
+:::{#exm-IV2-generalized-inverse-nonuniqueness}
+## Non-uniqueness of a generalized inverse
+
+For example, for
+$$
+A=\begin{pmatrix}1&0\\0&0\end{pmatrix},
+$$
+every matrix
+$$
+A^-=\begin{pmatrix}1&a\\b&c\end{pmatrix},\qquad a,b,c\in\mathbb R,
+$$
+satisfies $AA^-A=A$. The entries outside the action from $\operatorname{Col}(A)$ back to a valid preimage are unconstrained.
+:::
+
+:::{#rem-moore-penrose}
+## 💡 A canonical generalized inverse
+
+The Moore--Penrose inverse $A^+$ (developed in @sec-IV-5; see @def-moore-penrose) is the unique generalized inverse additionally satisfying $A^+AA^+=A^+$ and requiring $AA^+$ and $A^+A$ to be symmetric. These conditions make them the orthogonal projections onto $\operatorname{Col}(A)$ and $\operatorname{Row}(A)$, respectively.
+:::
+
+## Solving inconsistent and rank-deficient systems {#sec-IV-3-3}
+
+A generalized inverse parameterizes every exact solution of a consistent system, including systems with non-unique solutions.
+
+:::{#prp-ginverse-solutions}
+## Solutions from a generalized inverse
+
+Let $A^- $ be any generalized inverse of $A\in\mathbb R^{m\times n}$.
+
+1. The system $Ax=b$ is consistent if and only if $AA^-b=b$.
+2. When it is consistent, all solutions are
+   $$
+   x=A^-b+(I_n-A^-A)z,qquad z\in\mathbb R^n.
+   $$
+3. For arbitrary $b$, a vector $\widehat x$ minimizes $\|b-Ax\|_2^2$ if and only if it solves the normal equations
+   $$
+   A^TA\widehat x=A^Tb.
+   $$
+   Consequently, if $G$ is any generalized inverse of $A^TA$, then
+   $$
+   \widehat x_0=GA^Tb
+   $$
+   is a least-squares solution, and all least-squares solutions are
+   $$
+   \widehat x=GA^Tb+(I_n-GA^TA)z,qquad z\in\mathbb R^n.
+   $$
+:::
+
+::: {.proof}
+If $Ax=b$, then $AA^-b=AA^-Ax=Ax=b$; the reverse implication is immediate because $A^-b$ is then a solution. For consistent $b$, direct multiplication shows that every displayed vector solves the system. Conversely, if $Ax=b$, choosing $z=x$ in the formula returns $x$.
+
+For least squares, write $r=b-A\widehat x$. The squared norm cannot be reduced by moving in any direction $Av$ exactly when $r\perp\operatorname{Col}(A)$, or equivalently $A^Tr=0$; these are the normal equations. Since $\operatorname{Col}(A^TA)=\operatorname{Col}(A^T)$, the vector $A^Tb$ lies in $\operatorname{Col}(A^TA)$, so the generalized-inverse formula for a consistent system applies to the normal equations.
+:::
+
+The identity $\operatorname{Col}(A^TA)=\operatorname{Col}(A^T)$ used in the proof follows because
+$$
+\operatorname{Null}(A^TA)=\operatorname{Null}(A):
+$$
+indeed, $A^TAx=0$ implies $0=x^TA^TAx=\|Ax\|_2^2$, hence $Ax=0$. Taking orthogonal complements and using @thm-four-subspaces gives the column-space identity.
+
+:::{#exm-IV2-inconsistent-least-squares}
+## An inconsistent rank-deficient system
+
+Consider the inconsistent system
+$$
+\begin{pmatrix}1&1\\1&1\\0&0\end{pmatrix}x
+=\begin{pmatrix}1\\3\\2\end{pmatrix}.
+$$
+The column space is $\operatorname{span}\{(1,1,0)^T\}$, so the right-hand side is unreachable. The closest reachable vector has the form $t(1,1,0)^T$. Minimizing
+$$
+(1-t)^2+(3-t)^2+2^2
+$$
+gives $t=2$, and therefore the fitted vector is $(2,2,0)^T$. The residual $(-1,1,2)^T$ is orthogonal to $(1,1,0)^T$, as required by the normal equations. Every coefficient vector satisfying $x_1+x_2=2$ is a least-squares solution. Thus inconsistency creates a nonzero residual, while rank deficiency creates coefficient non-uniqueness; both features can occur in the same system.
+:::
+
+:::{#exm-IV2-consistent-rank-deficient}
+## A consistent rank-deficient system
+
+For a consistent rank-deficient example, take
+$$
+\begin{pmatrix}1&2\\2&4\end{pmatrix}x
+=\begin{pmatrix}3\\6\end{pmatrix}.
+$$
+The solutions obey $x_1+2x_2=3$ and form the affine line
+$$
+x=\begin{pmatrix}3\\0\end{pmatrix}
++t\begin{pmatrix}-2\\1\end{pmatrix},\qquad t\in\mathbb R.
+$$
+The direction $(-2,1)^T$ spans the null space. This is exactly the geometry of the term $(I-A^-A)z$ in @prp-ginverse-solutions: it ranges over the null-space component without changing $Ax$.
+:::
+
+Although the coefficient vector need not be unique, the fitted vector $A\widehat x$ is unique. If $\widehat x_1$ and $\widehat x_2$ both minimize the residual norm, then their residuals are orthogonal to $\operatorname{Col}(A)$, while $A(\widehat x_1-\widehat x_2)$ belongs to $\operatorname{Col}(A)$. Subtracting the two decompositions of $b$ forces $A\widehat x_1=A\widehat x_2$. With the Moore--Penrose inverse, $AA^+b$ is precisely the orthogonal projection of $b$ onto $\operatorname{Col}(A)$, and $A^+b$ is the least-squares solution of minimum Euclidean norm.
+
+:::{#exm-rank-deficient-least-squares-estimability .column-margin}
+## 📊 Rank-deficient least squares and estimability
+
+Let $X\in\mathbb R^{N\times p}$ be a design matrix and $y\in\mathbb R^N$. Least squares minimizes $\|y-X\beta\|_2^2$, so its normal equations (revisited in @sec-IV-6) are
+$$
+X^TX\widehat\beta=X^Ty.
+$$
+If $X$ has deficient column rank, $X^TX$ is singular. For any generalized inverse $G$ of $X^TX$, every solution has the form
+$$
+\widehat\beta=GX^Ty+(I_p-GX^TX)z.
+$$
+All choices give the same fitted vector $X\widehat\beta$, the orthogonal projection of $y$ onto $\operatorname{Col}(X)$. A linear functional $c^T\beta$ is **estimable** when it has the same value for every coefficient vector giving the same mean vector $X\beta$. Equivalent coefficients differ by $h\in\operatorname{Null}(X)$, so @thm-four-subspaces shows that estimability holds exactly when $c\in\operatorname{Row}(X)$. Thus rank deficiency prevents unique recovery only outside the row space.
+:::
+
+The determinant, rank, and generalized inverse describe the same structural divide at different levels. A square matrix has nonzero determinant exactly when it has full rank and an ordinary inverse. For an arbitrary matrix, the four fundamental subspaces identify its reachable and lost directions, while a generalized inverse reverses its action on the reachable subspace and exposes all remaining non-uniqueness through the null space.

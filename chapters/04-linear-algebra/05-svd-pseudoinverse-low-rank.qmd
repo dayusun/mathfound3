@@ -1,0 +1,545 @@
+# SVD, the Moore--Penrose Pseudoinverse, and Low-Rank Approximation {#sec-IV-5}
+
+## The singular value decomposition {#sec-IV-5-1}
+
+For a general linear map, one orthonormal basis is chosen in the domain and another in the codomain. Relative to these bases, the map is diagonal and its diagonal entries are nonnegative.
+
+::: {#def-singular-values}
+## Singular values and singular vectors
+
+Let $A\in\mathbb R^{m\times n}$. The **singular values** of $A$ are the nonnegative square roots of the eigenvalues of $A^TA$, listed as
+$$
+\sigma_1\geq\sigma_2\geq\cdots\geq\sigma_q\geq 0,
+\qquad q=\min(m,n).
+$$
+If $v_i$ is a unit eigenvector of $A^TA$ with eigenvalue $\sigma_i^2$ and $\sigma_i>0$, then $v_i$ is a **right singular vector**, and
+$$
+u_i=\frac{Av_i}{\sigma_i}
+$$
+is the corresponding **left singular vector**. The number of positive singular values is $\operatorname{rank}(A)$.
+:::
+
+::: {#thm-svd}
+## Singular value decomposition
+
+Every matrix $A\in\mathbb R^{m\times n}$ has a factorization
+$$
+A=U\Sigma V^T,
+$$
+where $U\in\mathbb R^{m\times m}$ and $V\in\mathbb R^{n\times n}$ are orthogonal and $\Sigma\in\mathbb R^{m\times n}$ has the form
+$$
+\Sigma=
+\begin{pmatrix}
+D&0\\
+0&0
+\end{pmatrix},
+\qquad
+D=\operatorname{diag}(\sigma_1,\ldots,\sigma_r),
+$$
+with $r=\operatorname{rank}(A)$ and $\sigma_1\geq\cdots\geq\sigma_r>0$. The first $r$ columns $v_i$ of $V$ and $u_i$ of $U$ satisfy
+$$
+Av_i=\sigma_i u_i,
+\qquad
+A^Tu_i=\sigma_i v_i.
+$$
+Equivalently,
+$$
+A=\sum_{i=1}^r\sigma_i u_i v_i^T.
+$$
+:::
+
+::: {.proof}
+The matrix $A^TA$ is symmetric positive semidefinite, so the spectral theorem (@thm-spectral-symmetric) gives an orthonormal eigenbasis $v_1,\ldots,v_n$ and nonnegative eigenvalues $\sigma_i^2$. For every positive $\sigma_i$, set $u_i=Av_i/\sigma_i$. Then
+$$
+u_i^Tu_j=\frac{v_i^TA^TAv_j}{\sigma_i\sigma_j}=\delta_{ij}.
+$$
+Extend $u_1,\ldots,u_r$ to an orthonormal basis of $\mathbb R^m$. The identities $Av_i=\sigma_i u_i$ for $i\leq r$ and $Av_i=0$ for $i>r$ give $AV=U\Sigma$, hence $A=U\Sigma V^T$.
+:::
+
+The full decomposition uses square orthogonal matrices. Its compact form discards bases for the two null directions:
+$$
+A=U_rD V_r^T,
+$$
+where $U_r\in\mathbb R^{m\times r}$ and $V_r\in\mathbb R^{n\times r}$ have orthonormal columns. This form makes both the rank and the rank-one expansion immediate.
+
+The factorization has a direct geometric reading. The map $V^T$ expresses an input in orthonormal right-singular coordinates, $\Sigma$ scales those coordinates, and $U$ expresses the result in orthonormal left-singular coordinates. Thus every matrix acts as orthogonal change of coordinates, coordinatewise scaling, and another orthogonal change of coordinates. Zero singular values identify directions annihilated by $A$.
+
+@fig-svd-geometry shows this rotate--scale--rotate geometry.
+
+![The SVD expresses a linear map as an orthogonal change of coordinates, coordinatewise scaling, and a second orthogonal change of coordinates.](../../figures/svd-geometry.svg){#fig-svd-geometry}
+
+The singular values also control familiar matrix norms:
+$$
+\|A\|_{\mathrm{op}}
+=\max_{\|x\|_2=1}\|Ax\|_2
+=\sigma_1,
+\qquad
+\|A\|_F^2
+=\sum_{i,j}A_{ij}^2
+=\sum_{i=1}^r\sigma_i^2.
+$$
+Indeed, writing $x=Vz$ gives $\|Ax\|_2^2=\|\Sigma z\|_2^2\leq\sigma_1^2\|z\|_2^2$, with equality at $x=v_1$. Orthogonal invariance of the Frobenius norm gives the second identity. If $A$ is square and invertible, its Euclidean condition number is
+$$
+\kappa_2(A)=\|A\|_{\mathrm{op}}\|A^{-1}\|_{\mathrm{op}}
+=\frac{\sigma_1}{\sigma_n}.
+$$
+Small singular values therefore mark directions in which inversion greatly amplifies perturbations.
+
+::: {#exm-svd-worked}
+## A complete two-dimensional SVD
+
+Let
+$$
+A=\begin{pmatrix}3&0\\4&5\end{pmatrix}.
+$$
+Since
+$$
+A^TA=\begin{pmatrix}25&20\\20&25\end{pmatrix},
+$$
+its eigenvalues are $45$ and $5$, with respective unit eigenvectors
+$$
+v_1=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+v_2=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
+Consequently $\sigma_1=3\sqrt5$ and $\sigma_2=\sqrt5$. Normalizing $Av_i$ gives
+$$
+u_1=\frac1{\sqrt{10}}\begin{pmatrix}1\\3\end{pmatrix},
+\qquad
+u_2=\frac1{\sqrt{10}}\begin{pmatrix}3\\-1\end{pmatrix}.
+$$
+Thus
+$$
+A=
+\frac1{\sqrt{10}}
+\begin{pmatrix}1&3\\3&-1\end{pmatrix}
+\begin{pmatrix}3\sqrt5&0\\0&\sqrt5\end{pmatrix}
+\frac1{\sqrt2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+$$
+The two orthogonal input directions are stretched by $3\sqrt5$ and $\sqrt5$ and sent to two orthogonal output directions.
+:::
+
+The singular values are determined uniquely, including multiplicity. Singular vectors are not generally unique: each pair may be changed simultaneously in sign, and an orthonormal basis may be changed within a repeated-singular-value subspace. These choices do not alter $A$.
+
+### Reduced forms and variational characterizations
+
+Two reduced versions of the SVD are useful.
+
+::: {#def-IV4-thin-svd}
+## Thin SVD
+
+When $m\geq n$, a thin SVD has the form
+$$
+A=U_n\Sigma_nV^T,
+$$
+where $U_n\in\mathbb R^{m\times n}$ has orthonormal columns and $\Sigma_n\in\mathbb R^{n\times n}$ includes zero singular values if $A$ is rank-deficient.
+:::
+
+The compact SVD $A=U_rDV_r^T$ removes those zero directions as well. The full, thin, and compact forms represent the same map; they retain different amounts of orthonormal-basis information. The compact form is usually best for algebra involving rank, whereas the full form explicitly records the null spaces.
+
+The leading singular vectors solve extremal problems. From the definition of the operator norm,
+$$
+\sigma_1=\max_{\|x\|_2=1}\|Ax\|_2,
+$$
+and every maximizer lies in the top right-singular subspace. Subsequent singular values are obtained after excluding earlier maximizing directions:
+$$
+\sigma_k
+=\max_{\substack{\|x\|_2=1\\x\perp v_1,\ldots,v_{k-1}}}\|Ax\|_2.
+$$
+This follows by expanding $x=\sum_i c_iv_i$. Under the stated orthogonality constraints,
+$$
+\|Ax\|_2^2=\sum_{i\geq k}\sigma_i^2c_i^2
+\leq\sigma_k^2\sum_{i\geq k}c_i^2
+=\sigma_k^2,
+$$
+with equality at $x=v_k$. Equivalently, singular values admit the min--max form
+$$
+\sigma_k
+=\min_{\dim(L)=n-k+1}\ \max_{\substack{x\in L\\\|x\|_2=1}}\|Ax\|_2.
+$$
+This characterization is independent of any particular choice of singular vectors and explains why singular values are intrinsic measures of the action of $A$.
+
+Orthogonal changes of coordinates do not change singular values. If $Q$ and $R$ are orthogonal matrices of compatible sizes, then
+$$
+(QAR)^T(QAR)=R^TA^TAR,
+$$
+which is orthogonally similar to $A^TA$. Consequently $A$ and $QAR$ have the same singular values. This invariance is the algebraic reason the SVD can separate coordinate choices from the essential scale factors of a linear map.
+
+## SVD and the symmetric eigendecomposition {#sec-IV-5-2}
+
+The SVD is constructed from two symmetric eigendecompositions:
+$$
+A^TA=V\Sigma^T\Sigma V^T,
+\qquad
+AA^T=U\Sigma\Sigma^T U^T.
+$$
+Their nonzero eigenvalues coincide and equal $\sigma_1^2,\ldots,\sigma_r^2$. Their null spaces can have different dimensions because $A^TA$ is $n\times n$ whereas $AA^T$ is $m\times m$.
+
+The coincidence of the positive spectra can also be seen without first invoking the SVD. If $A^TAv=\lambda v$ with $\lambda>0$, then $Av\neq0$ and
+$$
+AA^T(Av)=A(A^TAv)=\lambda(Av).
+$$
+Thus $Av$ is an eigenvector of $AA^T$ with the same eigenvalue. Conversely, $A^T$ transfers every positive-eigenvalue eigenvector of $AA^T$ to one of $A^TA$. After normalization these transfers are exactly $Av_i=\sigma_i u_i$ and $A^Tu_i=\sigma_i v_i$.
+
+These relations also identify the four fundamental subspaces discussed in @sec-IV-2:
+$$
+\begin{aligned}
+\operatorname{Col}(A)&=\operatorname{span}(u_1,\ldots,u_r),
+&\operatorname{Null}(A^T)&=\operatorname{span}(u_{r+1},\ldots,u_m),\\
+\operatorname{Row}(A)&=\operatorname{span}(v_1,\ldots,v_r),
+&\operatorname{Null}(A)&=\operatorname{span}(v_{r+1},\ldots,v_n).
+\end{aligned}
+$$
+Thus the SVD supplies orthonormal bases adapted simultaneously to the action of $A$ and to its null spaces.
+
+For a real symmetric matrix, the relation with the spectral theorem is particularly direct. Suppose
+$$
+A=Q\Lambda Q^T,
+\qquad
+\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+$$
+After reordering by decreasing $|\lambda_i|$, put
+$$
+\Sigma=|\Lambda|,
+\qquad
+S=\operatorname{diag}(s_1,\ldots,s_n),
+$$
+where $s_i=\operatorname{sgn}(\lambda_i)$ when $\lambda_i\neq0$ and $s_i=1$ otherwise. Then
+$$
+A=(QS)\Sigma Q^T
+$$
+is an SVD. Hence the singular values of a symmetric matrix are the absolute values of its eigenvalues. For a symmetric positive semidefinite matrix, no sign correction is needed: singular values and eigenvalues agree.
+
+::: {#rem-singular-versus-eigen .margin}
+## ⚠️ Singular values versus eigenvalues
+
+Singular values are always real and nonnegative and exist for rectangular matrices. Eigenvalues belong to square matrices and may be negative or complex. For example, $\begin{pmatrix}0&10\\0&0\end{pmatrix}$ has only the eigenvalue $0$ but has singular values $10$ and $0$.
+:::
+
+The SVD is not a diagonalization of $A$ unless the input and output bases happen to match. A defective square matrix may have no eigenbasis, yet it still has an SVD. This universality comes from allowing distinct orthonormal bases $V$ and $U$.
+
+For a square matrix, the product and sum of squared singular values give two useful checks:
+$$
+|\det(A)|=\prod_{i=1}^n\sigma_i,
+\qquad
+\operatorname{tr}(A^TA)=\sum_{i=1}^n\sigma_i^2.
+$$
+The first follows by taking absolute determinants in $A=U\Sigma V^T$; the second follows from the eigendecomposition of $A^TA$. Neither identity identifies the signs or arguments of eigenvalues of $A$, because the singular values record magnitudes of action rather than invariant directions of the same domain and codomain basis.
+
+## Eckart--Young low-rank approximation {#sec-IV-5-3}
+
+The rank-one expansion in @thm-svd orders the components of $A$ by singular value. Truncating that expansion is optimal among all matrices of the prescribed rank.
+
+::: {#thm-eckart-young}
+## Eckart--Young theorem
+
+Let
+$$
+A=\sum_{i=1}^r\sigma_i u_i v_i^T,
+\qquad
+\sigma_1\geq\cdots\geq\sigma_r>0,
+$$
+and, for $0\leq k<r$, define
+$$
+A_k=\sum_{i=1}^k\sigma_i u_i v_i^T.
+$$
+Then $\operatorname{rank}(A_k)\leq k$ and
+$$
+\min_{\operatorname{rank}(B)\leq k}\|A-B\|_{\mathrm{op}}
+=\|A-A_k\|_{\mathrm{op}}
+=\sigma_{k+1},
+$$
+and
+$$
+\min_{\operatorname{rank}(B)\leq k}\|A-B\|_F
+=\|A-A_k\|_F
+=\left(\sum_{i=k+1}^r\sigma_i^2\right)^{1/2}.
+$$
+:::
+
+::: {.proof}
+For the operator norm, $A-A_k$ has largest singular value $\sigma_{k+1}$, so the displayed upper bound is attained. If $\operatorname{rank}(B)\leq k$, the null space of $B$ intersects $\operatorname{span}(v_1,\ldots,v_{k+1})$ in a nonzero vector. For a unit vector $x$ in that intersection,
+$$
+\|(A-B)x\|_2=\|Ax\|_2\geq\sigma_{k+1},
+$$
+which proves the lower bound.
+
+For the Frobenius norm, orthogonal invariance reduces the problem to approximating $\Sigma$ by a rank-$k$ matrix. A rank-$k$ competitor can capture at most $k$ orthogonal singular directions; the squared residual is therefore at least $\sum_{i>k}\sigma_i^2$. The diagonal truncation attains this bound.
+:::
+
+If $\sigma_k>\sigma_{k+1}$, the leading left and right singular subspaces are determined, and $A_k$ is the unique Frobenius-norm minimizer. At a tie $\sigma_k=\sigma_{k+1}$, different choices of a $k$-dimensional subspace inside the tied singular subspace can give different optimal approximations.
+
+The error formulas separate the retained and discarded energy exactly:
+$$
+\|A\|_F^2=\|A_k\|_F^2+\|A-A_k\|_F^2
+=\sum_{i\leq k}\sigma_i^2+\sum_{i>k}\sigma_i^2.
+$$
+This is a Pythagorean identity in the inner-product space of matrices with Frobenius inner product $\langle B,C\rangle_F=\operatorname{tr}(B^TC)$. Indeed, the rank-one matrices $u_iv_i^T$ are orthonormal because
+$$
+\langle u_iv_i^T,u_jv_j^T\rangle_F
+=(u_i^Tu_j)(v_i^Tv_j)=\delta_{ij}.
+$$
+Truncation is therefore an orthogonal projection onto the span of the selected singular layers, although the full set of rank-at-most-$k$ matrices is not itself a linear subspace.
+
+The theorem answers an approximation problem for a fixed rank constraint, not the problem of choosing $k$. Its exact residuals nevertheless expose the tradeoff: increasing $k$ by one decreases squared Frobenius error by $\sigma_{k+1}^2$ and decreases operator-norm error from $\sigma_{k+1}$ to $\sigma_{k+2}$. A rapid singular-value decay means that a low-rank matrix captures most of the Frobenius norm; slow decay means no small $k$ can do so.
+
+:::{#exm-svd-ridge-low-rank .column-margin}
+## 📊 Spectral filtering in ridge and low-rank approximation
+
+Let a matrix $X\in\mathbb R^{n\times p}$ have compact SVD $X=U_rDV_r^T$. The rank-$k$ approximation
+$$
+X_k=U_r\operatorname{diag}(\sigma_i\mathbf 1\{i\leq k\})V_r^T
+$$
+is a hard spectral filter: it deletes singular components after the first $k$.
+
+Ridge uses a smooth filter on the same coordinates. For a response $y$ and $\lambda>0$,
+$$
+\widehat\beta_\lambda
+=(X^TX+\lambda I)^{-1}X^Ty
+=V_r\operatorname{diag}\left(\frac{\sigma_i}{\sigma_i^2+\lambda}\right)U_r^Ty.
+$$
+Thus truncation deletes weak directions, whereas ridge continuously shrinks them.
+:::
+
+Truncation also separates approximation from representation. The matrix $A_k$ can be stored through $U_k$, $\Sigma_k$, and $V_k$ using $k(m+n+1)$ scalar entries rather than $mn$, before accounting for orthogonality. Matrix--vector multiplication then uses
+$$
+A_kx=U_k\Sigma_k(V_k^Tx),
+$$
+so only the retained singular coordinates are formed. These savings are consequences of rank, not additional approximation claims: Eckart--Young supplies the error guarantee, while the factorized form supplies the compact computation. If $k\geq r$, no approximation remains and $A_k=A$.
+
+::: {#exm-rank-one-approximation}
+## A best rank-one approximation
+
+For the matrix in @exm-svd-worked,
+$$
+A_1=\sigma_1u_1v_1^T
+=\frac32\begin{pmatrix}1&1\\3&3\end{pmatrix}
+=\begin{pmatrix}1.5&1.5\\4.5&4.5\end{pmatrix}.
+$$
+The residual is
+$$
+A-A_1=\begin{pmatrix}1.5&-1.5\\-0.5&0.5\end{pmatrix},
+$$
+so
+$$
+\|A-A_1\|_F=\sqrt5=\sigma_2,
+\qquad
+\|A-A_1\|_{\mathrm{op}}=\sqrt5=\sigma_2.
+$$
+No other rank-one matrix has smaller error in either norm.
+:::
+
+## The Moore--Penrose pseudoinverse (the canonical generalized inverse) {#sec-IV-5-4}
+
+The generalized inverse from @def-generalized-inverse is any matrix $G$ satisfying $AGA=A$. Such a matrix need not be unique. The SVD selects one distinguished g-inverse by reciprocating every nonzero singular value and leaving every zero singular value at zero.
+
+::: {#def-moore-penrose}
+## Moore--Penrose pseudoinverse
+
+Let $A=U\Sigma V^T$ have rank $r$. Define
+$$
+A^+=V\Sigma^+U^T,
+$$
+where $\Sigma^+\in\mathbb R^{n\times m}$ is obtained by transposing the shape of $\Sigma$, replacing each positive diagonal entry $\sigma_i$ by $\sigma_i^{-1}$, and leaving all remaining entries zero. Equivalently, from the compact SVD,
+$$
+A^+=V_rD^{-1}U_r^T.
+$$
+The matrix $A^+$ is the unique matrix satisfying the four Penrose equations
+$$
+AA^+A=A,
+\qquad
+A^+AA^+=A^+,
+\qquad
+(AA^+)^T=AA^+,
+\qquad
+(A^+A)^T=A^+A.
+$$
+It is called the **Moore--Penrose pseudoinverse** of $A$.
+:::
+
+The first Penrose equation says precisely that $A^+$ is a g-inverse in the sense of @def-generalized-inverse. The remaining three conditions remove the nonuniqueness: the second makes the inverse action reflexive, and the symmetry conditions require the two induced projectors to be orthogonal. The Moore--Penrose pseudoinverse is therefore the canonical generalized inverse, not merely one convenient choice among g-inverses.
+
+To see what the extra conditions rule out, let $G$ be any g-inverse of $A$. The identity $AGA=A$ ensures that $AG$ acts as the identity on $\operatorname{Col}(A)$, but it does not determine how $AG$ acts away from that subspace; nor does it require the complementary direction to be orthogonal. Similarly, $GA$ fixes vectors only modulo $\operatorname{Null}(A)$. For $A^+$, by contrast,
+$$
+AA^+=U_rU_r^T,
+\qquad
+A^+A=V_rV_r^T,
+$$
+so the unspecified choices are resolved by orthogonal projection. The SVD imposes zero action on $\operatorname{Null}(A^T)$ and returns solutions in $\operatorname{Row}(A)$, the orthogonal complement of $\operatorname{Null}(A)$.
+
+The construction is independent of the nonunique singular-vector bases. If a repeated positive singular value permits an orthogonal change of basis $R$ within its singular subspace, the corresponding factors become $U_rR$ and $V_rR$, while
+$$
+(V_rR)D^{-1}(U_rR)^T=V_rR D^{-1}R^TU_r^T=V_rD^{-1}U_r^T
+$$
+because $D^{-1}$ is scalar on that repeated block. Hence $A^+$ is well-defined even though a displayed SVD need not be unique.
+
+::: {#prp-pseudoinverse-properties}
+## Basic properties of the pseudoinverse
+
+For every real matrix $A$,
+$$
+(A^+)^+=A,
+\qquad
+(A^T)^+=(A^+)^T.
+$$
+If $A$ is square and invertible, then $A^+=A^{-1}$. If $A$ has full column rank,
+$$
+A^+=(A^TA)^{-1}A^T,
+$$
+whereas if $A$ has full row rank,
+$$
+A^+=A^T(AA^T)^{-1}.
+$$
+Moreover, $AA^+$ and $A^+A$ are the orthogonal projectors onto $\operatorname{Col}(A)$ and $\operatorname{Row}(A)$, respectively.
+:::
+
+::: {.proof}
+All assertions follow by substituting $A=U_rDV_r^T$ and $A^+=V_rD^{-1}U_r^T$. In particular,
+$$
+AA^+=U_rU_r^T,
+\qquad
+A^+A=V_rV_r^T.
+$$
+These matrices are symmetric and idempotent. The full-rank formulas are the same identities rewritten using the invertibility of $A^TA$ or $AA^T$.
+:::
+
+The pseudoinverse also gives a canonical solution to every linear system, whether or not the system is consistent and whether or not its solutions are unique.
+
+::: {#prp-minimum-norm-solution}
+## Minimum-norm least-squares solution
+
+For $A\in\mathbb R^{m\times n}$ and $b\in\mathbb R^m$, the vector
+$$
+x_*=A^+b
+$$
+minimizes $\|Ax-b\|_2$ over all $x\in\mathbb R^n$. Among all such minimizers, $x_*$ is the unique one of minimum Euclidean norm. If $Ax=b$ is consistent, $x_*$ is therefore its minimum-norm exact solution.
+:::
+
+::: {.proof}
+Write $b=U_rU_r^Tb+(I-U_rU_r^T)b$. For every $x$, the two terms in
+$$
+Ax-b=(Ax-U_rU_r^Tb)-(I-U_rU_r^T)b
+$$
+are orthogonal. The second is fixed, and choosing $x_*=V_rD^{-1}U_r^Tb$ makes the first zero. Every other minimizer has the form $x_*+z$ with $z\in\operatorname{Null}(A)$. Since $x_*\in\operatorname{Row}(A)=\operatorname{Null}(A)^\perp$, one has $\|x_*+z\|_2^2=\|x_*\|_2^2+\|z\|_2^2$.
+:::
+
+For example, if $A=\operatorname{diag}(2,0)$, then $A^+=\operatorname{diag}(1/2,0)$. The nonzero stretch is inverted and the annihilated direction remains zero. More generally, the norm $\|A^+\|_{\mathrm{op}}=1/\sigma_r$ quantifies the amplification caused by inversion on the effective row space.
+
+The same geometry separates consistency from nonuniqueness. The equation $Ax=b$ is consistent exactly when $b\in\operatorname{Col}(A)$, equivalently when $AA^+b=b$. If it is consistent, all solutions are
+$$
+x=A^+b+(I-A^+A)z,
+\qquad z\in\mathbb R^n,
+$$
+because $I-A^+A$ projects onto $\operatorname{Null}(A)$. If it is inconsistent, $AA^+b$ is the closest vector in $\operatorname{Col}(A)$ to $b$, and every least-squares solution satisfies
+$$
+Ax=AA^+b.
+$$
+Thus one formula handles both defects: $AA^+$ removes the unattainable component of the right-hand side, and $A^+$ chooses the shortest preimage of the attainable component.
+
+## Orthogonal projection matrices {#sec-IV-5-5}
+
+An orthogonal projector sends each vector to its closest point in a fixed subspace. Symmetry and idempotence characterize such matrices completely.
+
+@fig-projection depicts the orthogonal decomposition into projected and residual components.
+
+![Orthogonal projection decomposes a vector into a component in the subspace and a perpendicular residual.](../../figures/projection.svg){#fig-projection}
+
+::: {#prp-projection-matrices}
+## Orthogonal projection matrices
+
+For $P\in\mathbb R^{n\times n}$, the following are equivalent:
+
+1. $P$ is the orthogonal projector onto some subspace $S\subseteq\mathbb R^n$.
+2. $P^2=P$ and $P^T=P$.
+
+In this case,
+$$
+S=\operatorname{Col}(P),
+\qquad
+S^\perp=\operatorname{Null}(P),
+$$
+and every $x\in\mathbb R^n$ has the orthogonal decomposition
+$$
+x=Px+(I-P)x,
+\qquad
+Px\in S,
+\qquad
+(I-P)x\in S^\perp.
+$$
+The vector $Px$ is the unique minimizer of $\|x-s\|_2$ over $s\in S$.
+
+If the columns of $Q\in\mathbb R^{n\times k}$ are an orthonormal basis of $S$, then
+$$
+P=QQ^T.
+$$
+If the columns of a full-column-rank matrix $B\in\mathbb R^{n\times k}$ are any basis of $S$, then
+$$
+P=B(B^TB)^{-1}B^T.
+$$
+For an arbitrary matrix $B$, including a rank-deficient one, the same projector is
+$$
+P=BB^+.
+$$
+:::
+
+::: {.proof}
+If $P$ is an orthogonal projector, applying it twice changes nothing, so $P^2=P$, and orthogonality gives $P^T=P$. Conversely, suppose these identities hold. Then $Px\in\operatorname{Col}(P)$, while for $s=Py\in\operatorname{Col}(P)$,
+$$
+s^T(x-Px)=y^TP^T(I-P)x=y^T(P-P^2)x=0.
+$$
+Thus $x-Px$ is orthogonal to the range and $Px$ is the orthogonal projection. The basis formulas follow from $Q^TQ=I$ and, for general $B$, from the compact SVD or the normal equations.
+:::
+
+The complementary matrix $I-P$ is the orthogonal projector onto $S^\perp$. Its symmetry and idempotence follow immediately. The eigenvalues of any projector are $0$ or $1$: if $Pv=\lambda v$, then $P^2v=Pv$ gives $\lambda^2=\lambda$. Hence
+$$
+\operatorname{tr}(P)=\operatorname{rank}(P)=\dim(S).
+$$
+
+For nested subspaces $S\subseteq T$ with orthogonal projectors $P_S$ and $P_T$, projection onto the smaller space is unchanged by first projecting onto the larger one:
+$$
+P_SP_T=P_TP_S=P_S.
+$$
+Conversely, this identity characterizes containment of their ranges. For two arbitrary subspaces, the product $P_SP_T$ need not be symmetric and therefore need not be an orthogonal projector. It is an orthogonal projector precisely when $P_S$ and $P_T$ commute; in that case it projects onto $S\cap T$. These identities are often simpler than manipulating bases directly.
+
+Projection also gives the distance to a subspace without solving a new optimization problem. For any $x$,
+$$
+\operatorname{dist}(x,S)=\|(I-P_S)x\|_2,
+$$
+and for every $s\in S$,
+$$
+\|x-s\|_2^2
+=\|(I-P_S)x\|_2^2+\|P_Sx-s\|_2^2.
+$$
+The second term is nonnegative and vanishes only at $s=P_Sx$, proving both optimality and uniqueness of the closest point.
+
+For the SVD $A=U_rDV_r^T$, the two canonical projectors are
+$$
+AA^+=U_rU_r^T=P_{\operatorname{Col}(A)},
+\qquad
+A^+A=V_rV_r^T=P_{\operatorname{Row}(A)}.
+$$
+Their complements project onto $\operatorname{Null}(A^T)$ and $\operatorname{Null}(A)$, respectively. This explains geometrically why the symmetry clauses in @def-moore-penrose distinguish $A^+$ from a general g-inverse.
+
+:::{#exm-projection-least-squares-hat .column-margin}
+## 📊 Least squares and the hat matrix
+
+Let $X\in\mathbb R^{n\times p}$ be a design matrix and $y\in\mathbb R^n$. By the minimum-norm result, $\widehat\beta=X^+y$ is the canonical least-squares coefficient vector. The fitted vector is
+$$
+\widehat y=X\widehat\beta=XX^+y=Hy,
+\qquad
+H=XX^+.
+$$
+Thus the hat matrix $H$ projects orthogonally onto $\operatorname{Col}(X)$, even when $X$ is rank-deficient. The residual satisfies
+$$
+e=y-\widehat y=(I-H)y
+\in\operatorname{Col}(X)^\perp=\operatorname{Null}(X^T),
+\qquad X^Te=0.
+$$
+:::
+
+The constructions of this chapter are therefore different views of the same orthogonal geometry. The SVD identifies the active input and output directions; truncation retains the strongest of them; the Moore--Penrose pseudoinverse reverses every nonzero action canonically; and multiplication by $A^+$ produces the orthogonal projectors onto the spaces where that action occurs.
+
+## Sources and further reading {.unnumbered}
+
+Standard references for the singular value decomposition, pseudoinverse, and low-rank approximation are @strang-llad and @axler-lador.

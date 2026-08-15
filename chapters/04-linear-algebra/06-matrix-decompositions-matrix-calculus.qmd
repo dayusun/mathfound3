@@ -1,0 +1,609 @@
+# Matrix Decompositions and Matrix Calculus {#sec-IV-6}
+
+Matrix decompositions record useful transformations of a matrix in forms that make subsequent computation cheaper or more stable. LU records elimination, Cholesky exploits positive semidefiniteness, and QR records orthogonalization. Matrix calculus supplies a complementary language for deriving the linear systems that these factorizations solve.
+
+## LU decomposition {#sec-IV-6-1}
+
+For a square matrix, Gaussian elimination can be retained as a product of triangular factors rather than repeated for every right-hand side.
+
+:::{#thm-lu}
+## LU decomposition with pivoting
+
+For every $A\in\mathbb R^{n\times n}$ there is a permutation matrix $P$, a unit lower-triangular matrix $L$, and an upper-triangular matrix $U$ such that
+$$
+PA=LU.
+$$
+If $A$ is invertible, every diagonal entry of $U$ is nonzero. If all leading principal minors of $A$ are nonzero, one may take $P=I$; with this normalization, the factors $L$ and $U$ are unique.
+:::
+
+::: {.proof}
+At each elimination step, interchange the current row with a row having a nonzero entry in the pivot position whenever such a row exists, then subtract multiples of the pivot row from the rows below it. The row interchanges accumulate in $P$, the multipliers accumulate below the diagonal of $L$, and the reduced matrix is $U$. If $A$ is invertible, no pivot can ultimately vanish. Without row interchanges, $LU=L'U'$ implies $L^{-1}L'=UU'^{-1}$; the left side is unit lower triangular and the right side is upper triangular, so both equal $I$.
+:::
+
+:::{#exm-IV5-lu-solve}
+## Elimination factors and a triangular solve
+
+The role of $L$ is visible in a single elimination step. For
+$$
+A=\begin{pmatrix}2&1\\4&5\end{pmatrix},
+$$
+subtracting twice the first row from the second produces
+$$
+U=\begin{pmatrix}2&1\\0&3\end{pmatrix}.
+$$
+The multiplier is stored in
+$$
+L=\begin{pmatrix}1&0\\2&1\end{pmatrix},
+\qquad
+LU=A.
+$$
+Thus solving $Ax=b$ reduces to the two triangular systems
+$$
+Ly=b,\qquad Ux=y.
+$$
+Forward substitution determines $y_1,y_2,\ldots,y_n$ in that order, and back substitution determines $x_n,x_{n-1},\ldots,x_1$. For example, with $b=(3,9)^T$, the first solve gives $y=(3,3)^T$ and the second gives $x=(1,1)^T$.
+:::
+
+For dense matrices, elimination requires approximately $2n^3/3$ arithmetic operations, whereas each pair of triangular solves requires order $n^2$ operations. The factorization is therefore especially useful when the coefficient matrix is fixed and several right-hand sides must be treated. If $B$ has several columns, the same operations solve $AX=B$ column by column without refactorizing $A$.
+
+### Pivots and stability
+
+⚠️ The permutation is essential in computation. A zero pivot stops unpivoted elimination even when the matrix is invertible; a very small pivot produces large multipliers and may amplify rounding error.
+
+:::{#def-IV5-partial-pivoting}
+## Partial pivoting
+
+Partial pivoting selects, from the remaining entries in the current column, an entry of largest absolute value and moves it into the pivot position.
+:::
+
+This bounds the multipliers by one and is the standard dense LU procedure.
+
+The identity $PA=LU$ also yields a determinant calculation. Since $\det(L)=1$,
+$$
+\det(A)=\det(P)\prod_{j=1}^n u_{jj}.
+$$
+It also characterizes failure of invertibility: for a square matrix, a zero diagonal entry in $U$ after a rank-revealing elimination indicates a missing pivot. Explicitly forming $A^{-1}$ is usually unnecessary; triangular solves with the factors compute $A^{-1}b$ without storing the inverse.
+
+The no-pivot condition has a useful block interpretation. Write
+$$
+A=\begin{pmatrix}a_{11}&r^T\\c&B\end{pmatrix},
+\qquad a_{11}\ne0.
+$$
+One elimination step gives
+$$
+A=
+\begin{pmatrix}1&0\\c/a_{11}&I\end{pmatrix}
+\begin{pmatrix}a_{11}&r^T\\0&B-ca_{11}^{-1}r^T\end{pmatrix}.
+$$
+The lower-right matrix $B-ca_{11}^{-1}r^T$ is the Schur complement of the first pivot. Recursively factoring this complement produces LU. Thus the leading principal minors being nonzero says exactly that every successive Schur complement supplies a nonzero pivot. This block formula also extends triangular solves to matrix right-hand sides and underlies blocked implementations, which organize the same elimination arithmetic into larger matrix products.
+
+## Cholesky for PSD matrices {#sec-IV-6-2}
+
+Symmetry and positive semidefiniteness permit a factorization using one triangular matrix and its transpose.
+
+:::{#thm-cholesky}
+## Cholesky factorization
+
+Let $A\in\mathbb R^{n\times n}$ be symmetric and positive semidefinite. Then there is a lower-triangular matrix $L$ with nonnegative diagonal such that
+$$
+A=LL^T.
+$$
+If $A$ is positive definite, the diagonal of $L$ is positive and this factorization is unique. In the semidefinite case, a factor exists but need not be unique unless an additional convention is imposed at zero pivots.
+:::
+
+::: {.proof}
+For the positive-definite case, partition
+$$
+A=\begin{pmatrix}a&r^T\\r&B\end{pmatrix}.
+$$
+Positive definiteness gives $a>0$. Set $\ell=\sqrt a$ and $v=r/\ell$. The Schur complement $B-vv^T$ is positive definite, so induction gives $B-vv^T=MM^T$ and hence
+$$
+A=\begin{pmatrix}\ell&0\\v&M\end{pmatrix}
+  \begin{pmatrix}\ell&v^T\\0&M^T\end{pmatrix}.
+$$
+The positive diagonal makes each recursive choice unique. A positive-semidefinite matrix follows by applying the positive-definite result to $A+\varepsilon I$ and taking a convergent subsequence of the bounded factors as $\varepsilon\downarrow0$.
+:::
+
+Entrywise comparison in $A=LL^T$ gives the usual recursion
+$$
+\ell_{jj}=\left(a_{jj}-\sum_{k<j}\ell_{jk}^2\right)^{1/2},
+\qquad
+\ell_{ij}=\frac{a_{ij}-\sum_{k<j}\ell_{ik}\ell_{jk}}{\ell_{jj}}
+\quad(i>j),
+$$
+whenever $\ell_{jj}>0$. Positive definiteness guarantees that every radicand and every divisor is positive. For a semidefinite matrix, a zero pivot requires a compatible zero residual in that column; a pivoted or convention-based algorithm then continues on the remaining block.
+
+:::{#exm-IV5-cholesky-positive-definite}
+## Cholesky recursion for a positive-definite matrix
+
+For
+$$
+A=\begin{pmatrix}4&2\\2&5\end{pmatrix},
+\qquad
+L=\begin{pmatrix}\ell_{11}&0\\\ell_{21}&\ell_{22}\end{pmatrix},
+$$
+matching entries gives
+$$
+\ell_{11}=2,
+\qquad
+\ell_{21}=1,
+\qquad
+\ell_{22}=2,
+$$
+and therefore
+$$
+A=\begin{pmatrix}2&0\\1&2\end{pmatrix}
+  \begin{pmatrix}2&1\\0&2\end{pmatrix}.
+$$
+This example also illustrates a practical definiteness test: the unpivoted Cholesky recursion completes with positive diagonal exactly when a symmetric matrix is positive definite.
+:::
+
+:::{#exm-IV5-cholesky-semidefinite}
+## Nonuniqueness at a zero Cholesky pivot
+
+Semidefiniteness changes the zero-pivot step. For example,
+$$
+A=\begin{pmatrix}0&0\\0&1\end{pmatrix}
+$$
+has the factor $L=\operatorname{diag}(0,1)$, but it also has
+$$
+L_t=\begin{pmatrix}0&0\\t&\sqrt{1-t^2}\end{pmatrix},
+\qquad |t|\le1,
+$$
+because $L_tL_t^T=A$. The positive-definite uniqueness argument fails when a diagonal pivot is zero. A common semidefinite convention sets entries below a zero pivot to zero and proceeds on the remaining principal block; symmetric pivoting may first move a positive pivot into place. The resulting factor reconstructs $A$, but solving $Ax=b$ then requires checking consistency and cannot use ordinary back substitution through zero diagonal entries.
+:::
+
+The Cholesky factor is not generally the symmetric square root. If the spectral theorem (@thm-spectral-symmetric) gives $A=Q\Lambda Q^T$, the symmetric positive-semidefinite square root is $A^{1/2}=Q\Lambda^{1/2}Q^T$ and satisfies $A^{1/2}A^{1/2}=A$. A Cholesky factor is triangular and satisfies $LL^T=A$. Both encode the same quadratic form but impose different structures on the factor.
+
+When $A$ is positive definite, solving $Ax=b$ becomes
+$$
+Ly=b,
+\qquad
+L^Tx=y.
+$$
+Only one triangular factor is stored. The factorization uses about half the arithmetic of LU and does not require pivoting in exact arithmetic. Moreover,
+$$
+\det(A)=\det(L)^2=\left(\prod_{j=1}^n\ell_{jj}\right)^2,
+\qquad
+\log\det(A)=2\sum_{j=1}^n\log\ell_{jj},
+$$
+so determinants and log-determinants can be obtained without multiplying many eigenvalues or forming an inverse.
+
+## QR: Gram–Schmidt and Householder {#sec-IV-6-3}
+
+QR factorization expresses the columns of a matrix in orthonormal coordinates.
+
+The single orthogonalization step in @fig-gram-schmidt is what QR repeats column by column.
+
+![Gram–Schmidt: subtract from v2 its projection on q1, then normalize.](../../figures/gram-schmidt.svg){#fig-gram-schmidt}
+
+:::{#thm-qr}
+## Thin QR factorization
+
+Let $A\in\mathbb R^{m\times n}$ with $m\ge n$ and $\operatorname{rank}(A)=n$. Then
+$$
+A=QR,
+$$
+where $Q\in\mathbb R^{m\times n}$ satisfies $Q^TQ=I_n$ and $R\in\mathbb R^{n\times n}$ is upper triangular with positive diagonal. These thin factors are unique. Extending the columns of $Q$ to an orthonormal basis of $\mathbb R^m$ gives a full QR factorization.
+:::
+
+::: {.proof}
+Apply Gram--Schmidt to the columns $a_1,\ldots,a_n$. At step $j$, subtract the projections onto $q_1,\ldots,q_{j-1}$ and normalize the nonzero remainder to obtain $q_j$. Then $r_{ij}=q_i^Ta_j$ for $i\le j$, $r_{ij}=0$ for $i>j$, and $a_j=\sum_{i\le j}q_ir_{ij}$. Choosing each $r_{jj}>0$ fixes the signs and gives uniqueness.
+:::
+
+### Gram--Schmidt coordinates
+
+Classical Gram--Schmidt computes
+$$
+r_{ij}=q_i^Ta_j\quad(i<j),
+\qquad
+v_j=a_j-\sum_{i<j}q_ir_{ij},
+\qquad
+r_{jj}=\lVert v_j\rVert_2,
+\qquad
+q_j=\frac{v_j}{r_{jj}}.
+$$
+The equality $a_j=\sum_{i\le j}q_ir_{ij}$ explains why $R$ is upper triangular: the $j$th original column uses only the first $j$ orthonormal columns.
+
+:::{#def-IV5-modified-gram-schmidt}
+## Modified Gram--Schmidt
+
+Modified Gram--Schmidt performs the Gram--Schmidt projections sequentially on the evolving residual.
+:::
+
+The classical and modified procedures agree in exact arithmetic, but the modified form better preserves orthogonality in floating-point arithmetic.
+
+For a full-column-rank $A$, QR solves the least-squares problem
+$$
+\min_x\lVert b-Ax\rVert_2^2.
+$$
+Complete $Q$ to an orthogonal matrix $\widetilde Q=(Q\ Q_\perp)$. Orthogonal invariance of the Euclidean norm gives
+$$
+\lVert b-QRx\rVert_2^2
+=\lVert Q^Tb-Rx\rVert_2^2+\lVert Q_\perp^Tb\rVert_2^2.
+$$
+The second term is independent of $x$, so the unique minimizer is obtained from the triangular system
+$$
+Rx=Q^Tb.
+$$
+This computation avoids forming $A^TA$. Since the spectral condition number of $A^TA$ is the square of that of $A$ when the Euclidean norm is used, QR is usually preferable to solving normal equations directly.
+
+### Householder reflections
+
+A Householder matrix has the form
+$$
+H=I-2\frac{vv^T}{v^Tv},\qquad v\ne0.
+$$
+It is symmetric and orthogonal:
+$$
+H^T=H,
+\qquad
+H^TH=I.
+$$
+Thus $H$ reflects vectors across the hyperplane perpendicular to $v$ and preserves Euclidean lengths.
+
+Given $a\in\mathbb R^k$, choose
+$$
+\alpha=-\operatorname{sign}(a_1)\lVert a\rVert_2,
+\qquad
+v=a-\alpha e_1,
+$$
+with either sign when $a_1=0$. Then $Ha=\alpha e_1$, so one reflection annihilates every component of $a$ below the first. Choosing the sign opposite to $a_1$ avoids cancellation when forming $v$.
+
+Applied successively to trailing column segments, Householder reflections produce orthogonal matrices $H_1,\ldots,H_n$ such that
+$$
+R=H_n\cdots H_2H_1A.
+$$
+Since each $H_j^T=H_j^{-1}=H_j$,
+$$
+A=QR,
+\qquad
+Q=H_1H_2\cdots H_n.
+$$
+Implementations normally store the reflection vectors rather than form $Q$ explicitly. Householder QR is backward stable and is the standard dense algorithm; Gram--Schmidt remains valuable for exposing the geometry and for incrementally orthogonalizing vectors.
+
+If $A$ is rank deficient, an unpivoted thin factorization still exists, but $R$ is singular and the positive-diagonal normalization fails. Column-pivoted QR instead writes $A\Pi=QR$, moving numerically independent columns forward. The SVD of @thm-svd gives a more definitive rank-revealing description, while QR is often cheaper when only a stable solve or orthonormal basis is required.
+
+:::{#exm-IV5-qr}
+## Gram--Schmidt factorization of a rectangular matrix
+
+A small calculation exhibits both $Q$ and $R$. Let
+$$
+A=\begin{pmatrix}1&1\\1&0\\0&1\end{pmatrix},
+\qquad
+a_1=\begin{pmatrix}1\\1\\0\end{pmatrix},
+\quad
+a_2=\begin{pmatrix}1\\0\\1\end{pmatrix}.
+$$
+Gram--Schmidt gives
+$$
+q_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix},
+\qquad
+r_{12}=q_1^Ta_2=\frac1{\sqrt2},
+$$
+and
+$$
+v_2=a_2-r_{12}q_1
+=\begin{pmatrix}1/2\\-1/2\\1\end{pmatrix},
+\qquad
+q_2=\frac1{\sqrt6}\begin{pmatrix}1\\-1\\2\end{pmatrix}.
+$$
+Therefore
+$$
+Q=\begin{pmatrix}
+1/\sqrt2&1/\sqrt6\\
+1/\sqrt2&-1/\sqrt6\\
+0&2/\sqrt6
+\end{pmatrix},
+\qquad
+R=\begin{pmatrix}
+\sqrt2&1/\sqrt2\\
+0&\sqrt{3/2}
+\end{pmatrix}.
+$$
+Direct multiplication verifies $Q^TQ=I_2$ and $QR=A$. The upper-right entry of $R$ is the component of $a_2$ along $q_1$; its second diagonal entry is the length remaining after that component is removed.
+:::
+
+## Matrix calculus: differentiating w.r.t. vectors and matrices {#sec-IV-6-4}
+
+Derivatives with vector or matrix inputs are most compactly defined as linear maps, with gradients serving as their coordinate representatives.
+
+:::{#def-matrix-derivative}
+## Derivative and gradient for matrix arguments
+
+Let $F:\mathbb R^{m\times n}\to\mathbb R^{p\times q}$. The derivative of $F$ at $A$ is the linear map $DF(A):\mathbb R^{m\times n}\to\mathbb R^{p\times q}$ satisfying
+$$
+F(A+H)=F(A)+DF(A)[H]+o(\lVert H\rVert_F)
+$$
+as $\lVert H\rVert_F\to0$.
+
+If $f:\mathbb R^{m\times n}\to\mathbb R$ is scalar-valued, its matrix gradient $\nabla_Af\in\mathbb R^{m\times n}$ is defined by
+$$
+Df(A)[H]=\langle\nabla_Af,H\rangle_F
+=\operatorname{tr}\bigl((\nabla_Af)^TH\bigr)
+$$
+for every perturbation $H$. For a vector input, the same definition with the Euclidean inner product gives the column-vector gradient.
+:::
+
+This convention is often called denominator layout. For $g:\mathbb R^n\to\mathbb R^m$, the Jacobian $J_g(x)$ is the $m\times n$ matrix with entries $\partial g_i/\partial x_j$. If $f:\mathbb R^m\to\mathbb R$, the chain rule is
+$$
+\nabla_x(f\circ g)(x)=J_g(x)^T\nabla f(g(x)).
+$$
+Dimension checking is immediate: the resulting gradient has the same shape as $x$.
+
+For a scalar function of a vector, the directional derivative in direction $h$ is
+$$
+Df(x)[h]=\nabla f(x)^Th.
+$$
+The gradient therefore depends on the chosen inner product: it is the vector representing the derivative under that inner product, not the derivative as an abstract linear map. With the standard Euclidean and Frobenius inner products used here, the familiar arrays of partial derivatives are exactly those representatives. The second derivative of $f:\mathbb R^n\to\mathbb R$ is represented by the Hessian
+$$
+\nabla^2f(x)=\left(\frac{\partial^2f}{\partial x_i\partial x_j}\right)_{i,j},
+$$
+so that
+$$
+f(x+h)=f(x)+\nabla f(x)^Th+\frac12h^T\nabla^2f(x)h+o(\lVert h\rVert_2^2)
+$$
+when $f$ is twice differentiable. Symmetry of mixed partial derivatives makes the Hessian symmetric under the usual continuity assumptions. Positive semidefiniteness of the Hessian is a local curvature condition and, on a convex domain when it holds everywhere, implies convexity.
+
+### Differentials and trace identities
+
+The differential notation $df=Df(A)[dA]$ makes product and chain rules resemble scalar calculus, while the trace inner product identifies the gradient. The basic trace relations are
+$$
+\operatorname{tr}(BC)=\operatorname{tr}(CB),
+\qquad
+\operatorname{tr}(B^T)=\operatorname{tr}(B),
+\qquad
+d(BC)=(dB)C+B(dC).
+$$
+⚠️ Only cyclic, not arbitrary, permutations inside a trace are valid.
+
+For constant compatible vectors and matrices, the principal rules are
+$$
+\begin{aligned}
+\nabla_x(a^Tx)&=a,\\
+\nabla_x(x^TAx)&=(A+A^T)x,\\
+\nabla_x\lVert Ax-b\rVert_2^2&=2A^T(Ax-b),\\
+\nabla_A\operatorname{tr}(AB)&=B^T,\\
+\nabla_A\operatorname{tr}(A^TA)&=2A,\\
+\nabla_A\log\det A&=A^{-T}
+\end{aligned}
+$$
+in the last line when $A$ is invertible and $\det(A)>0$. The same derivative holds for $\log|\det A|$ on each connected component of the invertible matrices.
+
+For the quadratic form, direct coordinate differentiation gives
+$$
+x^TAx=\sum_{i,j}a_{ij}x_ix_j,
+$$
+and hence
+$$
+\frac{\partial}{\partial x_k}(x^TAx)
+=\sum_j a_{kj}x_j+\sum_i a_{ik}x_i.
+$$
+Stacking these components yields $(A+A^T)x$. The familiar expression $2Ax$ is valid only when $A$ is symmetric; the skew-symmetric part contributes nothing to the scalar quadratic form but cannot simply be ignored before differentiation without recognizing this fact.
+
+The squared-norm rule follows either from the chain rule or from
+$$
+\lVert Ax-b\rVert_2^2
+=x^TA^TAx-2b^TAx+b^Tb.
+$$
+Because $A^TA$ is symmetric, differentiation gives $2A^TAx-2A^Tb$.
+
+For matrix arguments, the Frobenius representation prevents transpose errors. Since
+$$
+d\operatorname{tr}(AB)=\operatorname{tr}(dA\,B)
+=\operatorname{tr}(B\,dA)
+=\operatorname{tr}\bigl((B^T)^TdA\bigr),
+$$
+the gradient is $B^T$. Likewise,
+$$
+d\operatorname{tr}(A^TA)
+=\operatorname{tr}(dA^T A)+\operatorname{tr}(A^TdA)
+=2\operatorname{tr}(A^TdA),
+$$
+so the gradient is $2A$.
+
+Jacobi's formula gives the determinant differential
+$$
+d\det A=\det(A)\operatorname{tr}(A^{-1}dA).
+$$
+Consequently,
+$$
+d\log\det A=\operatorname{tr}(A^{-1}dA)
+=\operatorname{tr}\bigl((A^{-T})^TdA\bigr),
+$$
+which identifies $\nabla_A\log\det A=A^{-T}$. A related inverse rule follows by differentiating $AA^{-1}=I$:
+$$
+d(A^{-1})=-A^{-1}(dA)A^{-1}.
+$$
+These differential identities apply without flattening the matrix into a vector.
+
+:::{#exm-IV5-matrix-gradient}
+## Shape check for a matrix gradient
+
+Consider
+$$
+f(A)=\frac12\lVert Ax-b\rVert_2^2
+$$
+with fixed $x\in\mathbb R^n$, $b\in\mathbb R^m$, and variable $A\in\mathbb R^{m\times n}$. Put $r=Ax-b$. Then $dr=(dA)x$ and
+$$
+df=r^T(dA)x
+=\operatorname{tr}\bigl(xr^T dA\bigr)
+=\operatorname{tr}\bigl((rx^T)^TdA\bigr).
+$$
+Hence
+$$
+\nabla_Af=(Ax-b)x^T.
+$$
+The result is an $m\times n$ matrix, matching the shape of $A$. By contrast, differentiation with respect to $x$ gives $\nabla_xf=A^T(Ax-b)$, an $n$-vector. The two gradients describe the same scalar objective under perturbations of different inputs and therefore need not have the same shape.
+:::
+
+### Vector- and matrix-valued maps
+
+For a non-scalar output, the derivative itself is the primary object. If $F(A)=BAC$ for fixed $B$ and $C$, then
+$$
+DF(A)[H]=BHC.
+$$
+If $F(A)=A^{-1}$, then
+$$
+DF(A)[H]=-A^{-1}HA^{-1}.
+$$
+Composition is handled by composition of linear maps:
+$$
+D(F\circ G)(A)[H]=DF(G(A))[DG(A)[H]].
+$$
+This formulation avoids a fourth-order array for the derivative of a matrix-valued map and retains exactly the information required to propagate a perturbation.
+
+:::{#exm-IV5-matrix-valued-derivative}
+## A matrix-valued derivative and its scalar composition
+
+Let $F(A)=A^TA$. The product rule gives
+$$
+DF(A)[H]=H^TA+A^TH.
+$$
+If $c$ is fixed and $f(A)=c^TA^TAc=\lVert Ac\rVert_2^2$, composing with the scalar quadratic form gives
+$$
+Df(A)[H]=2(Ac)^THc
+=2\operatorname{tr}\bigl(c(Ac)^TH\bigr),
+$$
+and hence $\nabla_Af=2Acc^T$. This calculation illustrates the distinction between a matrix-valued derivative, which maps $H$ to another matrix, and a scalar-valued gradient, which is a matrix paired with $H$ through the Frobenius inner product.
+:::
+
+:::{#exm-irls-matrix-calculus .column-margin}
+## 📊 Matrix calculus and IRLS for generalized linear models
+
+For exponential-family means $\mu_i$ with $\operatorname{Var}(Y_i)=\phi V(\mu_i)$, let $g(\mu_i)=x_i^T\beta$, $G=\operatorname{diag}(g'(\mu_i))$, and
+$$
+W=\operatorname{diag}\left(\frac{1}{V(\mu_i)[g'(\mu_i)]^2}\right),
+\qquad
+z^{(k)}=X\beta^{(k)}+G^{(k)}(Y-\mu^{(k)}).
+$$
+The chain rule gives the score $\nabla_\beta\ell=\phi^{-1}X^TWG(Y-\mu)$ and expected negative Hessian $\mathcal I(\beta)=\phi^{-1}X^TWX$. Hence Fisher scoring is the weighted least-squares system
+$$
+(X^TW^{(k)}X)\beta^{(k+1)}=X^TW^{(k)}z^{(k)}.
+$$
+Calculus supplies the system; Cholesky or QR supplies the solve. For logistic regression, $w_i=\mu_i(1-\mu_i)$; for Poisson regression with the log link, $w_i=\mu_i$.
+:::
+
+## The normal equations, revisited with generalized inverses {#sec-IV-6-5}
+
+The least-squares problem connects differentiation, orthogonal projection, decompositions, and generalized inverses in one calculation.
+
+Let $X\in\mathbb R^{m\times n}$ and $y\in\mathbb R^m$, and define
+$$
+f(\beta)=\lVert y-X\beta\rVert_2^2.
+$$
+The gradient and Hessian are
+$$
+\nabla f(\beta)=2X^T(X\beta-y),
+\qquad
+\nabla^2f(\beta)=2X^TX.
+$$
+Since $X^TX$ is positive semidefinite, @prp-VII-1-differential-tests shows that $f$ is convex. Its stationary points are therefore precisely its global minimizers (@prp-VII-1-local-global) and satisfy @def-IV5-normal-equations.
+
+:::{#def-IV5-normal-equations}
+## Normal equations
+
+For the least-squares problem $\min_\beta\lVert y-X\beta\rVert_2^2$, the normal equations are
+$$
+X^TX\widehat\beta=X^Ty.
+$$
+:::
+
+Equivalently, the residual $r=y-X\widehat\beta$ obeys $X^Tr=0$: it is orthogonal to every column of $X$.
+
+The normal equations are always consistent. Indeed,
+$$
+\operatorname{Null}(X^TX)=\operatorname{Null}(X),
+$$
+because $v^TX^TXv=\lVert Xv\rVert_2^2$. Taking orthogonal complements gives
+$$
+\operatorname{Col}(X^TX)=\operatorname{Col}(X^T),
+$$
+and $X^Ty$ belongs to the latter space.
+
+If $X$ has full column rank, $X^TX$ is positive definite and the unique solution is
+$$
+\widehat\beta=(X^TX)^{-1}X^Ty.
+$$
+Computationally, this formula should not be read as an instruction to form an inverse. Cholesky solves the positive-definite normal system efficiently, while the QR equation $R\widehat\beta=Q^Ty$ avoids forming $X^TX$ and its squared condition number.
+
+### Rank-deficient systems
+
+Suppose $\operatorname{rank}(X)<n$ and put
+$$
+A=X^TX,
+\qquad
+b=X^Ty.
+$$
+Then $A$ is singular but $b\in\operatorname{Col}(A)$. By @def-generalized-inverse and @prp-ginverse-solutions, a generalized inverse $A^-$ satisfies $AA^-A=A$. If $b=Au$, then
+$$
+AA^-b=AA^-Au=Au=b,
+$$
+so
+$$
+\beta_0=A^-b=(X^TX)^-X^Ty
+$$
+solves the normal equations. Every solution has the form
+$$
+\widehat\beta=A^-b+(I-A^-A)w,
+\qquad w\in\mathbb R^n.
+$$
+The first term is one particular solution, while $A(I-A^-A)=0$ shows that the second ranges through null directions. Because $\operatorname{Null}(A)=\operatorname{Null}(X)$, all these coefficient vectors give the same fitted vector $X\widehat\beta$ and the same residual norm.
+
+An arbitrary generalized inverse selects an arbitrary representative. The Moore--Penrose inverse (@def-moore-penrose) selects the unique representative orthogonal to $\operatorname{Null}(X)$, equivalently the solution of minimum Euclidean norm:
+$$
+\widehat\beta_{\min}=X^+y=(X^TX)^+X^Ty.
+$$
+To see the second equality, write the compact singular value decomposition $X=U_r\Sigma_rV_r^T$. Then
+$$
+(X^TX)^+X^T
+=V_r\Sigma_r^{-2}V_r^TV_r\Sigma_rU_r^T
+=V_r\Sigma_r^{-1}U_r^T
+=X^+.
+$$
+Every other solution is $X^+y+v$ with $v\in\operatorname{Null}(X)$. The two summands are orthogonal, so
+$$
+\lVert X^+y+v\rVert_2^2
+=\lVert X^+y\rVert_2^2+\lVert v\rVert_2^2,
+$$
+which proves the minimum-norm property.
+
+The fitted vector itself is
+$$
+\widehat y=XX^+y.
+$$
+The matrix $XX^+$ is the orthogonal projector onto $\operatorname{Col}(X)$, so the residual lies in $\operatorname{Col}(X)^\perp$. This geometric statement is independent of which solution of the normal equations is chosen.
+
+The complete solution formula can also be read directly from the null space. If $\beta_1$ and $\beta_2$ both solve the normal equations, then
+$$
+X^TX(\beta_1-\beta_2)=0,
+$$
+so $\beta_1-\beta_2\in\operatorname{Null}(X)$. Conversely, adding any null vector to one minimizer leaves $X\beta$, and hence the objective, unchanged. The minimizer set is therefore the affine subspace
+$$
+X^+y+\operatorname{Null}(X).
+$$
+Its dimension is $n-\operatorname{rank}(X)$. Uniqueness is not a separate analytic question: it is exactly the algebraic condition $\operatorname{Null}(X)=\{0\}$.
+
+:::{#exm-IV5-rank-deficient-least-squares}
+## A rank-deficient least-squares system
+
+Take
+$$
+X=\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\qquad
+y=\begin{pmatrix}1\\3\end{pmatrix}.
+$$
+Then
+$$
+X^TX=\begin{pmatrix}2&2\\2&2\end{pmatrix},
+\qquad
+X^Ty=\begin{pmatrix}4\\4\end{pmatrix},
+$$
+and the normal equations reduce to $\beta_1+\beta_2=2$. Every vector $(t,2-t)^T$ minimizes the residual norm and gives $X\beta=(2,2)^T$. The minimum-norm solution is $(1,1)^T$, obtained from $X^+y$; adding any multiple of $(1,-1)^T\in\operatorname{Null}(X)$ changes the coefficients but not the fitted vector.
+:::
+
+The algebraic formula, the QR solve, and the generalized-inverse solution answer different computational questions. Full-rank QR provides a stable triangular solve; column-pivoted QR identifies independent directions; and the SVD provides the canonical minimum-norm solution when rank is deficient. The normal equations explain why all three procedures target the same orthogonality condition.
+
+## Sources and further reading {.unnumbered}
+
+Standard references for matrix factorizations and matrix calculus include @strang-llad and @axler-lador.

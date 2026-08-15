@@ -1,0 +1,632 @@
+# Concentration Inequalities {#sec-VI-6}
+
+Concentration inequalities give nonasymptotic upper bounds on probabilities of the form
+$\Pr(X-EX\geq t)$ or $\Pr(|X-EX|\geq t)$. Their assumptions and
+constants are explicit, so the conclusions hold at each fixed sample size. The central
+device is to apply Markov's inequality not only to a random variable itself, but also to
+a carefully chosen increasing transform of it.
+
+## Markov and Chebyshev, revisited as tail bounds {#sec-VI-6-1}
+
+The most general elementary tail bound uses only nonnegativity and a first moment. Both inequalities were first proved in the measure-theoretic setting as @thm-markov and @thm-chebyshev; they are restated here in tail-bound form.
+
+::: {#thm-markov-tail}
+## Markov's inequality
+
+Let $Y$ be a nonnegative random variable with $EY<\infty$. For every $a>0$,
+$$
+\Pr(Y\geq a)\leq \frac{EY}{a}.
+$$
+:::
+
+::: {.proof}
+On $\{Y\geq a\}$, one has $Y\geq a$; hence
+$$
+EY\geq E\{Y\mathbf{1}_{\{Y\geq a\}}\}
+\geq a\Pr(Y\geq a).
+$$
+:::
+
+Markov's inequality is sharp under its assumptions. For example, a random variable
+taking the values $0$ and $a$ with probabilities $1-p$ and $p$ satisfies
+$EY=ap$ and $\Pr(Y\geq a)=p$. Thus no uniformly smaller bound can follow
+from nonnegativity and the mean alone.
+
+The useful freedom in @thm-markov-tail is the choice of $Y$. If $g$ is nonnegative
+and nondecreasing, then for every $a$ with $g(a)>0$,
+$$
+\Pr(X\geq a)\leq \Pr\{g(X)\geq g(a)\}
+\leq \frac{Eg(X)}{g(a)},
+$$
+provided the expectation exists. Taking powers yields, for $r>0$,
+$$
+\Pr(|X|\geq a)\leq \frac{E|X|^r}{a^r}.
+$$
+Higher moments therefore give faster polynomial decay, although the quality of the
+bound depends on the size of the corresponding moment.
+
+Taking $g(x)=(x-\mu)^2$ gives the familiar variance bound in tail form.
+
+::: {#cor-chebyshev-tail}
+## Chebyshev's inequality
+
+Let $X$ have mean $\mu$ and finite variance $\sigma^2$. For every $t>0$,
+$$
+\Pr(|X-\mu|\geq t)\leq \frac{\sigma^2}{t^2}.
+$$
+Equivalently, if $\sigma>0$, then for $k>0$,
+$$
+\Pr\left(\left|\frac{X-\mu}{\sigma}\right|\geq k\right)\leq \frac{1}{k^2}.
+$$
+:::
+
+::: {.proof}
+Apply @thm-markov-tail to the nonnegative random variable $(X-\mu)^2$ at threshold
+$t^2$.
+:::
+
+For independent $X_1,\ldots,X_n$ with a common mean $\mu$ and common finite variance
+$\sigma^2$, Chebyshev's inequality gives
+$$
+\Pr(|\overline X_n-\mu|\geq \varepsilon)
+\leq \frac{\sigma^2}{n\varepsilon^2}.
+$$
+This bound is finite-sample and requires no distributional form, but its decay is only
+of order $n^{-1}$ for fixed $\varepsilon$. Stronger assumptions can produce the
+exponential decay developed below.
+
+More generally, if $X_1,\ldots,X_n$ are independent but not identically distributed,
+with means $\mu_i$ and variances $\sigma_i^2$, then
+$$
+\Pr\left(\left|\sum_{i=1}^n(X_i-\mu_i)\right|\geq t\right)
+\leq \frac{\sum_{i=1}^n\sigma_i^2}{t^2}.
+$$
+Independence enters only through
+$\operatorname{Var}(\sum_iX_i)=\sum_i\operatorname{Var}(X_i)$. Without independence,
+Chebyshev remains valid after replacing the numerator by the variance of the sum,
+including its covariance terms.
+
+These bounds clarify the exchange between assumptions and conclusions. Markov uses a
+first absolute scale and produces a $t^{-1}$ bound; Chebyshev uses a second centered
+moment and produces a $t^{-2}$ bound. Applying Markov to $|X-\mu|^r$ produces
+$t^{-r}$ whenever the $r$th centered absolute moment is finite. None of these moment
+conditions alone forces exponential decay. Conversely, an exponential tail bound
+implies finiteness of every polynomial moment, because for a nonnegative $Y$ and
+$r>0$,
+$$
+EY^r=r\int_0^\infty t^{r-1}\Pr(Y>t)\,dt.
+$$
+This tail-integral identity will also explain the moment characterization of
+sub-Gaussian variables in @prp-subgaussian-equivalences.
+
+Tail bounds may always be truncated at $1$. Thus Chebyshev is read as
+$\Pr(|X-\mu|\geq t)\leq\min\{1,\sigma^2/t^2\}$, and similarly for the later
+inequalities. The truncation matters for small $t$, where a displayed algebraic bound
+can exceed one and is then formally correct but uninformative. Concentration results
+become useful once the requested deviation is large relative to the natural scale in
+their denominator.
+
+## Chernoff bounds and the MGF method {#sec-VI-6-2}
+
+Exponential transforms turn tail events into moment-generating-function bounds. For a
+random variable $X$, write
+$$
+M_X(\lambda)=Ee^{\lambda X},\qquad
+K_X(\lambda)=\log M_X(\lambda)
+$$
+where these quantities are finite. The function $K_X$ is the cumulant generating
+function. By Jensen's inequality (@thm-jensen), $K_X(\lambda)\geq \lambda EX$ whenever both
+sides are defined.
+
+::: {#thm-chernoff}
+## Chernoff bound
+
+Let $X$ be a real-valued random variable.
+
+For every $t\in\mathbb{R}$ and every $\lambda>0$ such that $M_X(\lambda)<\infty$,
+$$
+\Pr(X\geq t)\leq \exp\{K_X(\lambda)-\lambda t\}.
+$$
+Consequently,
+$$
+\Pr(X\geq t)
+\leq \inf_{\lambda>0}\exp\{K_X(\lambda)-\lambda t\}.
+$$
+Similarly, for every $\lambda<0$ such that $M_X(\lambda)<\infty$,
+$$
+\Pr(X\leq t)\leq \exp\{K_X(\lambda)-\lambda t\}.
+$$
+:::
+
+::: {.proof}
+For $\lambda>0$, the exponential function is increasing, so
+$$
+\Pr(X\geq t)=\Pr(e^{\lambda X}\geq e^{\lambda t})
+\leq e^{-\lambda t}Ee^{\lambda X}
+$$
+by @thm-markov-tail. Taking the infimum proves the upper-tail result. For
+$\lambda<0$, the event $\{X\leq t\}$ implies
+$\{e^{\lambda X}\geq e^{\lambda t}\}$, which gives the lower-tail result.
+:::
+
+It is often clearest to center first. If $Z=X-EX$, then
+$$
+\Pr(X-EX\geq t)
+\leq \inf_{\lambda>0}
+\exp\{K_Z(\lambda)-\lambda t\}.
+$$
+Thus concentration follows from an upper bound on $K_Z$. If, for example,
+$K_Z(\lambda)\leq \lambda^2v/2$ for all $\lambda>0$, then
+$$
+\Pr(Z\geq t)
+\leq \inf_{\lambda>0}\exp\left(\frac{\lambda^2v}{2}-\lambda t\right)
+=\exp\left(-\frac{t^2}{2v}\right),
+$$
+where the minimum occurs at $\lambda=t/v$. The optimization parameter $\lambda$
+adapts the exponential transform to the requested deviation $t$.
+
+For a sum $S_n=\sum_{i=1}^n X_i$ of independent random variables,
+$$
+M_{S_n}(\lambda)=\prod_{i=1}^n M_{X_i}(\lambda),
+\qquad
+K_{S_n}(\lambda)=\sum_{i=1}^n K_{X_i}(\lambda).
+$$
+This additivity is the main reason the MGF method is effective for independent sums:
+one controls each summand and then adds the resulting log-MGF bounds.
+
+The optimized exponent has a useful convex form. Define
+$$
+K_X^*(t)=\sup_{\lambda\in\mathbb{R}}\{\lambda t-K_X(\lambda)\}.
+$$
+For an upper tail, restrict the supremum to $\lambda>0$; then @thm-chernoff reads
+$$
+\Pr(X\geq t)\leq e^{-K_{X,+}^*(t)},
+\qquad
+K_{X,+}^*(t)=\sup_{\lambda>0}\{\lambda t-K_X(\lambda)\}.
+$$
+This notation merely records the MGF optimization and requires no smoothness. If
+$K_X$ is differentiable and the optimum is attained in the interior, its parameter
+solves $K_X'(\lambda)=t$. A boundary optimum may occur when the MGF exists only on a
+restricted interval.
+
+Centering separates location from fluctuation. For independent $X_i$ and
+$S_n=\sum_i(X_i-EX_i)$, bounds
+$$
+K_{X_i-EX_i}(\lambda)\leq h_i(\lambda)
+$$
+combine to give
+$$
+\Pr(S_n\geq t)
+\leq \inf_{\lambda>0}
+\exp\left\{\sum_{i=1}^nh_i(\lambda)-\lambda t\right\}.
+$$
+The inequalities below differ mainly in the choice of $h_i$. Hoeffding uses a global
+quadratic bound derived from ranges. Sub-Gaussian assumptions posit such a bound
+directly. Bernstein uses a variance-sensitive expression that is quadratic near zero
+but has a restricted effective domain.
+
+For calibration, if $Z$ is centered Gaussian with variance $v$, then
+$K_Z(\lambda)=v\lambda^2/2$. Chernoff gives
+$\Pr(Z\geq t)\leq e^{-t^2/(2v)}$. The exponential rate is correct, although the bound
+does not reproduce the smaller polynomial factor in the exact Gaussian tail.
+Concentration inequalities seek explicit control of the dominant tail scale, not
+necessarily an exact tail probability.
+
+The local behavior of the log-MGF also explains why variance appears repeatedly. If
+$X$ has a finite MGF in a neighborhood of zero, then
+$$
+K_X'(0)=EX,
+\qquad
+K_X''(0)=\operatorname{Var}(X).
+$$
+For centered $X$, the expansion begins as
+$K_X(\lambda)=\lambda^2\operatorname{Var}(X)/2+o(\lambda^2)$. A useful concentration
+bound must control the remainder, not merely this local expansion. Hoeffding obtains
+global control from boundedness; Bernstein retains the variance term while controlling
+higher-order contributions with a range bound. This distinction separates a valid
+finite-sample inequality from a quadratic approximation near $\lambda=0$.
+
+::: {#rem-mgf-domain .margin}
+## ⚠️ MGF domain
+
+A finite variance does not ensure that an MGF is finite away from zero. Every Chernoff
+argument must state, or establish, the range of $\lambda$ on which it is used.
+:::
+
+## Hoeffding's lemma and Hoeffding's inequality {#sec-VI-6-3}
+
+Boundedness supplies a uniform quadratic bound on the centered log-MGF.
+
+::: {#lem-hoeffding}
+## Hoeffding's lemma
+
+Let $X$ satisfy $a\leq X\leq b$ almost surely, where $a<b$. Then, for every
+$\lambda\in\mathbb{R}$,
+$$
+E\exp\{\lambda(X-EX)\}
+\leq \exp\left\{\frac{\lambda^2(b-a)^2}{8}\right\}.
+$$
+:::
+
+::: {.proof}
+After replacing $X$ by $(X-a)/(b-a)$ and rescaling $\lambda$, it suffices to treat
+$0\leq X\leq1$. Convexity places $e^{\lambda X}$ below the chord joining its values at
+$0$ and $1$:
+$$
+e^{\lambda X}\leq 1-X+Xe^\lambda.
+$$
+Writing $p=EX$, taking expectations, and centering gives
+$$
+Ee^{\lambda(X-p)}
+\leq e^{-\lambda p}(1-p+pe^\lambda).
+$$
+A one-variable calculation shows that the logarithm of the right-hand side is at most
+$\lambda^2/8$, uniformly over $p\in[0,1]$. Rescaling proves the claim.
+:::
+
+The lemma requires neither a density nor identical distributions. Applying it to each
+term of an independent sum gives Hoeffding's inequality.
+
+::: {#thm-hoeffding}
+## Hoeffding's inequality
+
+Let $X_1,\ldots,X_n$ be independent random variables satisfying
+$a_i\leq X_i\leq b_i$ almost surely. Put
+$$
+S_n=\sum_{i=1}^n(X_i-EX_i),
+\qquad
+V_H=\sum_{i=1}^n(b_i-a_i)^2.
+$$
+Then, for every $t>0$,
+$$
+\Pr(S_n\geq t)\leq \exp\left(-\frac{2t^2}{V_H}\right),
+\qquad
+\Pr(S_n\leq-t)\leq \exp\left(-\frac{2t^2}{V_H}\right),
+$$
+and hence
+$$
+\Pr(|S_n|\geq t)\leq 2\exp\left(-\frac{2t^2}{V_H}\right).
+$$
+In particular, if $X_1,\ldots,X_n$ are identically distributed with
+$a\leq X_i\leq b$, mean $\mu$, and average $\overline X_n$, then
+$$
+\Pr(|\overline X_n-\mu|\geq\varepsilon)
+\leq 2\exp\left(-\frac{2n\varepsilon^2}{(b-a)^2}\right).
+$$
+:::
+
+::: {.proof}
+By independence and @lem-hoeffding, for $\lambda>0$,
+$$
+Ee^{\lambda S_n}
+=\prod_{i=1}^nEe^{\lambda(X_i-EX_i)}
+\leq \exp\left(\frac{\lambda^2V_H}{8}\right).
+$$
+The Chernoff bound therefore yields
+$$
+\Pr(S_n\geq t)
+\leq \exp\left(\frac{\lambda^2V_H}{8}-\lambda t\right).
+$$
+Minimizing at $\lambda=4t/V_H$ gives the first inequality. Apply the same argument to
+$-S_n$ for the lower tail and use the union bound for the two-sided result. Setting
+$t=n\varepsilon$ gives the assertion for the average.
+:::
+
+For a common range $[a,b]$, the deviation radius can be written in confidence form.
+Solving the two-sided bound for $\varepsilon$ shows that, for every $0<\delta<1$,
+$$
+|\overline X_n-\mu|
+\leq (b-a)\sqrt{\frac{\log(2/\delta)}{2n}}
+$$
+with probability at least $1-\delta$. The radius is proportional to the range,
+decreases as $n^{-1/2}$, and depends only logarithmically on the reciprocal error
+probability. This is the same statement as the tail bound, solved for the deviation
+rather than its probability.
+
+Hoeffding's inequality also applies directly to weighted sums. If
+$a_i\leq X_i\leq b_i$ and $c_i\in\mathbb{R}$ are fixed, then $c_iX_i$ lies in an
+interval of length $|c_i|(b_i-a_i)$. Therefore
+$$
+\Pr\left(\left|\sum_{i=1}^nc_i(X_i-EX_i)\right|\geq t\right)
+\leq2\exp\left\{-\frac{2t^2}
+{\sum_{i=1}^nc_i^2(b_i-a_i)^2}\right\}.
+$$
+No new proof is needed: this is @thm-hoeffding applied to the transformed summands.
+The formula makes clear that a few large weights can dominate the concentration scale.
+
+Boundedness is a strong but transparent assumption. The inequality ignores the actual
+variances and may be conservative when the variables spend most of their probability
+mass in a narrow part of their allowed intervals. Its strength is uniformity: all
+distributions supported on the stated intervals obey the same bound. Bernstein's
+inequality in @thm-bernstein incorporates variance information to refine this range-only
+analysis.
+
+![Hoeffding's uniform tail guarantee and the normal approximation for a Bernoulli mean](../../figures/tail-comparison.svg){#fig-tail-comparison}
+
+@fig-tail-comparison compares the finite-sample Hoeffding bound with the normal
+approximation for a Bernoulli mean.
+
+::: {#exm-bernoulli-hoeffding-clt .column-margin}
+## 📊 Bernoulli means: a guarantee and an approximation
+
+Let $X_1,\ldots,X_n$ be independent Bernoulli$(p)$ random variables and
+$\widehat p_n=n^{-1}\sum_{i=1}^nX_i$. Since $0\leq X_i\leq1$, @thm-hoeffding gives,
+simultaneously for every $p\in[0,1]$,
+$$
+\Pr_p(|\widehat p_n-p|\geq\varepsilon)
+\leq 2e^{-2n\varepsilon^2}.
+$$
+Thus $\varepsilon=0.05$ and error probability $0.05$ require $n\geq738$, uniformly in
+$p$. By contrast, the central limit theorem (@thm-clt-classical) suggests
+$$
+\Pr_p(|\widehat p_n-p|\geq\varepsilon)
+\approx 2\Phi\left(-\frac{\sqrt n\,\varepsilon}{\sqrt{p(1-p)}}\right),
+$$
+where $\Phi$ is the standard normal distribution function. At $n=1000$, $p=1/2$,
+and $\varepsilon=0.05$, Hoeffding gives $0.0135$, whereas the approximation gives
+$0.0016$. The latter is sharper, but it is neither guaranteed at this fixed sample
+size nor uniform in $p$.
+:::
+
+## Sub-Gaussian random variables {#sec-VI-6-4}
+
+The quadratic log-MGF bound used above is important enough to define a class of random
+variables.
+
+::: {#def-subgaussian}
+## Sub-Gaussian random variable
+
+An integrable random variable $X$ is **sub-Gaussian with variance proxy $\sigma^2$** if
+$$
+E\exp\{\lambda(X-EX)\}
+\leq \exp\left(\frac{\sigma^2\lambda^2}{2}\right)
+\qquad\text{for every }\lambda\in\mathbb{R}.
+$$
+Equivalently, its centered cumulant generating function satisfies
+$K_{X-EX}(\lambda)\leq\sigma^2\lambda^2/2$ for every $\lambda$.
+:::
+
+The parameter $\sigma^2$ is a proxy, not necessarily the variance. Differentiating the
+MGF inequality at zero, when justified through the finite MGF, shows that
+$\operatorname{Var}(X)\leq\sigma^2$. A centered Gaussian random variable with variance
+$\sigma^2$ attains equality in the defining MGF bound. By @lem-hoeffding, every random
+variable in an interval of length $b-a$ is sub-Gaussian with variance proxy
+$(b-a)^2/4$.
+
+::: {#prp-subgaussian-equivalences}
+## Equivalent sub-Gaussian conditions
+
+Let $Z$ be a centered random variable. The following properties are equivalent up to
+universal positive constants; changing from one line to another may change the
+constant.
+
+1. There is $c_1<\infty$ such that
+   $Ee^{\lambda Z}\leq e^{c_1^2\lambda^2/2}$ for all
+   $\lambda\in\mathbb{R}$.
+2. There is $c_2<\infty$ such that
+   $\Pr(|Z|\geq t)\leq2e^{-t^2/c_2^2}$ for all $t\geq0$.
+3. There is $c_3<\infty$ such that
+   $(E|Z|^q)^{1/q}\leq c_3\sqrt q$ for every $q\geq1$.
+4. There is $c_4<\infty$ such that
+   $Ee^{Z^2/c_4^2}\leq2$.
+
+In particular, each condition characterizes the same class of random variables.
+:::
+
+The phrase "up to universal constants" is essential. An MGF bound with proxy
+$\sigma^2$ gives the exact tail constant $2e^{-t^2/(2\sigma^2)}$, but reconstructing
+an MGF bound from a two-sided tail bound usually changes the numerical scale. The
+equivalence concerns finiteness and order, not equality of the smallest admissible
+constants. One common summary is the sub-Gaussian norm
+$$
+\|Z\|_{\psi_2}
+=\inf\left\{c>0:E\exp(Z^2/c^2)\leq2\right\}.
+$$
+The fourth condition says exactly that this quantity is finite. Different fixed
+constants in place of $2$ define equivalent norms.
+
+For the direct implication needed most often, @def-subgaussian and @thm-chernoff give
+the exact one-sided bounds
+$$
+\Pr(X-EX\geq t)
+\leq e^{-t^2/(2\sigma^2)},
+\qquad
+\Pr(X-EX\leq-t)
+\leq e^{-t^2/(2\sigma^2)}.
+$$
+The union bound then gives
+$$
+\Pr(|X-EX|\geq t)
+\leq2e^{-t^2/(2\sigma^2)}.
+$$
+Conversely, integrating a Gaussian-type tail controls all polynomial moments, and
+expanding or integrating the exponential-square moment controls the MGF. Centering is
+essential when passing among these formulations; a deterministic nonzero shift has no
+decaying tail about zero but disappears after subtraction of the mean.
+
+::: {#exm-VI5-tail-to-moment}
+## From sub-Gaussian tails to moment growth
+
+The tail-to-moment implication follows from the tail-integral identity.
+If $\Pr(|Z|\geq t)\leq2e^{-t^2/c^2}$, then for $q\geq1$,
+$$
+E|Z|^q
+\leq 2q\int_0^\infty t^{q-1}e^{-t^2/c^2}\,dt
+=qc^q\Gamma(q/2).
+$$
+Standard bounds on the gamma function give
+$(E|Z|^q)^{1/q}\leq Cc\sqrt q$ for a universal $C$. Thus the
+$\sqrt q$ growth of moments is another expression of Gaussian-scale tails. In
+contrast, a bound on only one or two moments cannot control all tail levels.
+:::
+
+Sub-Gaussian variables are stable under independent sums. If $X_i$ is sub-Gaussian
+with variance proxy $\sigma_i^2$ and the $X_i$ are independent, then
+$\sum_iX_i$ is sub-Gaussian with variance proxy $\sum_i\sigma_i^2$, because the
+centered MGFs multiply. Scalar multiplication changes the proxy quadratically: $cX$
+has proxy $c^2\sigma^2$. Consequently,
+$$
+\Pr\left(\left|\sum_{i=1}^n(X_i-EX_i)\right|\geq t\right)
+\leq2\exp\left(-\frac{t^2}{2\sum_{i=1}^n\sigma_i^2}\right).
+$$
+Independence is used for this closure property, not for the definition of a single
+sub-Gaussian variable.
+
+In particular, if the independent $X_i$ share the proxy $\sigma^2$, then their average
+has proxy $\sigma^2/n$:
+$$
+E\exp\{\lambda(\overline X_n-E\overline X_n)\}
+\leq \exp\left(\frac{\sigma^2\lambda^2}{2n}\right).
+$$
+It follows that
+$$
+\Pr(|\overline X_n-E\overline X_n|\geq\varepsilon)
+\leq2\exp\left(-\frac{n\varepsilon^2}{2\sigma^2}\right).
+$$
+This recovers Hoeffding's rate after inserting the proxy supplied by
+@lem-hoeffding. The formulation is broader because a sub-Gaussian variable need not
+be bounded.
+
+The independence qualification cannot simply be dropped. Perfectly dependent copies
+$X_1=\cdots=X_n$ have an average equal to $X_1$, so averaging provides no additional
+concentration. Independence makes the log-MGF contributions add while the factor
+$1/n$ in the average shrinks each contribution quadratically. Other dependence
+structures require their own joint MGF control.
+
+## Bounds on maxima: $E\max\leq\sigma\sqrt{2\log n}$ {#sec-VI-6-5}
+
+An MGF bound also controls the expectation of the largest among finitely many random
+variables. Independence is not required.
+
+::: {#thm-max-subgaussian}
+## Expected maximum of sub-Gaussian variables
+
+Let $X_1,\ldots,X_n$ be centered random variables, each sub-Gaussian with the same
+variance proxy $\sigma^2$. Then
+$$
+E\max_{1\leq i\leq n}X_i
+\leq \sigma\sqrt{2\log n}.
+$$
+Moreover,
+$$
+E\max_{1\leq i\leq n}|X_i|
+\leq \sigma\sqrt{2\log(2n)}.
+$$
+:::
+
+::: {.proof}
+For every $\lambda>0$, Jensen's inequality and
+$e^{\lambda\max_iX_i}=\max_i e^{\lambda X_i}\leq\sum_i e^{\lambda X_i}$ give
+$$
+\exp\left\{\lambda E\max_iX_i\right\}
+\leq Ee^{\lambda\max_iX_i}
+\leq \sum_{i=1}^nEe^{\lambda X_i}
+\leq n e^{\sigma^2\lambda^2/2}.
+$$
+Taking logarithms and dividing by $\lambda$ yields
+$$
+E\max_iX_i
+\leq \frac{\log n}{\lambda}+\frac{\sigma^2\lambda}{2}.
+$$
+For $n>1$, minimize at $\lambda=\sqrt{2\log n}/\sigma$; the case $n=1$ follows from
+$EX_1=0$. Apply the first result to the $2n$ centered sub-Gaussian variables
+$X_1,-X_1,\ldots,X_n,-X_n$ to obtain the absolute-maximum bound.
+:::
+
+The logarithmic dependence on $n$ is the main point: maximizing over many
+sub-Gaussian variables increases the expected scale by only $\sqrt{\log n}$. The same
+MGF calculation, without Jensen's step, or simply the union bound, gives the tail bound
+$$
+\Pr\left(\max_{1\leq i\leq n}X_i\geq t\right)
+\leq n\exp\left(-\frac{t^2}{2\sigma^2}\right).
+$$
+This holds for arbitrary dependence among the $X_i$ because only their marginal MGF
+bounds were used.
+
+A confidence form follows immediately. Setting
+$t=\sigma\sqrt{2\log(n/\delta)}$ gives
+$$
+\max_{1\leq i\leq n}X_i
+\leq \sigma\sqrt{2\log(n/\delta)}
+$$
+with probability at least $1-\delta$. The expectation and high-probability bounds have
+the same $\sigma\sqrt{\log n}$ scale. The latter exposes the additional
+$\sqrt{\log(1/\delta)}$ cost of demanding a small failure probability.
+
+If $X_i$ has proxy $\sigma_i^2$, the proof also gives the more precise expression
+$$
+E\max_iX_i
+\leq \inf_{\lambda>0}\frac{1}{\lambda}
+\log\left(\sum_{i=1}^ne^{\lambda^2\sigma_i^2/2}\right).
+$$
+Replacing every $\sigma_i$ by $\max_i\sigma_i$ recovers
+@thm-max-subgaussian. Retaining the individual scales can improve the bound when only
+a small number of variables have large variance proxies.
+
+## Bernstein's inequality (statement) {#sec-VI-6-6}
+
+Hoeffding's inequality depends only on ranges. When the total variance is substantially
+smaller than the squared-range bound, Bernstein's inequality can be sharper while
+retaining finite-sample exponential control.
+
+::: {#thm-bernstein}
+## Bernstein's inequality
+
+Let $X_1,\ldots,X_n$ be independent centered random variables. Suppose
+$|X_i|\leq b$ almost surely for every $i$, and put
+$$
+v=\sum_{i=1}^nEX_i^2.
+$$
+Then, for every $t>0$,
+$$
+\Pr\left(\sum_{i=1}^nX_i\geq t\right)
+\leq \exp\left\{-\frac{t^2}{2(v+bt/3)}\right\},
+$$
+and
+$$
+\Pr\left(\left|\sum_{i=1}^nX_i\right|\geq t\right)
+\leq 2\exp\left\{-\frac{t^2}{2(v+bt/3)}\right\}.
+$$
+Equivalently, with probability at least $1-\delta$,
+$$
+\left|\sum_{i=1}^nX_i\right|
+\leq \sqrt{2v\log(2/\delta)}+\frac{2b}{3}\log(2/\delta),
+\qquad 0<\delta<1.
+$$
+:::
+
+The denominator displays two regimes. For $t\ll v/b$, the quadratic term dominates
+and the bound behaves like $\exp\{-t^2/(2v)\}$; for $t\gg v/b$, boundedness controls
+the tail and the exponent is linear in $t/b$. This variance-sensitive transition is
+the distinction between Bernstein's inequality and the range-only guarantee in
+@thm-hoeffding.
+
+For averages, let $Y_i$ be independent with common mean $\mu$, suppose
+$|Y_i-\mu|\leq b$, and write
+$\overline v=n^{-1}\sum_i\operatorname{Var}(Y_i)$. Applying @thm-bernstein with
+$t=n\varepsilon$ gives
+$$
+\Pr(|\overline Y_n-\mu|\geq\varepsilon)
+\leq2\exp\left\{-\frac{n\varepsilon^2}
+{2(\overline v+b\varepsilon/3)}\right\}.
+$$
+For small $\varepsilon$, the denominator is approximately $2\overline v$, so the
+local scale reflects the actual average variance. For larger deviations, the term
+$b\varepsilon/3$ prevents a purely Gaussian bound from being asserted beyond what
+boundedness supports.
+
+The hierarchy of this chapter can therefore be read from the assumptions. Finite
+moments give Markov and Chebyshev polynomial tails. A finite MGF allows a Chernoff
+optimization. Bounded summands yield Hoeffding's uniform quadratic MGF control, while
+an assumed quadratic MGF defines the wider sub-Gaussian class. Bernstein combines
+boundedness with variance information. Each result is valid before any limiting
+argument, and each states explicitly which information purchases its tail rate.
+
+No single inequality uniformly dominates the others under incomparable assumptions.
+Chebyshev remains available when an MGF does not exist. Hoeffding is immediate when
+only deterministic ranges are known. A sub-Gaussian premise is natural when an MGF
+bound has already been established and boundedness is unnecessary. Bernstein is most
+useful when both a range bound and a substantially smaller variance are available.
+The shortest valid route is therefore to identify the information actually known,
+write the corresponding tail bound, and only then solve it for the deviation or error
+probability of interest.

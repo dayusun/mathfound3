@@ -1,0 +1,212 @@
+# Series and Countability {#sec-I-3}
+
+Infinite sums and infinite sets both demand care with limits. This chapter treats convergence of series and the distinction between countable and uncountable infinities.
+
+## Series and the three convergence tests {#sec-I-3-1}
+
+An infinite series is defined through the ordinary convergence of its partial sums.
+
+:::{#def-I2-series}
+## Convergent series
+
+For a real sequence $(a_n)$, let $S_N=\sum_{n=1}^N a_n$. The series $\sum_{n=1}^{\infty}a_n$ **converges** to $S$ if $S_N\to S$, in which case
+$$\sum_{n=1}^{\infty}a_n=S.$$
+Otherwise it diverges.
+:::
+
+⚠️ Convergence requires $a_n\to0$, since $a_n=S_n-S_{n-1}$, but this condition is not sufficient.
+
+:::{#exm-I2-harmonic-geometric}
+## Harmonic and geometric series
+
+The harmonic series diverges: grouping its positive terms gives
+$$
+1+\frac12+\left(\frac13+\frac14\right)
++\left(\frac15+\cdots+\frac18\right)+\cdots,
+$$
+and every displayed block after the first contributes at least $1/2$. By contrast, for $|r|<1$,
+$$
+\sum_{n=0}^{\infty}r^n=\frac1{1-r},
+$$
+because the partial sum is $(1-r^{N+1})/(1-r)$ and $r^{N+1}\to0$.
+:::
+
+:::{#prp-I2-series-cauchy}
+## Cauchy criterion for series
+
+The series $\sum_{n=1}^{\infty}a_n$ converges if and only if, for every $\varepsilon>0$, there is an $N$ such that
+$$
+\left|\sum_{k=n}^{M}a_k\right|<\varepsilon
+\qquad\text{whenever }M\geq n\geq N.
+$$
+:::
+
+::: {.proof}
+Apply @thm-cauchy-criterion to the partial sums, observing that $S_M-S_{n-1}=\sum_{k=n}^M a_k$.
+:::
+
+The following three tests reduce unfamiliar series to geometric or otherwise known series.
+
+:::{#thm-I2-comparison-test}
+## Comparison test
+
+Suppose $0\leq a_n\leq b_n$ eventually. If $\sum b_n$ converges, then $\sum a_n$ converges. If $\sum a_n$ diverges, then $\sum b_n$ diverges.
+:::
+
+::: {.proof}
+The partial sums of $\sum a_n$ are nondecreasing and bounded above by a fixed partial sum correction plus the bounded partial sums of $\sum b_n$. Apply @thm-monotone-convergence-seq.
+:::
+
+:::{#exm-I2-p-series}
+## Classification of the p-series
+
+When $n\geq2$,
+$$
+\frac1{n^2}\leq\frac1{n(n-1)}=\frac1{n-1}-\frac1n.
+$$
+The series on the right telescopes, so $\sum n^{-2}$ converges. More generally, the $p$-series $\sum n^{-p}$ converges exactly when $p>1$; the harmonic case gives divergence at $p=1$, and comparison handles $p<1$.
+
+For $p>1$, a dyadic grouping proves convergence without computing the sum. In the block $2^k\leq n<2^{k+1}$ there are $2^k$ terms, each at most $2^{-kp}$, so the block sum is at most $2^{-k(p-1)}$. These bounds form a convergent geometric series. For $0<p<1$, $n^{-p}\geq n^{-1}$; for $p\leq0$, the terms do not even tend to zero. This proves the stated classification.
+:::
+
+:::{#thm-I2-ratio-test}
+## Ratio test
+
+Let $a_n\neq0$ eventually. If
+$$\limsup_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|<1,$$
+then $\sum a_n$ converges absolutely. If
+$$\liminf_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|>1,$$
+then the series diverges. When the ratio tends to $1$, the test is inconclusive.
+:::
+
+:::{#thm-I2-root-test}
+## Root test
+
+Let $L=\limsup_{n\to\infty}|a_n|^{1/n}$. If $L<1$, then $\sum a_n$ converges absolutely; if $L>1$, then the series diverges. When $L=1$, the test is inconclusive.
+:::
+
+::: {.proof}
+For either convergence assertion choose $r$ strictly between the relevant limit superior and $1$. Eventually the ratio bound yields $|a_n|\leq Cr^n$, or the root bound yields $|a_n|\leq r^n$; compare with a geometric series. In either divergence assertion, the terms fail to tend to zero.
+:::
+
+⚠️ Neither the ratio nor root test resolves $p$-series, since both limiting quantities equal $1$. The root test can apply when successive ratios oscillate, so it is at least as broadly applicable as the ratio test.
+
+## Absolute vs. conditional convergence and rearrangement {#sec-I-3-2}
+
+:::{#def-I2-absolute-convergence}
+## Absolute and conditional convergence
+
+A series $\sum a_n$ is **absolutely convergent** if $\sum|a_n|$ converges. It is **conditionally convergent** if $\sum a_n$ converges but $\sum|a_n|$ diverges.
+:::
+
+Absolute convergence implies convergence: the Cauchy criterion and
+$$
+\left|\sum_{k=n}^{M}a_k\right|\leq\sum_{k=n}^{M}|a_k|
+$$
+show that the partial sums of $\sum a_n$ are Cauchy. Moreover, absolute convergence makes the sum invariant under every permutation of the terms.
+
+Indeed, let $\sigma$ be a permutation and fix $\varepsilon>0$. Choose $N$ so that $\sum_{n>N}|a_n|<\varepsilon$. A sufficiently long rearranged partial sum contains every one of $a_1,\ldots,a_N$; its difference from the original sum therefore consists only of terms from the absolute tail and has magnitude below $\varepsilon$. Thus rearrangement preserves both convergence and value.
+
+:::{#exm-I2-alternating-harmonic}
+## The alternating harmonic series
+
+The alternating harmonic series is the standard conditional example:
+$$
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}n
+=1-\frac12+\frac13-\frac14+\cdots=\log2.
+$$
+Its terms decrease in absolute value to zero, so the alternating-series criterion gives convergence; its absolute series is harmonic and diverges.
+:::
+
+:::{#prp-I2-alternating-test}
+## Alternating-series test
+
+If $b_n\geq0$, $b_{n+1}\leq b_n$, and $b_n\to0$, then $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ converges. Its sum lies between every pair of consecutive partial sums, and the error after $N$ terms has absolute value at most $b_{N+1}$.
+:::
+
+::: {.proof}
+The even partial sums increase, the odd partial sums decrease, and every even partial sum is at most every odd one. Their gap is $b_{2n+1}\to0$, so monotone convergence gives a common limit and the stated remainder bound.
+:::
+
+:::{#thm-riemann-rearrangement}
+## Riemann rearrangement theorem
+
+Let $\sum a_n$ be conditionally convergent. For every $L\in\mathbb R$ there is a bijection $\sigma:\mathbb N\to\mathbb N$ such that
+$$\sum_{n=1}^{\infty}a_{\sigma(n)}=L.$$
+There are also rearrangements whose partial sums tend to $+\infty$, tend to $-\infty$, or fail to have a limit.
+:::
+
+::: {.proof}
+The positive terms have sum $+\infty$ and the negative terms have sum $-\infty$; otherwise the original series would converge absolutely. To obtain $L$, add unused positive terms until the partial sum first exceeds $L$, then unused negative terms until it first falls below $L$, and repeat. Since $a_n\to0$, the overshoots vanish. Variants of the selection rule give the extended or oscillatory outcomes.
+:::
+
+Thus order is harmless for absolutely convergent series but can determine the value of a conditionally convergent one.
+
+## Countability; the uncountability of $\mathbb R$ {#sec-I-3-3}
+
+:::{#def-I2-countability}
+## Countable and uncountable sets
+
+@fig-cantor-diagonal shows the diagonal construction at the heart of the proof.
+
+![Cantor’s diagonal argument: altering the boxed digits produces a number absent from any claimed enumeration.](../../figures/cantor-diagonal.svg){#fig-cantor-diagonal}
+
+A set $A$ is **countable** if there is an injection $A\to\mathbb N$. Equivalently, $A$ is finite or there is a bijection from $A$ to $\mathbb N$. A set that is not countable is **uncountable**; an infinite countable set is **countably infinite**.
+:::
+
+Countability means that the elements can be listed as a sequence, allowing repetitions if necessary. The following closure properties are fundamental.
+
+:::{#exm-I2-elementary-enumerations}
+## Elementary enumerations
+
+An infinite subset of $\mathbb N$ can be enumerated increasingly: choose its least element, then the least element not yet chosen, and continue. The integers are countable through the listing
+$$
+0,1,-1,2,-2,3,-3,\ldots.
+$$
+These elementary enumerations also clarify why repetitions do not matter. A surjective list can be converted to an injective one by retaining only the first occurrence of each element; conversely, a finite set can be listed indefinitely by repeating its last element.
+:::
+
+:::{#prp-I2-countable-closure}
+## Closure properties of countable sets
+
+1. Every subset of a countable set is countable.
+2. Every finite Cartesian product of countable sets is countable.
+3. Every countable union of countable sets is countable.
+4. The image of a countable set under any function is countable.
+:::
+
+::: {.proof}
+Subsets inherit an injection into $\mathbb N$, and images inherit an enumeration. For products, enumerate $\mathbb N^2$ by antidiagonals,
+$$
+(1,1),(1,2),(2,1),(1,3),(2,2),(3,1),\ldots,
+$$
+and iterate for finite products. If $A_n$ is countable, choose enumerations $a_{n,1},a_{n,2},\ldots$; the same diagonal enumeration lists every $a_{n,k}$ in $\bigcup_n A_n$.
+:::
+
+:::{#thm-I2-rationals-countable}
+## The rationals are countable
+
+$\mathbb Q$ is countable.
+:::
+
+::: {.proof}
+Every rational is $p/q$ for some $(p,q)\in\mathbb Z\times\mathbb N$. Both factors are countable, their product is countable by @prp-I2-countable-closure, and the image of that product under $(p,q)\mapsto p/q$ is countable.
+:::
+
+Density therefore does not imply large cardinality: the countable set $\mathbb Q$ meets every nonempty open interval. The real line has a strictly larger size.
+
+:::{#thm-cantor-uncountable}
+## Cantor's uncountability theorem
+
+$\mathbb R$ is uncountable. Equivalently, there is no surjection $\mathbb N\to\mathbb R$.
+:::
+
+::: {.proof}
+It suffices to prove that $[0,1]$ is uncountable. Suppose it had a listing $a_1,a_2,\ldots$. Write each number in a decimal expansion that does not end in recurring nines,
+$$
+a_n=0.d_{n1}d_{n2}d_{n3}\cdots.
+$$
+Construct $b=0.b_1b_2b_3\cdots$ by taking $b_n=1$ when $d_{nn}\neq1$ and $b_n=2$ when $d_{nn}=1$. The digits of $b$ are never $9$, and $b$ differs from $a_n$ in its $n$th digit for every $n$. Thus $b\in[0,1]$ is absent from the purported listing, a contradiction.
+:::
+
+The contrast is sharp: $\mathbb Q$ is countable and dense in $\mathbb R$, while every nondegenerate real interval is uncountable. Completeness, sequential convergence, infinite summation, and this cardinality distinction form the basic analytic language used throughout the later chapters.

@@ -1,0 +1,421 @@
+# Independence and Modes of Convergence {#sec-VI-2}
+
+## Independence {#sec-VI-2-1}
+
+Independence is the product structure that permits separate random components to be analyzed separately.
+
+::: {#def-independence}
+## Independence
+
+Let $(\Omega,\mathcal F,P)$ be a probability space.
+
+1. Events $A_1,\ldots,A_m\in\mathcal F$ are **independent** if, for every $J\subseteq\{1,\ldots,m\}$,
+   $$
+   P\left(\bigcap_{j\in J}A_j\right)=\prod_{j\in J}P(A_j).
+   $$
+2. Sub-$\sigma$-algebras $\mathcal G_1,\ldots,\mathcal G_m$ of $\mathcal F$ are **independent** if $A_j\in\mathcal G_j$ for each $j$ implies that $A_1,\ldots,A_m$ are independent.
+3. Random variables $X_1,\ldots,X_m$ are **independent** if $\sigma(X_1),\ldots,\sigma(X_m)$ are independent. Equivalently, their joint law is the product of their marginal laws:
+   $$
+   P_{(X_1,\ldots,X_m)}=P_{X_1}\otimes\cdots\otimes P_{X_m}.
+   $$
+
+An arbitrary family is independent if each of its finite subfamilies is independent. A sequence is **independent and identically distributed** (i.i.d.) if its members are independent and have a common law.
+:::
+
+The requirement over every subset is essential. Factorization of the full intersection alone is insufficient, and pairwise independence need not imply independence of the collection. For two events, independence reduces to $P(A\cap B)=P(A)P(B)$. It also gives $P(A\cap B^c)=P(A)P(B^c)$, and similarly for the other choices of complements.
+
+For real random variables, independence can be checked on half-lines. Namely, $X_1,\ldots,X_m$ are independent if and only if
+$$
+P(X_1\le x_1,\ldots,X_m\le x_m)
+=\prod_{j=1}^mP(X_j\le x_j)
+$$
+for every $(x_1,\ldots,x_m)\in\mathbb R^m$. Half-lines generate the Borel $\sigma$-algebra, so the product identity extends from these sets to all Borel rectangles. When a joint density exists, the corresponding criterion is
+$$
+f_{X_1,\ldots,X_m}(x_1,\ldots,x_m)
+=\prod_{j=1}^m f_{X_j}(x_j)
+$$
+for Lebesgue-almost every $(x_1,\ldots,x_m)$. Density factorization is a convenient criterion, not the definition: discrete and singular laws need not possess Lebesgue densities.
+
+::: {#exm-VI2-pairwise}
+## Pairwise independence without mutual independence
+
+Let two fair coin tosses generate the four equally likely outcomes $HH,HT,TH,TT$. Define
+$$
+A=\{HH,HT\},\qquad B=\{HH,TH\},\qquad C=\{HH,TT\}.
+$$
+Each event has probability $1/2$, and each pairwise intersection has probability $1/4$. Thus every pair is independent. However,
+$$
+P(A\cap B\cap C)=\frac14\ne\frac18=P(A)P(B)P(C),
+$$
+so the three events are not independent.
+:::
+
+::: {#prp-VI2-functions-independent}
+## Measurable functions preserve independence
+
+If $X_1,\ldots,X_m$ are independent and $g_1,\ldots,g_m$ are measurable, then $g_1(X_1),\ldots,g_m(X_m)$ are independent.
+:::
+
+::: {.proof}
+Because $\sigma(g_j(X_j))\subseteq\sigma(X_j)$, the relevant generated $\sigma$-algebras are sub-$\sigma$-algebras of independent $\sigma$-algebras. Independence is inherited by sub-$\sigma$-algebras.
+:::
+
+More generally, if $I_1,\ldots,I_k$ are disjoint index sets and $h_r$ is a measurable function of $(X_i)_{i\in I_r}$, then the variables $h_1((X_i)_{i\in I_1}),\ldots,h_k((X_i)_{i\in I_k})$ are independent. Thus independence survives separate measurable processing of disjoint blocks.
+
+This block property also shows that independence is stronger than pairwise independence in an operational sense. For a mutually independent collection, any two disjoint groups generate independent $\sigma$-algebras. Pairwise independence alone gives no such assertion: dependence may appear only after variables are combined within a group, as in @exm-VI2-pairwise.
+
+For independent integrable random variables $X$ and $Y$, Fubini's theorem (@thm-fubini-tonelli) applied to the product law gives
+$$
+E[XY]=E[X]E[Y].
+$$
+If both have finite second moments, then $\operatorname{Cov}(X,Y)=0$ and
+$$
+\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y).
+$$
+The converse is false: zero covariance records only one moment identity.
+
+Independence may also be expressed through conditional probabilities. If $A$ and $B$ are independent and $P(B)>0$, then
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}=P(A).
+$$
+Thus learning that $B$ occurred leaves the probability of $A$ unchanged. In random-variable form, if $X$ and $Y$ are independent and $h(X)$ is integrable, then
+$$
+E[h(X)\mid Y]=E[h(X)]\quad\text{almost surely}.
+$$
+The unconditional expectation on the right is viewed as a constant random variable. This characterization makes precise the statement that $Y$ supplies no information about $X$.
+
+::: {#rem-VI2-uncorrelated .margin}
+## ⚠️ Uncorrelated is weaker
+
+Let $X$ be uniform on $\{-1,0,1\}$ and set $Y=X^2$. Then $Y$ is determined by $X$, but $\operatorname{Cov}(X,Y)=E[X^3]-E[X]E[X^2]=0$. Only for special families, notably jointly Gaussian vectors, does zero covariance imply independence.
+:::
+
+## The four modes of convergence {#sec-VI-2-2}
+
+Random variables may approach a limit pathwise, through small exceptional probabilities, in mean error, or only through their laws.
+
+::: {#def-convergence-modes}
+## The four modes of convergence
+
+Let $X,X_1,X_2,\ldots$ be real random variables, with a common probability space assumed except where unnecessary.
+
+1. $X_n$ converges **almost surely** to $X$, written $X_n\overset{a.s.}{\longrightarrow}X$, if
+   $$
+   P\{\omega:X_n(\omega)\to X(\omega)\}=1.
+   $$
+2. $X_n$ converges **in probability** to $X$, written $X_n\overset{P}{\longrightarrow}X$, if, for every $\varepsilon>0$,
+   $$
+   P(|X_n-X|>\varepsilon)\longrightarrow0.
+   $$
+3. For $p\ge1$, $X_n$ converges **in $L^p$** to $X$, written $X_n\overset{L^p}{\longrightarrow}X$, if $X_n,X\in L^p$ and
+   $$
+   E|X_n-X|^p\longrightarrow0.
+   $$
+4. $X_n$ converges **in distribution** to $X$, written $X_n\overset{d}{\longrightarrow}X$, if
+   $$
+   E[f(X_n)]\longrightarrow E[f(X)]
+   $$
+   for every bounded continuous $f:\mathbb R\to\mathbb R$. Equivalently, $F_{X_n}(x)\to F_X(x)$ at every continuity point $x$ of the distribution function $F_X$.
+:::
+
+Almost-sure convergence freezes $\omega$ and asks an ordinary numerical sequence to converge. For example, $X_n=Z+n^{-1}$ converges to $Z$ for every outcome. Convergence in probability permits paths to misbehave repeatedly provided the exceptional set at each fixed $n$ becomes small.
+
+$L^p$ convergence is norm convergence in the space $L^p(\Omega,\mathcal F,P)$. It controls the average $p$th power of the error and therefore depends on both the coupling of $X_n$ with $X$ and the tails of the error. On a probability space, if $1\le p<q$ and $X_n\to X$ in $L^q$, then Lyapunov's inequality yields $X_n\to X$ in $L^p$.
+
+Convergence in distribution is different: it concerns only the laws $P_{X_n}$. The variables need not be defined on one probability space. Consequently, it does not ordinarily assert that $X_n-X$ is small. If $X$ and $X'$ are independent standard normal variables and $X_n=X'$ for every $n$, then $X_n\overset d\to X$, while $X_n-X$ has the fixed $N(0,2)$ law.
+
+The continuity-point qualification in the distribution-function criterion cannot be dropped.
+
+::: {#exm-VI2-jump-point}
+## Failure at a jump point
+
+If $X_n=1/n$ and $X=0$, then $X_n\to X$ deterministically and hence in every applicable mode. Nevertheless, at the jump point $0$,
+$$
+F_{X_n}(0)=0\not\longrightarrow1=F_X(0).
+$$
+At every continuity point of $F_X$, convergence does hold.
+:::
+
+Limits are unique in their appropriate sense. Almost-sure, probability, and $L^p$ limits are unique up to almost-sure equality; distributional limits are unique in law. For example, if $X_n\overset P\to X$ and $X_n\overset P\to Y$, then
+$$
+P(|X-Y|>\varepsilon)
+\le P(|X-X_n|>\varepsilon/2)+P(|X_n-Y|>\varepsilon/2)\to0,
+$$
+so $X=Y$ almost surely. Distributional convergence cannot distinguish two different random variables having the same law, which is why its uniqueness conclusion is weaker.
+
+The distributional definition extends directly to random vectors: $X_n\overset d\to X$ in $\mathbb R^k$ when $E[f(X_n)]\to E[f(X)]$ for every bounded continuous $f:\mathbb R^k\to\mathbb R$. This vector form is used in the proof of Slutsky's theorem.
+
+Deterministic limits fit all four definitions. If $x_n\to x$ as real numbers and the variables are constant, then convergence holds almost surely, in probability, in every $L^p$, and in distribution. Random limits separate the notions because the modes retain different information: almost-sure convergence tracks whole paths, convergence in probability tracks one index at a time, $L^p$ convergence also controls error magnitude, and convergence in distribution discards the coupling and retains only laws.
+
+## The hierarchy and counterexamples {#sec-VI-2-3}
+
+The four modes form a partial hierarchy, not a single strength ordering.
+
+::: {#thm-hierarchy}
+## Hierarchy of convergence modes
+
+For $p\ge1$,
+$$
+X_n\overset{a.s.}{\longrightarrow}X
+\quad\Longrightarrow\quad
+X_n\overset P\longrightarrow X
+\quad\Longrightarrow\quad
+X_n\overset d\longrightarrow X,
+$$
+and
+$$
+X_n\overset{L^p}{\longrightarrow}X
+\quad\Longrightarrow\quad
+X_n\overset P\longrightarrow X.
+$$
+No other implication among these four modes holds in general. If the distributional limit is a constant $c$, however, then $X_n\overset d\to c$ implies $X_n\overset P\to c$.
+:::
+
+![Implications among the four modes of convergence; no other implications hold in general.](../../figures/convergence-modes-static.svg){#fig-convergence-modes}
+
+::: {.proof}
+For almost-sure convergence, fix $\varepsilon>0$ and let $B_m=\bigcup_{n\ge m}\{|X_n-X|>\varepsilon\}$. The sets $B_m$ decrease to a subset of the null set on which convergence fails, so $P(|X_n-X|>\varepsilon)\le P(B_n)\to0$. For $L^p$ convergence, Markov's inequality (@thm-markov) gives
+$$
+P(|X_n-X|>\varepsilon)\le \varepsilon^{-p}E|X_n-X|^p\to0.
+$$
+Convergence in probability implies convergence of distribution functions at continuity points by bounding $P(X_n\le x)$ using the events $\{X\le x\pm\varepsilon\}$ and $\{|X_n-X|>\varepsilon\}$. The same bounds prove the final assertion when $X=c$.
+:::
+
+Each missing reverse arrow fails for a concrete reason.
+
+::: {#exm-VI2-typewriter}
+## $L^p$ convergence need not be almost sure
+
+On $([0,1],\mathcal B,\lambda)$, list successively the indicators of the dyadic intervals at each level:
+$$
+\mathbf1_{[0,1]},\quad
+\mathbf1_{[0,1/2)},\ \mathbf1_{[1/2,1]},\quad
+\mathbf1_{[0,1/4)},\ldots,\mathbf1_{[3/4,1]},\quad\ldots
+$$
+Call the resulting sequence $(X_n)$. The length of the current interval tends to zero, so $E|X_n|^p\to0$ for every $p\ge1$. Hence $X_n\to0$ in $L^p$ and in probability. Apart from irrelevant endpoint conventions, every $\omega$ lies in one interval at each level and outside other intervals at that level. Thus $X_n(\omega)$ equals both $0$ and $1$ infinitely often, so almost-sure convergence fails.
+:::
+
+::: {#exm-VI2-spike}
+## Almost-sure convergence need not be $L^p$
+
+On the same space, let $X_n=n\mathbf1_{(0,1/n)}$. For every $\omega$, including $\omega=0$ under this choice of interval, $X_n(\omega)\to0$. However,
+$$
+E|X_n|^p=n^p\lambda((0,1/n))=n^{p-1},
+$$
+which does not tend to zero for any $p\ge1$. The shrinking support ensures pathwise convergence, but the increasing height prevents mean-error convergence.
+:::
+
+::: {#exm-VI2-distribution-only}
+## Distributional convergence need not imply probability convergence
+
+Let $X\sim N(0,1)$ and set $X_n=-X$. Symmetry gives $X_n\overset d\to X$, since every $X_n$ already has the law of $X$. For every $\varepsilon>0$,
+$$
+P(|X_n-X|>\varepsilon)=P(|2X|>\varepsilon)>0,
+$$
+independently of $n$. Thus $X_n$ does not converge to $X$ in probability.
+:::
+
+One partial converse is frequently useful: if $X_n\overset P\to X$, then some subsequence converges almost surely. Choose $n_k$ so that
+$$
+P(|X_{n_k}-X|>2^{-k})\le2^{-k}.
+$$
+The first Borel--Cantelli lemma (@lem-borel-cantelli-1) implies that only finitely many of these events occur almost surely. This gives $X_{n_k}\to X$ almost surely. The assertion is only about a selected subsequence; the typewriter sequence shows why the full sequence need not converge pathwise.
+
+This subsequence principle also provides a useful proof test: $X_n\overset P\to X$ if and only if every subsequence $(X_{n_k})$ contains a further subsequence converging almost surely to $X$. The forward direction applies the construction above to each subsequence. For the reverse direction, failure of convergence in probability supplies an $\varepsilon>0$, a $\delta>0$, and a subsequence satisfying $P(|X_{n_k}-X|>\varepsilon)\ge\delta$ throughout; no further subsequence can then converge almost surely, because almost-sure convergence would imply convergence in probability.
+
+## $O_P$ and $o_P$ {#sec-VI-2-4}
+
+Stochastic order notation transfers the deterministic $O$ and $o$ language of @sec-I-7 to random sequences.
+
+::: {#def-op-Op}
+## Stochastic order
+
+Let $a_n>0$ be deterministic.
+
+- $X_n=O_P(a_n)$ if $X_n/a_n$ is **bounded in probability**: for every $\varepsilon>0$, there are finite $M$ and $N$ such that
+  $$
+  P(|X_n|>Ma_n)<\varepsilon\qquad(n\ge N).
+  $$
+- $X_n=o_P(a_n)$ if $X_n/a_n\overset P\to0$.
+
+In particular, $O_P(1)$ means bounded in probability and $o_P(1)$ means convergence to zero in probability.
+:::
+
+The quantifiers in $O_P$ matter: $M$ may depend on $\varepsilon$ but not on $n$. This is weaker than almost-sure boundedness by one deterministic constant. Every fixed random variable $Z$ is $O_P(1)$ because $P(|Z|>M)\to0$ as $M\to\infty$; hence $a_nZ=O_P(a_n)$. If $Z_n\overset d\to Z$, then $(Z_n)$ is bounded in probability, so $Z_n=O_P(1)$.
+
+::: {#def-VI2-tightness}
+## Tightness
+
+The sequence of laws of $(X_n)$ on $\mathbb R$ is **tight** if, for every $\varepsilon>0$, some bounded interval $[-M,M]$ contains at least $1-\varepsilon$ of the mass of every sufficiently late $X_n$.
+:::
+
+Thus boundedness in probability is tightness of the sequence of laws, and $O_P(a_n)$ says that the rescaled laws of $X_n/a_n$ do not send mass arbitrarily far into the tails. It does not claim convergence of those rescaled laws.
+
+The notation is relative to a scale. For example, if $a_n/b_n\to0$ deterministically and $X_n=O_P(a_n)$, then $X_n=o_P(b_n)$. Indeed, for fixed $\eta>0$, first choose $M$ so that $|X_n|/a_n\le M$ outside an event of small probability; eventually $M a_n/b_n<\eta$. Conversely, $X_n=o_P(a_n)$ always implies $X_n=O_P(a_n)$, but an $O_P(a_n)$ term need not be $o_P(a_n)$: $X_n=a_nZ$ for a nonzero fixed random variable $Z$ is the elementary obstruction.
+
+::: {#prp-VI2-stochastic-order-calculus}
+## Stochastic order calculus
+
+For deterministic positive sequences $a_n,b_n$,
+$$
+\begin{aligned}
+O_P(a_n)+O_P(a_n)&=O_P(a_n),\\
+O_P(a_n)o_P(b_n)&=o_P(a_nb_n),\\
+O_P(a_n)O_P(b_n)&=O_P(a_nb_n),\\
+o_P(a_n)+o_P(a_n)&=o_P(a_n).
+\end{aligned}
+$$
+Also, $o_P(a_n)$ implies $O_P(a_n)$.
+:::
+
+::: {.proof}
+For sums, split the event $\{|X_n+Y_n|>Ma_n\}$ using the triangle inequality. For products, first choose bounds making each $O_P$ factor large only on an event of small probability; on their complement, multiplication reduces the claim to the defining convergence in probability of the $o_P$ factor. The remaining statements follow directly from the definitions.
+:::
+
+For example, if $X_n=a_nZ_n$ with $Z_n=O_P(1)$ and $R_n=o_P(a_n)$, then $X_n+R_n=O_P(a_n)$. If additionally $Z_n\overset d\to Z$ and $R_n/a_n\overset P\to0$, Slutsky's theorem below will show that $(X_n+R_n)/a_n\overset d\to Z$. Thus an $o_P(a_n)$ remainder does not alter a limit law at scale $a_n$.
+
+## Continuous mapping and Slutsky {#sec-VI-2-5}
+
+Convergence is useful only if it survives the algebraic transformations used to construct new random quantities.
+
+::: {#thm-cmt}
+## Continuous mapping theorem
+
+Let $X_n$ and $X$ take values in $\mathbb R^k$, and let $g:\mathbb R^k\to\mathbb R^m$ be measurable. If the discontinuity set $D_g$ satisfies $P(X\in D_g)=0$, then
+
+1. $X_n\overset{a.s.}{\longrightarrow}X$ implies $g(X_n)\overset{a.s.}{\longrightarrow}g(X)$;
+2. $X_n\overset P\longrightarrow X$ implies $g(X_n)\overset P\longrightarrow g(X)$;
+3. $X_n\overset d\longrightarrow X$ implies $g(X_n)\overset d\longrightarrow g(X)$.
+
+In particular, all three conclusions hold when $g$ is continuous everywhere.
+:::
+
+::: {.proof}
+For almost-sure convergence, continuity of $g$ at $X(\omega)$ gives the result on the probability-one set where both convergence and continuity hold. The probability statement follows by localizing to a high-probability compact subset on which continuity can be made uniform. The distributional statement is the mapping form of the Portmanteau theorem: weak convergence of the laws is preserved by a measurable map whose discontinuities have zero limiting-law probability.
+:::
+
+The exceptional-set formulation is important. The indicator $g(x)=\mathbf1_{(0,\infty)}(x)$ is discontinuous only at $0$; therefore $X_n\overset d\to X$ implies $g(X_n)\overset d\to g(X)$ whenever $P(X=0)=0$. No conclusion is guaranteed when the limit places mass at the discontinuity.
+
+Polynomial transformations are immediate consequences. If $X_n\overset P\to X$ and $Y_n\overset P\to Y$, then joint convergence in probability gives
+$$
+X_n+Y_n\overset P\to X+Y,
+\qquad
+X_nY_n\overset P\to XY.
+$$
+If $P(Y=0)=0$, then $X_n/Y_n\overset P\to X/Y$. The same conclusions hold almost surely when both inputs converge almost surely. For distributional convergence, however, convergence of the two marginals alone does not ensure joint convergence; a joint hypothesis or a constant component, as in Slutsky's theorem, is required.
+
+::: {#thm-slutsky}
+## Slutsky's theorem
+
+If $X_n\overset d\to X$ and $Y_n\overset P\to c$ for a constant $c$, then
+$$
+X_n+Y_n\overset d\longrightarrow X+c,
+\qquad
+X_nY_n\overset d\longrightarrow cX.
+$$
+If $c\ne0$, then also
+$$
+\frac{X_n}{Y_n}\overset d\longrightarrow\frac{X}{c}.
+$$
+More generally, $(X_n,Y_n)\overset d\to(X,c)$, so any continuous function of the pair converges in distribution to the corresponding function of $(X,c)$.
+:::
+
+::: {.proof}
+The key step is the joint convergence $(X_n,Y_n)\overset d\to(X,c)$. It follows by comparing a bounded continuous function of $(X_n,Y_n)$ first with the same function at $(X_n,c)$ and using $Y_n\overset P\to c$, then applying $X_n\overset d\to X$. The continuous mapping theorem applied to addition, multiplication, and division gives the displayed conclusions; division is continuous at points with second coordinate nonzero.
+:::
+
+The constant limit cannot simply be replaced by a nondegenerate distributional limit. Marginal convergence does not determine joint dependence: if $X_n=X$ and $Y_n=-X$ for a nondegenerate symmetric $X$, both marginals have fixed limiting laws but $X_n+Y_n=0$ identically.
+
+::: {#exm-VI2-t-statistic .column-margin}
+## 📊 Slutsky and the t-statistic
+
+Let $X_1,X_2,\ldots$ be i.i.d. with mean $\mu$ and variance $0<\sigma^2<\infty$. Write
+$$
+\bar X_n=\frac1n\sum_{i=1}^nX_i,
+\qquad
+S_n^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X_n)^2.
+$$
+The classical central limit theorem (@thm-clt-classical) gives $\sqrt n(\bar X_n-\mu)/\sigma\overset d\to N(0,1)$, while the strong law of large numbers (@thm-slln) gives $S_n^2\overset P\to\sigma^2$. Hence $S_n/\sigma\overset P\to1$, and @thm-slutsky gives
+$$
+T_n
+=\frac{\sqrt n(\bar X_n-\mu)}{S_n}
+=\frac{\sqrt n(\bar X_n-\mu)/\sigma}{S_n/\sigma}
+\overset d\longrightarrow N(0,1).
+$$
+Thus replacing $\sigma$ by the consistent scale $S_n$ does not change the limiting law.
+:::
+
+## Uniform integrability and Vitali {#sec-VI-2-6}
+
+Convergence in probability controls the frequency of large errors but not their magnitude. Uniform integrability supplies precisely the missing tail control.
+
+::: {#def-uniform-integrability}
+## Uniform integrability
+
+A family $\mathcal X$ of integrable random variables is **uniformly integrable** if
+$$
+\lim_{M\to\infty}\sup_{X\in\mathcal X}
+E\bigl[|X|\mathbf1_{\{|X|>M\}}\bigr]=0.
+$$
+For a sequence $(X_n)$, take $\mathcal X=\{X_n:n\ge1\}$.
+:::
+
+Uniform integrability prevents a diminishing event from carrying a persistent amount of expected mass. The spike sequence in @exm-VI2-spike fails this condition: for every $M$, choosing $n>M$ gives
+$$
+E\bigl[|X_n|\mathbf1_{\{|X_n|>M\}}\bigr]=1.
+$$
+In particular, almost-sure or probability convergence alone does not ensure convergence of expectations.
+
+Uniform integrability has two components hidden in its definition. First, the variables are uniformly bounded in mean. Second, their expectations are uniformly absolutely continuous with respect to probability: for every $\varepsilon>0$, there is a $\delta>0$ such that
+$$
+P(A)<\delta
+\quad\Longrightarrow\quad
+\sup_nE[|X_n|\mathbf1_A]<\varepsilon.
+$$
+The second property rules out concentration of appreciable mean on arbitrarily rare events. Together with uniform $L^1$ boundedness it is equivalent to uniform integrability.
+
+::: {#prp-VI2-ui-criteria}
+## Useful criteria for uniform integrability
+
+Each of the following conditions makes $(X_n)$ uniformly integrable:
+
+1. there exists $\delta>0$ such that $\sup_nE|X_n|^{1+\delta}<\infty$;
+2. there is an integrable random variable $Y$ with $|X_n|\le Y$ almost surely for every $n$.
+
+Every uniformly integrable family is bounded in $L^1$: $\sup_nE|X_n|<\infty$.
+:::
+
+::: {.proof}
+For the first criterion,
+$$
+|X_n|\mathbf1_{\{|X_n|>M\}}
+\le M^{-\delta}|X_n|^{1+\delta}.
+$$
+For the second, the tail expectation is bounded by $E[Y\mathbf1_{\{Y>M\}}]$, which tends to zero. Finally, split $E|X_n|$ at a fixed threshold $M$: its bounded part is at most $M$, and uniform integrability controls the tail uniformly.
+:::
+
+Uniform integrability is stable under the elementary operations needed in limit arguments. Adding or removing finitely many integrable variables does not affect it. If $(X_n)$ and $(Y_n)$ are uniformly integrable and $a,b$ are fixed constants, then $(aX_n+bY_n)$ is uniformly integrable; this follows from the triangle inequality and a tail split. In contrast, mere uniform $L^1$ boundedness is insufficient: the spike sequence has $E|X_n|=1$ for all $n$ but is not uniformly integrable.
+
+::: {#thm-VI2-vitali}
+## Vitali convergence theorem
+
+Suppose $X_n\overset P\to X$ and $X\in L^1$. Then
+$$
+X_n\overset{L^1}{\longrightarrow}X
+\quad\Longleftrightarrow\quad
+\{X_n:n\ge1\}\text{ is uniformly integrable}.
+$$
+Consequently, either condition implies $E[X_n]\to E[X]$.
+:::
+
+::: {.proof}
+If $X_n\to X$ in $L^1$, the $L^1$-small differences $X_n-X$, together with the integrability of $X$, make the tails of $X_n$ uniformly small; finitely many initial terms cause no difficulty. Conversely, truncate at level $M$. On the bounded region, convergence in probability implies convergence in $L^1$ because the errors are uniformly bounded; the two tail contributions are uniformly small by uniform integrability of $(X_n)$ and integrability of $X$. First let $n\to\infty$, then $M\to\infty$.
+:::
+
+The domination criterion recovers the familiar dominated-convergence mechanism: if $X_n\overset P\to X$ and $|X_n|\le Y\in L^1$, then $(X_n)$ is uniformly integrable and hence $X_n\to X$ in $L^1$. Vitali's theorem is strictly more flexible because it requires uniform tail control, not one common pointwise envelope.
+
+Uniform integrability also identifies exactly when expectations may pass through probability limits. If $X_n\overset P\to X$ and $(X_n)$ is uniformly integrable, then Vitali gives $E|X_n-X|\to0$, and therefore
+$$
+|E[X_n]-E[X]|\le E|X_n-X|\to0.
+$$
+Without uniform integrability, convergence of expectations may fail even when convergence is almost sure, as the spike sequence demonstrates.

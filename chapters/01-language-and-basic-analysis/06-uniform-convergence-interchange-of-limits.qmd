@@ -1,0 +1,481 @@
+# Uniform Convergence and the Interchange of Limits {#sec-I-6}
+
+## I.4.1 — Pointwise vs. uniform convergence {#sec-I-6-1}
+
+Let $D\subseteq\mathbb R$. A sequence of functions $f_n:D\to\mathbb R$ may converge at every fixed point while retaining a large error at a point that changes with $n$. Pointwise and uniform convergence distinguish these possibilities by the order of their quantifiers.
+
+:::{#def-uniform-convergence}
+## Pointwise and uniform convergence
+
+Let $f_n,f:D\to\mathbb R$.
+
+- The sequence $(f_n)$ **converges pointwise** to $f$ on $D$ if
+  $$
+  \forall x\in D\;\forall\varepsilon>0\;\exists N=N(x,\varepsilon)\;\forall n\geq N:
+  |f_n(x)-f(x)|<\varepsilon.
+  $$
+- The sequence $(f_n)$ **converges uniformly** to $f$ on $D$ if
+  $$
+  \forall\varepsilon>0\;\exists N=N(\varepsilon)\;\forall n\geq N\;\forall x\in D:
+  |f_n(x)-f(x)|<\varepsilon.
+  $$
+
+When the supremum is finite, uniform convergence is equivalently
+$$
+\lVert f_n-f\rVert_\infty:=\sup_{x\in D}|f_n(x)-f(x)|\longrightarrow0.
+$$
+:::
+
+Uniform convergence implies pointwise convergence. The converse fails because pointwise convergence permits the threshold $N$ to depend on $x$: every point may have its own timetable.
+
+:::{#exm-uniform-LLN-via-bracketing .column-margin}
+## 📊 Uniform laws of large numbers and Glivenko--Cantelli
+
+Let $X_1,X_2,\ldots$ be observations and let $\mathcal G$ be a class of real-valued functions. Write $P_ng=n^{-1}\sum_{i=1}^n g(X_i)$ and $Pg=E[g(X_1)]$. The law of large numbers @thm-slln applied to each fixed $g$ gives only pointwise convergence; a uniform law asserts
+$$
+\sup_{g\in\mathcal G}|P_ng-Pg|\longrightarrow0.
+$$
+For $g_t(x)=\mathbf 1_{(-\infty,t]}(x)$, the empirical and population distribution functions are $P_ng_t=F_n(t)$ and $Pg_t=F(t)$, and Glivenko--Cantelli says
+$$
+\sup_{t\in\mathbb R}|F_n(t)-F(t)|\longrightarrow0.
+$$
+Thus $t$ plays the role of $x$ in @def-uniform-convergence. Finite lower and upper brackets with small expectation gaps can turn pointwise control of their endpoints into uniform control of the class.
+:::
+
+The supremum formulation is particularly useful when the functions are bounded. It turns a question about a sequence of functions into an ordinary question about the numerical errors
+$$
+e_n=\lVert f_n-f\rVert_\infty.
+$$
+To prove uniform convergence, estimate $e_n$ by a quantity tending to zero. To disprove it, find $\varepsilon_0>0$ and points $x_n\in D$ such that $|f_n(x_n)-f(x_n)|\geq\varepsilon_0$ along an infinite subsequence. The points are allowed to move with $n$ because uniform convergence must control every point at each sufficiently late stage.
+
+The uniform limit, when it exists, is unique. Indeed, if $f_n\to f$ and $f_n\to g$ uniformly, then
+$$
+\lVert f-g\rVert_\infty
+\leq\lVert f-f_n\rVert_\infty+\lVert f_n-g\rVert_\infty\longrightarrow0,
+$$
+so $f=g$. Pointwise limits are also unique, but the supremum estimate will be useful repeatedly.
+
+:::{#exm-I4-pointwise-not-uniform}
+## Powers on the unit interval
+
+Set $f_n(x)=x^n$ on $[0,1]$. For each fixed $x<1$, $x^n\to0$, whereas $f_n(1)=1$. Thus the pointwise limit is
+$$
+f(x)=
+\begin{cases}
+0,&0\leq x<1,\\
+1,&x=1.
+\end{cases}
+$$
+The convergence is not uniform. Indeed,
+$$
+\sup_{x\in[0,1]}|f_n(x)-f(x)|=1
+$$
+for every $n$: on $[0,1)$ the values $x^n$ approach $1$ as $x\uparrow1$. Equivalently, choosing $x_n=2^{-1/n}$ gives $f_n(x_n)=1/2$ and $f(x_n)=0$.
+
+On each smaller interval $[0,r]$, $0<r<1$, however,
+$$
+\sup_{x\in[0,r]}|x^n|=r^n\longrightarrow0.
+$$
+Hence the same sequence converges uniformly on every such interval. This distinction between local uniform control away from a boundary and failure of global uniform control recurs for power series.
+:::
+
+@fig-pointwise-vs-uniform contrasts the fixed-point timetable of pointwise convergence with the single timetable required for uniform convergence.
+
+![Pointwise convergence allows the error peak to move, whereas uniform convergence forces the worst-case error to vanish.](../../figures/pointwise-vs-uniform.svg){#fig-pointwise-vs-uniform}
+
+:::{#exm-I4-unbounded-domain}
+## Pointwise convergence on an unbounded domain
+
+The functions $f_n(x)=x/n$ converge pointwise to $0$ on $\mathbb R$, but
+$$
+\sup_{x\in\mathbb R}|f_n(x)|=+\infty
+$$
+for every $n$. On each bounded interval $[-R,R]$, the supremum error is $R/n$, so convergence is uniform there.
+:::
+
+Uniform convergence is compatible with the elementary algebra of limits. If $f_n\to f$ and $g_n\to g$ uniformly, then $f_n+g_n\to f+g$ uniformly. If, in addition, both sequences are uniformly bounded, then $f_ng_n\to fg$ uniformly, because
+$$
+|f_ng_n-fg|
+\leq |f_n|\,|g_n-g|+|g|\,|f_n-f|.
+$$
+Uniform boundedness supplies constants independent of $x$ for the two factors. On a compact domain, a uniformly convergent sequence of continuous functions is uniformly bounded: one sufficiently late function is bounded, uniform closeness bounds the tail, and the finitely many earlier functions are bounded separately.
+
+Uniform convergence can be recognized without first knowing the limit.
+
+:::{#prp-I4-uniform-cauchy}
+## Uniform Cauchy criterion
+
+A sequence $f_n:D\to\mathbb R$ converges uniformly to a real-valued function on $D$ if and only if, for every $\varepsilon>0$, there is $N$ such that
+$$
+|f_n(x)-f_m(x)|<\varepsilon
+$$
+for all $m,n\geq N$ and all $x\in D$.
+:::
+
+::: {.proof}
+Uniform convergence implies the condition by the triangle inequality. Conversely, for each fixed $x$, the condition makes $(f_n(x))$ Cauchy, hence convergent in $\mathbb R$; call its limit $f(x)$. Letting $m\to\infty$ in the displayed inequality gives $|f_n(x)-f(x)|\leq\varepsilon$ uniformly in $x$ (or begin with $\varepsilon/2$ to obtain a strict inequality).
+:::
+
+The criterion applies directly to a function series $\sum_{k=1}^\infty u_k$. Its partial sums converge uniformly precisely when their tails satisfy
+$$
+\sup_{x\in D}\left|\sum_{k=n+1}^{m}u_k(x)\right|\longrightarrow0
+$$
+uniformly as $m>n\to\infty$.
+
+This tail formulation is often the shortest route because it avoids identifying the limiting function before uniform convergence has been established.
+
+:::{#exm-I4-rational-uniform}
+## A rational sequence converging uniformly
+
+Let $f_n(x)=x/(1+nx)$ on $[0,1]$. The sequence converges pointwise to $0$: at $x=0$ this is immediate, and for $x>0$ the denominator grows linearly in $n$. In fact the convergence is uniform because $f_n$ is increasing in $x$ and
+$$
+\lVert f_n\rVert_\infty=f_n(1)=\frac1{n+1}\longrightarrow0.
+$$
+This calculation illustrates the standard workflow: identify the pointwise limit, locate or bound the largest error, and examine whether that bound vanishes.
+:::
+
+## I.4.2 — What uniform convergence preserves {#sec-I-6-2}
+
+Uniformity permits one limiting operation to be passed through another. Its first consequence is that continuity survives passage to the limit.
+
+:::{#thm-uniform-limit-continuous}
+## Uniform limit theorem
+
+If every $f_n:D\to\mathbb R$ is continuous and $f_n\to f$ uniformly on $D$, then $f$ is continuous on $D$.
+:::
+
+::: {.proof}
+Fix $x_0\in D$ and $\varepsilon>0$. Choose $N$ with $\lVert f_N-f\rVert_\infty<\varepsilon/3$. Continuity of $f_N$ at $x_0$ gives a neighborhood in which $|f_N(x)-f_N(x_0)|<\varepsilon/3$. There,
+$$
+|f(x)-f(x_0)|
+\leq |f(x)-f_N(x)|+|f_N(x)-f_N(x_0)|+|f_N(x_0)-f(x_0)|
+<\varepsilon.
+$$
+The same index $N$ controls both endpoints; pointwise convergence does not provide that control.
+:::
+
+The discontinuous pointwise limit in @exm-I4-pointwise-not-uniform therefore gives a second proof that $x^n$ cannot converge uniformly on $[0,1]$.
+
+Continuity is a local condition, but the proof needs global-in-$x$ control only long enough to select a single approximating function $f_N$. Once $N$ is fixed, the ordinary local continuity of $f_N$ completes the argument. The three-term estimate—limit to approximant, movement within the approximant, approximant back to limit—is a recurring pattern in approximation theory.
+
+The same estimate gives an explicit interchange of two limits.
+
+:::{#cor-I4-interchange-limits}
+## Interchange of a uniform limit and a point limit
+
+Let $x_0$ be a limit point of $D$, and suppose $f_n\to f$ uniformly on $D$. If
+$$
+\lim_{x\to x_0}f_n(x)=a_n
+$$
+for every $n$, then $(a_n)$ converges, $\lim_{x\to x_0}f(x)$ exists, and
+$$
+\lim_{x\to x_0}\lim_{n\to\infty}f_n(x)
+=\lim_{n\to\infty}\lim_{x\to x_0}f_n(x).
+$$
+:::
+
+::: {.proof}
+For fixed $m,n$, let $x\to x_0$ in $|f_n(x)-f_m(x)|\leq\lVert f_n-f_m\rVert_\infty$. The uniform Cauchy criterion makes $(a_n)$ Cauchy; write $a_n\to a$. Given $\varepsilon>0$, choose $N$ so that both $\lVert f-f_N\rVert_\infty$ and $|a_N-a|$ are below $\varepsilon/3$, then take $x$ close enough to $x_0$ that $|f_N(x)-a_N|<\varepsilon/3$. The triangle inequality gives $|f(x)-a|<\varepsilon$.
+:::
+
+Continuity preservation is the special case in which $x_0\in D$ and $a_n=f_n(x_0)$. The corollary exposes the general mechanism: uniformity controls the error before the other limiting variable is allowed to move.
+
+On a finite interval, uniform convergence also preserves Riemann integrability and permits integration through the limit.
+
+:::{#thm-I4-uniform-limit-integral}
+## Uniform limits and Riemann integration
+
+If $f_n$ is Riemann integrable on $[a,b]$ and $f_n\to f$ uniformly there, then $f$ is Riemann integrable and
+$$
+\lim_{n\to\infty}\int_a^b f_n(x)\,dx
+=\int_a^b f(x)\,dx.
+$$
+Moreover,
+$$
+\left|\int_a^b f_n(x)\,dx-\int_a^b f(x)\,dx\right|
+\leq (b-a)\lVert f_n-f\rVert_\infty.
+$$
+:::
+
+::: {.proof}
+To verify integrability, fix $\varepsilon>0$ and choose $N$ so that $\lVert f-f_N\rVert_\infty<\varepsilon/[4(b-a)]$. Choose a partition $P$ for which the upper and lower sums of $f_N$ differ by less than $\varepsilon/2$. On each subinterval, replacing $f_N$ by $f$ changes a supremum or infimum by at most $\lVert f-f_N\rVert_\infty$. Hence
+$$
+U(f,P)-L(f,P)
+\leq U(f_N,P)-L(f_N,P)+2(b-a)\lVert f-f_N\rVert_\infty
+<\varepsilon.
+$$
+Thus $f$ is Riemann integrable. Finally, $|\int h|\leq\int|h|$ gives the stated error bound, which tends to zero.
+:::
+
+The finite length of $[a,b]$ matters in the estimate. More fundamentally, pointwise convergence alone does not control the area under a moving peak.
+
+:::{#exm-I4-escaping-mass}
+## A tall, thin bump
+
+On $[0,1]$, define
+$$
+f_n(x)=n\mathbf 1_{(0,1/n)}(x).
+$$
+For every fixed $x$, $f_n(x)\to0$: this is immediate at $x=0$, and for $x>0$ the inequality $1/n<x$ eventually holds. Nevertheless,
+$$
+\int_0^1 f_n(x)\,dx=1
+$$
+for every $n$, whereas the integral of the pointwise limit is $0$. The height $n$ and width $1/n$ compensate exactly. Uniform convergence excludes this behavior because its single worst-case bound controls the integral error. Part III replaces this strong hypothesis by measure-theoretic conditions suited to more general limits.
+:::
+
+Uniform convergence also preserves boundedness on a common tail: if $f_n\to f$ uniformly and some $f_N$ is bounded, then $f$ is bounded because $|f|\leq|f-f_N|+|f_N|$. On a compact interval this is automatic when the $f_n$ are continuous, but not on an arbitrary domain.
+
+## I.4.3 — The Weierstrass M-test {#sec-I-6-3}
+
+For a function series, direct estimation of every tail may be inconvenient. An $x$-independent summable bound reduces the problem to convergence of a numerical series.
+
+:::{#thm-weierstrass-m-test}
+## Weierstrass $M$-test
+
+Let $u_n:D\to\mathbb R$. Suppose there are constants $M_n\geq0$ such that
+$$
+|u_n(x)|\leq M_n
+$$
+for every $x\in D$ and every $n$, and suppose $\sum_{n=1}^\infty M_n<\infty$. Then $\sum_{n=1}^\infty u_n(x)$ converges absolutely for every $x\in D$ and uniformly on $D$.
+:::
+
+::: {.proof}
+For $m>n$, the partial sums satisfy
+$$
+\sup_{x\in D}\left|\sum_{k=n+1}^{m}u_k(x)\right|
+\leq\sum_{k=n+1}^{m}M_k
+\leq\sum_{k=n+1}^{\infty}M_k.
+$$
+The last tail tends to zero, so the uniform Cauchy criterion applies. The ordinary comparison test gives absolute convergence at each $x$.
+:::
+
+The hypothesis is sufficient, not necessary. Cancellation can produce uniform convergence even when the series of absolute majorants diverges. The strength of the test is its simplicity: after finding $M_n$, no further analysis of the variable $x$ is required.
+
+⚠️ The majorants must be uniform in $x$. A pointwise estimate $|u_n(x)|\leq M_n(x)$ with $\sum_nM_n(x)<\infty$ for each fixed $x$ proves only pointwise absolute convergence unless the tails can be bounded independently of $x$. This is precisely where an apparently harmless dependence on $x$ can reverse the quantifier order.
+
+:::{#exm-I4-trigonometric-mtest}
+## A uniformly convergent trigonometric series
+
+Consider
+$$
+g(x)=\sum_{n=1}^{\infty}\frac{\sin(nx)}{n^2},
+\qquad x\in\mathbb R.
+$$
+Since
+$$
+\left|\frac{\sin(nx)}{n^2}\right|\leq\frac1{n^2}
+$$
+for all $x$ and $\sum_n n^{-2}$ converges by Chapter I.3 (@sec-I-3), the $M$-test gives uniform convergence on all of $\mathbb R$. Each partial sum is continuous, so @thm-uniform-limit-continuous implies that $g$ is continuous even without a closed-form expression.
+
+The same estimate gives a quantitative remainder bound. If $S_N$ is the $N$th partial sum, then
+$$
+\lVert g-S_N\rVert_\infty
+\leq\sum_{n=N+1}^{\infty}\frac1{n^2}
+\leq\int_N^\infty\frac{dt}{t^2}
+=\frac1N.
+$$
+Thus the test certifies both convergence and a uniform approximation error.
+:::
+
+:::{#exm-I4-geometric-series-mtest}
+## The $M$-test on a restricted domain
+
+The $M$-test can work on a restricted domain when no global majorant is summable. For
+$$
+\sum_{n=0}^{\infty}x^n,
+$$
+the naive bound $|x^n|\leq1$ on $(-1,1)$ is not summable. On $[-r,r]$ with $r<1$, however, $|x^n|\leq r^n$, and the geometric majorants sum. Thus the series converges uniformly on every $[-r,r]$. Failure to find a summable majorant on the larger domain does not itself prove failure of uniform convergence, but here the exact remainder later confirms that failure.
+:::
+
+If every $u_n$ is continuous, the partial sums are continuous and @thm-uniform-limit-continuous makes the sum continuous. If every $u_n$ is Riemann integrable on $[a,b]$, @thm-I4-uniform-limit-integral permits integration of the series term by term. Differentiation requires a different hypothesis.
+
+## I.4.4 — Term-by-term differentiation and integration {#sec-I-6-4}
+
+Integration is stable under uniform convergence of the functions themselves. Differentiation is not: the supremum norm controls values, not slopes.
+
+:::{#exm-I4-uniform-values-not-derivatives}
+## Uniform convergence need not control derivatives
+
+Let
+$$
+f_n(x)=\frac{\sin(nx)}{\sqrt n}
+$$
+on $[0,1]$. Then $f_n$ converges uniformly to $0$, since $\lVert f_n\rVert_\infty\leq n^{-1/2}$, while
+$$
+f_n'(x)=\sqrt n\cos(nx)
+$$
+does not converge uniformly. A correct differentiation theorem therefore imposes uniform control on the derivatives.
+:::
+
+:::{#thm-term-by-term}
+## Term-by-term integration and differentiation
+
+Let $u_n:[a,b]\to\mathbb R$.
+
+1. If every $u_n$ is continuous and $\sum_{n=1}^\infty u_n$ converges uniformly on $[a,b]$ to $S$, then
+   $$
+   \int_a^x S(t)\,dt
+   =\sum_{n=1}^\infty\int_a^x u_n(t)\,dt,
+   \qquad a\leq x\leq b,
+   $$
+   and the series on the right converges uniformly in $x$.
+2. If every $u_n$ is continuously differentiable, $\sum_{n=1}^\infty u_n(x_0)$ converges at some $x_0\in[a,b]$, and $\sum_{n=1}^\infty u_n'$ converges uniformly on $[a,b]$ to $G$, then $\sum_{n=1}^\infty u_n$ converges uniformly on $[a,b]$ to a continuously differentiable function $S$, and
+   $$
+   S'(x)=G(x)=\sum_{n=1}^\infty u_n'(x).
+   $$
+:::
+
+::: {.proof}
+For part 1, apply @thm-I4-uniform-limit-integral to the partial sums. Uniformity in the upper endpoint follows from
+$$
+\sup_{x\in[a,b]}\left|\int_a^x(S-S_N)(t)\,dt\right|
+\leq(b-a)\lVert S-S_N\rVert_\infty.
+$$
+For part 2, let $S_N=\sum_{n=1}^N u_n$. The fundamental theorem of calculus gives
+$$
+S_N(x)=S_N(x_0)+\int_{x_0}^x S_N'(t)\,dt.
+$$
+The first term converges by hypothesis and the integrals converge uniformly by part 1, so $S_N$ converges uniformly to
+$$
+S(x)=S(x_0)+\int_{x_0}^xG(t)\,dt.
+$$
+Since $G$ is continuous by @thm-uniform-limit-continuous, the fundamental theorem gives $S'=G$.
+:::
+
+The single-point condition in part 2 fixes the additive constants, which derivatives cannot detect. It cannot simply be omitted: the constant functions $u_n(x)=1$ have derivative series identically zero, but $\sum_n u_n(x)$ diverges everywhere.
+
+The corresponding sequence formulation is often useful. If $f_n(x_0)$ converges at one point and $f_n'\to g$ uniformly on $[a,b]$, with each $f_n'$ continuous, then $f_n$ converges uniformly to a differentiable $f$ and $f'=g$. Apply part 2 to the telescoping series
+$$
+f_1+\sum_{n=1}^{\infty}(f_{n+1}-f_n).
+$$
+
+These statements answer two classical interchange questions:
+$$
+\int\sum_n u_n=\sum_n\int u_n,
+\qquad
+\frac{d}{dx}\sum_n u_n=\sum_n u_n'.
+$$
+They are not universal licenses to exchange limits. Each conclusion rests on a uniform convergence hypothesis placed on the objects relevant to the operation.
+
+For a practical series check, integration asks for uniform convergence of $\sum_n u_n$, which the $M$-test often supplies directly. Differentiation asks instead for uniform convergence of $\sum_n u_n'$ and convergence of the original series at one point. The derivative series may be harder to control because differentiation can introduce a growing factor. This explains why an equality obtained by formal differentiation must be justified separately even when the original function series converges uniformly.
+
+:::{#exm-I4-differentiating-log-series}
+## Differentiating the logarithmic series
+
+On $[-r,r]$ with $r<1$, let $u_n(x)=x^n/n$ for $n\geq1$. The original series is uniformly convergent by $|u_n(x)|\leq r^n/n$. Its derivative series is
+$$
+\sum_{n=1}^{\infty}x^{n-1},
+$$
+which is uniformly convergent there by the geometric majorant $r^{n-1}$. Since the original series converges at $x_0=0$, @thm-term-by-term gives
+$$
+\frac{d}{dx}\sum_{n=1}^{\infty}\frac{x^n}{n}
+=\sum_{n=1}^{\infty}x^{n-1}
+=\frac1{1-x},
+\qquad |x|<1.
+$$
+Integrating and using the value at zero identifies the sum as $-\log(1-x)$.
+:::
+
+## I.4.5 — Power series in one section {#sec-I-6-5}
+
+A power series is a function series with enough algebraic structure that its convergence and termwise calculus are governed by a single number.
+
+:::{#def-I4-power-series}
+## Power series and radius of convergence
+
+A **power series centered at** $x_0\in\mathbb R$ is
+$$
+\sum_{n=0}^{\infty}a_n(x-x_0)^n.
+$$
+Its **radius of convergence** is
+$$
+R=\frac{1}{\limsup_{n\to\infty}|a_n|^{1/n}},
+$$
+with $1/0=+\infty$ and $1/(+\infty)=0$. The series converges absolutely when $|x-x_0|<R$ and diverges when $|x-x_0|>R$. Its behavior at $|x-x_0|=R$ must be determined separately.
+:::
+
+::: {.proof}
+The root test applied to the $n$th term gives
+$$
+\limsup_{n\to\infty}|a_n(x-x_0)^n|^{1/n}
+=|x-x_0|\limsup_{n\to\infty}|a_n|^{1/n}
+=\frac{|x-x_0|}{R}.
+$$
+This is less than $1$ inside the radius and greater than $1$ outside it. The boundary value is $1$, for which the root test is inconclusive.
+:::
+
+:::{#exm-I4-geometric-series-endpoints}
+## The geometric series at its endpoints
+
+The geometric series is the prototype:
+$$
+\sum_{n=0}^{\infty}x^n=\frac1{1-x},
+\qquad |x|<1.
+$$
+Its radius is $1$. At $x=1$ the terms do not tend to zero; at $x=-1$ the partial sums oscillate. Other power series can converge at one or both endpoints, so endpoint analysis cannot be inferred from the radius alone.
+:::
+
+When the ordinary ratio limit exists, the radius can often be read more quickly. If $a_n\neq0$ eventually and
+$$
+\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=L,
+$$
+then $R=1/L$, with the same conventions as above. This is the ratio test applied to consecutive terms. The limsup formula remains the general statement because coefficient ratios need not converge.
+
+:::{#exm-I4-three-radii}
+## Three radii
+
+For $\sum_{n=0}^\infty x^n/n!$, the coefficient roots satisfy $(1/n!)^{1/n}\to0$, so $R=+\infty$. For $\sum_{n=0}^\infty n!x^n$, they tend to $+\infty$, so $R=0$. Finally, $\sum_{n=1}^\infty x^n/n$ has $R=1$ because $n^{-1/n}\to1$. At $x=1$ it is the divergent harmonic series, while at $x=-1$ it is the convergent alternating harmonic series.
+:::
+
+Inside the radius, convergence is uniform after retreating any fixed positive distance from the boundary.
+
+:::{#prp-I4-power-series-local-uniform}
+## Local uniform convergence of power series
+
+If $0<r<R$, then $\sum_{n=0}^\infty a_n(x-x_0)^n$ converges uniformly and absolutely on $|x-x_0|\leq r$.
+:::
+
+::: {.proof}
+Choose $s$ with $r<s<R$. Absolute convergence at $x=x_0+s$ gives a bounded sequence $|a_n|s^n\leq C$. Hence, for $|x-x_0|\leq r$,
+$$
+|a_n(x-x_0)^n|
+\leq C\left(\frac rs\right)^n.
+$$
+The geometric majorant is summable, so @thm-weierstrass-m-test applies.
+:::
+
+:::{#exm-I4-geometric-series-not-uniform}
+## Failure of uniform convergence on the full radius
+
+Uniform convergence need not hold on the full open interval $|x-x_0|<R$. For the geometric series on $(-1,1)$, the remainder is
+$$
+\frac{x^{N+1}}{1-x}.
+$$
+For every fixed $N$ its absolute value is unbounded as $x\uparrow1$, although on $[-r,r]$ it is at most $r^{N+1}/(1-r)\to0$. This is the same boundary phenomenon seen for $x^n$ in @exm-I4-pointwise-not-uniform.
+:::
+
+The local uniform statement is exactly strong enough for calculus. Given an interior point $x$, choose $r$ with $|x-x_0|<r<R$. All convergence and interchange arguments may be carried out uniformly on the compact interval $|t-x_0|\leq r$, which contains $x$. No assertion at the boundary is required.
+
+Differentiating or integrating a power series does not change its radius of convergence: the factors $n$ and $1/(n+1)$ have $n$th roots tending to $1$. Combining this fact, local uniform convergence, and @thm-term-by-term gives the polynomial-like rules
+$$
+\frac{d}{dx}\sum_{n=0}^{\infty}a_n(x-x_0)^n
+=\sum_{n=1}^{\infty}na_n(x-x_0)^{n-1}
+$$
+and
+$$
+\int_{x_0}^{x}\sum_{n=0}^{\infty}a_n(t-x_0)^n\,dt
+=\sum_{n=0}^{\infty}\frac{a_n}{n+1}(x-x_0)^{n+1}
+$$
+for every $|x-x_0|<R$. These identities hold on each closed subinterval strictly inside the radius and therefore at every interior point.
+
+Repeated differentiation shows that the coefficients are unique. If
+$$
+f(x)=\sum_{n=0}^{\infty}a_n(x-x_0)^n
+$$
+near $x_0$, then
+$$
+a_n=\frac{f^{(n)}(x_0)}{n!}.
+$$
+Indeed, substituting $x=x_0$ gives $f(x_0)=a_0$. Differentiating once and substituting gives $f'(x_0)=a_1$; after $k$ differentiations, all terms except the $n=k$ term vanish at the center, yielding $f^{(k)}(x_0)=k!a_k$. Thus a function represented by a power series is infinitely differentiable in the interior of its convergence interval, and its series is necessarily its Taylor series there.
+
+The converse is false: smoothness alone does not guarantee equality with a Taylor series. For example, define $f(0)=0$ and $f(x)=e^{-1/x^2}$ for $x\neq0$. Every derivative of $f$ at $0$ is zero, so its Taylor series there is identically zero, although $f(x)>0$ away from zero. Power-series representability is therefore stronger than infinite differentiability. The essential conclusion of this chapter is narrower and exact—uniform control licenses an interchange of limits, and power series possess that control on every closed interval lying strictly inside their radius of convergence.

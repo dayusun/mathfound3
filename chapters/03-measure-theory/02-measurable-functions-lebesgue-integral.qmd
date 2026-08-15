@@ -1,0 +1,428 @@
+# Measurable Functions and the Lebesgue Integral {#sec-III-2}
+
+## Why the Riemann integral is not enough {#sec-III-2-1}
+
+**Too few integrable functions.** On $[0,1]$, even a bounded function can fail to be Riemann integrable merely because it oscillates on every interval.
+
+:::{#exm-III2-dirichlet-function}
+## The Dirichlet function
+
+On $[0,1]$, the Dirichlet function $\mathbf1_{\mathbb Q\cap[0,1]}$ has no Riemann integral: every nondegenerate interval contains rational and irrational points, so every upper Riemann sum equals $1$ while every lower sum equals $0$, and the two never meet. Yet the function is about as tame as a non-constant function can be — it takes two values, and the set where it equals $1$ is a countable set, which Chapter III.1 showed to be Lebesgue-null. The integral built in this chapter handles it effortlessly: $\mathbf1_{\mathbb Q\cap[0,1]}$ will be a simple measurable function whose integral is $\lambda(\mathbb Q\cap[0,1])=0$.
+:::
+
+**Limits do not pass.** A pointwise limit of Riemann integrable functions need not be Riemann integrable, and the familiar limit--integral interchange from Part I requires uniform convergence; the convergence theorems of @sec-III-3 will work under far weaker hypotheses.
+
+**Bound to the line.** Riemann integration is built on interval domains, whereas probability requires integrals, such as expectations, over abstract sample spaces $\Omega$ that may have no order or geometry.
+
+The fix is to slice the range instead of the domain. Riemann integration partitions an interval into vertical strips; Lebesgue integration groups points according to ranges of function values and weights those groups by their measure, as @fig-lebesgue-vs-riemann shows.
+
+![Riemann integration slices the domain, whereas Lebesgue integration slices the range](../../figures/lebesgue-vs-riemann.svg){#fig-lebesgue-vs-riemann}
+
+Measuring the required preimage sets $\{f>a\}$ uses exactly the measurability concept introduced with the non-measurability discussion in @sec-III-1-1. The price is that integrands must be measurable functions, which the next section defines.
+
+## Measurable functions {#sec-III-2-2}
+
+Let $(X,\mathcal F)$ and $(Y,\mathcal G)$ be measurable spaces. Measurability is the condition that a function respects the collections of observable sets on these spaces.
+
+::: {#def-measurable-function}
+## Measurable function
+
+A function $f:X\to Y$ is **$(\mathcal F,\mathcal G)$-measurable** if
+$$
+f^{-1}(G)\in\mathcal F \qquad\text{for every }G\in\mathcal G.
+$$
+When $Y=\mathbb R$ or $[-\infty,\infty]$ carries its Borel $\sigma$-algebra, $f$ is called a **real-valued** or **extended-real-valued measurable function**, respectively.
+:::
+
+The definition uses preimages because preimages preserve complements, countable unions, and countable intersections. More generally, if $\mathcal C\subseteq\mathcal G$ generates $\mathcal G$, then it is enough to verify that $f^{-1}(C)\in\mathcal F$ for every $C\in\mathcal C$. For $f:X\to[-\infty,\infty]$, any one of the following equivalent families of conditions therefore suffices:
+$$
+\{f<a\}\in\mathcal F,\qquad
+\{f\le a\}\in\mathcal F,\qquad
+\{f>a\}\in\mathcal F,
+\qquad a\in\mathbb R.
+$$
+Here and below, $\{f<a\}$ abbreviates $\{x\in X:f(x)<a\}$.
+
+To justify the threshold criterion, set
+$$
+\mathcal H=\{B\in\mathcal B(\mathbb R):f^{-1}(B)\in\mathcal F\}.
+$$
+Because preimages commute with complements and countable unions, $\mathcal H$ is a $\sigma$-algebra. If every set $\{f\le a\}$ is measurable, then $\mathcal H$ contains all intervals $(-\infty,a]$, hence contains the Borel $\sigma$-algebra they generate. This generator argument is often the shortest way to establish measurability: check preimages only on a convenient generating class, then invoke closure.
+
+:::{#exm-III2-finite-measurability}
+## Measurability on a finite space
+
+Let $X=\{1,2,3,4\}$ and
+$$
+\mathcal F=\{\varnothing,\{1,2\},\{3,4\},X\}.
+$$
+The function $f$ given by $f(1)=f(2)=0$ and $f(3)=f(4)=7$ is measurable: as $a$ varies, $\{f\le a\}$ is $\varnothing$, $\{1,2\}$, or $X$. By contrast, if $g(1)=0$ and $g(2)=g(3)=g(4)=1$, then $\{g\le0\}=\{1\}\notin\mathcal F$, so $g$ is not measurable. Thus measurability depends on both the function and the chosen $\sigma$-algebras.
+:::
+
+Several standard cases follow immediately. Constant functions are measurable. If $X$ is a topological space equipped with its Borel $\sigma$-algebra, every continuous $f:X\to\mathbb R$ is measurable because the preimage of an open set is open. Every monotone $f:\mathbb R\to\mathbb R$ is Borel measurable: its sublevel sets are intervals, possibly with an endpoint included or excluded. If $E\in\mathcal F$, then the indicator $\mathbf1_E$ is measurable since its threshold preimages are among $\varnothing$, $E$, $E^c$, and $X$.
+
+For an extended-real-valued function, the infinite level sets are also measurable:
+$$
+\{f=\infty\}=\bigcap_{n\ge1}\{f>n\},
+\qquad
+\{f=-\infty\}=\bigcap_{n\ge1}\{f<-n\}.
+$$
+Conversely, a function measurable on the set where it is finite, with measurable sets on which it equals either infinity, is measurable on all of $X$. Allowing infinite values is useful because suprema, limits, and integrals of finite-valued functions need not remain finite. ⚠️ It does not license indeterminate arithmetic: expressions such as $\infty-\infty$ remain undefined.
+
+::: {#prp-III2-measurable-calculus}
+## Calculus of measurable functions
+
+Let $f,g:X\to[-\infty,\infty]$ be measurable, with indeterminate extended-real arithmetic excluded where necessary.
+
+1. If $h$ is Borel measurable on the range of $f$, then $h\circ f$ is measurable.
+2. The functions $f+g$, $fg$, $|f|$, $f^+=\max(f,0)$, $f^-=\max(-f,0)$, $\max(f,g)$, and $\min(f,g)$ are measurable whenever defined.
+3. If $(f_n)$ is a sequence of measurable extended-real-valued functions, then $\sup_n f_n$, $\inf_n f_n$, $\limsup_n f_n$, and $\liminf_n f_n$ are measurable.
+4. A pointwise limit of measurable functions is measurable.
+:::
+
+::: {.proof}
+Composition follows from $(h\circ f)^{-1}(B)=f^{-1}(h^{-1}(B))$. For limits, identities such as
+$$
+\left\{\sup_n f_n\le a\right\}=\bigcap_n\{f_n\le a\},
+\qquad
+\limsup_n f_n=\inf_m\sup_{n\ge m}f_n
+$$
+reduce the claims to closure of $\mathcal F$ under countable set operations. Sums and products follow by composing $(f,g):X\to\mathbb R^2$ with continuous maps; truncation handles extended values.
+:::
+
+If $f_n\to f$ only almost everywhere, then the pointwise limit on the convergence set has a measurable extension. The stated function $f$ itself is measurable when the measure space is complete; without completeness, changing a measurable function on a null set can destroy measurability.
+
+Measurability is also local under countable measurable decompositions. If $X=\bigcup_{n\ge1}E_n$ with $E_n\in\mathcal F$ and each restriction $f|_{E_n}$ is measurable relative to $E_n$, then
+$$
+\{f<a\}=\bigcup_{n\ge1}\bigl(E_n\cap\{f<a\}\bigr)\in\mathcal F.
+$$
+Thus functions may be pasted together along countably many measurable pieces. The countability matters: a $\sigma$-algebra need not be closed under uncountable unions.
+
+:::{#def-III2-equal-ae}
+## Equality almost everywhere
+
+Two measurable functions $f$ and $g$ are **equal almost everywhere**, written $f=g$ a.e., if $\mu(\{f\ne g\})=0$.
+:::
+
+This will become the natural equality for integration: values on null sets do not affect an integral.
+
+## Simple functions {#sec-III-2-3}
+
+Simple functions are the finite-valued measurable functions from which the integral is built.
+
+::: {#def-simple-function}
+## Simple function
+
+A measurable function $\varphi:X\to\mathbb R$ is **simple** if its range is finite. If its distinct values are $a_1,\ldots,a_m$ and $E_i=\{\varphi=a_i\}$, then
+$$
+\varphi=\sum_{i=1}^m a_i\mathbf 1_{E_i},
+$$
+where $E_1,\ldots,E_m\in\mathcal F$ are pairwise disjoint and $X=\bigsqcup_{i=1}^mE_i$. This is the canonical representation of $\varphi$.
+:::
+
+Indicators are the basic examples: $\mathbf1_E$ is measurable exactly when $E\in\mathcal F$. Finite linear combinations of indicators of measurable sets are simple, although an arbitrary such representation need not be canonical. Intersecting all sets appearing in two representations produces a common measurable partition; this refinement observation makes formulas defined from a representation independent of the representation chosen.
+
+On $([0,1],\mathcal B([0,1]),\lambda)$, for instance,
+$$
+\varphi
+=2\mathbf1_{[0,1/2)}+5\mathbf1_{[1/2,3/4)}
+$$
+is simple. Its three level sets correspond to the values $2$, $5$, and $0$.
+
+::: {#thm-III2-simple-approximation}
+## Approximation by simple functions
+
+If $f:X\to[0,\infty]$ is measurable, there is a sequence of nonnegative simple functions $(\varphi_n)$ such that
+$$
+0\le\varphi_1\le\varphi_2\le\cdots\le f
+\quad\text{and}\quad
+\varphi_n(x)\uparrow f(x)\ \text{for every }x\in X.
+$$
+:::
+
+::: {.proof}
+For $n\ge1$, round $f$ downward to multiples of $2^{-n}$ and truncate at $n$:
+$$
+\varphi_n
+=\sum_{k=0}^{n2^n-1}\frac{k}{2^n}
+\mathbf1_{\{k2^{-n}\le f<(k+1)2^{-n}\}}
++n\mathbf1_{\{f\ge n\}}.
+$$
+All level sets are measurable, so $\varphi_n$ is simple. The partitions refine as $n$ grows, giving monotonicity. If $f(x)<\infty$, then once $n>f(x)$ the error is less than $2^{-n}$; if $f(x)=\infty$, then $\varphi_n(x)=n$.
+:::
+
+@fig-simple-approx shows the increasing simple staircases approaching a nonnegative measurable function from below.
+
+![Increasing simple functions approximating a nonnegative measurable function from below](../../figures/simple-approx.svg){#fig-simple-approx}
+
+For a real-valued measurable $f$, the positive and negative parts
+$$
+f^+=\max(f,0),\qquad f^-=\max(-f,0)
+$$
+are nonnegative measurable functions satisfying
+$$
+f=f^+-f^-,\qquad |f|=f^++f^-,\qquad f^+f^-=0.
+$$
+Approximating $f^+$ and $f^-$ by simple functions therefore reduces signed measurable functions to the nonnegative case.
+
+⚠️ The direction of approximation is essential. Rounding downward ensures $\varphi_n\le f$, so every approximant is admissible in the supremum defining the nonnegative integral. Monotonicity prevents oscillation between unrelated staircases.
+
+:::{#exm-III2-dyadic-identity}
+## Dyadic approximation of the identity
+
+For $f(x)=x$ on $[0,1]$, the dyadic construction gives
+$$
+\varphi_n(x)=2^{-n}\lfloor2^nx\rfloor
+$$
+apart from the harmless value at $x=1$. Hence $0\le x-\varphi_n(x)<2^{-n}$ for $x<1$.
+:::
+
+For an unbounded function, truncation deals separately with large values: first approximate $f\wedge n$, then let the cap $n$ tend to infinity.
+
+Simple functions form an algebra: sums and products of simple functions are simple, as can be seen by refining the level-set partitions. Moreover, if $\varphi$ and $\psi$ are simple, then so are $\max(\varphi,\psi)$ and $\min(\varphi,\psi)$. These facts allow finite-sum identities to be proved at the simple stage before approximation extends them to general measurable functions.
+
+## The Lebesgue integral in three stages {#sec-III-2-4}
+
+The construction proceeds from nonnegative simple functions, to arbitrary nonnegative measurable functions, and finally to signed functions.
+
+::: {#def-lebesgue-integral}
+## Lebesgue integral
+
+Let $(X,\mathcal F,\mu)$ be a measure space.
+
+1. If $\varphi=\sum_{i=1}^m a_i\mathbf1_{E_i}$ is nonnegative and simple in canonical form, define
+   $$
+   \int_X\varphi\,d\mu
+   =\sum_{i=1}^m a_i\mu(E_i),
+   $$
+   with $0\cdot\infty=0$.
+2. If $f:X\to[0,\infty]$ is measurable, define
+   $$
+   \int_X f\,d\mu
+   =\sup\left\{\int_X\varphi\,d\mu:
+   \varphi\text{ simple and }0\le\varphi\le f\right\}.
+   $$
+3. If $f:X\to[-\infty,\infty]$ is measurable and at least one of $\int f^+\,d\mu$ and $\int f^-\,d\mu$ is finite, define
+   $$
+   \int_X f\,d\mu
+   =\int_X f^+\,d\mu-\int_X f^-\,d\mu.
+   $$
+   If both terms are infinite, the integral is undefined. The function $f$ is **integrable**, written $f\in L^1(\mu)$, if
+   $$
+   \int_X|f|\,d\mu<\infty.
+   $$
+:::
+
+The first formula is unchanged by passing from a noncanonical representation to a common refinement. At the second stage the value may be $+\infty$. If $\varphi_n\uparrow f$ is the sequence in @thm-III2-simple-approximation, then
+$$
+\int_X f\,d\mu=\lim_{n\to\infty}\int_X\varphi_n\,d\mu.
+$$
+Indeed, every simple $0\le\psi\le f$ is eventually approximated from below, up to an arbitrary multiplicative loss, by the canonical dyadic staircases. Thus the definition is independent of any particular approximating sequence once monotone convergence is established; the general convergence theorem is @thm-mct.
+
+At stage one, suppose a nonnegative simple function is written in a noncanonical form as $\varphi=\sum_{i=1}^m b_i\mathbf1_{A_i}$, where the $A_i$ may overlap. Partition $X$ by all intersections of the sets $A_i$ and their complements. On each cell the sum has one constant value. Finite additivity of $\mu$ then shows that summing value times measure over these cells gives the same answer as the canonical level-set formula. In the special case $\varphi=\mathbf1_E$ this yields
+$$
+\int_X\mathbf1_E\,d\mu=\mu(E),
+$$
+so integration extends measure itself.
+
+At stage two, the supremum is taken over *all* simple minorants, not over an arbitrary preselected sequence. This makes the definition intrinsic. It also gives monotonicity immediately: if $0\le f\le g$, every simple minorant of $f$ is a simple minorant of $g$. A nonnegative measurable function can have infinite integral even when it is finite at every point. For example, with counting measure on $\mathbb N$,
+$$
+\int_{\mathbb N}\frac1n\,d\mu=\sum_{n=1}^{\infty}\frac1n=\infty.
+$$
+The value $+\infty$ is permitted at this stage because no subtraction is involved.
+
+At stage three, the positive and negative parts have disjoint supports. If both integrals are finite, their difference is unambiguous and agrees with finite-sum integration for signed simple functions. More generally, one may assign $+\infty$ when $\int f^+=\infty$ and $\int f^-<\infty$, or $-\infty$ in the reverse case. Only the pair $(\infty,\infty)$ is excluded. Requiring $f\in L^1(\mu)$ is stronger: it guarantees a finite integral and stable algebraic operations.
+
+:::{#exm-III2-staircase-integral}
+## Integral of a simple staircase
+
+For the preceding staircase on $[0,1]$,
+$$
+\int_{[0,1]}\varphi\,d\lambda
+=2\lambda([0,1/2))+5\lambda([1/2,3/4))
+=2\cdot\frac12+5\cdot\frac14=\frac94.
+$$
+:::
+
+The same formula covers counting measure: if $X$ is countable and $\mu$ is counting measure, then for $f\ge0$,
+$$
+\int_X f\,d\mu=\sum_{x\in X}f(x).
+$$
+
+For $E\in\mathcal F$, write
+$$
+\int_E f\,d\mu=\int_X f\mathbf1_E\,d\mu.
+$$
+If $f$ is integrable, then both $\int f^+$ and $\int f^-$ are finite because
+$$
+\int|f|\,d\mu=\int f^+\,d\mu+\int f^-\,d\mu.
+$$
+This absolute-integrability requirement prevents the indeterminate cancellation $\infty-\infty$. Conditional convergence of an improper Riemann integral therefore does not by itself imply Lebesgue integrability. For example, $\int_0^T(\sin x)/x\,dx$ has a finite limit as $T\to\infty$, whereas $\int_0^\infty|\sin x|/x\,dx=\infty$.
+
+## Properties of the integral {#sec-III-2-5}
+
+The three-stage definition yields the familiar algebraic and order properties of integration.
+
+::: {#prp-III2-integral-properties}
+## Basic properties of the Lebesgue integral
+
+Let $f,g\in L^1(\mu)$ and $a,b\in\mathbb R$.
+
+1. **Linearity:** $af+bg\in L^1(\mu)$ and
+   $$
+   \int(af+bg)\,d\mu=a\int f\,d\mu+b\int g\,d\mu.
+   $$
+2. **Monotonicity:** if $f\le g$ a.e., then $\int f\,d\mu\le\int g\,d\mu$.
+3. **Triangle inequality:**
+   $$
+   \left|\int f\,d\mu\right|\le\int|f|\,d\mu.
+   $$
+4. **Null-set invariance:** if $f=g$ a.e., then $g\in L^1(\mu)$ and $\int f\,d\mu=\int g\,d\mu$.
+5. **Absolute continuity:** for every $\varepsilon>0$ there is a $\delta>0$ such that
+   $$
+   \mu(E)<\delta\quad\Longrightarrow\quad
+   \int_E|f|\,d\mu<\varepsilon.
+   $$
+:::
+
+::: {.proof}
+Linearity and monotonicity are finite-sum facts for simple functions and pass first to nonnegative functions through increasing simple approximations, then to integrable functions through positive and negative parts. The pointwise inequality $-|f|\le f\le|f|$ gives the triangle inequality after integration. Null-set invariance follows because a nonnegative function supported on a null set has integral zero. For absolute continuity, choose a nonnegative simple $\varphi\le|f|$ with $\int(|f|-\varphi)<\varepsilon/2$ and then choose $\delta$ so that $\int_E\varphi<\varepsilon/2$ whenever $\mu(E)<\delta$.
+:::
+
+For nonnegative measurable functions, additivity and monotonicity remain valid with values in $[0,\infty]$. In particular,
+$$
+0\le f\le g\quad\Longrightarrow\quad
+\int f\,d\mu\le\int g\,d\mu.
+$$
+For signed functions one must ensure that the displayed expressions are defined; the $L^1$ assumption is a convenient sufficient condition.
+
+Two further consequences are used constantly. First, if $f\ge0$, then
+$$
+\int f\,d\mu=0
+\quad\Longleftrightarrow\quad
+f=0\ \text{a.e.}
+$$
+For the nontrivial direction, set $E_n=\{f\ge1/n\}$. Monotonicity gives
+$$
+0=\int f\,d\mu\ge\frac1n\mu(E_n),
+$$
+so every $E_n$ is null; since $\{f>0\}=\bigcup_nE_n$, that set is null. Second, for $f\in L^1(\mu)$ the set function
+$$
+\nu(E)=\int_E f\,d\mu
+$$
+is finite and countably additive. When $f\ge0$, it is a measure. This observation connects integration back to the measure construction of @sec-III-1.
+
+The proof of absolute continuity in @prp-III2-integral-properties can be made explicit. Choose a nonnegative simple $\varphi\le|f|$ with $\int(|f|-\varphi)<\varepsilon/2$. Since $\varphi$ is bounded, say by $M$, one has
+$$
+\int_E|f|\,d\mu
+\le\int(|f|-\varphi)\,d\mu+M\mu(E).
+$$
+If $M>0$, take $\delta=\varepsilon/(2M)$; if $M=0$, any positive $\delta$ works. Thus an integrable function cannot concentrate a fixed positive amount of integral on sets whose measure tends to zero.
+
+Null-set invariance makes almost-everywhere equality the working notion of equality in integration. The exceptional set may be infinite or dense: $\mathbf1_{\mathbb Q}$ and $0$ differ on a dense countable subset of $\mathbb R$ but agree a.e. with respect to Lebesgue measure. This is why the notation $L^1(\mu)$ commonly denotes equivalence classes of integrable functions under a.e. equality, rather than literal pointwise functions.
+
+::: {#thm-III2-riemann-consistency}
+## Consistency with the Riemann integral
+
+If $f:[a,b]\to\mathbb R$ is Riemann integrable, then $f$ is Lebesgue measurable and integrable, and
+$$
+\int_a^b f(x)\,dx
+=\int_{[a,b]}f\,d\lambda.
+$$
+:::
+
+::: {.proof}
+The upper and lower step functions associated with increasingly fine partitions are measurable and squeeze $f$ in integral. Riemann integrability makes the gap between their integrals tend to zero, so both constructions have the same limit.
+:::
+
+Thus Lebesgue integration preserves the values supplied by elementary calculus while also integrating functions, such as the Dirichlet function in @exm-III2-dirichlet-function, for which Riemann sums fail.
+
+## Egorov and Lusin (statements) {#sec-III-2-6}
+
+The next two results quantify how measurable functions resemble better-behaved functions outside sets of arbitrarily small measure.
+
+::: {#thm-egorov}
+## Egorov's theorem
+
+Let $(X,\mathcal F,\mu)$ satisfy $\mu(X)<\infty$, and let $f_n,f:X\to\mathbb R$ be measurable. If $f_n\to f$ a.e., then for every $\varepsilon>0$ there is a measurable set $E\subseteq X$ such that
+$$
+\mu(X\setminus E)<\varepsilon
+$$
+and $f_n\to f$ uniformly on $E$.
+:::
+
+The finiteness assumption is essential. On $\mathbb R$ with Lebesgue measure, $f_n=\mathbf1_{[n,\infty)}$ converges pointwise to zero, but removing a set of finite, let alone arbitrarily small, measure cannot make the convergence uniform.
+
+:::{#exm-III2-egorov-small-exception}
+## Removing a small exceptional set
+
+The functions $f_n=\mathbf1_{(0,1/n)}$ on $[0,1]$ converge pointwise to zero but not uniformly. Given $\varepsilon>0$, take $E=[\varepsilon,1]$; then $f_n$ vanishes identically on $E$ once $n>1/\varepsilon$.
+:::
+
+Uniform convergence on $E$ means that a single index $N$ works simultaneously for every $x\in E$. Egorov does not assert uniform convergence on a set of full measure: the discarded set may depend on $\varepsilon$, and no one null set need remove all nonuniformity. The theorem is therefore an approximation statement, not an identification of a.e. and uniform convergence.
+
+::: {#thm-lusin}
+## Lusin's theorem
+
+Let $E\subseteq\mathbb R^d$ be Lebesgue measurable with $\lambda(E)<\infty$, and let $f:E\to\mathbb R$ be measurable. For every $\varepsilon>0$ there is a compact set $K\subseteq E$ such that
+$$
+\lambda(E\setminus K)<\varepsilon
+$$
+and the restriction $f|_K$ is continuous.
+:::
+
+Equivalently, after altering $f$ on a set of arbitrarily small measure, it agrees on $E$ with the restriction of a continuous function on $\mathbb R^d$. The extension form follows from the continuity of $f|_K$ and the extension theorem for continuous real-valued functions on closed subsets of Euclidean space.
+
+Egorov converts a.e. convergence into uniform convergence off a small set; Lusin converts measurability into continuity off a small set. Neither theorem says that the exceptional set can be removed. For example, $\mathbf1_{\mathbb Q}$ is discontinuous everywhere on $[0,1]$, yet it agrees a.e. with the continuous zero function.
+
+The finite-measure hypothesis in Lusin is likewise part of the approximation claim. On sets of infinite measure one applies the theorem locally, for example on an increasing sequence of finite-measure sets. Continuity of $f|_K$ is relative to the compact set $K$; it does not claim that the original $f$ is continuous at points of $K$ when approached through $E\setminus K$.
+
+## Expectation as a Lebesgue integral {#sec-III-2-7}
+
+On a probability space $(\Omega,\mathcal F,P)$, a real random variable is a measurable function $X:\Omega\to\mathbb R$. Its expectation is its integral with respect to the probability measure.
+
+::: {#def-III2-expectation}
+## Expectation
+
+For a random variable $X$ such that at least one of $\int X^+\,dP$ and $\int X^-\,dP$ is finite, define
+$$
+E[X]=\int_\Omega X\,dP.
+$$
+The expectation is finite exactly when $X\in L^1(P)$, equivalently when $E[|X|]<\infty$.
+:::
+
+If $X=\sum_{i=1}^m a_i\mathbf1_{A_i}$ is simple in canonical form, then stage one gives
+$$
+E[X]=\sum_{i=1}^m a_iP(A_i).
+$$
+For a nonnegative random variable, increasing simple approximations $X_n\uparrow X$ give
+$$
+E[X]=\lim_{n\to\infty}E[X_n]
+$$
+with a value in $[0,\infty]$. For an integrable signed random variable, apply this construction to $X^+$ and $X^-$ separately. Discrete and continuous formulas are therefore instances of one definition. If $X$ takes countably many values $x_j$, then
+$$
+E[X]=\sum_jx_jP(X=x_j)
+$$
+whenever the corresponding positive and negative sums define an expectation. If the distribution of $X$ has density $p$ with respect to Lebesgue measure, then
+$$
+E[X]=\int_{\mathbb R}x p(x)\,dx
+$$
+under the same condition. The change from $P$ on $\Omega$ to the distribution of $X$ on $\mathbb R$ is formalized by the pushforward measure in @def-pushforward.
+
+These formulas also clarify the role of atoms. If the distribution places masses $p_j$ at points $x_j$, integration weights each value by the measure of its level set, producing $\sum_jx_jp_j$. If the distribution is nonatomic and has density $p$, individual points have probability zero and integration aggregates over measurable ranges, producing $\int xp(x)\,dx$. Mixtures of atomic and nonatomic parts require no new definition: both contributions are contained in the single measure-theoretic integral.
+
+Expectation depends only on the a.s.-equivalence class of $X$. If $X=Y$ a.s. and one is integrable, then so is the other and $E[X]=E[Y]$. Conversely, a finite value assigned through cancellation is not enough for integrability. Finite expectation in the usual algebraic sense requires $E[|X|]<\infty$, ensuring that $E[X^+]$ and $E[X^-]$ are both finite.
+
+Linearity of expectation is now simply linearity of the Lebesgue integral:
+$$
+E[aX+bY]=aE[X]+bE[Y]
+$$
+for integrable $X$ and $Y$; no independence assumption is involved. Likewise, $X\le Y$ a.s. implies $E[X]\le E[Y]$ when both variables are integrable.
+
+::: {#rem-III2-forward-Lp .margin}
+## Forward pointer
+
+Part V studies $L^p$ spaces: measurable functions with finite $\int|f|^p\,d\mu$, identified up to a.e. equality. Expectation is the $p=1$ instance on a probability space; see @def-V2-Lp and @def-expectation.
+:::
+
+The construction in this chapter supplies the integral. It begins with finite weighted sums, extends by order approximation, and treats signed functions through their positive and negative parts. The convergence theorems in @sec-III-3 determine when limits may pass through that integral, and later probability chapters apply those results to expectations.

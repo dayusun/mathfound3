@@ -1,0 +1,227 @@
+# Taylor Formulas and Multivariable Calculus {#sec-0-4}
+
+## Taylor formulas to memorise {#sec-0-4-1}
+
+::: {#def-P04-taylor-polynomial}
+## Taylor polynomial
+If $f$ has sufficiently many derivatives near $a$, its degree-$n$ Taylor polynomial about $a$ is
+$$
+T_n(x;a)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k.
+$$
+Thus the local expansion is written
+$$
+f(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots
++\frac{f^{(n)}(a)}{n!}(x-a)^n+R_n(x),
+$$
+where $R_n$ is the remainder. The polynomial is finite and can be used locally without asserting that an infinite Taylor series equals the function.
+:::
+
+::: {#prp-P04-maclaurin-expansions}
+## Canonical Maclaurin expansions
+The canonical Maclaurin expansions, centered at $0$, are as follows.
+
+| Function | Expansion | Validity of the infinite series |
+|---|---|---|
+| $e^x$ | $\displaystyle \sum_{k=0}^{\infty}\frac{x^k}{k!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots$ | All $x\in\mathbb R$; radius $\infty$ |
+| $\log(1+x)$ | $\displaystyle \sum_{k=1}^{\infty}(-1)^{k+1}\frac{x^k}{k}=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots$ | $|x|<1$; radius $1$ |
+| $(1+x)^\alpha$ | $\displaystyle \sum_{k=0}^{\infty}{\alpha\choose k}x^k=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots$ | $|x|<1$; radius $1$ unless the series terminates |
+| $\sin x$ | $\displaystyle \sum_{k=0}^{\infty}(-1)^k\frac{x^{2k+1}}{(2k+1)!}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots$ | All $x\in\mathbb R$; radius $\infty$ |
+| $\cos x$ | $\displaystyle \sum_{k=0}^{\infty}(-1)^k\frac{x^{2k}}{(2k)!}=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots$ | All $x\in\mathbb R$; radius $\infty$ |
+| $1/(1-x)$ | $\displaystyle \sum_{k=0}^{\infty}x^k=1+x+x^2+x^3+\cdots$ | $|x|<1$; radius $1$ |
+
+Here
+$$
+{\alpha\choose0}=1,
+\qquad
+{\alpha\choose k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}
+\quad(k\ge1).
+$$
+If $\alpha$ is a nonnegative integer, the binomial series terminates and is an identity for every real $x$. At boundary points of a finite radius, convergence must be checked separately; the open interval $|x|<1$ is the uniform working range for the three radius-$1$ entries above.
+:::
+
+Expansions about a nonzero point are obtained by translating the increment. Set $h=x-a$ and expand in powers of $h$. Scaling can then be handled algebraically; for instance,
+$$
+e^{ch}=1+ch+\frac{c^2h^2}{2}+O(h^3),
+\qquad
+\log(a+h)=\log a+\frac{h}{a}-\frac{h^2}{2a^2}+O(h^3)
+$$
+as $h\to0$, with $a>0$ fixed. When combining expansions, retain all terms through the requested order and absorb higher powers into one remainder term. Substitution into a known series is valid only while the substituted argument remains inside that series' interval of validity.
+
+The second-order local form to use automatically is
+$$
+f(x+h)\approx f(x)+f'(x)h+\frac12f''(x)h^2
+$$
+for small $h$. The first-order version is $f(x+h)\approx f(x)+f'(x)h$. The approximation symbol suppresses a remainder whose size depends on smoothness and on the form of Taylor's theorem being used.
+
+::: {#exm-P04-log-taylor-error}
+## Second-order approximation of $\log(1.1)$
+For $f(h)=\log(1+h)$, the degree-two Maclaurin polynomial is
+$$
+T_2(h)=h-\frac{h^2}{2}.
+$$
+At $h=0.1$, this gives
+$$
+T_2(0.1)=0.1-\frac{0.1^2}{2}=0.095.
+$$
+The actual value is $\log(1.1)\approx0.0953101798$, so the signed error and absolute error are
+$$
+\log(1.1)-T_2(0.1)\approx0.0003101798,
+\qquad
+\left|\log(1.1)-T_2(0.1)\right|\approx3.10\times10^{-4}.
+$$
+The omitted leading term $h^3/3=0.000333\ldots$ has the correct sign and scale. The next alternating term reduces it, explaining why the actual error is slightly smaller.
+:::
+
+Several common small-increment equivalents follow immediately:
+$$
+e^h=1+h+\frac12h^2+O(h^3),
+\qquad
+\log(1+h)=h-\frac12h^2+O(h^3),
+$$
+$$
+(1+h)^\alpha=1+\alpha h+\frac{\alpha(\alpha-1)}{2}h^2+O(h^3),
+\qquad
+\sin h=h+O(h^3),
+$$
+$$
+\cos h=1-\frac12h^2+O(h^4),
+\qquad
+\frac{1}{1-h}=1+h+h^2+O(h^3),
+$$
+as $h\to0$. In this notation, $r(h)=O(h^k)$ means that $|r(h)|\le C|h|^k$ for all sufficiently small $|h|$, for some constant $C$.
+
+::: {#rem-P04-taylor-rigor .margin}
+## ⚠️ Where this gets rigorous
+@sec-I-5 states Taylor's theorem with precise remainder forms and develops multivariate Taylor expansions. Those results determine when the approximation is valid and how its error is controlled.
+:::
+
+## Partial derivatives, gradient, and Hessian {#sec-0-4-2}
+
+::: {#def-P04-gradient-hessian}
+## Partial derivatives, gradient, Jacobian, and Hessian
+Let $f:U\subseteq\mathbb R^n\to\mathbb R$. Holding all other coordinates fixed, the $i$th partial derivative at $x$ is
+$$
+\partial_i f(x)=\frac{\partial f}{\partial x_i}(x)
+=\lim_{h\to0}\frac{f(x+he_i)-f(x)}{h},
+$$
+when the limit exists. The gradient collects the first partial derivatives as a column vector:
+$$
+\nabla f(x)=
+\begin{pmatrix}
+\partial_1f(x)\\
+\vdots\\
+\partial_nf(x)
+\end{pmatrix}.
+$$
+For an increment $h\in\mathbb R^n$, the first-order change is
+$$
+f(x+h)\approx f(x)+\nabla f(x)^Th.
+$$
+Accordingly, the directional derivative in direction $v$ is $D_vf(x)=\nabla f(x)^Tv$ whenever the total derivative exists.
+
+The total differential packages the same approximation as
+$$
+df=\sum_{i=1}^n\partial_i f\,dx_i=\nabla f(x)^Tdx.
+$$
+Thus partial derivatives measure coordinatewise change, whereas the gradient represents the full first-order linear change. The existence of all partial derivatives at one point alone does not guarantee this full differentiability; continuity of the first partial derivatives in a neighborhood is a standard sufficient condition.
+
+For $f:U\subseteq\mathbb R^n\to\mathbb R^m$, with component functions $f_1,\ldots,f_m$, the Jacobian is the $m\times n$ matrix
+$$
+J_f(x)=\left(\frac{\partial f_i}{\partial x_j}(x)\right)_{i,j},
+\qquad
+df=J_f\,dx.
+$$
+
+For scalar $f$, the Hessian is the $n\times n$ matrix of second partial derivatives,
+$$
+\nabla^2f(x)=
+\left(\frac{\partial^2f}{\partial x_i\partial x_j}(x)\right)_{i,j}.
+$$
+When the mixed second partials are continuous near $x$, the Hessian is symmetric.
+:::
+
+::: {#thm-P04-multivariable-chain-rule}
+## Multivariable chain rule
+If $g:\mathbb R^p\to\mathbb R^n$ and $f:\mathbb R^n\to\mathbb R^m$ are differentiable with compatible domains, then
+$$
+J_{f\circ g}(x)=J_f(g(x))J_g(x).
+$$
+For a scalar outer function $f:\mathbb R^n\to\mathbb R$, this is equivalently
+$$
+\nabla(f\circ g)(x)=J_g(x)^T\nabla f(g(x)).
+$$
+For a scalar path $x(t)\in\mathbb R^n$, the same formula reduces to
+$$
+\frac{d}{dt}f(x(t))=\nabla f(x(t))^Tx'(t).
+$$
+:::
+
+The product rule remains componentwise. In particular, for differentiable vector paths $u(t),v(t)\in\mathbb R^n$,
+$$
+\frac{d}{dt}\bigl(u(t)^Tv(t)\bigr)=u'(t)^Tv(t)+u(t)^Tv'(t).
+$$
+
+The Hessian's quadratic form supplies the second-order local term:
+$$
+f(x+h)\approx f(x)+\nabla f(x)^Th
++\frac12h^T\nabla^2f(x)h.
+$$
+
+::: {#prp-P04-quadratic-derivatives}
+## Gradients and Hessians of common forms
+For fixed $a\in\mathbb R^n$, fixed $A\in\mathbb R^{n\times n}$, and variable $x\in\mathbb R^n$, the forms used most often are
+
+| $f(x)$ | $\nabla f(x)$ | $\nabla^2f(x)$ |
+|---|---|---|
+| $a^Tx$ | $a$ | $0$ |
+| $x^TAx$ | $(A+A^T)x$ | $A+A^T$ |
+| $x^TAx$ with $A=A^T$ | $2Ax$ | $2A$ |
+| $\|x\|^2=x^Tx$ | $2x$ | $2I$ |
+
+The symmetric part of $A$ is all that matters in a quadratic form because
+$$
+x^TAx=x^T\left(\frac{A+A^T}{2}\right)x.
+$$
+For an affine form $a^Tx+b$, the constant $b$ changes neither the gradient nor the Hessian. Dimensions provide a quick consistency check: gradients have the shape of $x$, Hessians map increments in $\mathbb R^n$ to increments in $\mathbb R^n$, and Jacobian products follow the ordinary rules of matrix multiplication.
+:::
+
+::: {#exm-P04-quadratic-gradient-hessian}
+## Gradient and Hessian of a concrete quadratic
+Let
+$$
+A=\begin{pmatrix}2&1\\1&3\end{pmatrix},
+\qquad
+b=\begin{pmatrix}-1\\4\end{pmatrix},
+\qquad
+f(x)=x^TAx+b^Tx,
+$$
+where $x=(x_1,x_2)^T$. Since $A$ is symmetric,
+$$
+f(x_1,x_2)=2x_1^2+2x_1x_2+3x_2^2-x_1+4x_2.
+$$
+Coordinatewise differentiation gives
+$$
+\nabla f(x)=
+\begin{pmatrix}
+4x_1+2x_2-1\\
+2x_1+6x_2+4
+\end{pmatrix}
+=2Ax+b,
+\qquad
+\nabla^2f(x)=
+\begin{pmatrix}4&2\\2&6\end{pmatrix}
+=2A.
+$$
+At $x=(1,-1)^T$, these become
+$$
+f(1,-1)=-2,
+\qquad
+\nabla f(1,-1)=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\nabla^2f(1,-1)=\begin{pmatrix}4&2\\2&6\end{pmatrix}.
+$$
+Because $f$ is exactly quadratic, its second-order expansion has no remainder: for every increment $h$,
+$$
+f(x+h)=f(x)+\nabla f(x)^Th+\frac12h^T\nabla^2f(x)h.
+$$
+:::

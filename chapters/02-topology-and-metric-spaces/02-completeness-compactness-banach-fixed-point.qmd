@@ -1,0 +1,329 @@
+# Completeness, Compactness, and the Banach Fixed Point Theorem {#sec-II-2}
+
+Completeness prevents Cauchy sequences from falling through gaps; compactness prevents sequences from escaping altogether. Together they provide the basic existence mechanisms used throughout analysis. The final section turns completeness into a constructive convergence theorem for contractive iterations.
+
+## Completeness and the completion of a metric space {#sec-II-2-1}
+
+Recall from @def-cauchy-sequence that a sequence $(x_n)$ in a metric space $(X,d)$ is Cauchy if, for every $\varepsilon>0$, there is $N$ such that $d(x_m,x_n)<\varepsilon$ whenever $m,n\geq N$. Convergence implies the Cauchy property in every metric space; the converse identifies the spaces with no missing limits.
+
+::: {#def-complete-metric}
+## Complete metric space
+
+A metric space $(X,d)$ is **complete** if every Cauchy sequence in $X$ converges to a point of $X$. A subset $A\subseteq X$ is complete when it is complete under the restricted metric $d|_{A\times A}$.
+:::
+
+The real line is complete, and therefore so is $\mathbb R^n$ with any of its usual equivalent metrics: a sequence in $\mathbb R^n$ is Cauchy exactly when each coordinate sequence is Cauchy. By contrast, $\mathbb Q$ with the Euclidean metric is incomplete. Rational approximations to $\sqrt 2$ form a Cauchy sequence whose limit does not belong to $\mathbb Q$.
+
+Completeness of a subspace is closely related to closedness, but the two notions have different ambient meanings.
+
+::: {#prp-complete-closed-subspace}
+## Complete subspaces and closed sets
+
+Let $A$ be a subset of a metric space $X$.
+
+1. If $A$ is complete, then $A$ is closed in $X$.
+2. If $X$ is complete and $A$ is closed in $X$, then $A$ is complete.
+
+Consequently, a subset of a complete metric space is complete if and only if it is closed.
+:::
+
+::: {.proof}
+If $x$ lies in the closure of $A$, choose $a_n\in A$ with $d(a_n,x)<1/n$. Then $(a_n)$ is Cauchy; completeness of $A$ gives $a_n\to a\in A$, and uniqueness of limits yields $x=a$. Conversely, a Cauchy sequence in closed $A$ converges in complete $X$, and closedness keeps its limit in $A$.
+:::
+
+Thus $[0,1]$ is complete, whereas $(0,1)$ is not: the Cauchy sequence $1/n$ has no limit in the open interval. The first assertion uses both the completeness of $\mathbb R$ and the closedness of $[0,1]$; calling an abstract metric space closed without specifying an ambient space would not express completeness.
+
+Completeness depends on the metric, not merely on the underlying set or even on the topology.
+
+::: {#exm-II2-equivalent-metrics-completeness}
+## Equivalent metrics with different completeness
+
+On $(0,1)$, the usual metric is incomplete, but
+$$
+\rho(x,y)=\left|\log\frac{x}{1-x}-\log\frac{y}{1-y}\right|
+$$
+is complete because $x\mapsto\log(x/(1-x))$ is an isometry from $((0,1),\rho)$ onto complete $\mathbb R$. The two metrics generate the same open sets. Thus topological statements such as continuity cannot by themselves detect metric completeness. Isometries do preserve completeness, and metrics related by two-sided bounds $c,d\leq\rho\leq C,d$ have exactly the same Cauchy sequences and therefore the same completeness status.
+:::
+
+Function spaces give the same distinction in a less geometric form.
+
+::: {#exm-II2-continuous-functions-completeness}
+## Completeness of continuous functions in the supremum metric
+
+Let $C([0,1])$ carry the supremum metric
+$$
+d_\infty(f,g)=\sup_{x\in[0,1]}|f(x)-g(x)|.
+$$
+If $(f_n)$ is Cauchy in this metric, then $(f_n(x))$ is Cauchy in $\mathbb R$ for every $x$. Define $f(x)=\lim_n f_n(x)$. Passing to the limit in the uniform Cauchy estimate shows $f_n\to f$ uniformly, and the uniform limit of continuous functions is continuous. Hence $C([0,1])$ is complete under $d_\infty$. It is not complete under the metric induced by the $L^1$ norm: continuous functions can converge in $L^1$ to a discontinuous equivalence class.
+:::
+
+Every metric space can be enlarged minimally so that such missing limits are supplied.
+
+::: {#thm-completion}
+## Completion theorem
+
+For every metric space $(X,d)$ there exist a complete metric space $(\widehat X,\widehat d)$ and an isometric embedding $\iota:X\to\widehat X$ such that $\iota(X)$ is dense in $\widehat X$. If $(Y,\rho,j)$ is another such completion, there is a unique surjective isometry $U:\widehat X\to Y$ satisfying $U\circ\iota=j$.
+:::
+
+::: {.proof}
+Let $\mathcal C$ be the set of Cauchy sequences in $X$ and declare $(x_n)\sim(y_n)$ when $d(x_n,y_n)\to0$. On the quotient $\widehat X=\mathcal C/\!\sim$, set
+$$
+\widehat d([(x_n)],[(y_n)])=\lim_{n\to\infty}d(x_n,y_n).
+$$
+The reverse triangle inequality makes the real sequence on the right Cauchy and shows that the limit is independent of representatives. Constant sequences define the isometry $\iota$. Approximating a class $[(x_n)]$ by the constant classes $\iota(x_n)$ proves density. A diagonal choice of representatives proves completeness. Finally, density forces any isometry extending $j\circ\iota^{-1}$, and completeness of the targets extends it uniquely to all of $\widehat X$.
+:::
+
+The construction recovers $\mathbb R$ from $\mathbb Q$. More generally, completing a normed space produces a Banach space, and completing a dense class of functions under an $L^p$ metric produces the corresponding $L^p$ space developed later in @sec-V-2.
+
+The density condition is what makes the completion minimal. If $X$ were embedded isometrically into an arbitrary complete space with points separated from the closure of $X$, those points would have nothing to do with limits of Cauchy sequences from $X$. In a completion, every $\widehat x\in\widehat X$ is a limit of embedded points $\iota(x_n)$; hence maps defined on $X$ often extend by taking limits. In particular, if $Y$ is complete and $f:X\to Y$ is uniformly continuous, define
+$$
+\widehat f([(x_n)])=\lim_{n\to\infty}f(x_n).
+$$
+Uniform continuity makes $(f(x_n))$ Cauchy and makes the value independent of the representative. This extension principle is one reason uniform continuity, introduced below, is the natural regularity notion for completion arguments.
+
+## Compactness; Heine–Borel and sequential compactness {#sec-II-2-2}
+
+Completeness controls Cauchy sequences, but it does not ensure that arbitrary sequences have convergent subsequences. Compactness adds precisely this global control.
+
+::: {#def-compactness}
+## Compactness
+
+A subset $K$ of a metric space $X$ is **compact** if every open cover of $K$ has a finite subcover. It is **sequentially compact** if every sequence in $K$ has a subsequence converging to a point of $K$.
+:::
+
+For metric spaces the two definitions are equivalent. A third equivalent formulation uses total boundedness.
+
+::: {#def-II2-total-boundedness}
+## Total boundedness
+
+A set $K$ in a metric space is **totally bounded** if, for every $\varepsilon>0$, finitely many open balls of radius $\varepsilon$ cover $K$.
+:::
+
+::: {#thm-metric-compactness-equivalences}
+## Compactness criteria in metric spaces
+
+For a subset $K$ of a metric space, the following are equivalent:
+
+1. $K$ is compact.
+2. $K$ is sequentially compact.
+3. $K$ is complete and totally bounded under its restricted metric.
+:::
+
+::: {.proof}
+If $K$ were compact but not totally bounded, some $\varepsilon>0$ would admit a sequence whose distinct terms remain at least $\varepsilon$ apart, contradicting sequential compactness. Total boundedness permits successive extraction from finite $2^{-r}$-ball covers; the diagonal subsequence is Cauchy and hence converges when $K$ is complete. The passage from sequential compactness to the open-cover definition uses a Lebesgue-number argument: otherwise one constructs a sequence for which no convergent subsequence can lie eventually in a single member of the cover.
+:::
+
+The interval $(0,1)$ is totally bounded but not complete, so it is not compact. The real line is complete but not totally bounded, so it is also not compact. The closed interval $[0,1]$ has both properties and is compact. These examples isolate the two distinct modes of escape: through a missing limit point or toward infinity.
+
+Compact subsets inherit several immediate metric restrictions. Every compact subset of a metric space is closed: for $x\notin K$, the balls $B(y,d(x,y)/2)$, $y\in K$, admit a finite subcover, and the minimum of the corresponding positive radii separates $x$ from $K$. Every compact subset is bounded, since the cover by balls $B(x_0,n)$, $n\geq1$, has a finite subcover. A closed subset $F$ of compact $K$ is compact: append $X\setminus F$ to any open cover of $F$ and use compactness of $K$. Finite unions and arbitrary intersections of compact sets are compact when the intersection is taken inside a fixed compact set.
+
+In finite-dimensional Euclidean space, total boundedness reduces to ordinary boundedness.
+
+::: {#thm-heine-borel}
+## Heine–Borel theorem
+
+A subset $K\subseteq\mathbb R^n$ is compact if and only if it is closed and bounded.
+:::
+
+::: {.proof}
+A compact metric set is closed and bounded. Conversely, a closed subset of complete $\mathbb R^n$ is complete. If it is bounded, place it in a bounded cube and divide the cube into finitely many subcubes of diameter below any prescribed $\varepsilon$; hence it is totally bounded. Apply @thm-metric-compactness-equivalences.
+:::
+
+⚠️ The finite-dimensional hypothesis matters.
+
+::: {#exm-II2-l2-unit-ball}
+## The closed unit ball in $\ell^2$
+
+In $\ell^2$, the closed unit ball is closed, bounded, and complete, but it is not compact. Its standard unit vectors satisfy $\|e_n-e_m\|_2=\sqrt2$ for $n\ne m$, so no subsequence is Cauchy. Thus boundedness does not imply total boundedness in an infinite-dimensional normed space.
+:::
+
+::: {#cor-bolzano-weierstrass-II2}
+## Bolzano–Weierstrass theorem
+
+Every bounded sequence in $\mathbb R^n$ has a convergent subsequence.
+:::
+
+::: {.proof}
+The closure of a bounded sequence is closed and bounded, hence compact by @thm-heine-borel. Sequential compactness then supplies a convergent subsequence.
+:::
+
+Continuous maps preserve compactness: if $f:K\to Y$ is continuous and $K$ is nonempty and compact, then $f(K)$ is nonempty and compact. Indeed, pull an open cover of $f(K)$ back to an open cover of $K$, take a finite subcover, and map forward. When $Y=\mathbb R$, compact subsets are closed and bounded, so $f(K)$ has a maximum and a minimum.
+
+::: {#exm-compact-parameter-maximizer .column-margin}
+## 📊 Maximizers on compact parameter spaces
+
+Let nonempty $\Theta\subseteq\mathbb R^p$ be compact and let $Q:\Theta\to\mathbb R$ be continuous. Then $Q(\Theta)$ is compact and contains its supremum, so some $\widehat\theta\in\Theta$ satisfies
+$$
+Q(\widehat\theta)=\max_{\theta\in\Theta}Q(\theta).
+$$
+Thus a continuous log-likelihood on $[-M,M]^p$ has a maximizer. Compactness does not give uniqueness, and the boundary matters: on $(-1,1)$, $Q(\theta)=\theta$ has supremum $1$ but no maximizer.
+:::
+
+Compactness also controls nested constraints. If $K_1\supseteq K_2\supseteq\cdots$ are nonempty closed subsets of compact $K_1$, then $\bigcap_{n\geq1}K_n$ is nonempty. Otherwise the open sets $K_1\setminus K_n$ would cover $K_1$; a finite subcover would imply $K_N=\varnothing$ for the largest selected index. This nested-set property is a common existence argument: finite stages remain feasible, and compactness prevents the limiting feasible set from disappearing.
+
+## Uniform and Lipschitz continuity; Heine–Cantor {#sec-II-2-3}
+
+Pointwise continuity permits the scale of control to depend on the point. Uniform continuity requires one scale to work over the entire domain, while Lipschitz continuity supplies an explicit linear modulus.
+
+::: {#def-uniform-continuity-II2}
+## Uniform continuity
+
+For metric spaces $(X,d_X)$ and $(Y,d_Y)$, a map $f:X\to Y$ is **uniformly continuous** if, for every $\varepsilon>0$, there exists $\delta>0$ such that
+$$
+d_X(x,y)<\delta\quad\Longrightarrow\quad d_Y(f(x),f(y))<\varepsilon
+$$
+for all $x,y\in X$. The number $\delta$ may depend on $\varepsilon$, but not on $x$ or $y$.
+:::
+
+::: {#def-lipschitz}
+## Lipschitz continuity
+
+A map $f:(X,d_X)\to(Y,d_Y)$ is **Lipschitz continuous** with constant $L\geq0$ if
+$$
+d_Y(f(x),f(y))\leq Ld_X(x,y)
+$$
+for all $x,y\in X$.
+:::
+
+Every Lipschitz map is uniformly continuous: for $L>0$, take $\delta=\varepsilon/L$; a map with $L=0$ is constant. The converses fail.
+
+::: {#exm-II2-continuity-converses}
+## Uniform continuity without Lipschitz continuity
+
+The function $x\mapsto\sqrt{x}$ is uniformly continuous on $[0,1]$ because $|\sqrt{x}-\sqrt{y}|\leq\sqrt{|x-y|}$, but it is not Lipschitz there. The function $x\mapsto1/x$ is continuous but not uniformly continuous on $(0,1)$. Indeed, with $x_n=1/n$ and $y_n=1/(n+1)$,
+$$
+|x_n-y_n|=\frac{1}{n(n+1)}\longrightarrow0,
+\qquad
+\left|\frac1{x_n}-\frac1{y_n}\right|=1.
+$$
+:::
+
+Lipschitz constants obey a useful calculus. If $f:X\to Y$ is $L_f$-Lipschitz and $g:Y\to Z$ is $L_g$-Lipschitz, then $g\circ f$ is $L_gL_f$-Lipschitz. Sums of real-valued Lipschitz functions have constants bounded by the sum of the individual constants. On a convex subset of $\mathbb R^n$, a differentiable real-valued function with $\|\nabla f(x)\|_2\leq L$ everywhere is $L$-Lipschitz, by integrating the directional derivative along the line segment between two points. These rules turn analytic derivative bounds into metric estimates.
+
+Compactness removes this dependence on location.
+
+::: {#thm-heine-cantor}
+## Heine–Cantor theorem
+
+Let $K$ be a compact metric space and let $f:K\to Y$ be continuous, where $Y$ is a metric space. Then $f$ is uniformly continuous on $K$.
+:::
+
+::: {.proof}
+Suppose uniform continuity fails. Then some $\varepsilon_0>0$ and sequences $(x_n),(y_n)$ in $K$ satisfy $d_X(x_n,y_n)<1/n$ but $d_Y(f(x_n),f(y_n))\geq\varepsilon_0$. Compactness gives a subsequence $x_{n_k}\to x\in K$. Since $d_X(x_{n_k},y_{n_k})\to0$, also $y_{n_k}\to x$. Continuity at $x$ forces both image subsequences to converge to $f(x)$, contradicting their separation by $\varepsilon_0$.
+:::
+
+Compactness is sufficient, not necessary: $x\mapsto x$ is uniformly continuous on noncompact $\mathbb R$. The theorem instead says that no continuous function on a compact domain can exhibit the boundary blow-up of $1/x$ on $(0,1)$.
+
+Uniform continuity also preserves Cauchy sequences. If $(x_n)$ is Cauchy in $X$ and $f:X\to Y$ is uniformly continuous, then $(f(x_n))$ is Cauchy in $Y$. Pointwise continuity alone does not suffice: the Cauchy sequence $1/n$ in $(0,1)$ is sent by $x\mapsto1/x$ to the non-Cauchy sequence $n$.
+
+This preservation property characterizes uniform continuity through completions in many routine settings. A uniformly continuous map from a dense subspace into a complete target has a unique continuous extension to the completion. Uniqueness follows because two continuous extensions agree on a dense set; existence follows from the Cauchy-sequence formula after @thm-completion. A merely continuous map can fail to extend, exactly as $1/x$ on $(0,1)$ fails to acquire a finite value at the missing endpoint $0$.
+
+## Separability {#sec-II-2-4}
+
+Separability expresses that a metric space, even if uncountable, can be approximated from a countable set.
+
+::: {#def-separability-II2}
+## Separable metric space
+
+A metric space $(X,d)$ is **separable** if it contains a countable dense subset: there is a countable $D\subseteq X$ such that $\overline D=X$.
+:::
+
+The set $\mathbb Q^n$ is a countable dense subset of $\mathbb R^n$. The space $C([0,1])$ with the supremum metric is also separable: polynomials with rational coefficients form a countable family, and polynomial approximation makes that family dense. For $1\leq p<\infty$, the finitely supported sequences with rational coordinates form a countable dense subset of $\ell^p$.
+
+Not every familiar metric space is separable.
+
+::: {#exm-II2-linfinity-nonseparable}
+## Nonseparability of $\ell^\infty$
+
+In $\ell^\infty$, for each binary sequence $a=(a_j)_{j\geq1}\in\{0,1\}^{\mathbb N}$, regard $a$ as a bounded real sequence. Distinct binary sequences have supremum distance $1$. If $D$ were countable and dense, the balls of radius $1/3$ centred at points of $D$ would cover $\ell^\infty$, but each such ball could contain at most one binary sequence. This cannot cover the uncountable set $\{0,1\}^{\mathbb N}$.
+:::
+
+::: {#prp-compact-metric-separable}
+## Compact metric spaces are separable
+
+Every compact metric space is separable.
+:::
+
+::: {.proof}
+For each $m\geq1$, compactness gives a finite $1/m$-net $D_m$. The union $D=\bigcup_{m\geq1}D_m$ is countable. Given $x\in X$ and $\varepsilon>0$, choose $m$ with $1/m<\varepsilon$ and then $y\in D_m$ with $d(x,y)<1/m$. Thus $D$ is dense.
+:::
+
+In metric spaces, separability is equivalent to the existence of a countable base. If $D$ is countable and dense, balls centred in $D$ with positive rational radii form such a base. It follows that every open cover of a separable metric space has a countable subcover. Neither converse implication to compactness holds: $\mathbb R$ is separable but not compact, and separability alone gives no finite subcover.
+
+To see the countable-subcover assertion directly, let $\mathcal U$ be an open cover and let $\mathcal B$ be a countable base. For each basis element $B\in\mathcal B$ that lies inside at least one $U\in\mathcal U$, choose one such $U_B$. Given $x$, select $U\in\mathcal U$ containing it and then a basis element $B$ with $x\in B\subseteq U$. Hence the countable family $(U_B)$ covers the space. Compactness strengthens this countable reduction to a finite one; total boundedness instead gives finite covers only for the special family of equal-radius balls.
+
+## The Banach fixed point theorem {#sec-II-2-5}
+
+A fixed point of a map $T:X\to X$ is a point $x^*$ satisfying $T(x^*)=x^*$. A uniform shrinking condition makes repeated application of $T$ converge to exactly one such point.
+
+The cobweb picture in @fig-banach-cobweb shows the contraction pulling every starting point to the same fixed point.
+
+![Cobweb iteration of the contraction g(x) = cos x converging to its unique fixed point.](../../figures/banach-cobweb.svg){#fig-banach-cobweb}
+
+::: {#def-contraction-II2}
+## Contraction
+
+A map $T$ on a metric space $(X,d)$ is a **contraction** if there is a constant $q\in[0,1)$ such that
+$$
+d(Tx,Ty)\leq qd(x,y)
+$$
+for all $x,y\in X$.
+:::
+
+⚠️ The constant must be uniformly below one. Merely requiring $d(Tx,Ty)<d(x,y)$ for $x\ne y$ is insufficient on a noncompact space. For example, $T(x)=\sqrt{x^2+1}$ strictly decreases distances on $\mathbb R$, since $|T'(x)|<1$ at every point, but $T(x)>x$ and hence it has no fixed point.
+
+::: {#thm-banach-fixed-point}
+## Banach fixed point theorem
+
+Let $(X,d)$ be a nonempty complete metric space, and let $T:X\to X$ be a contraction with constant $q<1$. Then:
+
+1. $T$ has a unique fixed point $x^*\in X$.
+2. For every $x_0\in X$, the iterates $x_{n+1}=T(x_n)$ converge to $x^*$.
+3. The errors satisfy
+   $$
+   d(x_n,x^*)\leq q^n d(x_0,x^*)
+   \quad\text{and}\quad
+   d(x_n,x^*)\leq\frac{q^n}{1-q}d(x_1,x_0).
+   $$
+:::
+
+::: {.proof}
+The contraction inequality gives $d(x_{n+1},x_n)\leq q^n d(x_1,x_0)$. Hence, for $m>n$,
+$$
+d(x_m,x_n)\leq\sum_{j=n}^{m-1}d(x_{j+1},x_j)
+\leq\frac{q^n}{1-q}d(x_1,x_0).
+$$
+Thus $(x_n)$ is Cauchy and converges, by completeness, to some $x^*\in X$. Since a contraction is continuous, $T(x^*)=\lim_nT(x_n)=\lim_nx_{n+1}=x^*$. If $y^*$ is another fixed point, then $d(x^*,y^*)\leq qd(x^*,y^*)$, so $x^*=y^*$. Applying the contraction inequality $n$ times gives the first error bound; letting $m\to\infty$ in the displayed estimate gives the second.
+:::
+
+Completeness is essential. On the incomplete space $(0,1)$, the map $T(x)=(x+1)/2$ is a contraction with constant $1/2$, but its only fixed point in $\mathbb R$ is $1$, which is absent from the domain. It is also essential that $T$ map the complete space into itself. In applications one often proves that a closed, hence complete, region $A\subseteq X$ is invariant under $T$ and applies the theorem to $T|_A$.
+
+::: {#exm-iterative-algorithms-contraction .column-margin}
+## 📊 Completeness and iterative algorithms
+
+Suppose $\theta_{k+1}=M(\theta_k)$, where a closed $A\subseteq\mathbb R^p$ satisfies $M(A)\subseteq A$ and
+$$
+\|M(\theta)-M(\eta)\|\leq q\|\theta-\eta\|,\qquad q<1.
+$$
+Since $A$ is complete, @thm-banach-fixed-point gives a unique fixed point $\theta^*\in A$ and
+$$
+\|\theta_k-\theta^*\|\leq q^k\|\theta_0-\theta^*\|.
+$$
+This is the local template for IRLS and EM-type iterations. A derivative norm below one on an invariant neighbourhood supplies the contraction; a value near one predicts slow convergence. Monotonic improvement alone does not force the iterates to converge to a unique fixed point.
+:::
+
+::: {#exm-II2-affine-contraction}
+## An affine contraction
+
+Take $T(x)=x/2+1$ on $\mathbb R$. Its fixed point is $2$, and from $x_0=0$ the iterates are $0,1,3/2,7/4,15/8,\ldots$. In fact $x_n=2(1-2^{-n})$, so the exact error is $2^{1-n}$, matching geometric convergence with $q=1/2$.
+:::
+
+The theorem also supplies stopping rules that do not require knowing $x^*$. From the proof,
+$$
+d(x_n,x^*)\leq\frac{q}{1-q}d(x_n,x_{n-1}),
+$$
+and more generally $d(x_n,x^*)\leq q^n d(x_1,x_0)/(1-q)$. Thus a small successive-step distance certifies a small fixed-point error once $q$ is known. To guarantee error at most $\varepsilon$, it is enough to choose $n$ with
+$$
+q^n\frac{d(x_1,x_0)}{1-q}\leq\varepsilon.
+$$
+The factor $1/(1-q)$ explains why a contraction constant close to one weakens both the convergence rate and the usefulness of a step-based stopping criterion.

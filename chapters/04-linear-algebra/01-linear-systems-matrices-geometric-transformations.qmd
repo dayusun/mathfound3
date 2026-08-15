@@ -1,0 +1,539 @@
+# Linear Systems, Matrices, and Geometric Transformations {#sec-IV-1}
+
+#### Why This Part {.unnumbered}
+
+This Part develops finite-dimensional linear algebra from two concrete starting points: simultaneous linear equations and transformations of Euclidean space. A matrix first records the coefficients of a system, then becomes an action $x \mapsto Ax$. Elimination, matrix products, determinants, subspaces, eigenvalues, singular values, projections, and decompositions all grow from these two readings.
+
+The action viewpoint is the organizing principle. It explains why columns determine a matrix, why products are composed transformations, why invertibility means that an action can be undone, and why geometric properties such as length, angle, area, and dimension are encoded algebraically.
+
+The chapter uses vectors in $\mathbb R^n$, functions, and elementary algebra. The basic language of functions and composition from @sec-0-1 is especially important: a matrix will be treated as a particular kind of function between Euclidean spaces. No abstract vector-space theory is assumed.
+
+Later chapters in this Part identify the structural information carried by a matrix: its determinant, rank, fundamental subspaces (@sec-IV-2), spectrum (@sec-IV-4), singular values (@sec-IV-5), and canonical factorizations (@sec-IV-6). The abstract linear algebra of Part V (@sec-V-1) then separates these ideas from coordinates, while the analysis and probability chapters use finite-dimensional matrix results as models for linear operators and quadratic forms.
+
+## Simultaneous linear equations and elimination {#sec-IV-1-1}
+
+A system of $m$ linear equations in $n$ unknowns has the form
+$$
+\begin{aligned}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n&=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n&=b_2,\\
+&\ \vdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n&=b_m.
+\end{aligned}
+$$
+The coefficients form the matrix
+$$
+A=(a_{ij})=
+\begin{pmatrix}
+a_{11}&\cdots&a_{1n}\\
+\vdots&&\vdots\\
+a_{m1}&\cdots&a_{mn}
+\end{pmatrix}\in\mathbb R^{m\times n},
+$$
+the unknowns form $x=(x_1,\ldots,x_n)^T\in\mathbb R^n$, and the right-hand sides form $b=(b_1,\ldots,b_m)^T\in\mathbb R^m$. Defining
+$$
+(Ax)_i=\sum_{j=1}^n a_{ij}x_j
+$$
+makes the system the single vector equation $Ax=b$.
+
+There are two complementary readings of this equation.
+
+::: {#def-IV1-row-column-pictures}
+## Row and column pictures
+
+In the **row picture**, row $i$ is the equation $a_{i1}x_1+\cdots+a_{in}x_n=b_i$. Its solution set is a hyperplane in $\mathbb R^n$ when the row is nonzero, and the system asks for the intersection of all these hyperplanes. In the **column picture**, if $a_1,\ldots,a_n\in\mathbb R^m$ are the columns of $A$, then
+$$
+Ax=x_1a_1+\cdots+x_na_n.
+$$
+The system asks whether $b$ is a linear combination of the columns and, if so, which coefficients produce it.
+:::
+
+::: {#exm-IV1-row-column}
+## One system, two pictures
+
+Consider
+$$
+2x_1+x_2=5,\qquad x_1+3x_2=10.
+$$
+In matrix form,
+$$
+\begin{pmatrix}2&1\\1&3\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=
+\begin{pmatrix}5\\10\end{pmatrix}.
+$$
+The row picture intersects the lines $2x_1+x_2=5$ and $x_1+3x_2=10$. The column picture seeks coefficients satisfying
+$$
+x_1\begin{pmatrix}2\\1\end{pmatrix}
++x_2\begin{pmatrix}1\\3\end{pmatrix}
+=\begin{pmatrix}5\\10\end{pmatrix}.
+$$
+Both give $x_1=1$ and $x_2=3$, since
+$$
+\begin{pmatrix}2\\1\end{pmatrix}
++3\begin{pmatrix}1\\3\end{pmatrix}
+=\begin{pmatrix}5\\10\end{pmatrix}.
+$$
+Thus the solution vector is also the recipe expressing $b$ in terms of the columns of $A$.
+:::
+
+The column picture already distinguishes the possible outcomes. A solution exists precisely when $b$ lies in the set of all linear combinations of the columns of $A$, later called the column space. If the columns admit a nontrivial linear relation, two different coefficient vectors can sometimes produce the same output; indeed, $Ax=Ay$ exactly when $A(x-y)=0$. The next chapter makes these statements precise through rank, column space, and null space.
+
+Gaussian elimination computes the solution set without changing it.
+
+::: {#def-IV1-augmented-matrix}
+## Augmented matrix
+
+The **augmented matrix** of $Ax=b$ records the coefficients and right-hand side together as
+$$
+[A\mid b]=
+\left(\begin{array}{ccc|c}
+a_{11}&\cdots&a_{1n}&b_1\\
+\vdots&&\vdots&\vdots\\
+a_{m1}&\cdots&a_{mn}&b_m
+\end{array}\right).
+$$
+:::
+
+The following elementary row operations correspond to reversible operations on the equations:
+
+1. interchange two rows;
+2. multiply a row by a nonzero scalar;
+3. add a scalar multiple of one row to another.
+
+Because every operation has an inverse of the same kind, row-equivalent augmented matrices describe exactly the same solution set.
+
+::: {#def-IV1-echelon-forms}
+## Pivots and echelon forms
+
+A **pivot** is the leading nonzero entry in a nonzero row. A matrix is in **row echelon form** (REF) when all zero rows occur below the nonzero rows, each pivot lies strictly to the right of the pivot above it, and all entries below a pivot are zero. It is in **reduced row echelon form** (RREF) when, in addition, every pivot is $1$ and is the only nonzero entry in its column.
+:::
+
+::: {#def-IV1-elementary-matrix}
+## Elementary matrix
+
+An **elementary matrix** is obtained by applying one elementary row operation to the identity matrix $I_m$. If the result is $E$, then $EA$ is the result of applying that operation to $A$.
+:::
+
+For example,
+$$
+E=\begin{pmatrix}1&0\\-2&1\end{pmatrix}
+$$
+performs $R_2\leftarrow R_2-2R_1$ on every matrix with two rows. Elementary matrices are invertible because their operations are reversible. A sequence of elimination steps therefore replaces $[A\mid b]$ by
+$$
+E_r\cdots E_2E_1[A\mid b]
+=[E_r\cdots E_2E_1A\mid E_r\cdots E_2E_1b]
+$$
+without changing which $x$ satisfy the system. This also explains why every operation must be applied to both the coefficient entries and the right-hand side.
+
+Forward elimination produces REF; scaling pivot rows and eliminating above the pivots produces RREF. Every matrix is row-equivalent to a unique RREF, although the intermediate steps are not unique.
+
+::: {#exm-IV1-elimination}
+## Elimination and back-substitution
+
+For the system
+$$
+\begin{aligned}
+x_1+x_2+x_3&=6,\\
+2x_2+5x_3&=-4,\\
+2x_1+5x_2-x_3&=27,
+\end{aligned}
+$$
+forward elimination gives
+$$
+\left(\begin{array}{ccc|c}
+1&1&1&6\\
+0&2&5&-4\\
+2&5&-1&27
+\end{array}\right)
+\xrightarrow{R_3\leftarrow R_3-2R_1}
+\left(\begin{array}{ccc|c}
+1&1&1&6\\
+0&2&5&-4\\
+0&3&-3&15
+\end{array}\right)
+$$
+and then
+$$
+\xrightarrow{R_3\leftarrow R_3-\frac32R_2}
+\left(\begin{array}{ccc|c}
+1&1&1&6\\
+0&2&5&-4\\
+0&0&-\frac{21}{2}&21
+\end{array}\right).
+$$
+Back-substitution gives $x_3=-2$, then $x_2=3$, then $x_1=5$. Hence the unique solution is $(5,3,-2)^T$.
+:::
+
+An RREF displays all three logical possibilities. A row
+$$
+\left(\begin{array}{cccc|c}0&0&\cdots&0&c\end{array}\right),\qquad c\ne0,
+$$
+asserts the contradiction $0=c$, so the system is inconsistent. If every variable column contains a pivot, there is at most one solution.
+
+::: {#def-IV1-free-basic-variables}
+## Free and basic variables
+
+Variables in nonpivot columns are **free variables**, while variables in pivot columns are **basic variables**. Assigning parameters to the free variables and solving for the basic variables gives the entire solution set.
+:::
+
+The number and location of pivots, rather than the original number of equations alone, control the outcome. Repeated or redundant equations create no new pivots. For a consistent system, no free variables means one solution, while at least one free variable means infinitely many solutions over $\mathbb R$. A real linear system can therefore never have exactly two, or any other finite number greater than one, of solutions.
+
+There is also a useful homogeneous comparison. The system $Ax=0$ is always consistent. If it has a nonzero solution $z$, and $x_p$ solves $Ax=b$, then
+$$
+A(x_p+tz)=Ax_p+tAz=b
+$$
+for every $t\in\mathbb R$, so the nonhomogeneous system cannot have a unique solution. Conversely, if $x$ and $y$ both solve $Ax=b$, then $A(x-y)=0$. Hence every solution of a consistent system has the form
+$$
+x=x_p+z,\qquad Az=0,
+$$
+where $x_p$ is one particular solution. Elimination exposes both pieces: setting all free variables to zero supplies a convenient $x_p$, and varying them supplies the homogeneous directions $z$.
+
+::: {#exm-IV1-free-variable}
+## A free variable
+
+Row reduction of
+$$
+\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}x
+=\begin{pmatrix}4\\8\end{pmatrix}
+$$
+gives the single equation $x_1+2x_2+3x_3=4$. Taking $x_2=s$ and $x_3=t$ yields
+$$
+x=
+\begin{pmatrix}4-2s-3t\\s\\t\end{pmatrix}
+=
+\begin{pmatrix}4\\0\\0\end{pmatrix}
++s\begin{pmatrix}-2\\1\\0\end{pmatrix}
++t\begin{pmatrix}-3\\0\\1\end{pmatrix},
+\qquad s,t\in\mathbb R.
+$$
+The solution set is an affine plane in $\mathbb R^3$.
+:::
+
+::: {#exm-IV1-inconsistent}
+## Detecting inconsistency
+
+Consider
+$$
+x_1+2x_2=3,
+\qquad
+2x_1+4x_2=8.
+$$
+Subtracting twice the first row from the second gives
+$$
+\left(\begin{array}{cc|c}1&2&3\\2&4&8\end{array}\right)
+\longrightarrow
+\left(\begin{array}{cc|c}1&2&3\\0&0&2\end{array}\right).
+$$
+The last row asserts $0=2$, so there is no solution. In the row picture the equations are parallel, distinct lines. In the column picture, both columns point along the same line in $\mathbb R^2$, while $b=(3,8)^T$ does not lie on it.
+:::
+
+::: {#rem-IV1-row-operations .margin}
+## ⚠️ Row operations and columns
+
+Row operations preserve the solution set of an augmented system, but they do not preserve the actual column space. Pivot positions may be found from an echelon form; the corresponding basis vectors for the column space must be taken from the original matrix.
+:::
+
+## A matrix acts on vectors {#sec-IV-1-2}
+
+The coefficient array becomes a mathematical object in its own right when it is viewed as a function.
+
+::: {#def-matrix-action}
+## Matrix action
+
+For $A=(a_{ij})\in\mathbb R^{m\times n}$, the **matrix action associated with $A$** is the function
+$$
+T_A:\mathbb R^n\longrightarrow\mathbb R^m,
+\qquad T_A(x)=Ax,
+$$
+where
+$$
+T_A(x)_i=\sum_{j=1}^n a_{ij}x_j,
+\qquad i=1,\ldots,m.
+$$
+It is linear: for all $x,y\in\mathbb R^n$ and $\alpha,\beta\in\mathbb R$,
+$$
+T_A(\alpha x+\beta y)=\alpha T_A(x)+\beta T_A(y).
+$$
+:::
+
+Linearity follows directly from distributivity of finite sums. It has a decisive consequence: an action is determined by its values on the standard coordinate vectors. Let $e_j$ denote the vector whose $j$th coordinate is $1$ and whose other coordinates are $0$. Since $x=\sum_{j=1}^n x_je_j$,
+$$
+T_A(x)=\sum_{j=1}^n x_jT_A(e_j).
+$$
+Moreover, $T_A(e_j)$ is exactly the $j$th column of $A$. Thus the columns are not merely stored coefficients; they are the images of the coordinate directions.
+
+Conversely, suppose $T:\mathbb R^n\to\mathbb R^m$ satisfies
+$$
+T(\alpha x+\beta y)=\alpha T(x)+\beta T(y).
+$$
+Form the matrix $A$ whose $j$th column is $T(e_j)$. Then
+$$
+T(x)=T\left(\sum_{j=1}^n x_je_j\right)
+=\sum_{j=1}^n x_jT(e_j)=Ax.
+$$
+The matrix is unique because its columns must be $T(e_1),\ldots,T(e_n)$. Hence matrices and linear transformations between Euclidean coordinate spaces contain the same information.
+
+The shape of a matrix records the domain and codomain of its action. An $m\times n$ matrix accepts vectors with $n$ coordinates and produces vectors with $m$ coordinates. A wide matrix combines many input coordinates into fewer output coordinates; a tall matrix places fewer input coordinates into a larger ambient space. Shape alone does not determine exactly what information is lost or what outputs are reached, but it imposes dimensional limits that rank will quantify.
+
+Matrix addition and scalar multiplication agree with pointwise operations on actions. If $A,B\in\mathbb R^{m\times n}$ and $c\in\mathbb R$, then
+$$
+T_{A+B}(x)=T_A(x)+T_B(x),
+\qquad
+T_{cA}(x)=cT_A(x).
+$$
+The zero matrix represents the action sending every input to zero, and $-A$ represents the pointwise negative of $T_A$.
+
+A matrix action sends lines through the origin to lines through the origin or to the single point $0$, because $A(tv)=t(Av)$. More generally, the affine line $x_0+tv$ maps to
+$$
+Ax_0+tAv,
+$$
+which is a line when $Av\ne0$ and a point when $Av=0$. Parallel lines remain parallel unless their common direction is collapsed. This fact is the basis for reading matrix actions geometrically.
+
+This viewpoint translates familiar algebraic questions into questions about a function. The equation $Ax=b$ asks for a preimage of $b$. The set of possible outputs is the image of $T_A$. Inputs sent to zero form its kernel. If every output has exactly one input, then $T_A$ is bijective and has an inverse action. These ideas will be developed structurally in later chapters.
+
+The transpose $A^T\in\mathbb R^{n\times m}$, obtained by interchanging rows and columns, reverses the direction of the coordinate action but is not generally an inverse. It is defined by $(A^T)_{ij}=a_{ji}$. For Euclidean dot products it satisfies
+$$
+(Ax)^Ty=x^T(A^Ty),
+$$
+so $A^T$ transfers the action of $A$ from one side of a dot product to the other. This relation later connects matrices to orthogonality. Only special matrices, including rotations and reflections, have $A^T=A^{-1}$.
+
+::: {#exm-IV1-action-columns}
+## Constructing an action from images of coordinate vectors
+
+Suppose $T:\mathbb R^2\to\mathbb R^3$ is linear and
+$$
+T(e_1)=\begin{pmatrix}1\\2\\0\end{pmatrix},
+\qquad
+T(e_2)=\begin{pmatrix}-1\\0\\3\end{pmatrix}.
+$$
+Then
+$$
+A=\begin{pmatrix}1&-1\\2&0\\0&3\end{pmatrix}
+$$
+is its matrix, and
+$$
+T\begin{pmatrix}s\\t\end{pmatrix}
+=sT(e_1)+tT(e_2)
+=\begin{pmatrix}s-t\\2s\\3t\end{pmatrix}.
+$$
+No further values of $T$ need to be specified.
+:::
+
+## Matrix products as composition {#sec-IV-1-3}
+
+For $A\in\mathbb R^{m\times k}$ and $B\in\mathbb R^{k\times n}$, the output of $B$ is a valid input to $A$. The product $AB\in\mathbb R^{m\times n}$ is defined entrywise by
+$$
+(AB)_{ij}=\sum_{\ell=1}^k a_{i\ell}b_{\ell j}.
+$$
+The dimension condition is part of the definition: the inner dimensions must agree, and the product retains the outer dimensions. At the column level, column $j$ of $AB$ is $A$ applied to column $j$ of $B$.
+
+::: {#prp-product-composition}
+## Matrix products represent composition
+
+Let $A\in\mathbb R^{m\times k}$ and $B\in\mathbb R^{k\times n}$. Then
+$$
+T_{AB}=T_A\circ T_B;
+$$
+equivalently, for every $x\in\mathbb R^n$,
+$$
+(AB)x=A(Bx).
+$$
+:::
+
+::: {.proof}
+For each $i$,
+$$
+\bigl(A(Bx)\bigr)_i
+=\sum_{\ell=1}^k a_{i\ell}\left(\sum_{j=1}^n b_{\ell j}x_j\right)
+=\sum_{j=1}^n\left(\sum_{\ell=1}^k a_{i\ell}b_{\ell j}\right)x_j
+=\bigl((AB)x\bigr)_i.
+$$
+Thus the two vectors have identical coordinates.
+:::
+
+Composition immediately explains the principal algebraic laws. Whenever dimensions are compatible,
+$$
+(AB)C=A(BC),
+$$
+because both sides represent the same threefold composition. The identity matrix $I_n$ represents the identity action on $\mathbb R^n$, so $AI_n=A$ and $I_mA=A$ for $A\in\mathbb R^{m\times n}$. Distributivity,
+$$
+A(B+C)=AB+AC,
+\qquad
+(A+B)C=AC+BC,
+$$
+follows from linearity and the entry formula.
+
+Matrix multiplication is generally not commutative. This is already expected from functions: performing two transformations in opposite orders can produce different results. It is also possible for $AB$ to be defined while $BA$ is not, since the dimension requirements differ.
+
+The entry formula has three equivalent readings:
+
+- Entry $(i,j)$ of $AB$ is row $i$ of $A$ dotted with column $j$ of $B$.
+- Column $j$ of $AB$ is $A$ times column $j$ of $B$.
+- Row $i$ of $AB$ is row $i$ of $A$ times $B$.
+
+The column rule follows from composition: column $j$ is $(AB)e_j=A(Be_j)$. It shows that every column of $AB$ is a linear combination of the columns of $A$, with coefficients supplied by the corresponding column of $B$. Dually, every row of $AB$ is a linear combination of the rows of $B$.
+
+::: {#exm-IV1-order}
+## The order of two actions
+
+Let
+$$
+R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\qquad
+S=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+$$
+Then
+$$
+RS=\begin{pmatrix}0&-1\\1&1\end{pmatrix},
+\qquad
+SR=\begin{pmatrix}1&-1\\1&0\end{pmatrix}.
+$$
+For $e_1=(1,0)^T$, one has $RSe_1=(0,1)^T$ but $SRe_1=(1,1)^T$. Thus $RS\ne SR$. In the expression $RSx$, the rightmost action occurs first: $S$ acts on $x$, then $R$ acts on the result.
+:::
+
+::: {#def-IV1-invertible-matrix}
+## Invertible matrix
+
+A square matrix $A$ is **invertible** if there is a matrix $A^{-1}$ such that
+$$
+A^{-1}A=AA^{-1}=I_n.
+$$
+:::
+
+Then $T_{A^{-1}}$ undoes $T_A$ in either order, and $Ax=b$ has the unique solution $x=A^{-1}b$ for every $b$. Computing an inverse is usually unnecessary for solving one system: elimination applied directly to $[A\mid b]$ is the more immediate procedure. The equation nevertheless expresses the logical connection between invertibility and unique solvability.
+
+An inverse, when it exists, is unique. If both $B$ and $C$ undo $A$ on both sides, then
+$$
+B=B(AC)=(BA)C=C.
+$$
+The inverse of a composition occurs in reverse order:
+$$
+(AB)^{-1}=B^{-1}A^{-1},
+$$
+because undoing “first $B$, then $A$” requires undoing $A$ first and $B$ second.
+
+Elimination can test invertibility and compute an inverse simultaneously. Row-reducing $[A\mid I]$ applies the same elementary operations to both blocks. If the left block reduces to $I$, the result is $[I\mid A^{-1}]$. If a pivot is missing on the left, no inverse exists. The procedure records the composition of elementary actions that turns $A$ into the identity and applies that composition to $I$.
+
+## Geometric transformations {#sec-IV-1-4}
+
+In two and three dimensions, a matrix action can be read from what it does to directions and shapes. Because a linear transformation sends $0$ to $0$ and respects linear combinations, the images of the standard basis vectors determine the image of every grid point, line, and parallelogram.
+
+For a $2\times2$ matrix with columns $a_1$ and $a_2$, the unit square
+$$
+\{se_1+te_2:0\le s\le1,\ 0\le t\le1\}
+$$
+maps to
+$$
+\{sa_1+ta_2:0\le s\le1,\ 0\le t\le1\}.
+$$
+This image is a parallelogram when the columns point in independent directions and collapses to a line segment or point when they do not. A planar matrix action can therefore be sketched by drawing its two columns and completing their parallelogram. The determinant, introduced in the next chapter, assigns a signed area scale to this picture.
+
+A rotation through angle $\theta$ counterclockwise sends
+$$
+e_1\longmapsto
+\begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix},
+\qquad
+e_2\longmapsto
+\begin{pmatrix}-\sin\theta\\\cos\theta\end{pmatrix}.
+$$
+Placing these images in the columns gives
+$$
+R_\theta=
+\begin{pmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{pmatrix}.
+$$
+The trigonometric addition formulas yield $R_\theta R_\phi=R_{\theta+\phi}$, which is also clear from composition. Hence $R_\theta^{-1}=R_{-\theta}=R_\theta^T$.
+
+::: {#exm-IV1-quarter-turn}
+## A quarter-turn
+
+At $\theta=\pi/2$,
+$$
+R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\qquad
+R_{\pi/2}\begin{pmatrix}2\\1\end{pmatrix}
+=\begin{pmatrix}-1\\2\end{pmatrix}.
+$$
+Both vectors have squared length $5$. More generally,
+$$
+\|R_\theta x\|^2
+=x^TR_\theta^TR_\theta x
+=x^Tx
+=\|x\|^2,
+$$
+so a rotation preserves lengths. Applying the same identity to differences shows that it preserves distances as well.
+:::
+
+A reflection also preserves lengths but reverses one direction. Reflection across the $x$-axis fixes $e_1$ and sends $e_2$ to $-e_2$, so its matrix is
+$$
+F=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+$$
+It satisfies $F^2=I$ and $F^TF=I$. Rotations and reflections are examples of orthogonal matrices; their systematic study belongs to the later treatment of inner products and orthogonality.
+
+A scaling along the coordinate axes has matrix
+$$
+D=\begin{pmatrix}c_1&0\\0&c_2\end{pmatrix},
+$$
+so $D(x_1,x_2)^T=(c_1x_1,c_2x_2)^T$. Equal factors give uniform dilation or contraction. Unequal factors stretch different coordinate directions by different amounts. The action is invertible exactly when both factors are nonzero.
+
+The signs also matter geometrically. A negative factor reverses the corresponding coordinate direction as well as scaling it. If $c_1=-1$ and $c_2=1$, the diagonal action is reflection across the $y$-axis. If both factors are $-1$, every vector is sent to its negative, a rotation through $\pi$ in the plane. Diagonal matrices already combine stretching, contraction, and reflection.
+
+A horizontal shear by factor $k$ fixes $e_1$ and sends $e_2$ to $ke_1+e_2$. Its matrix is
+$$
+S_k=\begin{pmatrix}1&k\\0&1\end{pmatrix},
+\qquad
+S_k\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=\begin{pmatrix}x_1+kx_2\\x_2\end{pmatrix}.
+$$
+Thus every horizontal layer moves by an amount proportional to its height. The inverse is $S_{-k}$ because $S_kS_{-k}=I$. A square becomes a parallelogram: area is preserved, but angles and lengths generally are not.
+
+::: {#exm-IV1-shear}
+## Tracking a square under a shear
+
+For $k=1$, the four vertices $0,e_1,e_2,e_1+e_2$ of the unit square map to
+$$
+0,\qquad
+\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\begin{pmatrix}1\\1\end{pmatrix},\qquad
+\begin{pmatrix}2\\1\end{pmatrix}.
+$$
+The two edge vectors become $(1,0)^T$ and $(1,1)^T$. Their parallelogram has the same base and height as the original square, but the edge vectors are no longer perpendicular.
+:::
+
+Projection illustrates a noninvertible action. Orthogonal projection onto the $x$-axis has matrix
+$$
+P=\begin{pmatrix}1&0\\0&0\end{pmatrix},
+\qquad
+P\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=\begin{pmatrix}x_1\\0\end{pmatrix}.
+$$
+It sends every vertical line to a single point on the $x$-axis. Information in the second coordinate is lost, so the input cannot be recovered from the output. Algebraically, $P^2=P$: after the first projection, applying the projection again has no further effect.
+
+Projection onto an arbitrary line through the origin has the same structure. If $u\in\mathbb R^2$ is a unit vector along the line, then the component of $x$ along $u$ is $u^Tx$, and
+$$
+P_ux=(u^Tx)u=uu^Tx.
+$$
+Hence $P_u=uu^T$. Since $u^Tu=1$,
+$$
+P_u^2=uu^Tuu^T=u(u^Tu)u^T=uu^T=P_u,
+$$
+and $P_u^T=P_u$. The coordinate projection above is the case $u=e_1$. This formula shows how a geometric instruction becomes a matrix: compute the action on an arbitrary vector, then identify its coefficients.
+
+::: {#exm-IV1-projection}
+## Projection loses a direction
+
+The vectors $(2,1)^T$, $(2,5)^T$, and $(2,-7)^T$ all have image $(2,0)^T$ under $P$. Their pairwise differences are vertical vectors, and every vector $(0,t)^T$ is sent to zero. In contrast, each vector on the $x$-axis is fixed. Thus the plane separates into the direction retained by $P$ and the direction discarded by $P$.
+:::
+
+These examples can be composed without deriving a new rule. To shear by $S_k$ and then project by $P$, use $PS_k$; to project first and then shear, use $S_kP$. Here
+$$
+PS_k=\begin{pmatrix}1&k\\0&0\end{pmatrix},
+\qquad
+S_kP=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+$$
+The first action retains the horizontal displacement created by shearing; the second discards height before the shear can use it. Geometry therefore makes the noncommutativity of matrix multiplication visible.
+
+The chapter's two starting points are now the same object viewed from opposite directions. In $Ax=b$, elimination asks which inputs produce a prescribed output. In $x\mapsto Ax$, geometry asks how all inputs are transformed. The column formula connects them: the columns record both the ingredients from which outputs are assembled and the images of the coordinate directions. Subsequent chapters analyze which features of this action survive changes of coordinates and how those features can be computed efficiently.

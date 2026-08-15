@@ -1,0 +1,673 @@
+# Hilbert Spaces, Projection, and Riesz Representation {#sec-V-3}
+
+## Inner products and Cauchy–Schwarz {#sec-V-3-1}
+
+An inner product enriches a vector space with length, angle, and orthogonality.
+
+:::{#def-inner-product}
+## Inner product and Hilbert space
+
+An **inner product** on a real vector space $V$ is a map
+$\langle\cdot,\cdot\rangle:V\times V\to\mathbb R$ such that, for all
+$u,v,w\in V$ and $a,b\in\mathbb R$,
+
+1. $\langle au+bv,w\rangle=a\langle u,w\rangle+b\langle v,w\rangle$;
+2. $\langle u,v\rangle=\langle v,u\rangle$;
+3. $\langle v,v\rangle\geq 0$, with equality if and only if $v=0$.
+
+The pair $(V,\langle\cdot,\cdot\rangle)$ is an **inner-product space**.
+Its induced norm is
+$$
+\|v\|=\sqrt{\langle v,v\rangle}.
+$$
+Vectors $u$ and $v$ are **orthogonal**, written $u\perp v$, when
+$\langle u,v\rangle=0$. A complete inner-product space, with respect to
+the induced norm, is a **Hilbert space**.
+
+On a complex vector space, symmetry is replaced by conjugate symmetry and
+one argument is conjugate-linear. In this chapter the convention is that the
+first argument is linear.
+:::
+
+The standard examples are $\mathbb R^n$ with the dot product,
+$\ell^2$ with
+$$
+\langle x,y\rangle=\sum_{j=1}^{\infty}x_jy_j,
+$$
+and $L^2(\mu)$ with
+$$
+\langle f,g\rangle=\int fg\,d\mu.
+$$
+In the complex cases, $y_j$ and $g$ are replaced by their complex
+conjugates. The completeness of $\ell^2$ and $L^2(\mu)$ makes them Hilbert
+spaces. By contrast, completeness alone is insufficient: $L^1(\mu)$ and
+$L^\infty(\mu)$ are Banach spaces, but their usual norms generally do not
+arise from inner products.
+
+:::{#def-V3-orthogonal-complement}
+## Orthogonal complement
+
+For a subset $A\subseteq H$, its orthogonal complement is
+$$
+A^\perp=\{x\in H:\langle x,a\rangle=0\text{ for every }a\in A\}.
+$$
+:::
+
+It is always a closed linear subspace, even when $A$ itself is neither
+closed nor linear: each condition $\langle x,a\rangle=0$ defines the kernel
+of a continuous linear functional, and intersections of closed subspaces
+are closed. Orthogonality depends only on the closed linear span,
+$$
+A^\perp=(\operatorname{span}A)^\perp
+=(\overline{\operatorname{span}A})^\perp,
+$$
+and $A^{\perp\perp}=\overline{\operatorname{span}A}$. The last identity
+will follow directly from the projection theorem: a vector outside the
+closed span has a nonzero residual orthogonal to that span.
+
+Orthogonality gives the Pythagorean identity. If $u\perp v$, then
+$$
+\|u+v\|^2=\|u\|^2+\|v\|^2.
+$$
+More generally, a norm comes from a real inner product precisely when it
+satisfies the parallelogram law
+$$
+\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2.
+$$
+In that event the inner product can be recovered from the norm by the
+polarisation identity
+$$
+\langle u,v\rangle=\frac14\bigl(\|u+v\|^2-\|u-v\|^2\bigr).
+$$
+
+The fundamental estimate relating the inner product to its induced norm is
+Cauchy–Schwarz.
+
+:::{#thm-cauchy-schwarz}
+## Cauchy–Schwarz inequality
+
+For all $u,v$ in an inner-product space,
+$$
+|\langle u,v\rangle|\leq \|u\|\,\|v\|.
+$$
+Equality holds if and only if $u$ and $v$ are linearly dependent.
+:::
+
+::: {.proof}
+If $v=0$, the assertion is immediate. Otherwise, in the real case,
+non-negativity of
+$$
+\left\|u-\frac{\langle u,v\rangle}{\|v\|^2}v\right\|^2
+=\|u\|^2-\frac{|\langle u,v\rangle|^2}{\|v\|^2}
+$$
+gives the inequality. Equality occurs exactly when the displayed vector is
+zero. The same calculation, with conjugates, proves the complex case.
+:::
+
+Cauchy–Schwarz implies the triangle inequality because
+$$
+\|u+v\|^2
+=\|u\|^2+2\operatorname{Re}\langle u,v\rangle+\|v\|^2
+\leq (\|u\|+\|v\|)^2.
+$$
+It also makes the angle formula
+$\cos\theta=\langle u,v\rangle/(\|u\|\|v\|)$ legitimate for nonzero
+vectors in a real inner-product space.
+
+Cauchy–Schwarz also controls continuity. For fixed $y\in H$, the map
+$x\mapsto\langle x,y\rangle$ is linear and
+$$
+|\langle x,y\rangle|\leq\|y\|\|x\|,
+$$
+so it is continuous with operator norm $\|y\|$. Joint continuity follows
+from
+$$
+|\langle x_n,y_n\rangle-\langle x,y\rangle|
+\leq \|x_n-x\|\|y_n\|+\|x\|\|y_n-y\|.
+$$
+In particular, if $x_n\to x$ and $y_n\to y$, then
+$\langle x_n,y_n\rangle\to\langle x,y\rangle$. This elementary fact
+justifies passing orthogonality relations to limits throughout the chapter.
+
+:::{#exm-cauchy-schwarz-cramer-rao .column-margin}
+## 📊 Cauchy–Schwarz and the Cramér–Rao information bound
+
+Let $X$ have density $p_\theta$ and let $T=T(X)$ be an unbiased estimator
+of $g(\theta)$. Under the usual regularity conditions, the score
+$S_\theta=\partial_\theta\log p_\theta(X)$ satisfies
+$$
+E_\theta[S_\theta]=0,
+\qquad
+E_\theta[(T-g(\theta))S_\theta]=g'(\theta).
+$$
+Applying Cauchy–Schwarz in $L^2(P_\theta)$ gives
+$$
+|g'(\theta)|^2
+\leq E_\theta[(T-g(\theta))^2]E_\theta[S_\theta^2]
+=\operatorname{Var}_\theta(T)I(\theta),
+\qquad
+\operatorname{Var}_\theta(T)\geq\frac{|g'(\theta)|^2}{I(\theta)}.
+$$
+Here $I(\theta)=E_\theta[S_\theta^2]$ is the Fisher information. Equality
+means that $T-g(\theta)$ is a scalar multiple of the score in
+$L^2(P_\theta)$.
+:::
+
+## The projection theorem {#sec-V-3-2}
+
+Closedness, convexity, and completeness are exactly the hypotheses needed
+for nearest points to exist uniquely.
+
+@fig-projection shows the orthogonal decomposition associated with projection
+onto a closed subspace.
+
+![Projection of a vector onto a closed subspace, with an orthogonal residual.](../../figures/projection.svg){#fig-projection}
+
+:::{#thm-hilbert-projection}
+## Hilbert projection theorem
+
+Let $H$ be a Hilbert space and let $C\subseteq H$ be nonempty, closed, and
+convex. For every $x\in H$ there is a unique point $P_Cx\in C$ such that
+$$
+\|x-P_Cx\|=\inf_{z\in C}\|x-z\|.
+$$
+It is characterised by the variational inequality
+$$
+\operatorname{Re}\langle x-P_Cx,z-P_Cx\rangle\leq 0
+\quad\text{for every }z\in C.
+$$ {#eq-hilbert-variational}
+
+If $C=M$ is a closed linear subspace, the characterisation becomes
+$$
+x-P_Mx\in M^\perp,
+$$
+and every $x\in H$ has the unique orthogonal decomposition
+$x=P_Mx+(x-P_Mx)$ in $M\oplus M^\perp$.
+:::
+
+::: {.proof}
+Put $d=\inf_{z\in C}\|x-z\|$ and choose $z_n\in C$ with
+$\|x-z_n\|\to d$. Convexity places $(z_m+z_n)/2$ in $C$. The
+parallelogram law therefore yields
+$$
+\|z_m-z_n\|^2
+\leq 2\|x-z_m\|^2+2\|x-z_n\|^2-4d^2\longrightarrow 0.
+$$
+Thus $(z_n)$ is Cauchy. Completeness gives a limit, and closedness puts that
+limit in $C$.
+
+If $y=P_Cx$, then $y+t(z-y)\in C$ for $0\leq t\leq1$. Expanding
+$\|x-y-t(z-y)\|^2\geq\|x-y\|^2$, dividing by $t$, and letting
+$t\downarrow0$ gives @eq-hilbert-variational. Conversely, that inequality
+implies
+$$
+\|x-z\|^2
+=\|x-y\|^2+\|z-y\|^2-2\operatorname{Re}\langle x-y,z-y\rangle
+\geq\|x-y\|^2,
+$$
+so $y$ is the unique minimiser. For a subspace, both $y+v$ and $y-v$ are
+admissible, forcing the real part of $\langle x-y,v\rangle$ to vanish. In
+the complex case, applying the same argument to $iv$ forces the imaginary
+part to vanish as well. Hence $\langle x-y,v\rangle=0$ for every $v\in M$.
+:::
+
+For a closed subspace $M$, the maps $P_M$ and $I-P_M$ are bounded linear
+operators with
+$$
+P_M^2=P_M,
+\qquad
+\|P_Mx\|\leq\|x\|,
+\qquad
+\|x\|^2=\|P_Mx\|^2+\|x-P_Mx\|^2.
+$$
+The first identity says that projecting an already projected point changes
+nothing; the last two follow from Pythagoras. Projection onto a general
+closed convex set need not be linear, but it is non-expansive:
+$\|P_Cx-P_Cy\|\leq\|x-y\|$. This follows by applying
+@eq-hilbert-variational twice, once with $x$ and once with $y$, then adding
+the resulting inequalities.
+
+For a subspace, $P_M$ is linear because the orthogonal decompositions of
+$x$, $y$, and $ax+by$ are unique. Its range is $M$, its kernel is
+$M^\perp$, and $P_{M^\perp}=I-P_M$. If $N\subseteq M$ are closed
+subspaces, then $P_NP_M=P_N$: projecting first onto the larger subspace does
+not change the component in the smaller one. These identities often replace
+coordinate calculations entirely.
+
+Each hypothesis in @thm-hilbert-projection has a distinct role. Convexity
+produces uniqueness: a midpoint of two distinct minimisers would be closer.
+Closedness keeps the limit of a minimizing sequence inside the set. For
+example, the open interval $(0,1)\subset\mathbb R$ has no point nearest to
+$2$. Completeness keeps that limit inside the ambient space. An incomplete
+inner-product space can contain a closed subspace, closed relative to that
+space, for which a nearest point fails to exist.
+
+For subspaces, the theorem can be stated as the orthogonal direct-sum
+identity
+$$
+H=M\oplus M^\perp.
+$$
+Here every $x$ has exactly one representation $x=m+n$ with $m\in M$ and
+$n\in M^\perp$. Uniqueness follows because
+$M\cap M^\perp=\{0\}$. It also proves the double-complement identity for a
+closed subspace: if $x\in M^{\perp\perp}$ and
+$x=P_Mx+(x-P_Mx)$, then the residual belongs to both $M^\perp$ and
+$M^{\perp\perp}$, hence is zero. Applying this to
+$M=\overline{\operatorname{span}A}$ gives
+$A^{\perp\perp}=\overline{\operatorname{span}A}$.
+
+:::{#exm-finite-span-projection}
+## Projection onto a finite orthonormal span
+
+Let $e_1,\ldots,e_m$ be orthonormal and
+$M=\operatorname{span}\{e_1,\ldots,e_m\}$. For $x\in H$, set
+$$
+p=\sum_{j=1}^m\langle x,e_j\rangle e_j.
+$$
+For each $k$,
+$$
+\langle x-p,e_k\rangle
+=\langle x,e_k\rangle
+-\sum_{j=1}^m\langle x,e_j\rangle\langle e_j,e_k\rangle=0.
+$$
+Thus $p\in M$ and $x-p\in M^\perp$, so the projection theorem identifies
+$p=P_Mx$. For any coefficients $a_1,\ldots,a_m$, Pythagoras gives the
+exact error decomposition
+$$
+\left\|x-\sum_{j=1}^ma_je_j\right\|^2
+=\|x-P_Mx\|^2
+ +\sum_{j=1}^m|a_j-\langle x,e_j\rangle|^2.
+$$
+The inner products are therefore the unique coefficients minimizing the
+approximation error.
+:::
+
+:::{#exm-projection-prediction .column-margin}
+## 📊 Conditional expectation and best linear prediction as projections
+
+For $Y\in L^2(P)$ and $\mathcal G\subseteq\mathcal F$, the closed subspace
+$L^2(\mathcal G)$ gives
+$$
+P_{L^2(\mathcal G)}Y=E[Y\mid\mathcal G],
+\qquad
+E\bigl[(Y-E[Y\mid\mathcal G])Z\bigr]=0
+\quad(Z\in L^2(\mathcal G)).
+$$
+Thus conditional expectation is the unique mean-square-optimal predictor
+based on $\mathcal G$; @sec-VI-7 completes this preview. For centered
+$X_1,\ldots,X_p,Y$, projection onto their finite span gives the best linear
+predictor $\widehat Y=\sum_jb_jX_j$, whose coefficients satisfy
+$$
+\sum_{j=1}^p E[X_iX_j]b_j=E[X_iY],
+\qquad i=1,\ldots,p,
+\qquad b=\Sigma_{XX}^{-1}c
+$$
+when $\Sigma_{XX}$ is invertible, where $c_i=E[X_iY]$. Both are the same
+projection operation onto different closed subspaces.
+:::
+
+## Orthonormal bases {#sec-V-3-3}
+
+An orthonormal system converts Hilbert-space geometry into scalar
+coordinates.
+
+:::{#def-V3-orthonormal-basis}
+## Orthonormal family and orthonormal basis
+
+A family $(e_j)_{j\in J}$ in $H$ is orthonormal when
+$\langle e_i,e_j\rangle=0$ for $i\neq j$ and $\|e_j\|=1$. It is an
+orthonormal basis when its closed linear span is $H$. Equivalently, the
+only vector orthogonal to every $e_j$ is zero. This use of ``basis'' differs
+from a Hamel basis: infinite expansions converge in norm and need not be
+finite.
+:::
+
+Starting with linearly independent vectors $x_1,x_2,\ldots$, the
+Gram–Schmidt recursion
+$$
+u_n=x_n-\sum_{j=1}^{n-1}\langle x_n,e_j\rangle e_j,
+\qquad
+e_n=\frac{u_n}{\|u_n\|}
+$$
+produces an orthonormal sequence with
+$\operatorname{span}\{e_1,\ldots,e_n\}
+=\operatorname{span}\{x_1,\ldots,x_n\}$ at every finite stage. If a new
+$x_n$ lies in the preceding span, then $u_n=0$ and that vector is simply
+discarded. Consequently, applying the construction to a countable dense
+set in a separable Hilbert space yields an orthonormal basis.
+
+For an orthonormal sequence $(e_n)$ and $x\in H$, the finite sum
+$$
+s_N=\sum_{n=1}^N\langle x,e_n\rangle e_n
+$$
+is the orthogonal projection of $x$ onto
+$\operatorname{span}\{e_1,\ldots,e_N\}$. Pythagoras gives
+$$
+\|x\|^2
+=\|x-s_N\|^2+\sum_{n=1}^N|\langle x,e_n\rangle|^2.
+$$
+Discarding the nonnegative residual and passing to the limit proves
+**Bessel's inequality**:
+$$
+\sum_{n=1}^{\infty}|\langle x,e_n\rangle|^2\leq\|x\|^2.
+$$
+In particular, the Fourier coefficients
+$(\langle x,e_n\rangle)$ belong to $\ell^2$.
+
+If $(e_n)$ is an orthonormal basis, Bessel's inequality makes $(s_N)$
+Cauchy, and its limit $s$ has the same inner product with each $e_n$ as
+$x$. Completeness of the basis forces $x-s=0$. Consequently,
+$$
+x=\sum_{n=1}^{\infty}\langle x,e_n\rangle e_n
+\quad\text{in }H,
+$$
+and **Parseval's identity** holds:
+$$
+\|x\|^2=\sum_{n=1}^{\infty}|\langle x,e_n\rangle|^2.
+$$
+More generally, for $x,y\in H$,
+$$
+\langle x,y\rangle
+=\sum_{n=1}^{\infty}\langle x,e_n\rangle
+  \overline{\langle y,e_n\rangle}.
+$$
+
+These conclusions admit several equivalent completeness criteria for an
+orthonormal sequence $(e_n)$:
+
+1. $\overline{\operatorname{span}\{e_n:n\geq1\}}=H$;
+2. $\langle x,e_n\rangle=0$ for every $n$ implies $x=0$;
+3. the Fourier expansion converges in norm to $x$ for every $x\in H$;
+4. Parseval's identity holds for every $x\in H$.
+
+For example, (1) and (2) are equivalent by the definition of an orthogonal
+complement. If (2) holds, the norm limit of the Fourier partial sums has the
+same coefficients as $x$, so their difference is zero; this gives (3).
+Pythagoras gives (4), and equality in Bessel's inequality forces the
+orthogonal residual to vanish, returning (3).
+
+For an arbitrary orthonormal family indexed by a possibly uncountable set
+$J$, Bessel's inequality implies that, for any fixed $x$, at most countably
+many coefficients $\langle x,e_j\rangle$ are nonzero. Indeed, for each
+$k\geq1$ only finitely many can have magnitude at least $1/k$; otherwise a
+finite partial sum would violate Bessel's bound. Thus the expansion of each
+individual vector remains a countable norm-convergent sum even when the
+Hilbert space is nonseparable.
+
+The converse construction is equally useful. Given an orthonormal sequence
+$(e_n)$ and any scalar sequence $a=(a_n)\in\ell^2$, the partial sums
+$$
+s_N=\sum_{n=1}^Na_ne_n
+$$
+satisfy
+$$
+\|s_N-s_M\|^2=\sum_{n=M+1}^N|a_n|^2.
+$$
+They are therefore Cauchy and converge in $H$.
+
+:::{#def-V3-synthesis-map}
+## Synthesis map
+
+The synthesis map associated with $(e_n)$ is
+$a\mapsto\sum_na_ne_n$ from $\ell^2$ onto the closed span of $(e_n)$; it is
+an isometry.
+:::
+
+This calculation also shows that orthonormal expansions
+converge unconditionally: changing the order of the terms leaves the limit
+unchanged, because the squared norm of every omitted tail is the sum of the
+squared omitted coefficients.
+
+Orthonormal coordinates give an exact rule for approximation with a fixed
+number of basis elements. If
+$x=\sum_na_ne_n$ and $A$ is a finite set of indices, then
+$$
+\left\|x-\sum_{n\in A}a_ne_n\right\|^2
+=\sum_{n\notin A}|a_n|^2.
+$$
+Among all sets $A$ of a given size $m$, this error is minimized by retaining
+indices corresponding to the $m$ largest values of $|a_n|$. For a fixed
+subspace spanned by selected basis elements, the optimal coefficients are
+the Fourier coefficients; if the subspace itself may be chosen from the
+basis, the optimal choice keeps the largest coefficients. Both conclusions
+are immediate consequences of Pythagoras rather than separate optimization
+principles.
+
+In a separable Hilbert space, applying Gram–Schmidt to a countable dense
+subset, while discarding dependent vectors, produces a countable
+orthonormal basis. The coefficient map
+$$
+U:H\longrightarrow\ell^2,
+\qquad
+Ux=(\langle x,e_n\rangle)_{n\geq1},
+$$
+is then linear, inner-product preserving, and onto. Thus every
+infinite-dimensional separable Hilbert space is isometrically isomorphic to
+$\ell^2$.
+
+:::{#exm-fourier-orthonormal-basis}
+## Fourier coordinates in $L^2$ on the unit interval
+
+In complex $L^2([0,1])$, the functions
+$e_n(t)=\exp(2\pi int)$, $n\in\mathbb Z$, form an orthonormal basis. Hence
+every $f\in L^2([0,1])$ has coefficients
+$$
+\widehat f(n)=\int_0^1 f(t)e^{-2\pi int}\,dt
+$$
+and an expansion
+$$
+f=\sum_{n\in\mathbb Z}\widehat f(n)e_n
+$$
+converging in $L^2$. Parseval's identity becomes
+$\|f\|_2^2=\sum_{n\in\mathbb Z}|\widehat f(n)|^2$. For any finite
+index set $A$, the partial sum over $A$ is the unique best approximation to
+$f$ from $\operatorname{span}\{e_n:n\in A\}$.
+:::
+
+## Riesz representation {#sec-V-3-4}
+
+In a Hilbert space, every continuous linear scalar measurement is an inner
+product with a unique vector.
+
+:::{#thm-riesz-representation}
+## Riesz representation theorem
+
+Let $H$ be a real or complex Hilbert space. For every continuous linear
+functional $\varphi\in H^*$, there is a unique $y_\varphi\in H$ such that
+$$
+\varphi(x)=\langle x,y_\varphi\rangle
+\quad\text{for every }x\in H.
+$$
+Moreover,
+$$
+\|\varphi\|_{H^*}=\|y_\varphi\|_H.
+$$
+With the convention that the inner product is linear in its first argument,
+the correspondence $\varphi\mapsto y_\varphi$ is conjugate-linear over
+$\mathbb C$ and linear over $\mathbb R$.
+:::
+
+::: {.proof}
+The zero functional is represented by $0$. Otherwise let
+$M=\ker\varphi$, a closed proper subspace. Choose $z\notin M$ and set
+$w=z-P_Mz$, so $w\neq0$ and $w\perp M$. After rescaling $w$, arrange
+$\varphi(w)=1$. For every $x\in H$, the vector
+$x-\varphi(x)w$ lies in $M$, and hence
+$$
+0=\langle x-\varphi(x)w,w\rangle.
+$$
+Thus $\varphi(x)=\langle x,w\rangle/\|w\|^2$, so
+$y_\varphi=w/\|w\|^2$ represents $\varphi$. Uniqueness follows because a
+vector orthogonal to every $x\in H$ is zero. Finally,
+Cauchy–Schwarz gives $\|\varphi\|\leq\|y_\varphi\|$, while evaluation at
+$y_\varphi/\|y_\varphi\|$ gives the reverse inequality.
+:::
+
+The theorem identifies $H^*$ isometrically with $H$, but the identification
+depends on the inner product. For example, the functional
+$$
+\varphi(f)=\int_0^1 f(t)t\,dt
+$$
+on real $L^2([0,1])$ is represented by the element $t\mapsto t$, and
+$\|\varphi\|=\left(\int_0^1t^2\,dt\right)^{1/2}=1/\sqrt3$.
+Representers also turn finitely many linear constraints into geometry: the
+intersection of their kernels is the orthogonal complement of the span of
+their representing vectors.
+
+The norm equality is more than a bound. Unless $\varphi=0$, the unit vector
+$x=y_\varphi/\|y_\varphi\|$ attains the supremum in the definition of the
+dual norm:
+$$
+|\varphi(x)|=\|y_\varphi\|=\|\varphi\|.
+$$
+Thus every continuous functional on a Hilbert space attains its norm on the
+closed unit ball. The representing vector also identifies its kernel:
+$$
+\ker\varphi=\{y_\varphi\}^\perp.
+$$
+When $\varphi\neq0$, the orthogonal decomposition relative to this kernel is
+particularly explicit,
+$$
+x=\left(x-\frac{\varphi(x)}{\|y_\varphi\|^2}y_\varphi\right)
+ +\frac{\varphi(x)}{\|y_\varphi\|^2}y_\varphi.
+$$
+The first term lies in $\ker\varphi$ and the second in its one-dimensional
+orthogonal complement.
+
+Riesz representation is special to Hilbert geometry. For a general Banach
+space $X$, its dual $X^*$ remains a Banach space, but there need not be a
+canonical element of $X$ representing each functional through an inner
+product. The distinction controls the two notions in the next section.
+
+## Hilbert adjoint vs. Banach dual {#sec-V-3-5}
+
+Riesz representation permits the transpose of an operator to act again on
+Hilbert-space vectors.
+
+:::{#def-adjoint}
+## Hilbert adjoint
+
+Let $H_1,H_2$ be Hilbert spaces and let $T:H_1\to H_2$ be bounded and
+linear. The **Hilbert adjoint** of $T$ is the unique bounded linear operator
+$T^*:H_2\to H_1$ satisfying
+$$
+\langle Tx,y\rangle_{H_2}=\langle x,T^*y\rangle_{H_1}
+\quad\text{for all }x\in H_1, y\in H_2.
+$$
+For each fixed $y$, existence and uniqueness of $T^*y$ follow from Riesz
+representation applied to $x\mapsto\langle Tx,y\rangle$. The adjoint
+satisfies
+$$
+\|T^*\|=\|T\|,
+\qquad
+(ST)^*=T^*S^*,
+\qquad
+(T^*)^*=T.
+$$
+For real matrices it is the transpose; for complex matrices it is the
+conjugate transpose.
+:::
+
+The construction also verifies boundedness without an additional theorem.
+For $y\in H_2$,
+$$
+\|T^*y\|
+=\sup_{\|x\|\leq1}|\langle x,T^*y\rangle|
+=\sup_{\|x\|\leq1}|\langle Tx,y\rangle|
+\leq\|T\|\|y\|.
+$$
+Hence $\|T^*\|\leq\|T\|$. Applying the same argument to $T^*$ and using
+$(T^*)^*=T$ gives equality. The other algebraic identities follow by moving
+operators from one side of the inner product to the other and invoking
+uniqueness. In particular,
+$$
+\langle STx,z\rangle
+=\langle Tx,S^*z\rangle
+=\langle x,T^*S^*z\rangle,
+$$
+which proves $(ST)^*=T^*S^*$.
+
+:::{#exm-adjoint-integral-operator}
+## Adjoint of an integral operator
+
+Let $K\in L^2([0,1]^2)$ and define the bounded operator
+$T:L^2([0,1])\to L^2([0,1])$ by
+$$
+(Tf)(s)=\int_0^1K(s,t)f(t)\,dt.
+$$
+Fubini's theorem (@thm-fubini-tonelli) gives, in the real case,
+$$
+\begin{aligned}
+\langle Tf,g\rangle
+&=\int_0^1\int_0^1K(s,t)f(t)g(s)\,dt\,ds\\
+&=\int_0^1f(t)\left(\int_0^1K(s,t)g(s)\,ds\right)dt.
+\end{aligned}
+$$
+Therefore
+$$
+(T^*g)(t)=\int_0^1K(s,t)g(s)\,ds.
+$$
+The adjoint transposes the kernel variables; over $\mathbb C$ it also
+conjugates the kernel. Thus $T$ is self-adjoint exactly when
+$K(s,t)=\overline{K(t,s)}$ almost everywhere. This is the
+infinite-dimensional analogue of a Hermitian matrix.
+:::
+
+For Banach spaces $X,Y$, no inner product is available.
+
+:::{#def-V3-banach-dual-operator}
+## Banach dual operator
+
+The Banach dual operator corresponding to a bounded linear map $T:X\to Y$
+is
+$$
+T':Y^*\longrightarrow X^*,
+\qquad
+T'g=g\circ T.
+$$
+:::
+
+It reverses the direction of $T$ and satisfies $\|T'\|=\|T\|$. Indeed,
+$\|T'g\|\leq\|T\|\|g\|$ gives one inequality; the definition of the
+operator norm, together with norming functionals, gives the other. The dual
+operator exists for every bounded operator between Banach spaces, but it
+acts on dual spaces rather than on the original spaces.
+
+Let $R_i:H_i\to H_i^*$ be the Riesz maps,
+$(R_iy)(x)=\langle x,y\rangle_{H_i}$. The Hilbert adjoint and Banach dual
+operator correspond through
+$$
+R_1T^*=T'R_2.
+$$
+Thus the familiar matrix transpose hides two operations: composition on
+linear functionals, which is available in every Banach space, and an
+operator between the original spaces, which requires the Riesz
+identification.
+
+:::{#def-V3-self-adjoint-unitary}
+## Self-adjoint and unitary operators
+
+An operator $T:H\to H$ is self-adjoint when $T=T^*$ and unitary when
+$T^*T=TT^*=I$; in a real Hilbert space a unitary operator is often called
+orthogonal.
+:::
+
+Orthogonal projections are self-adjoint idempotents:
+$P_M^*=P_M$ and $P_M^2=P_M$. Conversely, every bounded self-adjoint
+idempotent is the orthogonal projection onto its closed range. These
+identities connect the geometric decomposition of @thm-hilbert-projection
+with the operator language used in later functional analysis.
+
+The adjoint also describes ranges and kernels. Directly from the defining
+identity,
+$$
+(\operatorname{ran}T)^\perp=\ker T^*,
+\qquad
+(\operatorname{ran}T^*)^\perp=\ker T.
+$$
+Taking orthogonal complements gives
+$\overline{\operatorname{ran}T}=(\ker T^*)^\perp$ and
+$\overline{\operatorname{ran}T^*}=(\ker T)^\perp$. These formulas are the
+infinite-dimensional form of the familiar relation between the row space,
+column space, and null spaces of a matrix; the closures are essential
+because the range of a bounded operator need not be closed.

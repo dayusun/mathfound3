@@ -1,0 +1,164 @@
+# Integration in One Variable {#sec-0-3}
+
+## Standard integrals, substitution, and integration by parts {#sec-0-3-1}
+
+::: {#def-P03-antiderivative}
+## Antiderivative
+An antiderivative of $f$ on an interval is a function $F$ satisfying $F'=f$. All antiderivatives differ by a constant, recorded as
+$$
+\int f(x)\,dx=F(x)+C.
+$$
+:::
+
+::: {#thm-P03-ftc}
+## Fundamental Theorem of Calculus
+For continuous $f$ on $[a,b]$, the Fundamental Theorem of Calculus gives
+$$
+\int_a^b f(x)\,dx=F(b)-F(a),
+\qquad
+\frac{d}{dx}\int_a^x f(t)\,dt=f(x).
+$$
+Reversing limits changes sign, adjacent intervals add, and integration is linear. If $f\le g$ on $[a,b]$, then $\int_a^b f\le\int_a^b g$.
+:::
+
+::: {#exm-P03-ftc-accumulation}
+## Differentiating an accumulation function
+Define
+$$
+F(x)=\int_1^{x^2}\log t\,dt
+$$
+for $x\ne0$. Write $G(u)=\int_1^u\log t\,dt$, so $F(x)=G(x^2)$. The second identity in @thm-P03-ftc gives $G'(u)=\log u$, and the chain rule gives
+$$
+F'(x)=G'(x^2)(2x)=2x\log(x^2).
+$$
+To check the calculation, use the antiderivative $t\log t-t$:
+$$
+F(x)=\left[t\log t-t\right]_1^{x^2}
+=x^2\log(x^2)-x^2+1.
+$$
+Differentiating this expression again gives $2x\log(x^2)$: the extra $2x$ produced by differentiating $x^2\log(x^2)$ cancels the derivative of $-x^2$.
+:::
+
+Symmetry often removes half the work. If $f$ is even and integrable on $[-a,a]$, then
+$$
+\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx;
+$$
+if $f$ is odd, the integral over $[-a,a]$ is $0$. An improper integral is defined through a limit, for example
+$$
+\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^b f(x)\,dx.
+$$
+If an integrand is singular at an interior point, split the interval there and require both one-sided improper integrals to exist. Cancellation across the singularity does not by itself make the improper integral converge.
+
+| Integrand $f(x)$ | Antiderivative $F(x)+C$ | Conditions |
+|---|---|---|
+| $x^r$ | $x^{r+1}/(r+1)+C$ | $r\ne-1$, on an interval where defined |
+| $1/x$ | $\log|x|+C$ | $x\ne0$ |
+| $e^x$ | $e^x+C$ |  |
+| $a^x$ | $a^x/\log a+C$ | $a>0$, $a\ne1$ |
+| $\cos x$ | $\sin x+C$ |  |
+| $\sin x$ | $-\cos x+C$ |  |
+| $\sec^2x$ | $\tan x+C$ |  |
+| $1/(1+x^2)$ | $\arctan x+C$ |  |
+| $1/\sqrt{1-x^2}$ | $\arcsin x+C$ | $|x|<1$ |
+| $\sinh x$ | $\cosh x+C$ |  |
+| $\cosh x$ | $\sinh x+C$ |  |
+
+::: {#prp-P03-substitution}
+## Substitution rule
+Substitution reverses the chain rule. If $u=g(x)$, then
+$$
+\int f(g(x))g'(x)\,dx=\int f(u)\,du.
+$$
+For definite integrals, change the bounds with the variable:
+$$
+\int_a^b f(g(x))g'(x)\,dx
+=\int_{g(a)}^{g(b)}f(u)\,du.
+$$
+This formula already accounts for orientation; no separate sign adjustment is needed when $g(a)>g(b)$.
+:::
+
+::: {#exm-P03-substitution-bounds}
+## Substitution with transformed bounds
+Evaluate
+$$
+\int_0^1 2x e^{x^2}\,dx.
+$$
+Set $u=x^2$, so $du=2x\,dx$. The old endpoints $x=0$ and $x=1$ become $u=0$ and $u=1$, respectively. Therefore
+$$
+\int_0^1 2x e^{x^2}\,dx
+=\int_0^1 e^u\,du
+=\left[e^u\right]_0^1=e-1.
+$$
+Changing the bounds removes any need to return to the variable $x$.
+:::
+
+::: {#prp-P03-integration-by-parts}
+## Integration by parts
+Integration by parts reverses the product rule:
+$$
+\int u\,dv=uv-\int v\,du,
+$$
+or, on a finite interval,
+$$
+\int_a^b u(x)v'(x)\,dx
+=[u(x)v(x)]_a^b-\int_a^b u'(x)v(x)\,dx.
+$$
+For improper integrals, apply the identity on finite intervals and then take the relevant limits; boundary terms must be checked rather than discarded automatically.
+:::
+
+::: {#exm-P03-integration-by-parts}
+## Integrating $xe^{-x}$
+To compute $\int xe^{-x}\,dx$, take $u=x$ and $dv=e^{-x}\,dx$. Then $du=dx$ and $v=-e^{-x}$, so @prp-P03-integration-by-parts yields
+$$
+\int xe^{-x}\,dx
+=-xe^{-x}+\int e^{-x}\,dx
+=-(x+1)e^{-x}+C.
+$$
+A differentiation check gives
+$$
+\frac{d}{dx}\left[-(x+1)e^{-x}\right]
+=-e^{-x}+(x+1)e^{-x}=xe^{-x}.
+$$
+For example, the corresponding improper integral is
+$$
+\int_0^\infty xe^{-x}\,dx
+=\lim_{b\to\infty}\left[-(x+1)e^{-x}\right]_0^b=1,
+$$
+because $(b+1)e^{-b}\to0$.
+:::
+
+::: {#prp-P03-leibniz-rule}
+## Differentiation under the integral sign
+Differentiation under the integral sign takes the form
+$$
+\frac{d}{dt}\int_a^b f(x,t)\,dx
+=\int_a^b\frac{\partial}{\partial t}f(x,t)\,dx,
+$$
+provided hypotheses justify interchanging differentiation and integration. When the endpoints also depend on $t$, the Leibniz rule is
+$$
+\frac{d}{dt}\int_{a(t)}^{b(t)}f(x,t)\,dx
+=f(b(t),t)b'(t)-f(a(t),t)a'(t)
++\int_{a(t)}^{b(t)}\frac{\partial f}{\partial t}(x,t)\,dx.
+$$
+These identities require conditions that permit the limiting operation defining the derivative to pass through the integral.
+:::
+
+::: {#exm-P03-gaussian-rescaling}
+## Rescaling the Gaussian integral
+The Gaussian integral in the normalization used throughout the book is
+$$
+\int_{-\infty}^{\infty}e^{-x^2/2}\,dx=\sqrt{2\pi}.
+$$
+By the substitution $x=\sigma u+\mu$, with $\sigma>0$,
+$$
+\int_{-\infty}^{\infty}
+\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)dx
+=\sigma\sqrt{2\pi}.
+$$
+Indeed, $u=(x-\mu)/\sigma$ gives $dx=\sigma\,du$ and preserves the infinite endpoints because $\sigma>0$.
+:::
+
+::: {#rem-P03-integral-rigor .margin}
+## ⚠️ Where this gets rigorous
+The convergence theorems of @sec-III-3 give conditions that justify exchanging integration with limiting operations. Until then, treat the displayed identities as rules whose hypotheses must be checked.
+:::

@@ -1,0 +1,54 @@
+# Preface {.unnumbered}
+
+This book is a set of comprehensive reference notes on the mathematical foundations needed to read and write methodological work in biostatistics. It develops the parts of real analysis, measure theory, linear algebra, functional analysis, probability, and convex optimization that recur across modern research. Definitions and results are presented in a form intended both for systematic study and for later consultation when a proof or paper calls on a fact whose hypotheses matter.
+
+The book is about mathematics, not statistics. Statistical connections appear only in short margin notes marked 📊, where they identify how a mathematical object or theorem enters statistical reasoning without turning that connection into a treatment of the statistical method itself. The main text is therefore organized by mathematical dependence: each Part establishes the language and results used by those that follow.
+
+No memory of calculus or linear algebra is assumed, and the reader need not have taken either subject previously. Part 0 begins with numbers and functions and develops, from the ground up, the limits, derivatives, integrals, Taylor formulas, vectors, matrices, and linear systems the later Parts require. Readers with a secure command of those subjects may use Part 0 as a concise review and reference; others can begin there without first consulting a separate preliminary text.
+
+## How this book is organized {.unnumbered}
+
+The analysis thread runs from Part 0 through Parts I, II, and III. Part I supplies the language of sets, functions, proof, sequences, differentiation, and integration. Part II passes from the real line and Euclidean space to metric and topological structure, with particular attention to completeness and compactness. Part III then builds measure and integration, including measurable functions, convergence theorems, product measures, and change of variables.
+
+The linear-algebra thread also begins in Part 0 and continues in Part IV. It develops linear systems, subspaces, rank, eigenstructure, positive semidefinite matrices, singular-value decomposition, generalized inverses, and matrix calculus. This route may be read alongside the analysis thread: neither must be completed in full before the other is begun.
+
+The two threads merge in Part V. Functional analysis places vector-space structure and analytic structure in the same setting, moving from finite-dimensional spaces to normed, Banach, and Hilbert spaces and to bounded linear operators. The geometry of projections and adjoints there draws directly on linear algebra, while completeness, convergence, and integration draw on the analysis and measure-theory thread.
+
+Part VI is the destination of the main sequence: probability developed on measure spaces. Random variables, expectation, independence, modes of convergence, laws of large numbers, the central limit theorem, concentration, conditional expectation, and related topics use the machinery assembled in the preceding Parts. Part VII, marked 🔭 throughout, is an optional route into convex optimization; dashed arrows in the figure indicate its dependencies without placing it on the required path to Part VI.
+
+![How the Parts of the book depend on each other. Solid arrows are hard prerequisites; dashed arrows lead to the optional Part VII.](figures/book-structure.svg){#fig-book-structure}
+
+## How to read this book {.unnumbered}
+
+The book is designed for more than one pace. A first reading can follow the Parts in dependency order, beginning with Part 0 to the extent needed. A reader consulting the book for a particular result can instead start from a chapter title, read its definitions and statements, and follow the chapter-level cross-references backward when a prerequisite is unfamiliar. The dependency diagram above gives the large-scale route; references within chapters supply the local one.
+
+Color and symbols distinguish the roles of displayed material. Yellow boxes contain definitions. Blue boxes contain theorems, propositions, and lemmas. Green boxes contain worked examples, where an assertion is calculated or applied rather than merely restated. Margin notes marked 📊 bridge the mathematics to statistics. The symbol 💡 marks intuition remarks, ⚠ marks common pitfalls, and 🔭 marks optional material, including all of Part VII.
+
+Results are stated before their proofs so that their assumptions and conclusions can be located quickly. Most proofs are short proof sketches that record the governing idea and key steps, or citations to a standard source when reproducing an argument would not improve the mathematical reference. The only full detailed proofs in the book are the Laws of Large Numbers in Part VI, where the proof architecture is itself part of what the reader should learn.
+
+Examples are best read with pencil and paper: pause before the displayed solution, identify the relevant definition or theorem, and check where each hypothesis enters. The compact presentation is meant to make repeated use efficient, but compactness should not be mistaken for passivity. Reconstructing omitted algebra and the intermediate steps of proof sketches is part of learning to use the material in methodological work.
+
+## Notation conventions {#sec-notation .unnumbered}
+
+The following conventions remain in force unless a chapter explicitly says otherwise.
+
+| Area | Notation | Meaning or convention |
+|---|---|---|
+| Sets and logic | $x\in A$, $A\subset B$, $A\cup B$, $A\cap B$, $A^\complement$, $\emptyset$ | Membership, inclusion, union, intersection, complement, and the empty set |
+| Number systems | $\mathbb N,\mathbb Z,\mathbb Q,\mathbb R,\mathbb C$ | Natural, integer, rational, real, and complex numbers |
+| Quantifiers and implication | $\forall$, $\exists$, $\implies$, $\iff$ | For all, there exists, implies, and if and only if |
+| Calculus | $\partial_i f$, $\nabla f$, $\nabla^2 f$, $J_f$ | The $i$th partial derivative, column gradient, Hessian, and Jacobian |
+| Differentials | $df=J_f\,dx$ | First-order differential in matrix form; for scalar $f$, $J_f=(\nabla f)^T$ |
+| Linear algebra | $\langle x,y\rangle$, $\|x\|$, $A^T$, $A^{-1}$ | Inner product, norm, transpose, and inverse |
+| Matrix operations | $\mathrm{tr}(A)$, $\det(A)$, $\mathrm{rank}(A)$ | Trace, determinant, and rank |
+| Linear maps | $\ker(A)$, $\mathrm{Im}(A)$, $A\succeq0$ | Kernel, image, and positive semidefiniteness |
+| Measure notation | $\sigma(\cdot)$, $\mu$, $\lambda$, $\text{a.e.}$ | Generated sigma-field, a measure, Lebesgue measure, and almost everywhere |
+| Underlying space | $(\Omega,\mathcal F,\mu)$ | A space, sigma-field, and measure |
+| Probability notation | $P$, $E$, $\text{Var}$, $\text{Cov}$ | Probability, expectation, variance, and covariance |
+| Information notation | $\mathcal F_n$, $\sigma(X)$ | A filtration and the sigma-field generated by $X$ |
+| Convergence | $\xrightarrow{P}$, $\xrightarrow{a.s.}$, $\xrightarrow{L^p}$, $\xrightarrow{d}$, $\rightharpoonup$ | Convergence in probability, almost surely, in $L^p$, in distribution, and weak convergence |
+| Stochastic order | $O_P(\cdot)$, $o_P(\cdot)$ | Bounded and vanishing order in probability |
+| Function spaces | $L^p$, $\ell^p$, $C[a,b]$, $H$, $B$ | Standard function and sequence spaces; $H$ denotes a Hilbert space and $B$ a Banach space |
+| Operators | $\|T\|=\sup_{\|x\|=1}\|Tx\|$, $T^*$, $T'$ | Operator norm, Hilbert adjoint, and Banach dual operator |
+
+Vectors are treated as columns. Thus $a^Tx$ is a scalar, the gradient $\nabla f(x)$ has the same column shape as $x$, and the Hessian $\nabla^2 f(x)$ is square.

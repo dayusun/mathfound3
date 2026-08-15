@@ -1,0 +1,441 @@
+# Convergence Theorems: MCT, Fatou, and Dominated Convergence {#sec-III-3}
+
+The Lebesgue integral is designed to interact well with limits, but pointwise convergence alone does not permit an interchange of limit and integral. The three principal results of this chapter identify increasingly flexible conditions under which one can nevertheless control
+$$
+\lim_{n\to\infty}\int_X f_n\,d\mu
+\quad\text{and}\quad
+\int_X \lim_{n\to\infty}f_n\,d\mu.
+$$
+Throughout, $(X,\mathcal F,\mu)$ is a measure space, and measurability is understood with respect to the relevant sigma-algebras. The construction and elementary properties of the Lebesgue integral used below are those of @sec-III-2.
+
+## Monotone Convergence Theorem {#sec-III-3-1}
+
+Pointwise convergence does not by itself control integrals.
+
+@fig-mct-staircase shows the monotone regime in which the integral passes to the limit.
+
+![Monotone convergence: an increasing sequence of functions rising to its pointwise limit.](../../figures/mct-staircase.svg){#fig-mct-staircase}
+
+:::{#exm-III3-shrinking-spike}
+## A shrinking spike
+
+On $([0,1],\mathcal B,\lambda)$, let
+$$
+f_n(x)=n\mathbf 1_{(0,1/n)}(x).
+$$
+For every $x\in[0,1]$, $f_n(x)\to0$, but
+$$
+\int_0^1 f_n\,d\lambda=1
+$$
+for every $n$. Thus
+$$
+\int_0^1\lim_{n\to\infty}f_n\,d\lambda=0
+\ne 1=
+\lim_{n\to\infty}\int_0^1 f_n\,d\lambda.
+$$
+The unit mass is concentrated on intervals shrinking toward a null set and disappears from the pointwise limit. Each convergence theorem below imposes a condition that prevents or controls this loss of mass.
+:::
+
+For extended-real-valued functions, $f_n\uparrow f$ means that $f_n(x)\le f_{n+1}(x)$ for every $n$ and $f_n(x)\to f(x)$ pointwise. The same notation used almost everywhere allows both conditions to fail on a common null set.
+
+:::{#thm-mct}
+## Monotone Convergence Theorem (Beppo Levi)
+
+Let $(f_n)$ be a sequence of non-negative measurable functions such that $f_n\uparrow f$ pointwise almost everywhere. Then $f$ is measurable and
+$$
+\int_X f_n\,d\mu\uparrow\int_X f\,d\mu.
+$$
+Both sides may equal $+\infty$.
+:::
+
+::: {.proof}
+After changing the functions on a null set, suppose $f_n\uparrow f$ everywhere. Monotonicity of the integral gives
+$$
+\lim_n\int f_n\,d\mu\le\int f\,d\mu.
+$$
+For the reverse inequality, let $s=\sum_{j=1}^m a_j\mathbf 1_{A_j}$ be a non-negative simple function with $s\le f$, where the $A_j$ are disjoint and $a_j>0$. Fix $c\in(0,1)$ and put
+$$
+A_{j,n}=A_j\cap\{f_n\ge ca_j\}.
+$$
+Then $A_{j,n}\uparrow A_j$, so continuity from below of measure yields $\mu(A_{j,n})\uparrow\mu(A_j)$. Hence
+$$
+\lim_n\int f_n\,d\mu
+\ge c\sum_{j=1}^m a_j\mu(A_j)
+=c\int s\,d\mu.
+$$
+Letting $c\uparrow1$ and then taking the supremum over all such $s$ gives the reverse inequality by the definition of the non-negative Lebesgue integral.
+:::
+
+The almost-everywhere form follows because changing a non-negative measurable function on a null set does not change its integral. No integrability assumption is needed: the conclusion remains meaningful when the limiting integral is infinite.
+
+A basic use of @thm-mct is truncation. If $f:X\to[0,\infty]$ is measurable, define
+$$
+f_n=f\wedge n=\min(f,n).
+$$
+Then $f_n\uparrow f$, and therefore
+$$
+\int_X f\,d\mu=\lim_{n\to\infty}\int_X(f\wedge n)\,d\mu.
+$$
+
+:::{#exm-III3-truncated-singularity}
+## Truncating an integrable singularity
+
+On $(0,1]$ take $f(x)=x^{-1/2}$. Since $f_n=n$ on $(0,n^{-2})$ and $f_n=x^{-1/2}$ on $[n^{-2},1]$,
+$$
+\begin{aligned}
+\int_0^1 f_n(x)\,dx
+&=\int_0^{n^{-2}}n\,dx+
+  \int_{n^{-2}}^1x^{-1/2}\,dx\\
+&=\frac1n+2\left(1-\frac1n\right)
+=2-\frac1n\uparrow2.
+\end{aligned}
+$$
+Thus $\int_0^1x^{-1/2}\,dx=2$, obtained entirely within the Lebesgue integral rather than through a separate improper-integral convention.
+:::
+
+Monotone convergence also permits integration of non-negative series term by term. If each $g_k:X\to[0,\infty]$ is measurable and $S_n=\sum_{k=1}^n g_k$, then $S_n\uparrow\sum_{k=1}^\infty g_k$. Consequently,
+$$
+\int_X\sum_{k=1}^\infty g_k\,d\mu
+=\sum_{k=1}^\infty\int_X g_k\,d\mu,
+$$
+with $+\infty$ allowed. The non-negativity is essential: without it, cancellation may make the order of limiting operations matter.
+
+This identity can be read in both directions. If $\sum_k\int g_k\,d\mu<\infty$, then the sum $\sum_k g_k$ is finite almost everywhere: its integral is finite, and a non-negative function with finite integral can equal $+\infty$ only on a null set. Conversely, if the sum is infinite on a set of positive measure, its integral, and hence the series of the individual integrals, is infinite. No separate interchange theorem for a non-negative series is needed; partial sums and @thm-mct contain the whole argument.
+
+Indicator functions recover continuity from below for measures. If $A_n\uparrow A$, then $\mathbf1_{A_n}\uparrow\mathbf1_A$, and @thm-mct gives
+$$
+\mu(A_n)=\int\mathbf1_{A_n}\,d\mu
+\uparrow
+\int\mathbf1_A\,d\mu=
+\mu(A).
+$$
+Thus monotone convergence for functions extends the corresponding set operation. Simple functions give a less literal version: whenever coefficients or supporting sets increase so that the resulting non-negative functions increase pointwise, their weighted measures converge to the integral of the limit.
+
+The direction of monotonicity matters. For instance, $f_n(x)=x^n$ on $[0,1]$ decreases almost everywhere to $0$, but it is not an increasing sequence. One may still obtain convergence of its integrals through the decreasing counterpart below because the first function is integrable; later, @thm-dct supplies a more flexible argument. In contrast, an arbitrary non-monotone sequence cannot be replaced by its pointwise supremum without changing its limit. The theorem is a result about the actual order of the sequence, not merely about boundedness.
+
+There is a useful decreasing counterpart. If $0\le f_n\downarrow f$ almost everywhere and $\int f_1\,d\mu<\infty$, then
+$$
+\int f_n\,d\mu\downarrow\int f\,d\mu.
+$$
+Indeed, $f_1-f_n\uparrow f_1-f$, so @thm-mct applies and the finite quantity $\int f_1$ may be subtracted. The finiteness assumption cannot simply be omitted: with counting measure on $\mathbb N$, the functions $f_n=\mathbf 1_{\{n,n+1,\ldots\}}$ decrease pointwise to $0$, whereas $\int f_n=\infty$ for every $n$.
+
+## Fatou's lemma {#sec-III-3-2}
+
+When a non-negative sequence is not monotone, equality may fail, as the shrinking-spike example shows. A one-sided inequality remains available because the tail infima form a monotone sequence.
+
+The escaping bump of @fig-fatou-escaping-bump is the canonical picture of strict inequality in Fatou’s lemma.
+
+![A traveling bump: each f_n has the same integral, but the pointwise limit is zero — mass escapes to infinity.](../../figures/fatou-escaping-bump.svg){#fig-fatou-escaping-bump}
+
+:::{#lem-fatou}
+## Fatou's lemma
+
+For any sequence $(f_n)$ of non-negative measurable functions,
+$$
+\int_X\liminf_{n\to\infty}f_n\,d\mu
+\le
+\liminf_{n\to\infty}\int_X f_n\,d\mu.
+$$
+:::
+
+::: {.proof}
+Define $g_n=\inf_{k\ge n}f_k$. Then $g_n$ is measurable, $0\le g_n\uparrow\liminf_k f_k$, and @thm-mct gives
+$$
+\int\liminf_k f_k\,d\mu=\lim_n\int g_n\,d\mu.
+$$
+For every $k\ge n$, $g_n\le f_k$, hence
+$$
+\int g_n\,d\mu\le\inf_{k\ge n}\int f_k\,d\mu.
+$$
+Let $n\to\infty$.
+:::
+
+The inequality may be strict. For $f_n=n\mathbf1_{(0,1/n)}$, the left side is $0$ and the right side is $1$. Fatou's lemma therefore controls the direction in which mass may be lost, but it does not assert convergence of the integrals.
+
+The non-negativity condition can be replaced by a common integrable lower bound. If $f_n\ge h$ for all $n$, where $h\in L^1(\mu)$, then applying @lem-fatou to $f_n-h$ gives
+$$
+\int_X\liminf_n f_n\,d\mu
+\le\liminf_n\int_X f_n\,d\mu.
+$$
+The subtraction is legitimate because $h$ has a finite integral. This form is often called the extended Fatou lemma.
+
+The integrable lower bound must be common to all $n$. A separate lower bound $h_n$ for each function conveys no control unless the sequence $(h_n)$ itself has suitable limiting behavior. This is the same uniformity issue that appears in dominated convergence: a hypothesis imposed one function at a time cannot prevent mass from shifting with $n$.
+
+Applying Fatou to the negatives yields a corresponding upper bound. If $f_n\le h$ for some $h\in L^1(\mu)$, then
+$$
+\limsup_{n\to\infty}\int_X f_n\,d\mu
+\le
+\int_X\limsup_{n\to\infty}f_n\,d\mu.
+$$
+Indeed, $h-f_n\ge0$, so @lem-fatou applies to $(h-f_n)$. Together these lower and upper estimates supply the squeeze used in dominated convergence.
+
+Fatou's lemma also gives an integrability criterion. Suppose $f_n\to f$ almost everywhere and
+$$
+\sup_n\int_X|f_n|\,d\mu<\infty.
+$$
+Since $|f|=\liminf_n|f_n|$ almost everywhere, @lem-fatou implies
+$$
+\int_X|f|\,d\mu
+\le\liminf_n\int_X|f_n|\,d\mu<\infty.
+$$
+Thus the pointwise limit is integrable. This conclusion alone does not imply that $f_n\to f$ in $L^1$ or that their integrals converge; the shrinking spikes again provide the counterexample.
+
+A useful way to remember the lemma is through tail floors. At each $x$, the quantity $\inf_{k\ge n}f_k(x)$ records the lowest value that the sequence can attain from time $n$ onward. These floors rise with $n$, even when the original sequence oscillates. Their limit is the pointwise liminf, and monotone convergence integrates that limit. The inequality enters only because integrating a pointwise infimum need not equal taking the infimum of the integrals.
+
+There is no symmetric conclusion for non-negative functions involving limsup. On $[0,1]$, enumerate a sequence of intervals so that every point lies in infinitely many intervals while their lengths tend to zero, and let $f_n$ be their indicators. Then $\limsup f_n=1$ pointwise but $\limsup\int f_n=0$. Additional upper control is required; an integrable upper bound supplies exactly that control in the next section.
+
+## Dominated Convergence Theorem {#sec-III-3-3}
+
+Monotonicity prevents mass from moving away after it has appeared. Dominated convergence instead confines every function beneath one integrable envelope.
+
+:::{#thm-dct}
+## Dominated Convergence Theorem
+
+Let $(f_n)$ be a sequence of measurable real- or complex-valued functions such that $f_n\to f$ almost everywhere. Suppose there exists $g\in L^1(\mu)$ satisfying
+$$
+|f_n|\le g
+$$
+almost everywhere for every $n$. Then $f\in L^1(\mu)$,
+$$
+\lim_{n\to\infty}\int_X f_n\,d\mu=\int_X f\,d\mu,
+$$
+and
+$$
+\lim_{n\to\infty}\int_X|f_n-f|\,d\mu=0.
+$$
+:::
+
+::: {.proof}
+On a common set of full measure, the limit gives $|f|\le g$, so $f\in L^1$. Moreover, $|f_n-f|\to0$ and $|f_n-f|\le2g$. Apply @lem-fatou to the non-negative functions $2g-|f_n-f|$:
+$$
+\int2g\,d\mu
+\le\liminf_n\int(2g-|f_n-f|)\,d\mu
+=\int2g\,d\mu-limsup_n\int|f_n-f|\,d\mu.
+$$
+Thus $\int|f_n-f|\,d\mu\to0$. Finally,
+$$
+\left|\int f_n\,d\mu-\int f\,d\mu\right|
+\le\int|f_n-f|\,d\mu\to0.
+$$
+:::
+
+⚠️ The envelope must be a single integrable function valid for the entire sequence. Individual integrability of every $f_n$ is insufficient. For the shrinking spikes, any common envelope $g$ would satisfy $g(x)\ge n$ whenever $0<x<1/n$. Given $x\in(0,1)$ and any integer $n<1/x$, this gives $g(x)\ge n$; hence $g(x)\ge 1/(2x)$ for sufficiently small $x$. Such a $g$ cannot be integrable near $0$, consistently with the failure of the conclusion.
+
+:::{#exm-III3-domination-versus-uniformity}
+## Domination versus uniform convergence
+
+On $[0,1]$, let $f_n(x)=x^n$. Then $f_n\to0$ almost everywhere and $|f_n|\le1$, with $1\in L^1([0,1])$. By @thm-dct,
+$$
+\int_0^1x^n\,dx\to0,
+$$
+as the direct calculation $\int_0^1x^n\,dx=(n+1)^{-1}$ confirms. Convergence is not uniform on $[0,1]$, so uniform convergence is not needed. Conversely, uniform convergence alone does not suffice on a space of infinite measure: on $\mathbb R$,
+$$
+f_n(x)=\frac1n\mathbf1_{(0,n)}(x)
+$$
+converges uniformly to $0$ while $\int_{\mathbb R}f_n\,dx=1$ for every $n$.
+:::
+
+On a finite measure space, uniform boundedness provides an immediate envelope. If $\mu(X)<\infty$, $f_n\to f$ almost everywhere, and $|f_n|\le M$ for a fixed finite constant $M$, then $g=M\mathbf1_X$ is integrable. Therefore @thm-dct gives both convergence of integrals and $L^1$ convergence. This consequence is often called the bounded convergence theorem. The requirement $\mu(X)<\infty$ is essential: the preceding functions $n^{-1}\mathbf1_{(0,n)}$ are uniformly bounded, but the constant envelope is not integrable over $\mathbb R$.
+
+Domination also permits limits through absolutely controlled series. Suppose $u_k$ are measurable and
+$$
+\sum_{k=1}^\infty |u_k(x)|\le g(x)
+$$
+almost everywhere for some $g\in L^1(\mu)$. The partial sums $S_n=\sum_{k=1}^n u_k$ converge pointwise almost everywhere to a function $S$, and $|S_n|\le g$. Hence
+$$
+\int_X S\,d\mu
+=\lim_{n\to\infty}\int_XS_n\,d\mu
+=\sum_{k=1}^\infty\int_Xu_k\,d\mu.
+$$
+This signed or complex-valued statement differs from the non-negative series consequence of @thm-mct. Here absolute domination controls cancellation and guarantees that the limiting sum is integrable.
+
+The $L^1$ conclusion is stronger than convergence of the scalar integrals. It implies, for every measurable $A$,
+$$
+\left|\int_Af_n\,d\mu-\int_Af\,d\mu\right|
+\le\int_A|f_n-f|\,d\mu
+\le\int_X|f_n-f|\,d\mu\to0.
+$$
+Thus convergence is simultaneous over all measurable integration regions. Scalar integral convergence alone cannot provide this: positive and negative discrepancies may cancel over $X$ while remaining large on subsets.
+
+Another standard consequence is continuity of parameter-dependent integrals. Let $t_n\to t_0$ and suppose $F(t_n,x)\to F(t_0,x)$ almost everywhere, while $|F(t,x)|\le g(x)$ for all $t$ near $t_0$ and some $g\in L^1(\mu)$. Applying @thm-dct to the sequence $F(t_n,\cdot)$ gives
+$$
+\int_XF(t_n,x)\,d\mu(x)
+\to
+\int_XF(t_0,x)\,d\mu(x).
+$$
+Because this holds for every sequence $t_n\to t_0$, the integral is continuous at $t_0$. Differentiation under the integral sign uses the same principle on difference quotients, as the following required bridge makes explicit.
+
+:::{#exm-dct-score .column-margin}
+## 📊 Differentiation under the integral sign and the score function
+
+Let $F(t,\cdot)$ be integrable near $t_0$, with $t\mapsto F(t,x)$ differentiable almost everywhere and $|\partial_tF(t,x)|\le g(x)$ for some $g\in L^1(\mu)$. The mean value theorem and @thm-dct give
+$$
+\left|\frac{F(t_0+h,x)-F(t_0,x)}h\right|\le g(x),
+\qquad
+\left.\frac d{dt}\int_XF(t,x)\,d\mu\right|_{t=t_0}
+=\int_X\partial_tF(t_0,x)\,d\mu.
+$$
+For a positive density $p_\theta$, differentiating its normalization yields
+$$
+0=\partial_\theta\int_Xp_\theta\,d\mu
+=\int_X\partial_\theta\log p_\theta(x)\,p_\theta(x)\,d\mu(x).
+$$
+Thus the score has expectation zero; the integrable derivative bound validates the calculation.
+:::
+
+For a practical choice among the three theorems, the hypotheses determine the route. A non-negative increasing sequence calls directly for @thm-mct. A pointwise convergent sequence bounded in absolute value by one integrable function calls for @thm-dct. With only non-negativity, @lem-fatou supplies a lower bound rather than equality. If none of these hypotheses holds, pointwise convergence alone gives no general conclusion about the integrals.
+
+It is also useful to distinguish the modes of convergence involved. Pointwise almost-everywhere convergence describes each $x$ separately and ignores null sets; it contains no quantitative control over the aggregate error. By contrast, $L^1$ convergence is the numerical statement
+$$
+\|f_n-f\|_1=\int_X|f_n-f|\,d\mu\to0.
+$$
+It immediately implies convergence of the integrals by the triangle inequality. Dominated convergence is therefore a theorem for upgrading almost-everywhere convergence to $L^1$ convergence. The shrinking spikes show why some upgrade hypothesis is indispensable: they converge everywhere to zero, but their $L^1$ norms remain equal to one. Monotone convergence reaches integral equality by order rather than by an $L^1$ conclusion; if the limiting integral is infinite, $L^1$ convergence is not even defined.
+
+Null sets in the hypotheses may depend on $n$ without causing difficulty. Because the sequence is countable, the union of the exceptional null sets is still null. Outside that union, every domination inequality holds simultaneously and pointwise convergence holds. This common full-measure set is what permits the pointwise bounds in the proof of @thm-dct. The countability of the sequence is doing quiet but essential work here.
+
+## Markov, Chebyshev, and Jensen {#sec-III-3-4}
+
+The Lebesgue integral also gives three fundamental inequalities. Markov's inequality converts control of a non-negative integral into control of a level set; Chebyshev's inequality applies this principle to squared deviation; Jensen's inequality compares a convex function of an average with the average of that convex function.
+
+:::{#thm-markov}
+## Markov's inequality
+
+If $f:X\to[0,\infty]$ is measurable and $t>0$, then
+$$
+\mu(\{x:f(x)\ge t\})
+\le\frac1t\int_Xf\,d\mu.
+$$
+:::
+
+::: {.proof}
+Since $f\ge t\mathbf1_{\{f\ge t\}}$, monotonicity of the integral gives $\int f\,d\mu\ge t\mu(\{f\ge t\})$.
+:::
+
+On a probability space, @thm-markov says that for a non-negative random variable $Y$,
+$$
+P(Y\ge t)\le\frac{E[Y]}{t}.
+$$
+More generally, if $\psi:[0,\infty)\to[0,\infty)$ is non-decreasing, then applying @thm-markov to $\psi(|Y|)$ gives
+$$
+P(|Y|\ge t)
+\le\frac{E[\psi(|Y|)]}{\psi(t)}
+$$
+whenever $\psi(t)>0$. Choosing $\psi(u)=u^p$ yields the moment bound $P(|Y|\ge t)\le E|Y|^p/t^p$.
+
+Markov's constant cannot be improved without further assumptions.
+
+:::{#exm-III3-markov-sharpness}
+## Equality in Markov's inequality
+
+Fix $t>0$ and $a\in[0,1]$, and let $Y$ equal $t$ with probability $a$ and $0$ otherwise. Then $E[Y]=at$ and
+$$
+P(Y\ge t)=a=\frac{E[Y]}{t}.
+$$
+Thus equality is possible. The inequality is coarse not because its proof is wasteful, but because a mean alone permits extremal distributions concentrated at the threshold and at zero.
+:::
+
+:::{#thm-chebyshev}
+## Chebyshev's inequality
+
+Let $Y$ be a random variable with finite mean $m=E[Y]$ and finite variance $\sigma^2=E[(Y-m)^2]$. Then, for every $t>0$,
+$$
+P(|Y-m|\ge t)\le\frac{\sigma^2}{t^2}.
+$$
+:::
+
+::: {.proof}
+Apply @thm-markov to the non-negative random variable $(Y-m)^2$ at threshold $t^2$:
+$$
+P(|Y-m|\ge t)
+=P((Y-m)^2\ge t^2)
+\le\frac{E[(Y-m)^2]}{t^2}.
+$$
+:::
+
+Chebyshev's inequality uses no distributional shape assumption. Setting $t=k\sigma$ shows that, when $\sigma>0$,
+$$
+P(|Y-m|<k\sigma)\ge1-\frac1{k^2}.
+$$
+Its strength is precisely its generality: only the first two moments enter.
+
+The centering at the mean is what converts the second moment into variance. Applying Markov directly to $Y^2$ would give $P(|Y|\ge t)\le E[Y^2]/t^2$; replacing $Y$ by $Y-m$ measures deviation from the natural center and usually produces a smaller numerator. The same argument works around any fixed $a$:
+$$
+P(|Y-a|\ge t)\le\frac{E[(Y-a)^2]}{t^2},
+$$
+but $E[(Y-a)^2]=\sigma^2+(m-a)^2$ is minimized at $a=m$.
+
+The exponent in the denominator reflects the moment supplied to Markov. If only $E|Y-m|$ is finite, Markov gives a $t^{-1}$ bound; finite variance gives Chebyshev's $t^{-2}$ bound; and a finite $p$th absolute centered moment gives
+$$
+P(|Y-m|\ge t)\le\frac{E|Y-m|^p}{t^p}.
+$$
+These are universal bounds: they require no smoothness, density, or tail model. They can be weak when substantially more is known, but they remain valid at exactly the stated level of information. This distinction motivates the later study of concentration inequalities without changing the elementary measure-theoretic argument here.
+
+A function $\varphi$ on an interval $J\subseteq\mathbb R$ is convex if
+$$
+\varphi(\lambda x+(1-\lambda)y)
+\le\lambda\varphi(x)+(1-\lambda)\varphi(y)
+$$
+for all $x,y\in J$ and $\lambda\in[0,1]$. Convexity says that chords lie above the graph; convex functions are studied systematically in @sec-VII-1. Jensen's inequality extends this finite weighted-average property to integration.
+
+For finitely many points, the extension follows by induction. If $a_j\ge0$ and $\sum_{j=1}^na_j=1$, repeated application of the two-point definition gives
+$$
+\varphi\left(\sum_{j=1}^na_jy_j\right)
+\le\sum_{j=1}^na_j\varphi(y_j).
+$$
+Jensen's inequality is the measure-theoretic form in which the weights are distributed continuously by a probability measure. The normalization to total mass one is important. If $0<\mu(X)<\infty$, applying the probability form to the normalized measure $\mu/\mu(X)$ yields
+$$
+\varphi\left(\frac1{\mu(X)}\int_X f\,d\mu\right)
+\le
+\frac1{\mu(X)}\int_X\varphi(f)\,d\mu.
+$$
+
+:::{#thm-jensen}
+## Jensen's inequality
+
+Let $Y$ be an integrable random variable taking values almost surely in an interval $J$, and let $\varphi:J\to\mathbb R$ be convex. If $\varphi(Y)$ is integrable, then
+$$
+\varphi(E[Y])\le E[\varphi(Y)].
+$$
+:::
+
+::: {.proof}
+Write $m=E[Y]$. A real-valued convex function on an interval has a supporting affine function at every interior point: for some $a\in\mathbb R$,
+$$
+\varphi(y)\ge\varphi(m)+a(y-m),\qquad y\in J.
+$$
+Substitute $y=Y$ and integrate. Since $E[Y-m]=0$, the affine term vanishes and $E[\varphi(Y)]\ge\varphi(m)$. Endpoint cases follow directly or by restriction to the essential range of $Y$.
+:::
+
+If $\varphi$ is strictly convex, equality in @thm-jensen holds only when $Y$ is almost surely constant. Indeed, a non-degenerate distribution assigns positive mass away from its mean, where the graph lies strictly above an appropriate supporting line. For merely convex $\varphi$, equality may also occur when the range of $Y$ lies in an interval on which $\varphi$ is affine.
+
+Concave functions reverse Jensen's inequality. If $\varphi$ is concave, then $-\varphi$ is convex, and applying @thm-jensen to $-\varphi$ gives
+$$
+\varphi(E[Y])\ge E[\varphi(Y)].
+$$
+Thus a concave transformation rewards averaging rather than dispersion. In particular, since $\log$ is concave on $(0,\infty)$,
+$$
+E[\log Y]\le\log E[Y]
+$$
+whenever both sides are well defined. This is the logarithmic form of the arithmetic--geometric mean comparison below.
+
+Taking $\varphi(y)=y^2$ gives
+$$
+(E[Y])^2\le E[Y^2],
+$$
+equivalently $\operatorname{Var}(Y)\ge0$. Taking $\varphi(y)=-\log y$ for a positive random variable with the required integrability gives
+$$
+\exp(E[\log Y])\le E[Y].
+$$
+For the uniform distribution on positive numbers $y_1,\ldots,y_n$, this becomes the arithmetic--geometric mean inequality
+$$
+\left(\prod_{j=1}^ny_j\right)^{1/n}
+\le\frac1n\sum_{j=1}^ny_j.
+$$
+
+::: {#rem-concentration-forward .margin}
+## From moments to concentration
+
+Markov and Chebyshev use only coarse moment information. Chapter @sec-VI-6 develops sharper concentration inequalities, such as Hoeffding's inequality (@thm-hoeffding) and sub-Gaussian bounds (@def-subgaussian), when additional structure is available.
+:::
+
+The three convergence results form a short hierarchy. Monotone convergence gives equality for increasing non-negative functions; Fatou's lemma retains a lower bound for arbitrary non-negative sequences; dominated convergence restores equality, and even $L^1$ convergence, under a common integrable envelope. Markov, Chebyshev, and Jensen then show how the same order and convexity properties of the integral yield broadly useful inequalities.

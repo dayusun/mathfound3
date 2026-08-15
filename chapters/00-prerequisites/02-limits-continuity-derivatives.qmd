@@ -1,0 +1,223 @@
+# Limits, Continuity, and Derivatives {#sec-0-2}
+
+## Limits and continuity: the working rules {#sec-0-2-1}
+
+::: {#def-P02-limit}
+## Limit
+For a real function $f$, the statement
+$$
+\lim_{x\to a}f(x)=L
+$$
+means that $f(x)$ can be made arbitrarily close to $L$ by taking $x$ sufficiently close, but not equal, to $a$. Equivalently, for every $\varepsilon>0$ there is a $\delta>0$ such that
+$$
+0<|x-a|<\delta\implies |f(x)-L|<\varepsilon.
+$$
+The value $f(a)$ need not be defined and, when it is defined, need not equal $L$.
+:::
+
+Limits at infinity, such as $\lim_{x\to\infty}f(x)=L$, describe eventual behavior as the argument grows without bound. An infinite limit, such as $\lim_{x\to a}f(x)=\infty$, describes unbounded growth rather than a finite limiting value. The definitions replace the punctured $\delta$-neighborhood by a sufficiently large argument or replace closeness to $L$ by exceeding any prescribed bound.
+
+The one-sided limits $\lim_{x\to a^-}f(x)$ and $\lim_{x\to a^+}f(x)$ approach $a$ from below and above. A finite two-sided limit exists exactly when both one-sided limits exist and are equal.
+
+::: {#thm-P02-limit-laws}
+## Limit laws
+If $\lim_{x\to a}f(x)=L$, $\lim_{x\to a}g(x)=M$, and $c$ is constant, then
+$$
+\begin{aligned}
+\lim_{x\to a}(cf(x))&=cL,\\
+\lim_{x\to a}(f(x)\pm g(x))&=L\pm M,\\
+\lim_{x\to a}f(x)g(x)&=LM,\\
+\lim_{x\to a}\frac{f(x)}{g(x)}&=\frac{L}{M}\qquad(M\ne0).
+\end{aligned}
+$$
+Integer powers, roots on their domains, and absolute values pass through limits. More generally, if $g(x)\to b$ and $f$ is continuous at $b$, then
+$$
+\lim_{x\to a}f(g(x))=f(b).
+$$
+Order is preserved: if $f(x)\le g(x)$ near $a$, then $L\le M$. The squeeze rule says that $f(x)\le g(x)\le h(x)$ near $a$ and $f(x),h(x)\to L$ imply $g(x)\to L$.
+:::
+
+The same algebra applies to sequence limits after replacing $x\to a$ by $n\to\infty$. In particular, if $a_n\to a$ and $f$ is continuous at $a$, then $f(a_n)\to f(a)$. For rational expressions at infinity, divide numerator and denominator by the highest relevant power of the variable. A polynomial's leading term determines its eventual scale, while exponential growth dominates every fixed positive power:
+$$
+\lim_{x\to\infty}\frac{x^r}{e^x}=0
+\qquad(r>0).
+$$
+Expressions such as $0/0$, $\infty/\infty$, $0\cdot\infty$, $\infty-\infty$, $1^\infty$, $0^0$, and $\infty^0$ are indeterminate forms, not values. They signal that algebraic rewriting, a standard limit, or an appropriate differentiation rule is needed.
+
+::: {#def-P02-continuity}
+## Continuity
+A function $f$ is continuous at $a$ when $f(a)$ is defined and
+$$
+\lim_{x\to a}f(x)=f(a).
+$$
+It is continuous on a set when it is continuous at each point, using the appropriate one-sided condition at an endpoint. Sums and products of continuous functions are continuous; quotients are continuous wherever the denominator is nonzero; and compositions of continuous functions are continuous. Polynomials are continuous on $\mathbb R$, rational functions on their domains, and the exponential, logarithmic, trigonometric, and inverse trigonometric functions on their usual domains.
+:::
+
+::: {#prp-P02-standard-limits}
+## Standard limits
+The standard limits used repeatedly in calculations are
+$$
+\lim_{x\to0}\frac{\sin x}{x}=1,
+\qquad
+\lim_{x\to0}\frac{\log(1+x)}{x}=1,
+\qquad
+\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n=e^x
+$$
+for fixed $x\in\mathbb R$ in the last formula. Useful equivalent forms include
+$$
+\lim_{x\to0}\frac{e^x-1}{x}=1,
+\qquad
+\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12,
+\qquad
+\lim_{x\to0}(1+x)^{1/x}=e.
+$$
+:::
+
+::: {#exm-P02-removable-discontinuity}
+## Removing a discontinuity
+Let
+$$
+f(x)=\frac{x^2-1}{x-1},\qquad x\ne1.
+$$
+Direct substitution gives the indeterminate expression $0/0$, but factoring before taking the limit gives
+$$
+f(x)=\frac{(x-1)(x+1)}{x-1}=x+1
+$$
+whenever $x\ne1$. Hence
+$$
+\lim_{x\to1}f(x)=\lim_{x\to1}(x+1)=2.
+$$
+The original function is not continuous at $1$ because $f(1)$ is undefined. Defining a new function $\widetilde f$ by $\widetilde f(x)=f(x)$ for $x\ne1$ and $\widetilde f(1)=2$ makes it continuous. This is a removable discontinuity: changing one function value repairs continuity because the finite limit already exists. If instead one assigned any value other than $2$, the limit would remain $2$ but continuity would still fail.
+
+The calculation uses only values near $1$, whereas continuity additionally compares that limiting behavior with the value assigned at $1$ itself.
+:::
+
+::: {#exm-P02-squeeze-limit}
+## A limit by squeezing
+Consider
+$$
+\lim_{x\to0}x^2\sin(1/x).
+$$
+The oscillating factor $\sin(1/x)$ has no limit as $x\to0$, so the product law cannot be applied directly. Nevertheless, $|\sin(1/x)|\le1$ gives
+$$
+-x^2\le x^2\sin(1/x)\le x^2.
+$$
+Both bounding functions tend to $0$. The squeeze rule in @thm-P02-limit-laws therefore gives
+$$
+\lim_{x\to0}x^2\sin(1/x)=0.
+$$
+Defining the function to equal $0$ at $x=0$ makes it continuous there, even though its oscillatory factor alone remains discontinuous. More generally, if $|g(x)|\le M$, then $|f(x)g(x)|\le M|f(x)|\to0$ whenever $f(x)\to0$.
+:::
+
+## Differentiation rules {#sec-0-2-2}
+
+::: {#def-P02-derivative}
+## Derivative
+For a real-valued function of one real variable, the derivative at $x$ is
+$$
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h},
+$$
+when this limit exists. Differentiability implies continuity at the same point. Higher derivatives are written $f''$, $f^{(3)}$, and in general $f^{(k)}$, with $f^{(0)}=f$.
+:::
+
+::: {#thm-P02-differentiation-rules}
+## Differentiation rules
+For differentiable $f$ and $g$, and constants $a,b$, the computational rules are
+$$
+\begin{aligned}
+(af+bg)'&=af'+bg',\\
+(fg)'&=f'g+fg',\\
+\left(\frac{f}{g}\right)'&=\frac{f'g-fg'}{g^2}\qquad(g\ne0),\\
+(f\circ g)'(x)&=f'(g(x))g'(x).
+\end{aligned}
+$$
+The chain rule also gives the inverse-function formula
+$$
+(f^{-1})'(y)=\frac{1}{f'(f^{-1}(y))},
+$$
+where the inverse exists locally and the denominator is nonzero. Logarithmic differentiation is often the shortest route for products, quotients, or variable powers: differentiate $\log f(x)$ where $f(x)>0$ and then solve for $f'(x)$.
+
+Two further patterns are worth keeping explicit. If both sides of an equation depend on $x$, implicit differentiation applies $d/dx$ to every term and treats the dependent variable by the chain rule. If $y=f(x)^{g(x)}$ with $f(x)>0$, then
+$$
+\frac{y'}{y}=g'(x)\log f(x)+g(x)\frac{f'(x)}{f(x)}.
+$$
+For a parametrized curve $x=x(t)$ and a scalar function $f$, the chain rule reads
+$$
+\frac{d}{dt}f(x(t))=f'(x(t))x'(t).
+$$
+Derivative notation is interchangeable when dimensions are clear: $f'(x)$, $df/dx$, and $D f(x)$ denote the same single-variable derivative, while $df=f'(x)\,dx$ records its linear differential.
+
+| $f(x)$ | $f'(x)$ | Domain notes |
+|---|---|---|
+| $c$ | $0$ | $c$ constant |
+| $x^r$ | $rx^{r-1}$ | On any interval where the real power is defined |
+| $e^x$ | $e^x$ | $x\in\mathbb R$ |
+| $a^x$ | $a^x\log a$ | $a>0$ |
+| $\log x$ | $1/x$ | $x>0$ |
+| $\log_a x$ | $1/(x\log a)$ | $x>0$, $a>0$, $a\ne1$ |
+| $\sin x$ | $\cos x$ | $x\in\mathbb R$ |
+| $\cos x$ | $-\sin x$ | $x\in\mathbb R$ |
+| $\tan x$ | $\sec^2x$ | Where $\cos x\ne0$ |
+| $\arcsin x$ | $1/\sqrt{1-x^2}$ | $|x|<1$ |
+| $\arccos x$ | $-1/\sqrt{1-x^2}$ | $|x|<1$ |
+| $\arctan x$ | $1/(1+x^2)$ | $x\in\mathbb R$ |
+| $\sinh x$ | $\cosh x$ | $x\in\mathbb R$ |
+| $\cosh x$ | $\sinh x$ | $x\in\mathbb R$ |
+:::
+
+For a composite expression, the table entries acquire the inner derivative. For example,
+$$
+\frac{d}{dx}e^{g(x)}=e^{g(x)}g'(x),
+\qquad
+\frac{d}{dx}\log g(x)=\frac{g'(x)}{g(x)},
+\qquad
+\frac{d}{dx}[g(x)]^r=r[g(x)]^{r-1}g'(x).
+$$
+
+::: {#exm-P02-implicit-differentiation}
+## Implicit differentiation of a circle
+Suppose $x$ and $y=y(x)$ satisfy $x^2+y^2=25$. Differentiating both sides with respect to $x$ and applying the chain rule to $y(x)^2$ gives
+$$
+2x+2y\frac{dy}{dx}=0.
+$$
+At points where $y\ne0$,
+$$
+\frac{dy}{dx}=-\frac{x}{y}.
+$$
+On the upper semicircle, $y=\sqrt{25-x^2}$, direct differentiation gives the same result. At $(3,4)$ the tangent slope is $-3/4$. At $(5,0)$ the formula has zero denominator, corresponding to a vertical tangent rather than a finite derivative $dy/dx$. Thus the algebraic restriction $y\ne0$ records a genuine geometric boundary of this coordinate description.
+:::
+
+::: {#exm-P02-chain-rule}
+## Chain rule for a Gaussian-shaped exponential
+Let $q(x)=e^{-x^2/2}$. With outer function $F(u)=e^u$ and inner function $u(x)=-x^2/2$, the chain rule gives
+$$
+q'(x)=F'(u(x))u'(x)=e^{-x^2/2}(-x)=-xe^{-x^2/2}.
+$$
+Differentiating once more, now using the product rule as well as the chain rule,
+$$
+q''(x)=-e^{-x^2/2}+x^2e^{-x^2/2}=(x^2-1)e^{-x^2/2}.
+$$
+The factors have distinct origins: $-x$ is the derivative of the exponent, while the exponential is unchanged by the outer differentiation.
+:::
+
+::: {#thm-P02-lhopital}
+## L'Hôpital's rule
+Suppose $f$ and $g$ are differentiable on a punctured one-sided neighborhood of a limiting point, $g'(x)\ne0$ there, and $f(x)/g(x)$ has the indeterminate form $0/0$ or $\infty/\infty$. If $\lim f'(x)/g'(x)$ exists as a finite or infinite limit, then
+$$
+\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}.
+$$
+The limiting point may be finite or infinite. Products, differences, and powers must first be rewritten into a quotient with one of the two admissible indeterminate forms; expressions such as $0\cdot\infty$, $\infty-\infty$, $1^\infty$, $0^0$, and $\infty^0$ are not direct inputs to the rule.
+:::
+
+::: {#exm-P02-lhopital-cosine}
+## Evaluating a trigonometric limit
+For
+$$
+\lim_{x\to0}\frac{1-\cos x}{x^2},
+$$
+both numerator and denominator tend to $0$. One application of @thm-P02-lhopital gives $\lim_{x\to0}\sin x/(2x)$, which is still of type $0/0$. A second application gives
+$$
+\lim_{x\to0}\frac{\cos x}{2}=\frac12.
+$$
+The same value follows from the standard limit $(1-\cos x)/x^2\to1/2$; L'Hôpital's rule supplies an independent calculation once its hypotheses are met.
+:::

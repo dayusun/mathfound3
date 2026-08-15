@@ -1,0 +1,437 @@
+# Radon–Nikodym and Change of Variables for Measures {#sec-III-5}
+
+## Absolute continuity and singularity {#sec-III-5-1}
+
+The first relation identifies when one measure can be represented by reweighting another.
+
+::: {#def-absolute-continuity}
+## Absolute continuity and mutual singularity
+
+Let $\mu$ and $\nu$ be measures on a measurable space $(X,\mathcal F)$.
+
+- The measure $\mu$ is **absolutely continuous with respect to** $\nu$, written $\mu\ll\nu$, if
+  $$
+  \nu(A)=0\implies \mu(A)=0,
+  \qquad A\in\mathcal F.
+  $$
+- The measures $\mu$ and $\nu$ are **mutually singular**, written $\mu\perp\nu$, if there is an $S\in\mathcal F$ such that
+  $$
+  \mu(X\setminus S)=0
+  \quad\text{and}\quad
+  \nu(S)=0.
+  $$
+
+Thus absolute continuity means that every $\nu$-null set is also $\mu$-null, whereas singularity means that the two measures are concentrated on disjoint measurable sets.
+:::
+
+The notation is directional. In $\mu\ll\nu$, the measure $\nu$ is the dominating or reference measure and $\mu$ is the dominated measure. For example, if $h:X\to[0,\infty]$ is measurable and
+$$
+\mu(A)=\int_A h\,d\nu,
+$$
+then $\mu\ll\nu$, because the integral over every $\nu$-null set is zero. The converse is the content of the Radon–Nikodym theorem.
+
+::: {#exm-III5-dirac-lebesgue-singularity}
+## Singularity and one-sided absolute continuity
+
+On $\mathbb R$, the Dirac measure $\delta_0$ and Lebesgue measure $\lambda$ are singular. Indeed, take $S=\{0\}$. Then $\delta_0(\mathbb R\setminus S)=0$ and $\lambda(S)=0$. In particular, $\delta_0\not\ll\lambda$: no measurable function $h$ can satisfy $\delta_0(A)=\int_Ah\,d\lambda$ for every Borel set $A$. Conversely, the restriction of $\lambda$ to $[0,1]$ is absolutely continuous with respect to $\lambda$ on $\mathbb R$, but $\lambda$ is not absolutely continuous with respect to that restriction. The set $[2,3]$ witnesses the failure.
+:::
+
+For finite measures, absolute continuity has a useful uniform formulation.
+
+::: {#prp-epsilon-delta-absolute-continuity}
+## Uniform absolute continuity of a finite measure
+
+If $\mu$ is finite, then $\mu\ll\nu$ if and only if for every $\varepsilon>0$ there is a $\delta>0$ such that
+$$
+\nu(A)<\delta\implies\mu(A)<\varepsilon,
+\qquad A\in\mathcal F.
+$$
+:::
+
+::: {.proof}
+The uniform condition plainly implies $\mu\ll\nu$. Conversely, if it fails, there are sets $A_n$ with $\nu(A_n)<2^{-n}$ and $\mu(A_n)\geq\varepsilon$. Put $B_n=\bigcup_{k\geq n}A_k$. Then $B_n\downarrow B$, $\nu(B)=0$, and $\mu(B_n)\geq\varepsilon$. Continuity from above, which applies because $\mu$ is finite, gives $\mu(B)\geq\varepsilon$, contradicting $\mu\ll\nu$.
+:::
+
+Neither absolute continuity nor singularity means merely that two measures assign different values to some sets. They describe their null sets and supports of concentration. Absolute continuity is transitive: if $\mu\ll\nu$ and $\nu\ll\rho$, then $\mu\ll\rho$. Mutual singularity is symmetric but not transitive.
+
+::: {#def-III5-equivalent-measures}
+## Equivalent measures
+
+Two measures $\mu$ and $\nu$ are equivalent if $\mu\ll\nu$ and $\nu\ll\mu$.
+:::
+
+Equivalence means that the measures have exactly the same null sets; it does not mean that they agree on all measurable sets.
+
+::: {#exm-III5-equivalent-measures}
+## Equivalent and one-sidedly absolutely continuous measures
+
+On $[0,1]$ the measures
+$$
+\mu(A)=\int_A(1+x)\,dx
+\quad\text{and}\quad
+\lambda(A)=\int_A1\,dx
+$$
+are equivalent because $1+x$ is strictly positive throughout the interval, although $\mu([0,1])=3/2$ and $\lambda([0,1])=1$. By contrast, the measure with density $\mathbf 1_{[0,1/2]}$ relative to $\lambda$ is absolutely continuous with respect to $\lambda$ but is not equivalent to it: the interval $(1/2,1]$ is null only for the former measure.
+:::
+
+Absolute continuity is preserved by restriction and addition. If $E\in\mathcal F$ and $\mu\ll\nu$, then the restricted measures satisfy $\mu|_E\ll\nu|_E$. If $\mu_1,\mu_2\ll\nu$, then $a_1\mu_1+a_2\mu_2\ll\nu$ for $a_1,a_2\geq0$. In particular, any two $\sigma$-finite measures admit a common $\sigma$-finite dominating measure after first partitioning the space into pieces on which both are finite and weighting those restrictions. When both measures are finite, the simple choice $\rho=\mu+\nu$ dominates each. This common-reference device is used in the proof of the Lebesgue decomposition theorem.
+
+## The Radon–Nikodym theorem {#sec-III-5-2}
+
+Absolute continuity is exactly the condition under which a measure has a density relative to a suitable reference measure.
+
+::: {#thm-radon-nikodym}
+## Radon–Nikodym theorem
+
+Let $\mu$ and $\nu$ be $\sigma$-finite measures on $(X,\mathcal F)$. If $\mu\ll\nu$, then there exists a measurable function $f:X\to[0,\infty)$ such that
+$$
+\mu(A)=\int_A f\,d\nu
+\qquad\text{for every }A\in\mathcal F.
+$$
+The function $f$ is unique $\nu$-almost everywhere and is denoted
+$$
+f=\frac{d\mu}{d\nu}.
+$$
+It is called the **Radon–Nikodym derivative** or **density** of $\mu$ with respect to $\nu$.
+:::
+
+::: {.proof}
+For finite measures, one standard proof applies the Hahn decomposition theorem to the signed measures $\mu-t\nu$, $t\geq0$, and uses their positive sets to construct the level sets of a measurable $f$. The construction yields $\mu(A)=\int_Af\,d\nu$. A $\sigma$-finite space is reduced to countably many finite-measure pieces and the resulting derivatives are pasted together. If $f$ and $g$ both represent $\mu$, then integrating over $\{f>g\}$ and $\{g>f\}$ shows that both sets are $\nu$-null, proving a.e. uniqueness.
+:::
+
+The derivative is an equivalence class modulo $\nu$-null sets. Pointwise values on such sets have no effect on the represented measure. Its notation is justified by the following integration identity.
+
+The a.e. uniqueness can also be seen directly. If $f$ and $g$ both represent $\mu$, then
+$$
+\int_A(f-g)\,d\nu=0
+$$
+whenever the integral is defined. On $A_n=\{f\geq g+1/n\}\cap\{f\leq n\}\cap E_n$, where $(E_n)$ is a $\nu$-finite exhaustion, the integral can vanish only if $\nu(A_n)=0$. Taking the union over $n$ gives $\nu(\{f>g\})=0$, and symmetry handles $\{g>f\}$. Thus uniqueness is exactly uniqueness at the resolution visible to the reference measure.
+
+::: {#prp-integration-rn}
+## Integration under a density
+
+If $\mu\ll\nu$ and $f=d\mu/d\nu$, then for every nonnegative measurable $g$,
+$$
+\int_X g\,d\mu=\int_X gf\,d\nu.
+$$
+The same identity holds for every measurable $g$ integrable with respect to $\mu$, in which case $gf$ is integrable with respect to $\nu$.
+:::
+
+::: {.proof}
+The identity is the defining relation when $g=\mathbf 1_A$. It extends first to nonnegative simple functions by linearity and then to arbitrary nonnegative measurable functions by monotone convergence. Applying the nonnegative result to the positive and negative parts gives the integrable case.
+:::
+
+Several elementary rules follow directly from uniqueness. If $a,b\geq0$, $\mu_1\ll\nu$, and $\mu_2\ll\nu$, then
+$$
+\frac{d(a\mu_1+b\mu_2)}{d\nu}
+=a\frac{d\mu_1}{d\nu}+b\frac{d\mu_2}{d\nu}
+\quad \nu\text{-a.e.}
+$$
+If $\mu$ is a probability measure, then its density satisfies $f\geq0$ and $\int f\,d\nu=1$. Conversely, every nonnegative measurable $f$ with integral one defines a probability measure by $A\mapsto\int_Af\,d\nu$.
+
+::: {#exm-rn-statistical-weights .column-margin}
+## 📊 Likelihood ratios and inverse-probability weights
+
+If $P,Q\ll\nu$, with densities $p,q$, and $P\ll Q$, then
+$$
+\frac{dP}{dQ}=\frac pq,
+\qquad
+E_P[g]=E_Q\!\left[g\frac{dP}{dQ}\right].
+$$
+Thus a likelihood ratio is the coordinate-free derivative $dP/dQ$, not intrinsically a ratio of formulas called pdfs.
+
+For censoring, put $\Delta=\mathbf 1_{\{T\leq C\}}$ and suppose $P(C\geq t\mid T=t,Z)=G(t\mid Z)>0$. Conditional independence gives
+$$
+E\!\left[\frac{\Delta}{G(T\mid Z)}h(T,Z)\right]=E[h(T,Z)].
+$$
+The inverse-probability weight changes the observed uncensored law back to the target law; positivity is the required absolute continuity.
+:::
+
+On a finite or countable set with counting measure $\#$, every measure $\mu$ has density
+$$
+\frac{d\mu}{d\#}(x)=\mu(\{x\}).
+$$
+More generally, if $\mu$ and $\nu$ are measures on a countable space and $\mu\ll\nu$, then at every point with $\nu(\{x\})>0$,
+$$
+\frac{d\mu}{d\nu}(x)=\frac{\mu(\{x\})}{\nu(\{x\})}.
+$$
+The value at a $\nu$-null point is immaterial. This literal ratio is the atomic model for the general theorem.
+
+::: {#exm-counting-lebesgue-dominating-measure .column-margin}
+## 📊 One likelihood formula for discrete and continuous data
+
+Choose counting measure $\#_D$ for countable support $D$ and Lebesgue measure $\lambda^d$ for continuous data. In either case,
+$$
+p_\theta=\frac{dP_\theta}{d\nu},
+\qquad
+P_\theta(A)=\int_Ap_\theta\,d\nu.
+$$
+The density is a probability mass function when $\nu=\#_D$ and an ordinary density when $\nu=\lambda^d$. For independent observations,
+$$
+\frac{dP_\theta^{\otimes n}}{d\nu^{\otimes n}}(x_1,\ldots,x_n)
+=\prod_{i=1}^n p_\theta(x_i).
+$$
+Only the reference measure changes.
+:::
+
+::: {#exm-III5-atomic-density}
+## A Radon–Nikodym derivative on a finite space
+
+On $X=\{1,2,3\}$ let
+$$
+\nu(\{1\})=1,
+\quad \nu(\{2\})=2,
+\quad \nu(\{3\})=1,
+$$
+and
+$$
+\mu(\{1\})=2,
+\quad \mu(\{2\})=1,
+\quad \mu(\{3\})=0.
+$$
+Then $\mu\ll\nu$ and
+$$
+\frac{d\mu}{d\nu}(1)=2,
+\qquad
+\frac{d\mu}{d\nu}(2)=\frac12,
+\qquad
+\frac{d\mu}{d\nu}(3)=0.
+$$
+For $A=\{1,2\}$, the defining identity reads
+$$
+\mu(A)=3
+=2\nu(\{1\})+\frac12\nu(\{2\}).
+$$
+The reverse relation $\nu\ll\mu$ fails because $\mu(\{3\})=0$ while $\nu(\{3\})=1$. The missing reciprocal derivative is therefore a null-set obstruction, not merely a problem with the notation $1/0$.
+:::
+
+The derivative also localizes correctly. For $E\in\mathcal F$, define $\mu|_E(A)=\mu(A\cap E)$. If $\mu\ll\nu$, then
+$$
+\frac{d(\mu|_E)}{d\nu}
+=\mathbf 1_E\frac{d\mu}{d\nu}
+\quad\nu\text{-a.e.}
+$$
+This identity follows by integrating both sides over an arbitrary measurable $A$. It is often useful to prove a density formula separately on measurable pieces and then paste the pieces together.
+
+## The Lebesgue decomposition {#sec-III-5-3}
+
+A measure need not be wholly absolutely continuous or wholly singular relative to another. It nevertheless splits uniquely into those two parts.
+
+::: {#thm-lebesgue-decomposition}
+## Lebesgue decomposition theorem
+
+Let $\mu$ and $\nu$ be $\sigma$-finite measures on $(X,\mathcal F)$. Then there exist unique measures $\mu_{\mathrm{ac}}$ and $\mu_{\mathrm{s}}$ such that
+$$
+\mu=\mu_{\mathrm{ac}}+\mu_{\mathrm{s}},
+\qquad
+\mu_{\mathrm{ac}}\ll\nu,
+\qquad
+\mu_{\mathrm{s}}\perp\nu.
+$$
+Moreover,
+$$
+\mu_{\mathrm{ac}}(A)=\int_A\frac{d\mu_{\mathrm{ac}}}{d\nu}\,d\nu.
+$$
+:::
+
+::: {.proof}
+For finite measures, apply the Radon–Nikodym theorem to the measure $\mu$ relative to $\rho=\mu+\nu$. Write $f=d\mu/d\rho$ and $g=d\nu/d\rho$, and let $S=\{g=0\}$. The restriction of $\mu$ to $S$ is singular with respect to $\nu$. On $S^c$, the ratio $f/g$ gives a density with respect to $\nu$, producing the absolutely continuous part. The $\sigma$-finite case follows by decomposition into finite pieces. If two decompositions exist, the difference of their absolutely continuous parts is supported on a $\nu$-null set and is also absolutely continuous with respect to $\nu$, so it vanishes; uniqueness follows.
+:::
+
+::: {#exm-III5-lebesgue-decomposition}
+## Decomposing an atom plus a density
+
+On $\mathbb R$, let
+$$
+\mu=3\delta_0+h\lambda,
+$$
+where $h\geq0$ is measurable. Relative to $\lambda$,
+$$
+\mu_{\mathrm{s}}=3\delta_0,
+\qquad
+\mu_{\mathrm{ac}}=h\lambda,
+\qquad
+\frac{d\mu_{\mathrm{ac}}}{d\lambda}=h.
+$$
+There is no derivative $d\mu/d\lambda$, since the atom at zero lies on a Lebesgue-null set. The theorem says that this atom is not an obstruction to describing the remainder by a density; it is isolated in the singular component.
+:::
+
+Singular measures need not be atomic. The probability measure associated with the Cantor function is concentrated on the Lebesgue-null Cantor set, hence is singular with respect to $\lambda$, but assigns zero mass to every singleton. Thus, relative to Lebesgue measure, a finite Borel measure on $\mathbb R$ may contain an absolutely continuous part, an atomic singular part, and a nonatomic singular part. The last two together constitute $\mu_{\mathrm{s}}$ in the theorem.
+
+The decomposition depends on the reference measure. A measure singular with respect to $\lambda$ can be absolutely continuous with respect to another measure. For instance, $\delta_0\ll\delta_0$ and $d\delta_0/d\delta_0=1$ almost everywhere. Terms such as ``continuous part'' therefore require the reference measure to be understood.
+
+The theorem can be read as a maximality statement. Among all measures $\eta$ satisfying $\eta\leq\mu$ and $\eta\ll\nu$, the absolutely continuous component $\mu_{\mathrm{ac}}$ is the largest. To see this, write $\mu=\mu_{\mathrm{ac}}+\mu_{\mathrm{s}}$ and choose $S$ carrying $\mu_{\mathrm{s}}$ with $\nu(S)=0$. If $\eta\leq\mu$ and $\eta\ll\nu$, then $\eta(S)=0$; on $S^c$, the singular component vanishes, so $\eta(A)\leq\mu_{\mathrm{ac}}(A)$ for every measurable $A$. This also clarifies uniqueness: the absolutely continuous component is intrinsically determined by the order structure of measures, and the singular component is the remainder.
+
+If $\mu\ll\nu$, the singular component is zero and the decomposition reduces to the Radon–Nikodym representation. If $\mu\perp\nu$, the absolutely continuous component is zero. In the intermediate case both components are nonzero, but they cannot exchange any positive mass while retaining their defining properties: a measure that is both absolutely continuous and singular with respect to $\nu$ must be the zero measure.
+
+## Change of variables for measures; RN chain rule {#sec-III-5-4}
+
+The push-forward construction of @def-pushforward transports a measure through a measurable map. Radon–Nikodym derivatives describe how the transported measure compares with a reference measure.
+
+::: {#prp-pushforward-integration}
+## Integration against a push-forward measure
+
+Let $T:(X,\mathcal F)\to(Y,\mathcal G)$ be measurable, let $\mu$ be a measure on $X$, and define the push-forward $T_*\mu$ by
+$$
+(T_*\mu)(B)=\mu(T^{-1}(B)),
+\qquad B\in\mathcal G.
+$$
+For every nonnegative measurable $g:Y\to[0,\infty]$,
+$$
+\int_Yg(y)\,d(T_*\mu)(y)
+=\int_Xg(T(x))\,d\mu(x).
+$$
+The identity also holds whenever $g$ is integrable with respect to $T_*\mu$.
+:::
+
+::: {.proof}
+The statement is immediate for indicators from the definition of $T_*\mu$, extends to nonnegative simple functions by linearity, and then to nonnegative measurable functions by monotone convergence. Positive and negative parts give the integrable case.
+:::
+
+For Euclidean transformations, this abstract identity combines with the Jacobian theorem.
+
+::: {#thm-measure-change-variables}
+## Change of variables for Lebesgue measure
+
+Let $U,V\subseteq\mathbb R^n$ be open and let $T:U\to V$ be a $C^1$ diffeomorphism. For every nonnegative measurable or integrable $g:V\to\mathbb R$,
+$$
+\int_V g(y)\,dy
+=\int_U g(T(x))\left|\det DT(x)\right|\,dx.
+$$
+Equivalently,
+$$
+\frac{d(T_*\lambda_U)}{d\lambda_V}(y)
+=\left|\det DT^{-1}(y)\right|
+=\frac{1}{\left|\det DT(T^{-1}(y))\right|}
+$$
+for $\lambda_V$-almost every $y\in V$.
+:::
+
+::: {.proof}
+The first identity is the multivariable change-of-variables theorem, first for compactly supported continuous functions and then for nonnegative measurable functions by approximation. Applying the push-forward integration identity to $T_*\lambda_U$ and substituting $x=T^{-1}(y)$ gives
+$$
+\int_Vg(y)\,d(T_*\lambda_U)(y)
+=\int_Vg(y)|\det DT^{-1}(y)|\,dy.
+$$
+Uniqueness in @thm-radon-nikodym yields the stated derivative.
+:::
+
+If a measure $\mu$ on $U$ has density $f=d\mu/d\lambda_U$, then its image under $T$ has density
+$$
+\frac{d(T_*\mu)}{d\lambda_V}(y)
+=f(T^{-1}(y))\left|\det DT^{-1}(y)\right|.
+$$
+Indeed, for every nonnegative measurable $g$,
+$$
+\int_Vg\,d(T_*\mu)
+=\int_Ug(T(x))f(x)\,dx
+=\int_Vg(y)f(T^{-1}(y))|\det DT^{-1}(y)|\,dy.
+$$
+For the dilation $T(x)=ax$ on $\mathbb R$, $a\neq0$, the factor is $|a|^{-1}$. The transformed density is therefore $f(y/a)/|a|$, expressing conservation of total mass under a change of scale.
+
+There is also a purely measure-theoretic transport rule that does not require Euclidean coordinates. Suppose $T:X\to Y$ is a measurable bijection with measurable inverse, and $\mu\ll\nu$ on $X$. Then $T_*\mu\ll T_*\nu$: if $(T_*\nu)(B)=\nu(T^{-1}B)=0$, absolute continuity gives $\mu(T^{-1}B)=0$. Moreover,
+$$
+\frac{d(T_*\mu)}{d(T_*\nu)}(y)
+=\frac{d\mu}{d\nu}(T^{-1}(y))
+\quad (T_*\nu)\text{-a.e.}
+$$
+Indeed, if $f=d\mu/d\nu$, then
+$$
+\int_B f(T^{-1}(y))\,d(T_*\nu)(y)
+=\int_{T^{-1}(B)}f(x)\,d\nu(x)
+=\mu(T^{-1}(B))
+=(T_*\mu)(B).
+$$
+The Jacobian does not appear in this derivative because both numerator and denominator have been transported. It appears when the transported measure is instead compared with a fixed Lebesgue reference measure on the target.
+
+For a measurable map that is not one-to-one, the push-forward identity remains valid, but the simple composition with $T^{-1}$ is unavailable. Multiple preimages contribute to the transported density. In one dimension, if the domain can be partitioned into intervals on each of which a differentiable map $T$ is one-to-one with nonzero derivative, then, at regular target points,
+$$
+\frac{d(T_*\mu)}{d\lambda}(y)
+=\sum_{x\in T^{-1}(\{y\})}
+\frac{f(x)}{|T'(x)|}.
+$$
+This is the same change-of-variables principle applied branch by branch; bijectivity in the theorem suppresses the sum.
+
+The fraction notation for Radon–Nikodym derivatives is further justified by a chain rule.
+
+::: {#prp-rn-chain-rule}
+## Radon–Nikodym chain and reciprocal rules
+
+Let $\mu$, $\nu$, and $\rho$ be $\sigma$-finite measures.
+
+1. If $\mu\ll\nu\ll\rho$, then
+   $$
+   \frac{d\mu}{d\rho}
+   =\frac{d\mu}{d\nu}\frac{d\nu}{d\rho}
+   \quad \rho\text{-a.e.}
+   $$
+2. If $\mu$ and $\nu$ are equivalent, meaning $\mu\ll\nu$ and $\nu\ll\mu$, then
+   $$
+   \frac{d\nu}{d\mu}
+   =\left(\frac{d\mu}{d\nu}\right)^{-1}
+   \quad \mu\text{-a.e.}
+   $$
+   The derivative $d\mu/d\nu$ is then strictly positive $\nu$-a.e.
+:::
+
+::: {.proof}
+Put $f=d\mu/d\nu$ and $g=d\nu/d\rho$. For every measurable $A$, repeated use of @prp-integration-rn gives
+$$
+\mu(A)=\int_Af\,d\nu=\int_Afg\,d\rho.
+$$
+Uniqueness in @thm-radon-nikodym proves the chain rule. If the measures are equivalent, apply the chain rule to $\mu\ll\nu\ll\mu$; since $d\mu/d\mu=1$ a.e., the two derivatives multiply to one. Equivalence also rules out a positive-measure zero set of either derivative.
+:::
+
+The hypotheses matter. If only $\mu\ll\nu$ is known, the reciprocal derivative need not exist. Likewise, algebraic cancellation of the symbols $d\mu$, $d\nu$, and $d\rho$ is a mnemonic, not a proof; the displayed rules hold as identities between almost-everywhere equivalence classes, and their null sets refer to different measures.
+
+## 🔭 The $\pi$-$\lambda$ theorem {#sec-III-5-5}
+
+The final result provides an efficient way to extend identities from a generating class of sets to its generated $\sigma$-algebra.
+
+::: {#def-pi-lambda-systems}
+## $\pi$-systems and $\lambda$-systems
+
+Let $X$ be a set.
+
+- A collection $\mathcal P\subseteq2^X$ is a **$\pi$-system** if it is closed under finite intersections.
+- A collection $\mathcal L\subseteq2^X$ is a **$\lambda$-system** if $X\in\mathcal L$, $A\in\mathcal L$ implies $X\setminus A\in\mathcal L$, and every pairwise disjoint sequence $(A_n)$ in $\mathcal L$ satisfies $\bigcup_nA_n\in\mathcal L$.
+:::
+
+A $\sigma$-algebra is both a $\pi$-system and a $\lambda$-system, but either structure separately is weaker.
+
+::: {#thm-pi-lambda}
+## Dynkin's $\pi$-$\lambda$ theorem
+
+If $\mathcal P$ is a $\pi$-system and $\mathcal L$ is a $\lambda$-system containing $\mathcal P$, then
+$$
+\sigma(\mathcal P)\subseteq\mathcal L.
+$$
+Equivalently, the smallest $\lambda$-system containing a $\pi$-system $\mathcal P$ is $\sigma(\mathcal P)$.
+:::
+
+::: {.proof}
+Let $\lambda(\mathcal P)$ be the smallest $\lambda$-system containing $\mathcal P$. For $A\subseteq X$, define $\mathcal D_A=\{B:A\cap B\in\lambda(\mathcal P)\}$. Closure properties of $\lambda$-systems show first that $\mathcal D_A$ contains $\lambda(\mathcal P)$ when $A\in\mathcal P$, and then, reversing the roles, that this holds for every $A\in\lambda(\mathcal P)$. Hence $\lambda(\mathcal P)$ is closed under intersections. A $\lambda$-system closed under intersections is a $\sigma$-algebra, so it contains $\sigma(\mathcal P)$. The reverse inclusion follows from minimality.
+:::
+
+The theorem yields the standard uniqueness principle for measures.
+
+::: {#cor-measure-uniqueness-pi-system}
+## Uniqueness from a generating $\pi$-system
+
+Let $\mu$ and $\nu$ be finite measures on $(X,\mathcal F)$ with $\mu(X)=\nu(X)$. If $\mathcal P$ is a $\pi$-system generating $\mathcal F$ and
+$$
+\mu(A)=\nu(A)
+\qquad\text{for every }A\in\mathcal P,
+$$
+then $\mu=\nu$ on $\mathcal F$.
+:::
+
+::: {.proof}
+The class $\mathcal L=\{A\in\mathcal F:\mu(A)=\nu(A)\}$ is a $\lambda$-system: equality of total masses handles complements, and countable additivity handles disjoint unions. Since $\mathcal P\subseteq\mathcal L$, @thm-pi-lambda gives $\mathcal F=\sigma(\mathcal P)\subseteq\mathcal L$.
+:::
+
+For example, the half-lines $(-\infty,t]$, $t\in\mathbb R$, form a $\pi$-system generating $\mathcal B(\mathbb R)$. Two probability measures on $\mathbb R$ that agree on all such half-lines therefore agree on every Borel set. More generally, in product spaces, measurable rectangles form a generating $\pi$-system. These reductions allow identities established on simple sets to determine the corresponding measures everywhere.
+
+For $\sigma$-finite rather than finite measures, the same uniqueness argument works after choosing a countable cover by sets of finite measure, provided the cover can be taken from the generating $\pi$-system and both measures are finite on each covering set. Apply the finite result to restrictions on each piece and then take their union. Some finiteness hypothesis is essential: equality on a generating class alone need not determine two measures if both take the value $\infty$ on every generator used in the comparison.
+
+The chapter's conclusions fit into one sequence. Absolute continuity $\mu\ll\nu$ is the null-set condition that permits a density; @thm-radon-nikodym produces that density; @thm-lebesgue-decomposition separates the part for which such a density exists from the singular remainder; and change of variables and the Radon–Nikodym chain rule calculate how densities behave when either the reference measure or the coordinates change. The $\pi$-$\lambda$ theorem then supplies a compact method for proving that the resulting measure identities hold on an entire $\sigma$-algebra.

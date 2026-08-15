@@ -1,0 +1,244 @@
+# The Multivariate Normal and the Delta Method {#sec-VI-5}
+
+This chapter consolidates the multivariate normal distribution and develops the delta method — the two ingredients behind most asymptotic normality statements in applied statistics.
+
+## The multivariate normal distribution, consolidated {#sec-VI-5-1}
+
+The normal law in $\mathbb R^d$ is most usefully characterized either as an affine image of independent standard normals or by its characteristic function. These descriptions include singular covariance matrices without requiring a density.
+
+::: {#def-multivariate-normal}
+## Multivariate normal distribution
+
+A random vector $X\in\mathbb R^d$ has the multivariate normal distribution $N_d(\mu,\Sigma)$ if
+$$
+X=\mu+AZ,
+$$
+where $\mu\in\mathbb R^d$, $Z\in\mathbb R^r$ has independent $N(0,1)$ coordinates, and $A\in\mathbb R^{d\times r}$ satisfies $AA^T=\Sigma$. Here $\Sigma$ is symmetric positive semidefinite.
+
+Equivalently, $X$ is $N_d(\mu,\Sigma)$ if its characteristic function is
+$$
+\varphi_X(t)=E(e^{it^TX})
+=\exp\!\left(it^T\mu-\frac12t^T\Sigma t\right),
+\qquad t\in\mathbb R^d.
+$$
+:::
+
+The equivalence follows by applying the univariate normal characteristic function to $t^TAZ$. Conversely, every symmetric positive semidefinite $\Sigma$ has a square root $A$ with $AA^T=\Sigma$, as developed in @prp-IV3-psd-characterisations. The characteristic function also shows immediately that $E(X)=\mu$ and $\operatorname{Cov}(X)=\Sigma$.
+
+The matrix $A$ is not unique, but the law of $\mu+AZ$ depends on it only through $AA^T$. Indeed, two such constructions have the same characteristic function and hence the same law. One may always take $r=d$ and $A=\Sigma^{1/2}$, the symmetric positive semidefinite square root. Alternatively, if $\operatorname{rank}(\Sigma)=r<d$, an eigenvalue decomposition gives a $d\times r$ factor and exhibits the $r$ genuinely random directions of the law.
+
+An equivalent scalar-projection characterization is also useful: $X$ is multivariate normal if and only if $a^TX$ is univariate normal for every $a\in\mathbb R^d$. Under @def-multivariate-normal,
+$$
+a^TX\sim N(a^T\mu,a^T\Sigma a)
+$$
+by affine closure. Conversely, the characteristic function of $a^TX$ evaluated at $1$ is the multivariate characteristic function of $X$ evaluated at $a$. If all these projections have the displayed normal means and variances, then $X$ has the characteristic function in @def-multivariate-normal. This projection viewpoint anticipates the Cramér–Wold argument in the next section.
+
+When $\Sigma$ is positive definite, $N_d(\mu,\Sigma)$ has density
+$$
+f_X(x)=\frac{1}{(2\pi)^{d/2}(\det\Sigma)^{1/2}}
+\exp\!\left[-\frac12(x-\mu)^T\Sigma^{-1}(x-\mu)\right],
+\qquad x\in\mathbb R^d.
+$$ {#eq-mvn-density}
+If $\Sigma$ is singular, the law is supported on the affine subspace $\mu+\operatorname{range}(A)$ and has no density with respect to $d$-dimensional Lebesgue measure.
+
+The level sets of the exponent in @eq-mvn-density are ellipsoids
+$$
+\{x:(x-\mu)^T\Sigma^{-1}(x-\mu)=c\}.
+$$
+Eigenvectors of $\Sigma$ give their principal axes, and an eigenvalue $\lambda_j$ gives squared semiaxis length proportional to $\lambda_j$. Thus covariance controls both marginal scale and the orientation of the joint density. The determinant in the normalizing constant is the corresponding volume factor.
+
+::: {#thm-mvn-properties}
+## Properties of the multivariate normal distribution
+
+Let $X\sim N_d(\mu,\Sigma)$.
+
+1. **Affine closure.** For $B\in\mathbb R^{m\times d}$ and $b\in\mathbb R^m$,
+   $$
+   BX+b\sim N_m(B\mu+b,B\Sigma B^T).
+   $$
+2. **Marginals.** Partition
+   $$
+   X=\begin{pmatrix}X_1\\X_2\end{pmatrix},\quad
+   \mu=\begin{pmatrix}\mu_1\\\mu_2\end{pmatrix},\quad
+   \Sigma=\begin{pmatrix}\Sigma_{11}&\Sigma_{12}\\
+   \Sigma_{21}&\Sigma_{22}\end{pmatrix}.
+   $$
+   Then $X_1\sim N(\mu_1,\Sigma_{11})$ and $X_2\sim N(\mu_2,\Sigma_{22})$.
+3. **Conditionals.** If $\Sigma_{22}$ is positive definite, then
+   $$
+   X_1\mid X_2=x_2\sim N\!\left(
+   \mu_1+\Sigma_{12}\Sigma_{22}^{-1}(x_2-\mu_2),
+   \Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}
+   \right).
+   $$
+4. **Quadratic form.** If $\Sigma$ is positive definite, then
+   $$
+   (X-\mu)^T\Sigma^{-1}(X-\mu)\sim\chi_d^2.
+   $$
+:::
+
+::: {.proof}
+Affine closure follows from $X=\mu+AZ$ or by substituting $B^Tt$ into the characteristic function. Marginals are coordinate projections and hence a special case. For conditionals, factor the exponent in @eq-mvn-density by completing the square in $x_1$; the remaining covariance is the Schur complement of $\Sigma_{22}$. Finally, with $Z=\Sigma^{-1/2}(X-\mu)\sim N_d(0,I_d)$, the quadratic form is $Z^TZ=\sum_{j=1}^dZ_j^2$, which has the $\chi_d^2$ law.
+:::
+
+The conditional statement also follows from an independent-residual decomposition. Define
+$$
+R=X_1-\mu_1-\Sigma_{12}\Sigma_{22}^{-1}(X_2-\mu_2).
+$$
+This is an affine transformation of $X$, hence is jointly normal with $X_2$, and direct covariance calculation gives
+$$
+\operatorname{Cov}(R,X_2)
+=\Sigma_{12}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{22}=0.
+$$
+Thus $R$ and $X_2$ are independent. Moreover,
+$$
+\operatorname{Cov}(R)
+=\Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}.
+$$
+Conditioning on $X_2=x_2$ leaves the law of $R$ unchanged and yields exactly the mean and covariance stated in @thm-mvn-properties. This derivation also shows why the conditional covariance does not depend on the observed value $x_2$.
+
+Two jointly normal subvectors are independent exactly when their cross-covariance is zero. Indeed, block-diagonal covariance makes the joint characteristic function factor into the product of the two marginal characteristic functions. This implication is special to joint normality; zero covariance alone does not imply independence for general distributions.
+
+::: {#exm-VI4-bivariate-normal-conditional}
+## Conditional bivariate normal law
+
+For the bivariate standardized case,
+$$
+\begin{pmatrix}X_1\\X_2\end{pmatrix}
+\sim N_2\!\left(
+\begin{pmatrix}0\\0\end{pmatrix},
+\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix}
+\right),\qquad |\rho|<1,
+$$
+the conditional formula becomes
+$$
+X_1\mid X_2=x_2\sim N(\rho x_2,1-\rho^2).
+$$
+Conditioning shifts the mean linearly toward the observed value of the other coordinate and reduces variance by $\rho^2$. At $\rho=0$ the conditional law equals the marginal law, consistently with independence. As $|\rho|\uparrow1$, the conditional variance tends to zero and the full-rank density approaches a law concentrated on a line.
+:::
+
+## Multivariate CLT via Cramér–Wold {#sec-VI-5-2}
+
+Weak convergence in $\mathbb R^d$ can be checked through all one-dimensional linear projections.
+
+::: {#thm-cramer-wold}
+## Cramér–Wold device
+
+Let $X_n$ and $X$ be random vectors in $\mathbb R^d$. Then
+$$
+X_n\overset{d}{\longrightarrow}X
+$$
+if and only if, for every $a\in\mathbb R^d$,
+$$
+a^TX_n\overset{d}{\longrightarrow}a^TX.
+$$
+:::
+
+::: {.proof}
+The forward implication is the continuous mapping theorem (@thm-cmt). Conversely, convergence of every projection gives convergence of multivariate characteristic functions because
+$$
+\varphi_{X_n}(t)=E(e^{it^TX_n})=\varphi_{t^TX_n}(1).
+$$
+The multivariate form of @thm-levy-continuity then gives weak convergence.
+:::
+
+The quantifier over every $a$ is essential. Convergence of the coordinate projections alone does not determine joint convergence, because coordinates do not record dependence. Cramér–Wold uses all directions, including sums such as $X_{n,1}+X_{n,2}$, and those additional projections encode the joint law. It is enough to use all $a$ in a dense subset of $\mathbb R^d$, together with continuity, but the all-directions statement is cleaner and is normally the form applied.
+
+::: {#thm-multivariate-clt}
+## Multivariate central limit theorem
+
+Let $X_1,X_2,\ldots$ be i.i.d. random vectors in $\mathbb R^d$ with $E(X_1)=\mu$ and finite covariance matrix $\Sigma$. Then
+$$
+\sqrt n(\bar X_n-\mu)\overset{d}{\longrightarrow}N_d(0,\Sigma).
+$$
+The statement permits singular $\Sigma$.
+:::
+
+::: {.proof}
+For every $a\in\mathbb R^d$, the scalar variables $a^TX_j$ are i.i.d. with mean $a^T\mu$ and variance $a^T\Sigma a$. If this variance is positive, @thm-clt-classical gives
+$$
+a^T\sqrt n(\bar X_n-\mu)\overset{d}{\longrightarrow}
+N(0,a^T\Sigma a),
+$$
+which is the law of $a^TZ$ for $Z\sim N_d(0,\Sigma)$. If the variance is zero, the projection is almost surely constant and the same conclusion holds degenerately. Apply @thm-cramer-wold.
+:::
+
+::: {#exm-mvn-estimating-equations .column-margin}
+## 📊 Joint estimating-equation limits and Wald quadratic forms
+
+Suppose an estimator $\hat\theta_n\in\mathbb R^p$ solves an estimating equation
+$$
+0=\frac1n\sum_{i=1}^n\psi(Y_i,\hat\theta_n),
+\qquad
+\sqrt n(\hat\theta_n-\theta_0)
+=-A^{-1}\frac1{\sqrt n}\sum_{i=1}^n\psi(Y_i,\theta_0)+o_P(1),
+\qquad
+\sqrt n(\hat\theta_n-\theta_0)
+\overset{d}{\longrightarrow}N_p(0,V),
+\qquad V=A^{-1}BA^{-T}.
+$$
+Here $E\{\psi(Y_i,\theta_0)\}=0$, $A$ is the derivative limit, and $B=\operatorname{Cov}\{\psi(Y_i,\theta_0)\}$. The multivariate CLT supplies the joint limit. If $V$ is positive definite and $\widehat V\overset{P}{\to}V$, then @thm-mvn-properties gives
+
+$$
+W_n=n(\hat\theta_n-\theta_0)^T\widehat V^{-1}
+(\hat\theta_n-\theta_0)\overset{d}{\longrightarrow}\chi_p^2.
+$$
+:::
+
+## The delta method {#sec-VI-5-3}
+
+Differentiability converts a nonlinear transformation into a linear map plus a remainder that is negligible at the central-limit scale. The relevant differentiability and Taylor expansions were developed in @thm-taylor-lagrange and @thm-multivariate-taylor.
+
+@fig-delta-method shows the local linearization that drives the result.
+
+![The delta method: a smooth g acts locally like its tangent line, so approximate normality propagates through g.](../../figures/delta-method.svg){#fig-delta-method}
+
+::: {#thm-delta-method}
+## Delta method
+
+Let $T_n\in\mathbb R^p$ satisfy
+$$
+\sqrt n(T_n-\theta)\overset{d}{\longrightarrow}N_p(0,\Sigma),
+$$
+and let $g:\mathbb R^p\to\mathbb R^q$ be differentiable at $\theta$, with Jacobian $Dg(\theta)$. Then
+$$
+\sqrt n\{g(T_n)-g(\theta)\}
+\overset{d}{\longrightarrow}
+N_q\!\left(0,Dg(\theta)\Sigma Dg(\theta)^T\right).
+$$
+For $p=q=1$, the limiting variance is $[g'(\theta)]^2\sigma^2$.
+:::
+
+::: {.proof}
+Differentiability gives
+$$
+g(T_n)-g(\theta)
+=Dg(\theta)(T_n-\theta)+r(T_n-\theta),
+\qquad
+\frac{\|r(h)\|}{\|h\|}\to0.
+$$
+The assumed weak convergence implies $\sqrt n(T_n-\theta)=O_P(1)$ and hence $T_n\overset{P}{\to}\theta$. Therefore $\sqrt n\,r(T_n-\theta)=o_P(1)$. Affine closure of the multivariate normal and Slutsky's theorem (@thm-slutsky) give the stated limit.
+:::
+
+The theorem remains correct when $Dg(\theta)$ is rank deficient; the limiting normal law is then singular. If $Dg(\theta)=0$, the first-order limit is degenerate, and a higher-order expansion and a different scaling may be needed for a non-degenerate result.
+
+The derivative is evaluated at the limiting value $\theta$, not at a changing random point. In applications it may be estimated consistently at $T_n$ when a usable standard-error formula is required.
+
+In the scalar case, the method can be remembered as propagation of local scale: an input fluctuation of asymptotic standard deviation $\sigma/\sqrt n$ becomes an output fluctuation of asymptotic standard deviation $|g'(\theta)|\sigma/\sqrt n$. In several dimensions, the covariance transformation $Dg(\theta)\Sigma Dg(\theta)^T$ is the same affine covariance rule as in @thm-mvn-properties. The randomness is asymptotically Gaussian before transformation, and differentiability makes the transformation asymptotically affine.
+
+::: {#exm-delta-wald-transformed-parameters .column-margin}
+## 📊 Wald intervals for transformed parameters
+
+Suppose $\sqrt n(\hat\theta_n-\theta)\overset{d}{\longrightarrow}N(0,V)$ and $\widehat V\overset{P}{\to}V$. For differentiable $g$, the transformed-scale Wald interval is
+$$
+g(\hat\theta_n)\ \mathbin{\pm}\ z_{1-\alpha/2}
+|g'(\hat\theta_n)|\sqrt{\widehat V/n}.
+$$
+
+For log-odds and log hazard ratios, respectively,
+$$
+g(p)=\log\frac{p}{1-p},\quad g'(p)=\frac1{p(1-p)};
+\qquad g(R)=\log R,\quad g'(R)=\frac1R.
+$$
+Thus the log-odds standard error is approximately $\{\hat p(1-\hat p)\}^{-1}\sqrt{\widehat V_p/n}$, while the log-hazard-ratio standard error is $\hat R^{-1}\sqrt{\widehat V_R/n}$. Exponentiating log-scale endpoints gives multiplicative intervals and respects positivity.
+:::

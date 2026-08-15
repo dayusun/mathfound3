@@ -1,0 +1,198 @@
+# Information Measures and Distances Between Distributions {#sec-VI-8}
+
+How far apart are two probability distributions? This chapter collects the standard answers — total variation, Kullback–Leibler, Fisher information — and introduces the Wasserstein distance at concept level.
+
+## Information measures: TV, KL, Fisher information, Cramér--Rao {#sec-VI-8-1}
+
+Probability laws can be compared by disagreement on events or by expected log density ratios. These lead respectively to total variation and Kullback--Leibler divergence.
+
+::: {#def-tv-kl}
+## Total variation and Kullback--Leibler divergence
+
+For probability measures $P$ and $Q$ on $(\Omega,\mathcal F)$, their **total variation distance** is
+$$
+\operatorname{TV}(P,Q)
+=\sup_{A\in\mathcal F}|P(A)-Q(A)|.
+$$
+If $P$ and $Q$ have densities $p$ and $q$ with respect to a common dominating measure $\mu$, then
+$$
+\operatorname{TV}(P,Q)=\frac12\int_\Omega|p-q|\,d\mu.
+$$
+
+If $P\ll Q$, their **Kullback--Leibler divergence** is
+$$
+\operatorname{KL}(P\|Q)
+=\int_\Omega \log\!\left(\frac{dP}{dQ}\right)dP.
+$$
+If $P\not\ll Q$, set $\operatorname{KL}(P\|Q)=+\infty$.
+:::
+
+Total variation is a metric and takes values in $[0,1]$. It has an immediate operational meaning: it is the largest difference that the two laws assign to the same measurable event. For Bernoulli laws with success probabilities $p$ and $q$, the two-point calculation gives
+$$
+\operatorname{TV}(\operatorname{Bern}(p),\operatorname{Bern}(q))=|p-q|.
+$$
+
+If $P$ and $Q$ have common dominating densities, write $A=\{p\geq q\}$. Since $\int(p-q)\,d\mu=0$,
+$$
+P(A)-Q(A)
+=\int_A(p-q)\,d\mu
+=\frac12\int|p-q|\,d\mu.
+$$
+No other event can produce a larger difference, which proves the density formula in @def-tv-kl. Equivalently, total variation is the smallest possible mismatch probability over all couplings $(X,Y)$ with laws $P$ and $Q$:
+$$
+\operatorname{TV}(P,Q)=\inf P(X\neq Y).
+$$
+On a standard Borel space, this coupling characterization and the event characterization express the same global discrepancy in two different forms. The first asks for the best joint realization of the two laws; the second asks for the event on which their probability assignments disagree most.
+
+KL divergence is nonnegative and equals zero exactly when $P=Q$, but it is generally asymmetric and does not obey the triangle inequality. The nonnegativity follows from Jensen's inequality (@thm-jensen) applied to the density ratio, with equality characterized by a constant ratio. Pinsker's inequality connects the two notions:
+$$
+\operatorname{TV}(P,Q)^2
+\leq\frac12\operatorname{KL}(P\|Q).
+$$
+The Radon--Nikodym derivative used here is the density-ratio construction given by @thm-radon-nikodym.
+
+For probability masses $(p_j)$ and $(q_j)$ on a countable set,
+$$
+\operatorname{KL}(P\|Q)=\sum_j p_j\log\frac{p_j}{q_j},
+$$
+with $0\log(0/q)=0$ and a value of $+\infty$ if some $p_j>0$ while $q_j=0$. For product laws, density ratios multiply and logarithms add. Hence, whenever the terms are finite,
+$$
+\operatorname{KL}(P_1\otimes P_2\|Q_1\otimes Q_2)
+=\operatorname{KL}(P_1\|Q_1)+\operatorname{KL}(P_2\|Q_2).
+$$
+This additivity contrasts with total variation, whose value remains bounded by one regardless of the number of product factors.
+
+::: {#exm-VI6-bernoulli-tv-kl}
+## TV and KL for two Bernoulli laws
+
+For $P=\operatorname{Bern}(3/4)$ and $Q=\operatorname{Bern}(1/2)$,
+$$
+\operatorname{TV}(P,Q)=\frac14,
+$$
+whereas
+$$
+\operatorname{KL}(P\|Q)
+=\frac34\log\frac32+\frac14\log\frac12
+\approx0.131.
+$$
+Reversing the arguments gives approximately $0.144$, displaying the asymmetry. Pinsker's inequality reads $0.0625\leq0.0654$ in this example.
+:::
+
+Fisher information is a local property of a smoothly parameterized family of laws.
+
+::: {#def-fisher-information}
+## Fisher information
+
+Let $\{P_\theta:\theta\in\Theta\subseteq\mathbb R^p\}$ have densities $p_\theta$ with respect to a common measure. The **score** is
+$$
+U_\theta(X)=\nabla_\theta\log p_\theta(X),
+$$
+and the **Fisher information matrix** is
+$$
+I(\theta)=E_\theta[U_\theta U_\theta^{T}].
+$$
+Under regularity conditions permitting differentiation under the integral sign,
+$$
+E_\theta[U_\theta]=0
+\quad\text{and}\quad
+I(\theta)=-E_\theta[\nabla_\theta^2\log p_\theta(X)].
+$$
+For a scalar parameter, $I(\theta)=E_\theta[U_\theta^2]$.
+:::
+
+The equality of the two information formulas follows by differentiating $\int p_\theta\,d\mu=1$ once and twice. For independent observations, log densities and scores add; the cross terms have expectation zero. Consequently Fisher information is additive. In particular, $n$ independent observations from the same one-observation model carry information $nI(\theta)$.
+
+Fisher information also describes the second-order local behavior of KL. Under the same regularity conditions, for a scalar increment $h$,
+$$
+\operatorname{KL}(P_\theta\|P_{\theta+h})
+=\frac12h^2I(\theta)+o(h^2).
+$$
+The first-order term vanishes because the score has mean zero. Thus $I(\theta)$ is the local quadratic curvature of divergence within the model, linking the global density-ratio measure to local parameter sensitivity.
+
+The inverse of Fisher information bounds the variance of unbiased estimators.
+
+::: {#thm-cramer-rao}
+## Cramér--Rao lower bound
+
+Let $\theta\in\Theta\subseteq\mathbb R$, and suppose the model satisfies the regularity conditions needed to interchange differentiation and integration. If $T(X)$ is square-integrable and unbiased for a differentiable function $g(\theta)$, then
+$$
+\operatorname{Var}_\theta(T)
+\geq\frac{[g'(\theta)]^2}{I(\theta)},
+$$
+provided $0<I(\theta)<\infty$. In particular, an unbiased estimator of $\theta$ satisfies
+$$
+\operatorname{Var}_\theta(T)\geq I(\theta)^{-1}.
+$$
+:::
+
+The argument is Cauchy--Schwarz in $L^2(P_\theta)$. Differentiating $E_\theta[T]=g(\theta)$ gives
+$$
+g'(\theta)=E_\theta[TU_\theta]
+=\operatorname{Cov}_\theta(T,U_\theta),
+$$
+because $E_\theta[U_\theta]=0$. Therefore
+$$
+[g'(\theta)]^2
+\leq\operatorname{Var}_\theta(T)\operatorname{Var}_\theta(U_\theta)
+=\operatorname{Var}_\theta(T)I(\theta).
+$$
+
+::: {#exm-VI6-bernoulli-cramer-rao}
+## Cramér--Rao bound in the Bernoulli model
+
+For one $\operatorname{Bern}(\theta)$ observation,
+$$
+U_\theta(X)=\frac{X-\theta}{\theta(1-\theta)},
+\qquad
+I(\theta)=\frac1{\theta(1-\theta)}.
+$$
+For $n$ independent observations, the bound for an unbiased estimator of $\theta$ is $\theta(1-\theta)/n$. The sample mean has exactly this variance, so equality is attained in this model.
+:::
+
+## Wasserstein distance as a concept {#sec-VI-8-2}
+
+Total variation compares probabilities assigned to events, and KL compares density ratios. Wasserstein distance instead accounts for the geometry of the underlying sample space by measuring how far probability mass must move.
+
+@fig-wasserstein-transport pictures the optimal-transport reading of the distance.
+
+![Wasserstein distance measures the cost of transporting the mass of P onto Q.](../../figures/wasserstein-transport.svg){#fig-wasserstein-transport}
+
+::: {#def-wasserstein-concept}
+## Wasserstein distance
+
+Let $(S,d)$ be a complete separable metric space and let $p\geq1$. For probability measures $P$ and $Q$ having finite $p$th moments, the **$p$-Wasserstein distance** is
+$$
+W_p(P,Q)
+=\left(
+\inf_{\pi\in\Pi(P,Q)}
+\int_{S\times S}d(x,y)^p\,d\pi(x,y)
+\right)^{1/p},
+$$
+where $\Pi(P,Q)$ is the set of probability measures on $S\times S$ whose first marginal is $P$ and whose second marginal is $Q$. Each $\pi$ is a **coupling**, or transport plan, between the two laws.
+
+On $S=\mathbb R$, if $P$ and $Q$ have finite first moments and distribution functions $F$ and $G$, then
+$$
+W_1(P,Q)=\int_{-\infty}^{\infty}|F(t)-G(t)|\,dt.
+$$
+:::
+
+The integral in the definition is the expected transportation cost under a coupling. The infimum selects the least costly way to match mass drawn from $P$ with mass drawn from $Q$. For point masses, there is only one coupling and
+$$
+W_p(\delta_x,\delta_y)=d(x,y).
+$$
+Thus Wasserstein distance retains the distance between locations, whereas total variation gives $\operatorname{TV}(\delta_x,\delta_y)=1$ whenever $x\neq y$, however close the points are.
+
+::: {#rem-wasserstein-comparison .column-margin}
+## 📊 Comparing distributions beyond TV and KL
+
+Wasserstein distance distinguishes whether discrepant mass moves a short or long distance, information absent from TV and not expressed directly by KL. It is therefore useful when the geometry of the outcome space matters, subject to the required moment conditions.
+:::
+
+Finite moments are part of the geometry, not a technical decoration. If $P$ has finite $p$th moment and $Q$ does not, every coupling has infinite $p$th transport cost, so the extended value of $W_p(P,Q)$ is infinite. On the class of laws with finite $p$th moments, $W_p$ is a metric. Its triangle inequality is obtained by consistently coupling a draw from $P$ to one from $Q$ and then to one from a third law, followed by Minkowski's inequality.
+
+On the real line the optimal matching pairs equal quantile ranks. Equivalently, for generalized inverse distribution functions $F^{-1}$ and $G^{-1}$,
+$$
+W_p(P,Q)^p
+=\int_0^1|F^{-1}(u)-G^{-1}(u)|^p\,du.
+$$
+For $p=1$, the area between the two CDFs equals the average distance between paired quantiles, giving the formula in @def-wasserstein-concept. For example, if $Q$ is the translate of $P$ by $a$, the common-quantile coupling moves every point by $|a|$, so $W_p(P,Q)=|a|$.

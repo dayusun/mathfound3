@@ -1,0 +1,525 @@
+# Compact Operators, the Spectral Theorem, and Weak Topologies {#sec-V-5}
+
+## Compact operators {#sec-V-5-1}
+
+A compact operator turns bounded input sequences into output sequences with
+norm-convergent subsequences.
+
+:::{#def-compact-operator}
+## Compact operator
+
+Let $X$ and $Y$ be normed spaces. A linear operator $T:X\to Y$ is
+**compact** if it maps bounded subsets of $X$ to relatively compact subsets
+of $Y$. Equivalently, whenever $(x_n)$ is bounded in $X$, the sequence
+$(Tx_n)$ has a norm-convergent subsequence in $Y$.
+
+The vector space of compact operators from $X$ to $Y$ is denoted
+$K(X,Y)$.
+:::
+
+Compactness is stronger than boundedness. Indeed, if $T$ is compact and
+$(x_n)$ is any bounded sequence containing the points of the unit ball to
+arbitrary accuracy, then the image cannot be unbounded. More directly, if
+$T$ were unbounded, one could choose $x_n$ with $\|x_n\|\leq 1$ and
+$\|Tx_n\|\geq n$, whose image sequence has no convergent subsequence. Thus
+$K(X,Y)\subseteq B(X,Y)$.
+
+Every finite-rank bounded operator is compact. If
+$\operatorname{ran}T$ is finite-dimensional, the image under $T$ of a
+bounded set is bounded in a finite-dimensional space, and bounded sequences
+there have convergent subsequences. Compact operators are also stable under
+the elementary operations needed in operator calculus:
+
+- if $S,T\in K(X,Y)$ and $a,b$ are scalars, then $aS+bT\in K(X,Y)$;
+- if $T\in K(X,Y)$, $A\in B(W,X)$, and $B\in B(Y,Z)$, then
+  $TA\in K(W,Y)$ and $BT\in K(X,Z)$;
+- $K(X,Y)$ is closed in $B(X,Y)$ under the operator norm.
+
+For the last assertion, suppose $T_m\to T$ in operator norm. Given a
+bounded sequence $(x_n)$, successively choose subsequences on which
+$T_1x_n,T_2x_n,\ldots$ converge, and take the diagonal subsequence
+$(x_{n_k})$. For a bound $\|x_n\|\leq M$,
+$$
+\|Tx_{n_k}-Tx_{n_l}\|
+\leq 2M\|T-T_m\|+\|T_mx_{n_k}-T_mx_{n_l}\|.
+$$
+First choose $m$ large and then $k,l$ large. The image diagonal sequence is
+Cauchy and hence convergent when $Y$ is Banach.
+
+Consequently, every operator-norm limit of finite-rank operators is compact.
+On Hilbert spaces the converse holds: every compact operator is an
+operator-norm limit of finite-rank operators. More generally, this converse
+depends on an approximation property of the spaces involved and is not a
+definition of compactness on arbitrary Banach spaces.
+
+:::{#exm-V5-diagonal-compact}
+## A compact diagonal operator
+
+Define $T:\ell^2\to\ell^2$ by
+$$
+T(x_1,x_2,\ldots)=(x_1,x_2/2,x_3/3,\ldots).
+$$
+Let $T_N$ retain the first $N$ coordinates of $Tx$ and set the remaining
+coordinates to zero. Then $T_N$ has rank $N$, and
+$$
+\|T-T_N\|
+=\sup_{\|x\|_2\leq 1}
+\left(\sum_{j>N}\frac{|x_j|^2}{j^2}\right)^{1/2}
+=\frac{1}{N+1}.
+$$
+The upper bound follows from $j^{-1}\leq(N+1)^{-1}$ for $j>N$, and equality
+is attained at $x=e_{N+1}$. Hence $T_N\to T$ in operator norm and $T$ is
+compact. In particular, $Te_n=e_n/n\to0$ in norm, although the bounded
+orthonormal sequence $(e_n)$ has no norm-convergent subsequence.
+:::
+
+This example also isolates the obstruction for the identity. If $H$ is an
+infinite-dimensional Hilbert space with orthonormal sequence $(e_n)$, then
+$\|e_n-e_m\|=\sqrt2$ for $n\ne m$. Thus the identity $I:H\to H$ is bounded
+but not compact. More generally, the identity on a normed space is compact
+if and only if the space is finite-dimensional.
+
+Integral operators provide an important class beyond diagonal examples. If
+$K\in L^2(A\times A)$, then
+$$
+(T_Kf)(s)=\int_A K(s,t)f(t)\,dt
+$$
+defines a bounded operator on $L^2(A)$.
+
+:::{#def-V5-hilbert-schmidt}
+## Hilbert--Schmidt integral operator
+
+An integral operator $T_K$ whose kernel $K$ belongs to $L^2(A\times A)$ is
+called a **Hilbert--Schmidt integral operator**.
+:::
+
+Approximating $K$ in $L^2(A\times A)$ by finite sums
+$\sum_{j=1}^m a_j(s)b_j(t)$ approximates $T_K$ in operator norm by
+finite-rank operators. Therefore $T_K$ is compact.
+
+Compactness is preserved by passage to the adjoint. **Schauder's theorem**
+states that, for Banach spaces $X,Y$ and $T\in B(X,Y)$,
+$$
+T\in K(X,Y)\quad\Longleftrightarrow\quad
+T^*\in K(Y^*,X^*).
+$$
+One direction may be seen by covering $T$ of the unit ball by finitely many
+small balls. Functionals of norm at most one are then determined, up to a
+controlled error after composition with $T$, by their values on the finite
+set of centres. This makes the image under $T^*$ totally bounded. Applying
+the result to $T^*$ and using the canonical embeddings into the bidual gives
+the converse. In Hilbert spaces, where adjoints again act between Hilbert
+spaces, the statement takes the familiar form: $T$ is compact if and only if
+$T^*$ is compact.
+
+A compact operator has a useful interaction with weak convergence. If
+$x_n\rightharpoonup x$ in $X$ and $T\in K(X,Y)$, then
+$Tx_n\to Tx$ in norm. Weakly convergent sequences are bounded. Every
+subsequence of $(Tx_n)$ has, by compactness, a norm-convergent further
+subsequence; bounded linear functionals show that its only possible limit is
+$Tx$. Hence the entire image sequence converges to $Tx$. Compact operators
+therefore convert weak convergence into strong convergence.
+
+## Spectral theorem for compact self-adjoint operators {#sec-V-5-2}
+
+Self-adjoint compact operators admit the infinite-dimensional analogue of
+orthogonal diagonalisation, extending the spectral theorem for real symmetric
+matrices (@thm-spectral-symmetric).
+
+:::{#thm-spectral-compact-self-adjoint}
+## Spectral theorem for compact self-adjoint operators
+
+Let $H$ be a Hilbert space and let $T\in K(H,H)$ be self-adjoint. Every
+nonzero point of the spectrum of $T$ is a real eigenvalue of finite
+multiplicity. The set of nonzero eigenvalues is finite or countable, and its
+only possible accumulation point is $0$.
+
+There are mutually orthogonal finite-dimensional eigenspaces $E_\lambda$
+such that
+$$
+H=\ker T\mathbin{\oplus}
+\overline{\bigoplus_{\lambda\ne0}E_\lambda}.
+$$
+After choosing an orthonormal basis $(e_n)$ of the nonzero eigenspaces and
+writing $Te_n=\lambda_ne_n$, one has
+$$
+Tx=\sum_n\lambda_n\langle x,e_n\rangle e_n,
+\qquad x\in H.
+$$
+If there are infinitely many nonzero eigenvalues, then
+$|\lambda_n|\to0$ under any enumeration respecting multiplicity.
+:::
+
+::: {.proof}
+Self-adjointness makes eigenvalues real and makes eigenspaces belonging to
+distinct eigenvalues orthogonal. Compactness implies that a nonzero
+eigenspace is finite-dimensional: otherwise it contains an orthonormal
+sequence $(e_n)$, while $(Te_n)=(\lambda e_n)$ has no convergent
+subsequence. The same argument rules out infinitely many orthogonal
+eigenvectors whose eigenvalues are bounded away from zero.
+
+The variational identity
+$\|T\|=\sup_{\|x\|=1}|\langle Tx,x\rangle|$ and compactness produce an
+eigenvector with eigenvalue of absolute value $\|T\|$. Restricting $T$ to
+the orthogonal complement of its eigenspace and repeating constructs all
+nonzero eigenspaces. If their closed span had an orthogonal vector outside
+$\ker T$, the same argument applied to the remaining invariant subspace
+would produce another eigenvector, a contradiction. The displayed series
+then follows from orthogonal expansion.
+:::
+
+The zero eigenvalue behaves differently from the nonzero eigenvalues. It may
+have infinite multiplicity, and $0$ may belong to the spectrum without
+being an eigenvalue. For example, the diagonal operator in
+@exm-V5-diagonal-compact is injective, so $0$ is not an eigenvalue, but its
+eigenvalues $1/n$ approach $0$; consequently it has no bounded inverse.
+
+If $T$ is also positive, meaning $\langle Tx,x\rangle\geq0$ for all $x$,
+then every $\lambda_n\geq0$. The truncated spectral operators
+$$
+T_Nx=\sum_{n=1}^N\lambda_n\langle x,e_n\rangle e_n
+$$
+have finite rank and satisfy
+$\|T-T_N\|=\sup_{n>N}|\lambda_n|$. Thus the spectral theorem exhibits the
+finite-rank approximation explicitly.
+
+:::{#exm-V5-fpca-biomarker .column-margin}
+## 📊 Functional PCA of biomarker trajectories
+
+Let $X\in L^2[0,1]$ be a centred random biomarker trajectory with
+$E\|X\|_2^2<\infty$. Its covariance operator satisfies
+$$
+Cf=E[\langle X,f\rangle X],\qquad
+\langle Cf,f\rangle=E[\langle X,f\rangle^2],\qquad
+\operatorname{tr}C=E\|X\|_2^2.
+$$
+Thus $C$ is positive, self-adjoint, and compact. By
+@thm-spectral-compact-self-adjoint, its eigenfunctions $\phi_j$ give scores
+$\xi_j=\langle X,\phi_j\rangle$ and reconstructions
+$X_r=\sum_{j=1}^r\xi_j\phi_j$ with
+$$
+E\|X-X_r\|_2^2=\sum_{j>r}\lambda_j.
+$$
+For $X=A\phi_1+B\phi_2$, with orthonormal $\phi_1,\phi_2$ and variances
+$E(A^2)=4$, $E(B^2)=1$, the first component explains $80\%$ of the variance;
+retaining it leaves error $E\|B\phi_2\|_2^2=1$.
+:::
+
+The self-adjoint theorem also yields a singular-value decomposition for an
+arbitrary compact operator $T:H_1\to H_2$. The operator $T^*T$ is compact,
+self-adjoint, and positive. Apply @thm-spectral-compact-self-adjoint to
+$T^*T$ and write
+$$
+T^*Tv_n=s_n^2v_n,
+\qquad s_1\geq s_2\geq\cdots>0.
+$$
+For $s_n>0$, set $u_n=Tv_n/s_n$. Then
+$$
+\langle u_n,u_m\rangle
+=\frac{\langle v_n,T^*Tv_m\rangle}{s_ns_m}
+=\mathbf1_{\{n=m\}},
+$$
+so $(u_n)$ is orthonormal, and
+$$
+Tx=\sum_n s_n\langle x,v_n\rangle u_n,
+\qquad
+T^*y=\sum_n s_n\langle y,u_n\rangle v_n.
+$$
+The positive numbers $s_n$ are the singular values; if infinitely many are
+present, they tend to zero. The rank-$N$ truncation
+$T_Nx=\sum_{n=1}^Ns_n\langle x,v_n\rangle u_n$ satisfies
+$\|T-T_N\|=s_{N+1}$. Thus compact operators behave like possibly infinite
+matrices whose singular values vanish, while the kernels of $T$ and $T^*$
+account for the unused orthogonal directions.
+
+For compact perturbations of the identity, failure of invertibility remains
+finite-dimensional in character. If $T$ is compact and $\lambda\ne0$, then
+$\lambda I-T$ is injective if and only if it is surjective. More precisely,
+$$
+\operatorname{ran}(\lambda I-T)
+=\ker(\overline\lambda I-T^*)^\perp.
+$$
+This **Fredholm alternative** says that either
+$(\lambda I-T)x=y$ has a unique solution for every $y$, or the homogeneous
+equation has a nonzero solution and supplies the obstruction to solvability.
+
+## Reflexivity and the bidual {#sec-V-5-3}
+
+Every normed space embeds canonically and isometrically into its bidual.
+For $x\in X$, define $Jx\in X^{**}$ by
+$$
+(Jx)(\phi)=\phi(x),\qquad \phi\in X^*.
+$$
+Linearity is immediate, and Hahn--Banach gives
+$$
+\|Jx\|=\sup_{\|\phi\|\leq1}|\phi(x)|=\|x\|.
+$$
+Thus $J:X\to X^{**}$ never loses information, but it need not fill the
+bidual.
+
+:::{#def-V5-reflexive}
+## Reflexive Banach space
+
+A Banach space $X$ is **reflexive** if its canonical embedding
+$J:X\to X^{**}$ is surjective.
+:::
+
+Every finite-dimensional normed space is reflexive. Every Hilbert space is
+reflexive: the Riesz representation theorem of Chapter V.3 (@thm-riesz-representation) identifies
+$H^*$ with $H$, and applying the representation again identifies every
+element of $H^{**}$ with evaluation at a vector of $H$. The spaces
+$\ell^p$ and $L^p(\mu)$ are reflexive for $1<p<\infty$ under the usual
+hypotheses. In contrast, $\ell^1$, $\ell^\infty$, $L^1$, and
+$L^\infty$ are generally not reflexive. For instance,
+$(\ell^1)^*=\ell^\infty$, while $(\ell^\infty)^*$ contains more
+functionals than those represented by elements of $\ell^1$.
+
+Closed subspaces of reflexive spaces are reflexive, and finite products of
+reflexive spaces are reflexive. Duality also yields two useful implications:
+if $X^*$ is reflexive, then $X$ is reflexive; and if $X$ is reflexive, then
+$X^*$ is reflexive.
+
+Reflexivity is precisely the condition that restores compactness of bounded
+sets in the weak topology: a Banach space $X$ is reflexive if and only if
+its closed unit ball is weakly compact. Consequently, every bounded
+sequence in a reflexive Banach space has a weakly convergent subsequence.
+The sequential conclusion uses the Eberlein--Smulian theorem; it cannot be
+obtained merely by replacing topological compactness with sequential
+compactness in an arbitrary topological space.
+
+This result explains both the value and the limitation of reflexivity. The
+unit ball of an infinite-dimensional reflexive space is not norm-compact,
+but it is weakly compact. One may therefore extract a limit after weakening
+the topology, while remaining inside the original space rather than its
+bidual.
+
+## Weak and weak* topologies {#sec-V-5-4}
+
+The weak topology records convergence under every continuous linear
+measurement.
+
+:::{#def-weak-convergence}
+## Weak convergence
+
+Let $X$ be a normed space. A sequence $(x_n)$ **converges weakly** to
+$x\in X$, written $x_n\rightharpoonup x$, if
+$$
+\phi(x_n)\longrightarrow\phi(x)
+\quad\text{for every }\phi\in X^*.
+$$
+The **weak topology** $\sigma(X,X^*)$ is the coarsest topology on $X$ for
+which every member of $X^*$ is continuous.
+:::
+
+Norm convergence implies weak convergence, because
+$|\phi(x_n-x)|\leq\|\phi\|\,\|x_n-x\|$.
+
+:::{#exm-V5-orthonormal-weak}
+## An orthonormal sequence converging weakly
+
+The converse fails in every infinite-dimensional Hilbert space. If $(e_n)$
+is orthonormal, then for each
+$y\in H$, Bessel's inequality gives
+$$
+\sum_{n=1}^\infty|\langle e_n,y\rangle|^2\leq\|y\|^2,
+$$
+so $\langle e_n,y\rangle\to0$. Riesz representation identifies all
+functionals with inner products against fixed $y$, hence
+$e_n\rightharpoonup0$, while $\|e_n\|=1$ for all $n$.
+:::
+
+Weak limits are unique, and weakly convergent sequences are norm-bounded.
+Uniqueness follows because the dual separates points by Hahn--Banach.
+Boundedness follows from uniform boundedness applied to
+$Jx_n\in X^{**}$: pointwise boundedness of $(Jx_n)$ implies
+$\sup_n\|x_n\|<\infty$. Norm is weakly lower semicontinuous, so
+$$
+x_n\rightharpoonup x
+\quad\Longrightarrow\quad
+\|x\|\leq\liminf_{n\to\infty}\|x_n\|.
+$$
+Indeed, choose a norm-one functional attaining $\phi(x)=\|x\|$ and pass to
+the limit in $\phi(x_n)$.
+
+For a dual space there is a second, generally weaker topology.
+
+:::{#def-V5-weak-star}
+## Weak* topology and convergence
+
+Let $X$ be a normed space. The **weak* topology** on $X^*$ is
+$\sigma(X^*,X)$, the coarsest topology making each evaluation map
+$\phi\mapsto\phi(x)$ continuous for fixed $x\in X$. A sequence
+$(\phi_n)$ converges weak* to $\phi$, written
+$\phi_n\overset{w^*}{\longrightarrow}\phi$, if
+$$
+\phi_n(x)\longrightarrow\phi(x)
+\quad\text{for every }x\in X.
+$$
+:::
+
+Weak convergence in $X^*$ tests against every element of $X^{**}$, whereas
+weak* convergence tests only against the canonically embedded copy $JX$.
+Thus weak convergence implies weak* convergence. They coincide on $X^*$
+when $X$ is reflexive; otherwise weak* convergence may be strictly weaker.
+
+The central compactness statement is the Banach--Alaoglu theorem: the closed
+unit ball of $X^*$ is compact in the weak* topology. Its proof regards each
+$\phi$ in that ball as a point of
+$$
+\prod_{x\in X}\{z:|z|\leq\|x\|\},
+$$
+uses compactness of the product, and observes that linearity defines a
+closed subset. ⚠️ The theorem asserts topological compactness, not in general
+that every bounded sequence has a weak*-convergent subsequence. If $X$ is
+separable, however, the weak* topology on the dual unit ball is metrizable,
+and bounded sequences in $X^*$ do have weak*-convergent subsequences.
+
+Combining Banach--Alaoglu with the canonical embedding clarifies
+reflexivity. The dual unit ball is always weak*-compact. If $JX=X^{**}$,
+the weak topology on $X$ is the corresponding weak* topology inherited from
+$X^{**}$, so the unit ball of $X$ is weakly compact. Conversely, weak
+compactness prevents the bidual from containing points outside $JX$.
+
+Weak and weak* topologies are not norm topologies in infinite dimensions,
+and their neighborhoods constrain only finitely many measurements. A basic
+weak neighborhood of $x$ has the form
+$$
+\{z\in X:|\phi_j(z-x)|<\varepsilon,
+\ j=1,\ldots,m\},
+$$
+whereas a basic weak* neighborhood of $\phi$ constrains
+$|\psi(x_j)-\phi(x_j)|$ at finitely many vectors $x_j$. This finite-testing
+description is the reason compactness can return after the norm topology is
+weakened.
+
+Linear subspaces and convex sets have especially clean closure behavior.
+For a linear subspace $M\subseteq X$,
+$$
+\overline M^{\,\mathrm{weak}}=\overline M^{\,\|\cdot\|}.
+$$
+The norm closure is contained in the weak closure because the weak topology
+is coarser. Conversely, if $x$ is outside the norm closure, Hahn--Banach
+provides $\phi\in X^*$ with $\phi=0$ on $M$ and $\phi(x)\ne0$; a weak
+neighborhood defined by $\phi$ separates $x$ from $M$. The same separation
+argument shows that the weak closure and norm closure of any convex subset
+coincide. This does not mean weak and norm convergence coincide: it means
+only that passing from a convex set to its closure introduces no additional
+points under the weaker topology.
+
+## The Fréchet derivative {#sec-V-5-5}
+
+The derivative between Banach spaces is the bounded linear part of a
+uniform first-order approximation.
+It extends the total derivative while retaining one coordinate-free linear
+error criterion.
+
+:::{#def-frechet-derivative}
+## Fréchet derivative
+
+Let $X,Y$ be Banach spaces, let $U\subseteq X$ be open, and let
+$F:U\to Y$. The map $F$ is **Fréchet differentiable at** $x\in U$ if
+there exists a bounded linear operator $DF(x)\in B(X,Y)$ such that
+$$
+\lim_{\|h\|_X\to0}
+\frac{\|F(x+h)-F(x)-DF(x)h\|_Y}{\|h\|_X}=0.
+$$
+The operator $DF(x)$, necessarily unique, is the **Fréchet derivative** of
+$F$ at $x$.
+:::
+
+Uniqueness follows by comparing two candidate derivatives along $h=tv$ and
+letting $t\to0$. Fréchet differentiability implies continuity at the point.
+When $X=\mathbb R^n$ and $Y=\mathbb R^m$, $DF(x)$ is the usual Jacobian
+viewed as a linear map.
+
+Every bounded linear operator $A:X\to Y$ is Fréchet differentiable at every
+$x$, with $DA(x)=A$, because its remainder is identically zero. The same is
+true for an affine map $x\mapsto Ax+b$. Boundedness is essential: the
+derivative in the definition must itself be continuous. Differentiability at
+each point also does not by itself imply that $x\mapsto DF(x)$ is continuous
+in operator norm; when that continuity holds, one writes $F\in C^1(U,Y)$.
+
+:::{#exm-V5-norm-derivative}
+## The norm at the origin
+
+The norm gives a useful boundary case. On a real Hilbert space, the map
+$N(x)=\|x\|$ is Fréchet differentiable at every $x\ne0$, with
+$$
+DN(x)h=\left\langle h,\frac{x}{\|x\|}\right\rangle.
+$$
+It is not differentiable at $0$: if a linear derivative $L$ existed, the
+expansions along $h=tv$ and $h=-tv$ would require both $L(v)=\|v\|$ and
+$L(-v)=\|v\|$, contradicting linearity. Thus even a continuous Lipschitz
+map need not possess a Fréchet derivative everywhere.
+:::
+
+:::{#exm-V5-quadratic-derivatives}
+## Derivatives of quadratic functionals
+
+On a real Hilbert space let $F(x)=\|x\|^2$. Since
+$$
+F(x+h)-F(x)=2\langle x,h\rangle+\|h\|^2,
+$$
+one has $DF(x)h=2\langle x,h\rangle$; the remainder divided by $\|h\|$ is
+$\|h\|\to0$. More generally, for $F(x)=\langle Ax,x\rangle$ with
+$A\in B(H,H)$,
+$$
+DF(x)h=\langle Ah,x\rangle+\langle Ax,h\rangle
+=\langle h,(A^*+A)x\rangle.
+$$
+:::
+
+The directional, or Gâteaux, derivative is
+$$
+D_hF(x)=\lim_{t\to0}\frac{F(x+th)-F(x)}{t},
+$$
+when the limit exists. Fréchet differentiability implies that all these
+directional derivatives exist and equal $DF(x)h$. The converse need not
+hold: directional limits need not combine into a bounded linear map, nor
+need their remainders be uniform over directions. This uniformity is the
+essential strength of the Fréchet definition.
+
+The familiar calculus rules remain operator statements. If $F:U\subseteq
+X\to Y$ is differentiable at $x$ and $G:V\subseteq Y\to Z$ is
+differentiable at $F(x)$, then
+$$
+D(G\circ F)(x)=DG(F(x))\circ DF(x).
+$$
+For a continuous bilinear map $B:Y\times Z\to W$ and differentiable maps
+$F_1,F_2$, differentiation of $B(F_1,F_2)$ gives the corresponding product
+rule. These follow by inserting the first-order expansions and bounding the
+bilinear or composed remainder.
+
+For real-valued maps on a Hilbert space, $DF(x)$ belongs to $H^*$. The Riesz
+representation theorem of Chapter V.3 (@thm-riesz-representation) therefore supplies a unique
+$\nabla F(x)\in H$ such that
+$$
+DF(x)h=\langle h,\nabla F(x)\rangle.
+$$
+The derivative is intrinsically a functional; the gradient is its
+Hilbert-space representer and depends on the chosen inner product.
+
+:::{#exm-V5-influence-functions .column-margin}
+## 📊 Influence functions of the mean and median
+
+Let $T$ map a probability law $P$ to a real feature. On a Hilbert tangent
+space, Riesz representation identifies its derivative with a representer.
+Along contamination by a point mass,
+$$
+P_\varepsilon=(1-\varepsilon)P+\varepsilon\Delta_x,
+\qquad
+\operatorname{IF}(x;T,P)=DT(P)[\Delta_x-P].
+$$
+For the mean, $T(P_\varepsilon)=(1-\varepsilon)\mu_P+\varepsilon x$. For a
+unique median $m$ with continuous density $f(m)>0$, expanding the median
+equation to first order gives
+$$
+\operatorname{IF}(x;\operatorname{mean},P)=x-\mu_P,
+\qquad
+\operatorname{IF}(x;\operatorname{median},P)
+=\frac{\operatorname{sgn}(x-m)}{2f(m)},\quad x\ne m.
+$$
+The mean has unbounded influence, whereas the median has bounded influence.
+If $f(m)=0$, the median derivative does not exist in this form; the ambient
+norm and tangent set also determine whether Fréchet differentiability holds.
+:::

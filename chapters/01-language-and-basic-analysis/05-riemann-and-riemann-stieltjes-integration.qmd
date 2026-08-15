@@ -1,0 +1,336 @@
+# Riemann and Riemann–Stieltjes Integration {#sec-I-5}
+
+This chapter makes the undergraduate integral rigorous and extends it to integrate against a general increasing function — the form statistics uses to integrate against distribution functions.
+
+## The Riemann integral and the Fundamental Theorem of Calculus {#sec-I-5-1}
+
+The Riemann integral defines accumulation through upper and lower approximations on finite intervals.
+
+Let $P$ be a partition $a=x_0<x_1<\cdots<x_n=b$. Put $\Delta x_i=x_i-x_{i-1}$ and $\lVert P\rVert=\max_i\Delta x_i$. For bounded $f:[a,b]\to\mathbb R$, set
+$$
+m_i=\inf_{[x_{i-1},x_i]}f,qquad
+M_i=\sup_{[x_{i-1},x_i]}f
+$$
+and define the lower and upper Darboux sums
+$$
+L(f,P)=\sum_{i=1}^n m_i\Delta x_i,
+\qquad
+U(f,P)=\sum_{i=1}^n M_i\Delta x_i.
+$$
+Refining a partition raises lower sums and lowers upper sums.
+
+:::{#def-riemann-integral}
+## Riemann integral
+
+A bounded function $f:[a,b]\to\mathbb R$ is **Riemann integrable** if
+$$
+\sup_P L(f,P)=\inf_P U(f,P).
+$$
+Their common value is denoted by $\int_a^b f(x)\,dx$.
+:::
+
+Equivalently, for every $\varepsilon>0$ there is a partition $P$ such that $U(f,P)-L(f,P)<\varepsilon$. In terms of tagged partitions, integrability with value $I$ means that all sums
+$$
+\sum_{i=1}^n f(\xi_i)\Delta x_i,
+\qquad \xi_i\in[x_{i-1},x_i],
+$$
+approach $I$ as the mesh approaches zero.
+
+@fig-riemann-sums shows how tagged rectangles approximate the accumulated area as the partition is refined.
+
+![Tagged Riemann sums approximating the area under a curve.](../../figures/riemann-sums.svg){#fig-riemann-sums}
+
+:::{#thm-I3-continuous-riemann}
+## Continuous functions are Riemann integrable
+
+Every continuous $f:[a,b]\to\mathbb R$ is Riemann integrable.
+:::
+
+::: {.proof}
+Uniform continuity makes the oscillation $M_i-m_i$ uniformly small on sufficiently short subintervals. Hence a sufficiently fine partition satisfies
+$$
+U(f,P)-L(f,P)=\sum_i(M_i-m_i)\Delta x_i<\varepsilon.
+$$
+:::
+
+The argument extends immediately to functions that are continuous on finitely many subintervals and have finite one-sided limits at the joining points. A finite number of jumps can be isolated in intervals of arbitrarily small total length; boundedness makes their contribution to $U-L$ arbitrarily small.
+
+:::{#exm-I3-linear-darboux-sums}
+## Darboux sums for a linear function
+
+Take $f(x)=x$ on $[0,1]$ and divide the interval into $n$ equal parts. Since $f$ is increasing,
+$$
+L(f,P_n)=\frac1n\sum_{i=0}^{n-1}\frac in
+=\frac{n-1}{2n},
+\qquad
+U(f,P_n)=\frac1n\sum_{i=1}^{n}\frac in
+=\frac{n+1}{2n}.
+$$
+Both converge to $1/2$, so $\int_0^1x\,dx=1/2$ directly from the definition.
+:::
+
+:::{#exm-I3-dirichlet-nonintegrable}
+## A bounded nonintegrable function
+
+Not every bounded function is integrable. Let
+$$
+d(x)=\begin{cases}1,&x\in\mathbb Q,\\0,&x\notin\mathbb Q.
+\end{cases}
+$$
+Every nondegenerate interval contains both rational and irrational numbers. Thus every upper sum of $d$ on $[0,1]$ equals $1$, while every lower sum equals $0$. The two Darboux bounds never meet. This example isolates the obstruction: persistent oscillation on every scale, rather than merely a finite number of discontinuities.
+:::
+
+The definition also gives linearity, additivity over adjacent intervals, positivity, and the estimate
+$$
+\left|\int_a^b f(x)\,dx\right|
+\le \int_a^b|f(x)|\,dx
+\le (b-a)\sup_{[a,b]}|f|.
+$$
+
+More explicitly, if $f,g$ are Riemann integrable and $r,s\in\mathbb R$, then
+$$
+\int_a^b(rf+sg)=r\int_a^bf+s\int_a^bg.
+$$
+If $a<c<b$, then
+$$
+\int_a^bf=\int_a^cf+\int_c^bf.
+$$
+We adopt the orientation conventions $\int_b^a f=-\int_a^bf$ and $\int_a^a f=0$. Order is preserved: $f\le g$ implies $\int_a^bf\le\int_a^bg$. In particular, if $m\le f\le M$, then
+$$
+m(b-a)\le\int_a^bf\le M(b-a).
+$$
+These facts follow first for lower and upper sums and then pass to their common limits.
+
+:::{#thm-I3-integral-mean-value}
+## Mean Value Theorem for integrals
+
+If $f$ is continuous on $[a,b]$, then some $c\in[a,b]$ satisfies
+$$
+\int_a^b f(x)\,dx=f(c)(b-a).
+$$
+:::
+
+::: {.proof}
+Let $m$ and $M$ be the attained minimum and maximum of $f$. The integral bounds show that its average lies in $[m,M]$. The Intermediate Value Theorem supplies $c$ at which $f$ equals that average.
+:::
+
+:::{#thm-ftc}
+## Fundamental Theorem of Calculus
+
+Let $f$ be Riemann integrable on $[a,b]$ and define
+$$
+F(x)=\int_a^x f(t)\,dt.
+$$
+Then $F$ is continuous on $[a,b]$, and $F'(x)=f(x)$ at every point $x$ where $f$ is continuous. Conversely, if $G\in C^1([a,b])$, then
+$$
+\int_a^b G'(x)\,dx=G(b)-G(a).
+$$
+:::
+
+::: {.proof}
+Boundedness of $f$ gives $|F(y)-F(x)|\le\sup|f|\,|y-x|$. At a continuity point $x$,
+$$
+\frac{F(x+h)-F(x)}h-f(x)
+=\frac1h\int_x^{x+h}[f(t)-f(x)]\,dt,
+$$
+whose absolute value tends to zero by continuity. For the converse, the Mean Value Theorem on each partition interval writes $G(b)-G(a)$ as a Riemann sum for $G'$; the sums converge because $G'$ is continuous.
+:::
+
+Thus differentiation and accumulation are inverse operations under the stated hypotheses. For example, since $(x^3/3)'=x^2$,
+$$
+\int_1^2x^2\,dx=\frac{2^3-1^3}{3}=\frac73.
+$$
+
+The two directions of @thm-ftc have distinct hypotheses. The accumulation function of any Riemann-integrable $f$ is continuous, but it need not be differentiable where $f$ is discontinuous. For instance, if $f(x)=0$ for $x<0$ and $f(x)=1$ for $x\ge0$, then $F(x)=\int_{-1}^x f$ is continuous and piecewise linear but has a corner at zero. Conversely, the evaluation formula assumes enough regularity to ensure that $G'$ is integrable. Mere pointwise existence of a derivative does not guarantee boundedness or Riemann integrability of that derivative.
+
+:::{#rem-I3-integral-antiderivative .margin}
+## ⚠️ Integrability versus antiderivatives
+
+A Riemann-integrable function need not have an antiderivative: a step function is integrable, but a derivative cannot have a jump. Conversely, a derivative can be unbounded and hence fail to be Riemann integrable.
+:::
+
+## Integration by parts, substitution, and improper integrals {#sec-I-5-2}
+
+The product and chain rules, read backward through @thm-ftc, give the two standard transformation rules.
+
+:::{#prp-I3-integration-by-parts}
+## Integration by parts
+
+If $u,v\in C^1([a,b])$, then
+$$
+\int_a^b u(x)v'(x)\,dx
+=u(b)v(b)-u(a)v(a)-\int_a^b u'(x)v(x)\,dx.
+$$
+:::
+
+Indeed, integrate $(uv)'=u'v+uv'$. For example,
+$$
+\int_0^1xe^x\,dx=[xe^x]_0^1-\int_0^1e^x\,dx=1.
+$$
+
+:::{#prp-I3-substitution}
+## Substitution
+
+Let $\varphi:[\alpha,\beta]\to[a,b]$ be continuously differentiable and monotone, with $\varphi(\alpha)=a$ and $\varphi(\beta)=b$. If $f$ is continuous on $[a,b]$, then
+$$
+\int_a^b f(x)\,dx
+=\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,dt.
+$$
+:::
+
+::: {.proof}
+Choose an antiderivative $F$ of $f$ using @thm-ftc. The chain rule gives $(F\circ\varphi)'=(f\circ\varphi)\varphi'$, and another application of @thm-ftc evaluates the endpoints.
+:::
+
+The ordinary Riemann integral assumes a bounded integrand and a bounded interval. Improper integrals extend the notation by limits. If $f$ is Riemann integrable on every $[a,R]$, define
+$$
+\int_a^\infty f(x)\,dx
+=\lim_{R\to\infty}\int_a^R f(x)\,dx
+$$
+when the limit is finite. If $f$ is unbounded only near the endpoint $a$, define
+$$
+\int_a^b f(x)\,dx
+=\lim_{\varepsilon\downarrow0}\int_{a+\varepsilon}^b f(x)\,dx.
+$$
+Two-sided infinite intervals and multiple singularities are split at an interior point; each resulting integral must converge separately.
+
+:::{#exm-I3-p-integrals}
+## Convergence of power integrals
+
+For the basic tail comparison,
+$$
+\int_1^R x^{-p}\,dx
+=\begin{cases}
+\dfrac{R^{1-p}-1}{1-p},&p\ne1,\\[6pt]
+\log R,&p=1.
+\end{cases}
+$$
+Consequently, $\int_1^\infty x^{-p}\,dx$ converges exactly when $p>1$, in which case its value is $1/(p-1)$. Near zero, $\int_0^1x^{-p}\,dx$ converges exactly when $p<1$.
+:::
+
+:::{#def-I3-absolute-convergence}
+## Absolute convergence
+
+An improper integral is **absolutely convergent** if the corresponding integral of $|f|$ converges.
+:::
+
+Absolute convergence permits the usual algebraic manipulations; conditional convergence requires more care because cancellation is essential.
+
+Comparison often decides convergence without evaluation. If $0\le f(x)\le g(x)$ for all sufficiently large $x$, convergence of $\int_A^\infty g$ implies convergence of $\int_A^\infty f$, while divergence of $\int_A^\infty f$ implies divergence of $\int_A^\infty g$. If $f,g>0$ and $f(x)/g(x)\to L$ with $0<L<\infty$, then their tail integrals either both converge or both diverge. These assertions follow by bounding the ratio between two positive constants and applying monotonicity of the integral.
+
+Changing a value at a single endpoint does not affect an improper integral, but splitting does. The expression $\int_{-\infty}^{\infty}f$ means the sum of two independently convergent tails. It is not defined merely because symmetric truncations $\int_{-R}^R f$ have a limit; that latter limit is a Cauchy principal value and may conceal cancellation between divergent tails.
+
+:::{#exm-I3-gamma-integral}
+## A standard improper integral
+
+For $s>0$, the integral
+$$
+\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx
+$$
+converges: the integrand behaves like $x^{s-1}$ near zero, while exponential decay dominates every power at infinity. Integration by parts gives
+$$
+\Gamma(s+1)=s\Gamma(s).
+$$
+:::
+
+## The Riemann–Stieltjes integral {#sec-I-5-3}
+
+Riemann–Stieltjes integration replaces interval length by increments of an integrator.
+
+:::{#def-I3-bounded-variation}
+## Bounded variation
+
+For a function $\alpha:[a,b]\to\mathbb R$, its total variation is
+$$
+V_a^b(\alpha)
+=\sup_P\sum_{i=1}^n|\alpha(x_i)-\alpha(x_{i-1})|.
+$$
+The function has **bounded variation** if $V_a^b(\alpha)<\infty$.
+:::
+
+Every monotone function has bounded variation; if $\alpha$ is nondecreasing, then $V_a^b(\alpha)=\alpha(b)-\alpha(a)$.
+
+:::{#def-riemann-stieltjes}
+## Riemann–Stieltjes integral
+
+Let $g:[a,b]\to\mathbb R$ be continuous and let $\alpha:[a,b]\to\mathbb R$ have bounded variation. For a tagged partition $P$ with tags $\xi_i\in[x_{i-1},x_i]$, form
+$$
+S(P,g,\alpha)
+=\sum_{i=1}^n g(\xi_i)
+[\alpha(x_i)-\alpha(x_{i-1})].
+$$
+If these sums tend to a common finite limit as $\lVert P\rVert\to0$, independently of the tags, that limit is the **Riemann–Stieltjes integral** $\int_a^b g\,d\alpha$. Under the stated hypotheses, the integral exists.
+:::
+
+Taking $\alpha(x)=x$ recovers the Riemann integral. If $\alpha$ is a step function with jumps $w_j$ at points $t_j\in(a,b)$ and $g$ is continuous, then
+$$
+\int_a^b g(x)\,d\alpha(x)=\sum_j w_jg(t_j).
+$$
+If $\alpha\in C^1([a,b])$, then
+$$
+\int_a^b g(x)\,d\alpha(x)
+=\int_a^b g(x)\alpha'(x)\,dx.
+$$
+Thus the same construction includes ordinary weighted integrals and finite weighted sums.
+
+The integral is linear in both its integrand and its integrator. Moreover,
+$$
+\left|\int_a^b g\,d\alpha\right|
+\le \sup_{[a,b]}|g|\,V_a^b(\alpha).
+$$
+Indeed, every tagged sum satisfies the corresponding inequality, and the bound survives the limit. This estimate explains the role of bounded variation: it uniformly limits the total magnitude of the weights $\alpha(x_i)-\alpha(x_{i-1})$ even when their signs vary.
+
+To see existence for continuous $g$ and bounded-variation $\alpha$, compare sums based on a partition and a refinement. Uniform continuity makes the values of $g$ within each sufficiently short interval nearly equal, while the total absolute size of all increments of $\alpha$ is at most $V_a^b(\alpha)$. Thus all sufficiently fine sums form a Cauchy family and have one common limit.
+
+Additivity over intervals holds with the same orientation convention as for Riemann integrals. If $c\in(a,b)$, then
+$$
+\int_a^b g\,d\alpha
+=\int_a^c g\,d\alpha+\int_c^b g\,d\alpha.
+$$
+When $\alpha$ is nondecreasing and $g\ge0$, every Stieltjes sum is nonnegative, so the integral is nonnegative. More generally, $g\le h$ implies $\int g\,d\alpha\le\int h\,d\alpha$ for nondecreasing $\alpha$. These order properties are exactly those of an ordinary integral because the increments of the integrator serve as nonnegative interval weights.
+
+:::{#exm-I3-smooth-and-atomic-integrators}
+## Smooth and atomic integrators
+
+Take $\alpha(x)=x^2$ on $[0,1]$ and $g(x)=x$. Since $d\alpha=2x\,dx$,
+$$
+\int_0^1x\,d(x^2)=\int_0^12x^2\,dx=\frac23.
+$$
+If instead $\alpha$ jumps upward by $2$ at $1/3$ and by $5$ at $3/4$, then the same integrand gives
+$$
+\int_0^1x\,d\alpha(x)=2\left(\frac13\right)+5\left(\frac34\right)=\frac{53}{12}.
+$$
+:::
+
+:::{#thm-rs-integration-by-parts}
+## Riemann–Stieltjes integration by parts
+
+If $f$ and $\alpha$ have bounded variation on $[a,b]$ and have no common point of discontinuity, then both Riemann–Stieltjes integrals exist and
+$$
+\int_a^b f\,d\alpha+\int_a^b\alpha\,df
+=f(b)\alpha(b)-f(a)\alpha(a).
+$$
+:::
+
+::: {.proof}
+For a partition, expand each increment of the product $f\alpha$ into one increment of $f$ and one of $\alpha$. Summing telescopes to the boundary term. Bounded variation controls the sums, while the absence of common discontinuities makes the two choices of endpoint asymptotically equivalent.
+:::
+
+:::{#exm-I3-cdf-expectation-survival .column-margin}
+## 📊 CDF integrals and the survival-function identity
+
+Let $X$ be nonnegative, with cumulative distribution function $F(t)=P(X\le t)$ (see @def-cdf) and survival function $S(t)=1-F(t)$. Stieltjes notation gives
+$$
+E[g(X)]=\int_{[0,\infty)}g(t)\,dF(t)
+$$
+and covers atoms, densities, and mixtures in one expression. Truncate at $R>0$ and apply @thm-rs-integration-by-parts to $t$ and $F$:
+$$
+E[X\wedge R]
+=\int_{[0,R]}t\,dF(t)+R[1-F(R)]
+=\int_0^R[1-F(t)]\,dt
+=\int_0^R S(t)\,dt.
+$$
+Letting $R\to\infty$ gives $E[X]=\int_0^\infty S(t)\,dt$, with both sides allowed to be infinite.
+:::
+
+The Stieltjes formulation therefore records both smooth accumulation and atomic jumps without requiring separate notation. Its measure-theoretic extension (see @sec-III-2 and @sec-VI-1) will remove compactness and continuity restrictions while preserving these formulas.

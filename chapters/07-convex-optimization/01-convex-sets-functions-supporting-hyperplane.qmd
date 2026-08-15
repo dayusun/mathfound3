@@ -1,0 +1,624 @@
+# Convex Sets, Convex Functions, and the Supporting Hyperplane {#sec-VII-1}
+
+#### Why This Part {.unnumbered}
+
+Convex analysis identifies a class of sets and functions for which local
+geometry controls global behavior. This Part develops the corresponding
+language: convex combinations, subgradients, optimality conditions, duality,
+and the basic algorithms used to minimize convex functions. The present
+chapter supplies the geometric foundation. Its central objects are convex
+sets, convex functions, convex hulls, and hyperplanes that support convex
+sets at their boundary.
+
+This geometry builds on affine combinations and finite-dimensional geometry
+from @sec-IV-1, continuity and differentiation from @sec-I-7, and
+inner-product geometry from @sec-V-3. In particular, line segments are affine
+images of $[0,1]$, Hessian criteria rely on positive semidefinite quadratic
+forms, and distance arguments rely on Euclidean projection
+(@thm-hilbert-projection).
+
+The remaining chapters of this Part turn geometry into calculus and
+computation. Most immediately, @def-subdifferential captures the slopes
+obtained from supporting hyperplanes to epigraphs. Subsequent optimality and
+duality results use convexity to convert local inequalities into global
+conclusions, while first-order methods use the same inequalities to control
+descent.
+
+## Convex sets {#sec-VII-1-1}
+
+For $x,y$ in a real vector space, the points
+$(1-t)x+ty$, $0\leq t\leq 1$, form the line segment joining $x$ and
+$y$. Convexity requires a set to contain every such segment whose endpoints
+it contains.
+
+::: {#def-convex-set}
+## Convex set
+
+A subset $C$ of a real vector space $V$ is **convex** if
+$$
+(1-t)x+ty\in C
+$$
+for every $x,y\in C$ and every $t\in[0,1]$.
+
+More generally, a **convex combination** of $x_1,\ldots,x_m\in V$ is a
+vector
+$$
+\sum_{i=1}^m\lambda_i x_i,
+\qquad \lambda_i\geq 0,
+\qquad \sum_{i=1}^m\lambda_i=1.
+$$
+:::
+
+The two-point definition implies closure under every finite convex
+combination. Indeed, if $\lambda_m<1$, write
+$$
+\sum_{i=1}^m\lambda_i x_i
+=(1-\lambda_m)
+\left(\sum_{i=1}^{m-1}\frac{\lambda_i}{1-\lambda_m}x_i\right)
++\lambda_m x_m
+$$
+and argue inductively; the cases $\lambda_m=1$ and $m=1$ are immediate.
+Conversely, closure under finite convex combinations includes the case of two
+points and is therefore equivalent to convexity.
+
+Important convex sets in $\mathbb R^n$ include affine subspaces, half-spaces,
+norm balls, and polyhedra.
+
+::: {#exm-VII-1-halfspaces-balls}
+## Half-spaces and norm balls
+
+If $a\in\mathbb R^n$ and $b\in\mathbb R$, the closed half-space
+$$
+H=\{x\in\mathbb R^n:\langle a,x\rangle\leq b\}
+$$
+is convex: for $x,y\in H$ and $t\in[0,1]$,
+$$
+\langle a,(1-t)x+ty\rangle
+=(1-t)\langle a,x\rangle+t\langle a,y\rangle
+\leq b.
+$$
+A ball $B(c,r)=\{x:\|x-c\|\leq r\}$ is convex because
+$$
+\|(1-t)x+ty-c\|
+\leq(1-t)\|x-c\|+t\|y-c\|
+\leq r.
+$$
+Thus every norm, not only the Euclidean norm, has convex balls.
+:::
+
+Convexity can fail even for simple connected sets. The annulus
+$A=\{x\in\mathbb R^2:1\leq\|x\|\leq2\}$ contains $(1,0)$ and
+$(-1,0)$ but not their midpoint. To disprove convexity, one such pair and
+one parameter value suffice.
+
+The standard set operations obey a short calculus.
+
+::: {#prp-VII-1-set-operations}
+## Operations preserving convex sets
+
+Let $C$ and $D$ be convex subsets of real vector spaces.
+
+1. An arbitrary intersection of convex sets is convex.
+2. If $T(x)=Ax+b$ is affine, then $T(C)$ is convex, and the inverse image
+   $T^{-1}(D)$ is convex.
+3. For scalars $\alpha,\beta\in\mathbb R$, the set
+   $\alpha C+\beta D=\{\alpha x+\beta y:x\in C,y\in D\}$ is convex.
+4. The closure $\overline C$ and the interior $\operatorname{int}C$ are
+   convex.
+:::
+
+::: {.proof}
+Each assertion follows by applying the relevant operation to a segment. For
+example, if $z_j=\alpha x_j+\beta y_j$ for $j=0,1$, then
+$(1-t)z_0+tz_1$ equals
+$\alpha((1-t)x_0+tx_1)+\beta((1-t)y_0+ty_1)$ and hence belongs to
+$\alpha C+\beta D$. The closure assertion follows by approximating two
+points of $\overline C$ by points of $C$; the interior assertion follows by
+combining sufficiently small neighborhoods of its two endpoints.
+:::
+
+The first property is especially useful: every polyhedron, being an
+intersection of finitely many half-spaces, is convex. Affine equalities cause
+no difficulty because $\{x:Ax=b\}$ is an affine subspace and hence convex.
+
+Convexity is preserved by passage between an affine set and its coordinate
+description. If $L=x_0+W$ is an affine subspace and
+$T:\mathbb R^d\to L$ is an affine bijection, then $A\subseteq L$ is convex
+exactly when $T^{-1}(A)$ is convex. Consequently, convexity depends on affine
+structure, not on a particular origin, basis, inner product, or norm. Metrics
+enter later when one discusses closure, distance, and projection, but the
+definition itself is purely affine.
+
+The interior condition in later geometric statements is often best understood
+relative to the affine hull.
+
+::: {#def-VII-1-affine-hull}
+## Affine hull
+
+The **affine hull** $\operatorname{aff}(S)$ is the smallest affine subspace
+containing $S$, equivalently the set of all finite affine combinations
+$\sum_i\lambda_i x_i$ with $\sum_i\lambda_i=1$ and unrestricted real
+coefficients.
+:::
+
+A line segment in $\mathbb R^3$ has empty ordinary interior, but it has
+nonempty relative interior within its affine hull, the line containing it. In
+this chapter the supporting hyperplane theorem is stated in full ambient
+dimension, so its nonempty-interior hypothesis avoids this distinction.
+
+A related object is occasionally useful for describing directions.
+
+::: {#def-VII-1-convex-cone}
+## Convex cone
+
+A set $K\subseteq V$ is a **convex cone** if
+$\alpha x+\beta y\in K$ whenever $x,y\in K$ and
+$\alpha,\beta\geq0$.
+:::
+
+Thus a convex cone is closed both under addition and under nonnegative
+scaling. The nonnegative orthant in $\mathbb R^n$, every vector subspace, and
+the cone of positive semidefinite matrices are basic examples. No separation
+theory for cones is needed here.
+
+## Convex functions and operations preserving convexity {#sec-VII-1-2}
+
+The function analogue of a set containing its segments is a graph lying no
+higher than each of its chords.
+
+::: {#def-convex-function}
+## Convex function
+
+Let $C$ be a convex subset of a real vector space. A function
+$f:C\to\mathbb R$ is **convex** if
+$$
+f((1-t)x+ty)\leq(1-t)f(x)+tf(y)
+$$ {#eq-VII-1-convex-function}
+for all $x,y\in C$ and $t\in[0,1]$.
+
+It is **strictly convex** if the inequality is strict whenever $x\neq y$ and
+$0<t<1$. On a normed space it is **$\mu$-strongly convex**, for
+$\mu>0$, if $x\mapsto f(x)-(\mu/2)\|x\|^2$ is convex.
+:::
+
+::: {#def-VII-1-concave-function}
+## Concave function
+
+A function is **concave** if its negative is convex.
+:::
+
+For example, $x\mapsto x^2$, $x\mapsto e^x$, and $x\mapsto|x|$ are convex
+on $\mathbb R$, whereas $x\mapsto\log x$ is concave on $(0,\infty)$.
+
+::: {#exm-VII-1-quadratic-convexity}
+## Convexity of the quadratic function
+
+For the quadratic function, the defining gap is explicit:
+$$
+(1-t)x^2+ty^2-\big((1-t)x+ty\big)^2
+=t(1-t)(x-y)^2\geq0.
+$$
+The strict inequality for $x\neq y$ and $0<t<1$ proves strict convexity.
+:::
+
+Convexity has an immediate global consequence.
+
+::: {#prp-VII-1-local-global}
+## Local minima and uniqueness
+
+Let $f:C\to\mathbb R$ be convex.
+
+1. Every local minimizer of $f$ relative to the convex set $C$ is a global
+   minimizer.
+2. If $f$ is strictly convex, it has at most one global minimizer.
+:::
+
+::: {.proof}
+If $x$ is locally minimizing but $f(y)<f(x)$ for some $y\in C$, then for all
+sufficiently small $t>0$,
+$$
+f((1-t)x+ty)\leq(1-t)f(x)+tf(y)<f(x),
+$$
+contradicting local minimality. If distinct points $x$ and $y$ both minimize
+a strictly convex function, strict convexity places their midpoint below the
+minimum value, again a contradiction.
+:::
+
+Neither assertion provides existence. For instance, $e^x$ is strictly convex
+on $\mathbb R$ but has no minimizer. Existence instead follows from hypotheses
+such as continuity on a nonempty compact domain, or coercivity together with
+appropriate closedness. Convexity makes a minimizer global; strict convexity
+makes it unique if it exists.
+
+Set and function convexity are linked by the region above the graph.
+
+::: {#def-VII-1-epigraph}
+## Epigraph
+
+The **epigraph** of $f:C\to\mathbb R$ is
+$$
+\operatorname{epi}f
+=\{(x,r)\in C\times\mathbb R:f(x)\leq r\}.
+$$
+The function $f$ is convex if and only if $\operatorname{epi}f$ is a convex
+set.
+:::
+
+To verify the equivalence, take $(x,r),(y,s)\in\operatorname{epi}f$. The
+convexity inequality gives
+$$
+f((1-t)x+ty)\leq(1-t)f(x)+tf(y)\leq(1-t)r+ts,
+$$
+which says that the segment between the two epigraph points remains in the
+epigraph. Conversely, apply epigraph convexity to
+$(x,f(x))$ and $(y,f(y))$. Notice that the graph itself is generally not
+convex: a chord of the graph of $x^2$ usually lies strictly above the graph.
+
+Sublevel sets give another useful implication. If $f$ is convex, then
+$\{x\in C:f(x)\leq a\}$ is convex for each $a\in\mathbb R$. The converse is
+false: $f(x)=\sqrt{|x|}$ has convex sublevel sets on $\mathbb R$ but is not a
+convex function.
+
+Convex functions are also naturally allowed to take the value $+\infty$.
+For an extended-real function $f:V\to\mathbb R\cup\{+\infty\}$, its
+effective domain is $\operatorname{dom}f=\{x:f(x)<+\infty\}$. The same chord
+inequality defines convexity, using the usual extended-real conventions, and
+automatically makes $\operatorname{dom}f$ convex. Any constraint set
+$C\subseteq V$ can then be encoded by its indicator
+$$
+\delta_C(x)=
+\begin{cases}
+0,&x\in C,\\
++\infty,&x\notin C.
+\end{cases}
+$$
+The indicator $\delta_C$ is convex exactly when $C$ is convex. This convention
+lets a domain restriction and an ordinary convex function be combined by
+addition without introducing a separate notion of constrained convexity.
+
+Closedness is similarly expressed by epigraphs.
+
+::: {#def-VII-1-closed-convex-function}
+## Closed convex function
+
+An extended-real convex function is called **closed** when its epigraph is
+closed. At points of its effective domain this condition is equivalent to
+lower semicontinuity,
+$f(x)\leq\liminf_{k\to\infty}f(x_k)$ whenever $x_k\to x$.
+:::
+
+Closedness and convexity are distinct; the first controls limiting behavior,
+while the second controls chords.
+
+The following rules usually replace direct verification of
+@eq-VII-1-convex-function.
+
+::: {#prp-VII-1-function-operations}
+## Operations preserving convex functions
+
+Suppose the expressions below are defined on convex domains.
+
+1. If $f_i$ are convex and $\alpha_i\geq0$, then
+   $\sum_{i=1}^m\alpha_i f_i$ is convex.
+2. The pointwise supremum $x\mapsto\sup_{i\in I}f_i(x)$ of any family of
+   convex functions is convex whenever it is finite.
+3. If $f$ is convex and $T$ is affine, then $f\circ T$ is convex.
+4. The restriction of a convex function to an affine set, and in particular
+   to a line, is convex.
+5. If $f$ is convex and $g$ is convex and nondecreasing on $f(C)$, then
+   $g\circ f$ is convex.
+6. If $f$ is convex, its perspective
+   $(x,t)\mapsto t f(x/t)$ is convex on $t>0$.
+:::
+
+::: {.proof}
+The first and third rules follow by substituting into
+@eq-VII-1-convex-function. For the supremum rule, take the supremum after
+applying the convexity inequality to each $f_i$; equivalently, intersect their
+epigraphs. For composition, apply convexity of $f$, then monotonicity and
+convexity of $g$. The perspective rule follows by rewriting a convex
+combination of $(x_1,t_1)$ and $(x_2,t_2)$ as a convex combination of
+$x_1/t_1$ and $x_2/t_2$ with weights proportional to
+$(1-s)t_1$ and $st_2$.
+:::
+
+The monotonicity condition in the fifth rule matters. Although
+$u\mapsto u^2$ is convex, it is not nondecreasing on all of $\mathbb R$, and
+the composition $(x^2-1)^2$ is not convex. By contrast, $e^{x^2}$ is convex
+because the exponential is convex and increasing.
+
+Infima require more care than suprema. The pointwise infimum of two convex
+functions need not be convex: $\min\{(x-1)^2,(x+1)^2\}$ has two separated
+minima. One valid replacement is partial minimization under suitable domain
+assumptions.
+
+::: {#def-VII-1-partial-minimization}
+## Partial minimization
+
+For a function $F(x,y)$, its **partial minimization** over $y$ is the function
+$g(x)=\inf_y F(x,y)$.
+:::
+
+If $F$ is jointly convex and $g$ is finite, then $g$ is convex. To see the
+mechanism, choose nearly minimizing $y_0,y_1$ for $x_0,x_1$ and apply joint
+convexity at $((1-t)x_0+tx_1,(1-t)y_0+ty_1)$; then let the approximation error
+tend to zero.
+
+Norms furnish a useful application of the defining inequality. For any norm,
+$$
+\|(1-t)x+ty\|\leq(1-t)\|x\|+t\|y\|,
+$$
+so $x\mapsto\|x\|$ is convex. Also,
+$x\mapsto\max\{x_1,\ldots,x_n\}$ is convex because it is the pointwise
+maximum of the linear coordinate functions.
+
+Differentiability gives sharper characterizations in Euclidean space.
+
+::: {#prp-VII-1-differential-tests}
+## Differential tests for convexity
+
+Let $C\subseteq\mathbb R^n$ be open and convex.
+
+1. If $f:C\to\mathbb R$ is differentiable, then $f$ is convex if and only if
+   $$
+   f(y)\geq f(x)+\langle\nabla f(x),y-x\rangle
+   $$ {#eq-VII-1-first-order-convexity}
+   for every $x,y\in C$.
+2. If $f$ is twice continuously differentiable, then $f$ is convex if and
+   only if $\nabla^2f(x)$ is positive semidefinite for every $x\in C$.
+3. Under the second hypothesis, $\nabla^2f(x)\succeq\mu I$ for all $x\in C$
+   implies that $f$ is $\mu$-strongly convex with respect to the Euclidean
+   norm.
+:::
+
+::: {.proof}
+Restrict $f$ to the segment from $x$ to $y$. The one-dimensional derivative
+of $g(t)=f(x+t(y-x))$ is
+$g'(t)=\langle\nabla f(x+t(y-x)),y-x\rangle$. A differentiable function on an
+interval is convex exactly when it lies above each tangent line, giving the
+first assertion. If $f$ is twice differentiable, the second derivative along
+the line is
+$(y-x)^T\nabla^2f(x+t(y-x))(y-x)$; its nonnegativity in every direction is
+equivalent to positive semidefiniteness. Apply the same argument to
+$f(x)-(\mu/2)\|x\|_2^2$ for the final assertion.
+:::
+
+Thus $e^x$ and $-\log x$ are convex on their domains, while the quadratic
+$x\mapsto\tfrac12x^TQx+b^Tx+c$ is convex when the symmetric part of $Q$ is
+positive semidefinite. Equation @eq-VII-1-first-order-convexity says that the
+tangent hyperplane to a differentiable convex function is a global affine
+minorant. @def-subdifferential extends this property to nondifferentiable
+convex functions.
+
+## Jensen's inequality, revisited {#sec-VII-1-3}
+
+The defining inequality mixes two points. Induction extends it to arbitrary
+finite convex combinations, and integration extends it to averages governed
+by probability measures. The scalar measure-theoretic form was proved as
+@thm-jensen.
+
+::: {#thm-jensen-convex}
+## Jensen's inequality
+
+Let $f:C\to\mathbb R$ be convex.
+
+1. If $x_1,\ldots,x_m\in C$ and $\lambda_i\geq0$ with
+   $\sum_{i=1}^m\lambda_i=1$, then
+   $$
+   f\left(\sum_{i=1}^m\lambda_i x_i\right)
+   \leq\sum_{i=1}^m\lambda_i f(x_i).
+   $$ {#eq-VII-1-jensen-finite}
+2. If $X$ is an integrable random vector taking values in $C$, and
+   $f(X)$ is integrable, then
+   $$
+   f(E X)\leq E f(X),
+   $$ {#eq-VII-1-jensen-expectation}
+   provided $E X\in C$.
+
+For concave $f$, both inequalities are reversed.
+:::
+
+::: {.proof}
+For the finite statement, induct on $m$. Separate the last weight and
+normalize the remaining weights as in the finite-combination argument after
+@def-convex-set, then apply the two-point inequality twice. The expectation
+form follows first for finitely valued random vectors from
+@eq-VII-1-jensen-finite and then, under the stated integrability assumptions,
+by approximation. An equivalent proof uses the affine minorant supplied by a
+supporting hyperplane and integrates it.
+:::
+
+Jensen's inequality should be read as a comparison between applying a convex
+function before and after averaging: applying it after averaging cannot give
+the larger value. With $f(u)=u^2$, @eq-VII-1-jensen-expectation gives
+$$
+(E X)^2\leq E(X^2),
+$$
+whenever the second moment exists. With the concave logarithm and a positive
+integrable random variable,
+$$
+E(\log X)\leq\log(E X),
+$$
+provided the expectations are defined.
+
+Strict convexity identifies the equality case. In the finite form, if $f$ is
+strictly convex, all $\lambda_i$ are positive, and equality holds, then
+$x_1=\cdots=x_m$. For a strictly convex scalar function in the expectation
+form, equality forces $X$ to be almost surely constant, subject to the usual
+integrability assumptions. Without strict convexity, equality may also occur
+when the points lie in a region on which $f$ is affine.
+
+Weighted Jensen also admits a useful grouping rule. Partition the indices
+into nonempty groups $G_1,\ldots,G_r$, put
+$p_j=\sum_{i\in G_j}\lambda_i$, and let
+$\bar x_j=p_j^{-1}\sum_{i\in G_j}\lambda_i x_i$. Applying Jensen within
+groups and then between their means gives
+$$
+f\left(\sum_{j=1}^r p_j\bar x_j\right)
+\leq\sum_{j=1}^r p_j f(\bar x_j)
+\leq\sum_{i=1}^m\lambda_i f(x_i).
+$$
+Thus averaging in stages preserves the direction of the inequality. This is
+also the algebra behind the induction proof of the finite theorem.
+
+::: {#exm-VII-1-classical-jensen-inequalities}
+## Classical inequalities from Jensen's inequality
+
+For $x_i>0$, applying the concave logarithm with equal weights yields
+$$
+\left(\prod_{i=1}^m x_i\right)^{1/m}
+\leq\frac1m\sum_{i=1}^m x_i,
+$$
+the arithmetic-geometric mean inequality. Applying the convex function
+$u\mapsto u^p$ on $[0,\infty)$ for $p\geq1$ gives
+$$
+\left(\sum_{i=1}^m\lambda_i x_i\right)^p
+\leq\sum_{i=1}^m\lambda_i x_i^p.
+$$
+These are not separate phenomena: they are direct specializations of the
+chord inequality.
+:::
+
+## Convex hulls and Caratheodory's theorem {#sec-VII-1-4}
+
+Given an arbitrary set, its convex hull fills in exactly the convex
+combinations required by convexity.
+
+::: {#def-VII-1-convex-hull}
+## Convex hull
+
+The **convex hull** of $S\subseteq V$ is
+$$
+\operatorname{conv}(S)
+=\left\{\sum_{i=1}^m\lambda_i x_i:
+m\in\mathbb N,\ x_i\in S,\ \lambda_i\geq0,\
+\sum_{i=1}^m\lambda_i=1\right\}.
+$$
+It is the smallest convex set containing $S$.
+:::
+
+The displayed set is convex because a convex combination of two finite
+convex combinations is again a finite convex combination. It contains $S$
+by taking $m=1$. Every convex set containing $S$ contains all finite convex
+combinations of points of $S$, so it must contain the displayed set. This
+proves the minimal characterization.
+
+The definition allows arbitrarily many points, but finite-dimensionality
+gives a uniform bound.
+
+::: {#thm-caratheodory-hull}
+## Caratheodory's theorem
+
+Let $S\subseteq\mathbb R^n$. Every point of
+$\operatorname{conv}(S)$ is a convex combination of at most $n+1$ points of
+$S$.
+:::
+
+::: {.proof}
+Suppose
+$x=\sum_{i=1}^m\lambda_i x_i$ with all $\lambda_i>0$ and $m>n+1$.
+The vectors $(x_i,1)\in\mathbb R^{n+1}$ are linearly dependent, so there are
+scalars $a_i$, not all zero, such that
+$$
+\sum_{i=1}^m a_i x_i=0,
+\qquad
+\sum_{i=1}^m a_i=0.
+$$
+After changing signs if necessary, some $a_i>0$. Put
+$s=\min_{a_i>0}\lambda_i/a_i$. Then
+$\lambda_i'=\lambda_i-sa_i$ are nonnegative, sum to one, and represent the
+same point $x$. At least one new coefficient is zero. Remove that term and
+repeat until at most $n+1$ terms remain.
+:::
+
+The number $n+1$ is generally sharp. The barycenter of an $n$-simplex cannot
+be represented using fewer than its $n+1$ vertices: omitting a vertex confines
+the combination to a proper face. In $\mathbb R^2$, the theorem says that
+three points suffice. For example, a diagonal divides a square into two
+triangles, so every point of the square is a convex combination of three of
+its four vertices. Points on an edge need only two, and vertices need only
+one.
+
+The theorem distinguishes representation from geometry. A convex hull may
+have arbitrarily many extreme points, or infinitely many as a Euclidean ball
+does, even though each individual point needs at most $n+1$ generators. The
+chosen generators can depend on the point. Caratheodory's bound therefore
+does not claim that the whole hull equals the hull of one fixed subset of
+$n+1$ points.
+
+Caratheodory's theorem is an affine-dimension result. If $S$ lies in an affine
+subspace of dimension $d<n$, then the same proof within that affine hull
+reduces the bound to $d+1$. The finite-dimensional hypothesis is essential to
+the uniform bound: the linear-dependence step is exactly where dimension
+enters.
+
+For a finite set $S=\{x_1,\ldots,x_m\}\subseteq\mathbb R^n$, membership in
+its convex hull is therefore equivalent to solvability of
+$$
+x=\sum_{i=1}^m\lambda_i x_i,
+\qquad \lambda_i\geq0,
+\qquad \sum_{i=1}^m\lambda_i=1.
+$$
+Caratheodory's theorem says that whenever this system is solvable, it has a
+solution with at most $n+1$ positive coefficients. This is a sparsity
+statement about representations, obtained from linear dependence alone.
+
+## The supporting hyperplane theorem (statement) {#sec-VII-1-5}
+
+A nonzero vector $a\in\mathbb R^n$ and scalar $b$ define the hyperplane
+$$
+H=\{x\in\mathbb R^n:\langle a,x\rangle=b\}.
+$$
+It divides $\mathbb R^n$ into the two closed half-spaces determined by
+$\langle a,x\rangle\leq b$ and $\langle a,x\rangle\geq b$. A hyperplane
+supports a set when the set lies in one of these half-spaces and touches the
+hyperplane.
+
+::: {#def-VII-1-supporting-hyperplane}
+## Supporting hyperplane
+
+Let $C\subseteq\mathbb R^n$ and $x_0\in\overline C$. A hyperplane
+$$
+H=\{x:\langle a,x\rangle=\langle a,x_0\rangle\},
+\qquad a\neq0,
+$$
+is a **supporting hyperplane** to $C$ at $x_0$ if either
+$\langle a,x\rangle\leq\langle a,x_0\rangle$ for every $x\in C$, or the
+reverse inequality holds for every $x\in C$.
+:::
+
+The existence result needed in this Part is the following finite-dimensional
+statement.
+
+::: {#thm-supporting-hyperplane}
+## Supporting hyperplane theorem
+
+Let $C\subseteq\mathbb R^n$ be convex with nonempty interior, and let
+$x_0\in\partial C$. Then there exists $a\in\mathbb R^n\setminus\{0\}$ such
+that
+$$
+\langle a,x\rangle\leq\langle a,x_0\rangle
+\qquad\text{for every }x\in C.
+$$
+Consequently, the hyperplane
+$\{x:\langle a,x\rangle=\langle a,x_0\rangle\}$ supports $C$ at $x_0$.
+:::
+
+For a closed ball, the supporting hyperplane at a boundary point is the
+familiar tangent hyperplane. For a polyhedron, a boundary point on a flat
+face may have a unique supporting direction up to positive scaling, whereas
+a vertex generally admits many supporting hyperplanes. Thus support need not
+mean differentiable or uniquely tangent geometry.
+
+The theorem's role here is to explain what makes subgradients exist. If $f$
+is convex, then $\operatorname{epi}f$ is convex. A supporting hyperplane to
+the epigraph at $(x_0,f(x_0))$ provides, when it is not vertical, an affine
+function lying below $f$ and touching it at $x_0$. After normalization this
+has the form
+$$
+f(x)\geq f(x_0)+\langle g,x-x_0\rangle.
+$$
+For differentiable $f$, @eq-VII-1-first-order-convexity gives
+$g=\nabla f(x_0)$. At a nondifferentiable point there may be many admissible
+vectors $g$; @sec-VII-2 develops precisely this set of slopes and the calculus
+it supports.

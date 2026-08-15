@@ -1,0 +1,455 @@
+# Eigenvalues, the Spectral Theorem, and PSD Matrices {#sec-IV-4}
+
+## Eigenvalues and eigenvectors {#sec-IV-4-1}
+
+An eigenpair records a direction on which a linear map acts by scalar multiplication.
+
+@fig-eigen-action shows the geometry: eigenvectors are the directions the matrix does not rotate.
+
+![A symmetric matrix maps the unit circle to an ellipse; eigenvectors keep their direction and are stretched by their eigenvalues.](../../figures/eigen-action.svg){#fig-eigen-action}
+
+::: {#def-eigenpair}
+## Eigenpair
+
+Let $A\in\mathbb F^{n\times n}$, where $\mathbb F$ is $\mathbb R$ or $\mathbb C$. An **eigenpair** of $A$ is a scalar $\lambda\in\mathbb F$ and a nonzero vector $v\in\mathbb F^n$ such that
+$$
+Av=\lambda v.
+$$
+The scalar $\lambda$ is an **eigenvalue**, $v$ is an associated **eigenvector**, and
+$$
+E_\lambda=\operatorname{Null}(A-\lambda I)
+$$
+is the **eigenspace** associated with $\lambda$. The set of eigenvalues is the **spectrum** $\sigma(A)$.
+:::
+
+The equation $Av=\lambda v$ has a nonzero solution precisely when $A-\lambda I$ is singular. Thus
+$$
+\lambda\in\sigma(A)
+\quad\Longleftrightarrow\quad
+\det(A-\lambda I)=0.
+$$
+
+::: {#def-IV3-characteristic-multiplicities}
+## Characteristic polynomial and eigenvalue multiplicities
+
+The polynomial $p_A(t)=\det(tI-A)$ is the **characteristic polynomial** of $A$. For a root $\lambda$ of $p_A$, its multiplicity as a root is its **algebraic multiplicity**, while $\dim E_\lambda$ is its **geometric multiplicity**.
+:::
+
+The characteristic polynomial has degree $n$, so over $\mathbb C$ it has $n$ roots counted with multiplicity. A real matrix need not have a real eigenvalue: the rotation
+$$
+R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+$$
+has characteristic polynomial $t^2+1$ and eigenvalues $i$ and $-i$.
+
+These multiplicities satisfy
+$$
+1\leq \dim E_\lambda\leq \text{algebraic multiplicity of }\lambda.
+$$
+The upper bound follows because a basis of $E_\lambda$ can be extended to a basis of the whole space; in that basis, $A-\lambda I$ has a zero block whose size is $\dim E_\lambda$, forcing at least that many factors of $t-\lambda$ in $p_A(t)$.
+
+Eigenvectors are never unique. If $v$ is an eigenvector, then every nonzero scalar multiple $cv$ is another eigenvector for the same eigenvalue. It is therefore the eigenspace, rather than a particular representative, that is intrinsic. Eigenspaces are linear subspaces, but the collection of eigenvectors is not itself a subspace because it excludes the zero vector and may combine several eigenspaces.
+
+Two coefficients of the characteristic polynomial give immediate checks on a calculation. Over $\mathbb C$, if the eigenvalues are $\lambda_1,\ldots,\lambda_n$ counted with algebraic multiplicity, then
+$$
+\operatorname{tr}(A)=\sum_{i=1}^n\lambda_i,
+\qquad
+\det(A)=\prod_{i=1}^n\lambda_i.
+$$
+The determinant identity also shows that $A$ is invertible if and only if $0$ is not an eigenvalue. When $A$ is invertible, $Av=\lambda v$ implies
+$A^{-1}v=\lambda^{-1}v$; the inverse has the same eigendirections and reciprocal eigenvalues.
+
+::: {#exm-IV3-eigenpairs}
+## Computing the eigenpairs of a symmetric matrix
+
+Let
+$$
+A=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+$$
+Its characteristic polynomial is
+$$
+p_A(t)=\det\begin{pmatrix}t-2&-1\\-1&t-2\end{pmatrix}
+=(t-2)^2-1=(t-3)(t-1).
+$$
+For $\lambda=3$, the equation $(A-3I)v=0$ gives $v_1=v_2$, hence
+$E_3=\operatorname{span}\{(1,1)^T\}$. For $\lambda=1$, it gives
+$v_1=-v_2$, hence $E_1=\operatorname{span}\{(1,-1)^T\}$. Directly,
+$$
+A\begin{pmatrix}1\\1\end{pmatrix}=3\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
+The two eigendirections are orthogonal, a consequence of @thm-spectral-symmetric.
+:::
+
+Distinct eigenvalues always have linearly independent eigenvectors. Indeed, suppose $v_1,\ldots,v_k$ correspond to distinct eigenvalues $\lambda_1,\ldots,\lambda_k$ and that a shortest nontrivial relation is
+$\sum_i c_i v_i=0$. Applying $A-\lambda_k I$ removes the last term and gives a shorter relation
+$$
+\sum_{i=1}^{k-1}c_i(\lambda_i-\lambda_k)v_i=0,
+$$
+a contradiction. This observation supplies a useful sufficient condition: an $n\times n$ matrix with $n$ distinct eigenvalues has an eigenbasis.
+
+Similarity leaves eigenvalues unchanged. If $B=S^{-1}AS$, then
+$$
+\det(tI-B)=\det\bigl(S^{-1}(tI-A)S\bigr)=\det(tI-A).
+$$
+Moreover, $Av=\lambda v$ is equivalent to $B(S^{-1}v)=\lambda(S^{-1}v)$. Similar matrices describe the same linear map in different bases; their coordinate entries differ, but their characteristic polynomial and eigen-structure do not.
+
+## Diagonalisation {#sec-IV-4-2}
+
+A matrix is diagonal in a basis exactly when that basis consists of eigenvectors.
+
+::: {#def-IV3-diagonalisable}
+## Diagonalisable matrix
+
+A matrix $A\in\mathbb F^{n\times n}$ is **diagonalisable over $\mathbb F$** if there are an invertible matrix $P\in\mathbb F^{n\times n}$ and a diagonal matrix $D\in\mathbb F^{n\times n}$ such that
+$$
+A=PDP^{-1}.
+$$
+Equivalently, $\mathbb F^n$ has a basis of eigenvectors of $A$. If the columns of $P$ are eigenvectors $v_1,\ldots,v_n$, then $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ contains their corresponding eigenvalues.
+:::
+
+To verify the equivalence, write $P=(v_1\ \cdots\ v_n)$. The identity $AP=PD$ is columnwise the collection $Av_i=\lambda_i v_i$. Since $P$ is invertible, $AP=PD$ is equivalent to $A=PDP^{-1}$. Thus diagonalisation is a change of coordinates: $P^{-1}$ expresses a vector in an eigenbasis, $D$ scales each eigenvector coordinate, and $P$ returns to the original coordinates.
+
+::: {#exm-IV3-diagonalisation}
+## Diagonalising the running matrix
+
+For the matrix in @exm-IV3-eigenpairs,
+$$
+P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad
+D=\begin{pmatrix}3&0\\0&1\end{pmatrix},
+\qquad
+A=PDP^{-1}.
+$$
+Diagonalisation immediately gives, for every nonnegative integer $m$,
+$$
+A^m=PD^mP^{-1}.
+$$
+:::
+
+More generally, whenever a scalar function $f$ is defined on the eigenvalues in a way that permits matrix evaluation, one sets
+$$
+f(A)=P\operatorname{diag}\bigl(f(\lambda_1),\ldots,f(\lambda_n)\bigr)P^{-1}.
+$$
+Polynomial evaluation is always valid, and convergent power series give familiar functions such as the matrix exponential.
+
+Repeated eigenvalues do not themselves prevent diagonalisation. The identity matrix has one eigenvalue of algebraic multiplicity $n$ and an $n$-dimensional eigenspace. What matters is whether the eigenspaces together contain enough independent vectors. Equivalently, $A$ is diagonalisable over $\mathbb F$ if and only if its characteristic polynomial splits into linear factors over $\mathbb F$ and, for every eigenvalue, geometric and algebraic multiplicities agree. Over $\mathbb C$ the splitting is automatic; over $\mathbb R$ it must be checked — the rotation matrix above has no real eigenvalue at all, so the multiplicity condition is vacuous, yet it is not diagonalisable over $\mathbb R$.
+
+This criterion can also be expressed as a direct-sum decomposition. If the distinct eigenvalues are $\lambda_1,\ldots,\lambda_r$, then
+$$
+A\text{ is diagonalisable}
+\quad\Longleftrightarrow\quad
+\mathbb F^n=E_{\lambda_1}\oplus\cdots\oplus E_{\lambda_r}.
+$$
+On this decomposition, $A$ acts as multiplication by $\lambda_j$ on the whole subspace $E_{\lambda_j}$. Hence the diagonal entries of $D$ may be grouped by eigenspace, while changing the basis within any repeated-eigenvalue eigenspace does not change $A$.
+
+Diagonalisation is particularly useful for polynomial identities. For a polynomial $p$,
+$$
+p(A)=Pp(D)P^{-1},
+$$
+so $p(A)=0$ if and only if $p(\lambda_i)=0$ for every eigenvalue when $A$ is diagonalisable. It follows, for example, that the smallest-degree monic polynomial annihilating a diagonalisable matrix has each distinct eigenvalue as a simple root. Defective matrices require repeated factors; this is another way the missing eigenvectors reveal themselves.
+
+::: {#def-IV3-defective}
+## Defective matrix
+
+A matrix is **defective** if it is not diagonalisable.
+:::
+
+::: {#exm-IV3-defective}
+## A defective matrix
+
+For
+$$
+J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix},
+$$
+the eigenvalue $\lambda$ has algebraic multiplicity two, but
+$$
+E_\lambda=\operatorname{Null}(J-\lambda I)
+=\operatorname{Null}\begin{pmatrix}0&1\\0&0\end{pmatrix}
+=\operatorname{span}\{(1,0)^T\}.
+$$
+Its geometric multiplicity is one, so $J$ is defective.
+:::
+
+::: {#rem-IV3-cayley-hamilton .margin}
+## 🔭 Cayley--Hamilton
+
+Every square matrix satisfies its characteristic polynomial: $p_A(A)=0$. For a diagonalisable matrix this follows from $p_A(A)=Pp_A(D)P^{-1}=0$; the result holds without diagonalisation as well. It reduces every sufficiently high power of $A$ to a linear combination of $I,A,\ldots,A^{n-1}$.
+:::
+
+## The spectral theorem for real symmetric matrices {#sec-IV-4-3}
+
+Symmetry rules out both complex eigenvalues and defective eigenspaces.
+
+::: {#thm-spectral-symmetric}
+## Spectral theorem for real symmetric matrices
+
+Let $A\in\mathbb R^{n\times n}$ be symmetric. Then all eigenvalues of $A$ are real, and $\mathbb R^n$ has an orthonormal basis of eigenvectors of $A$. Equivalently, there are an orthogonal matrix $Q$ and a real diagonal matrix
+$\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ such that
+$$
+A=Q\Lambda Q^T.
+$$
+Conversely, every matrix of the form $Q\Lambda Q^T$, with $Q$ orthogonal and $\Lambda$ real diagonal, is symmetric.
+:::
+
+::: {.proof}
+If $Av=\lambda v$ for a nonzero complex vector $v$, then, because $A$ is real symmetric,
+$$
+\lambda v^*v=v^*Av=(Av)^*v=\overline\lambda,v^*v,
+$$
+so $\lambda$ is real. If $Au=\lambda u$ and $Av=\mu v$ with $\lambda\ne\mu$, symmetry gives
+$\lambda u^Tv=(Au)^Tv=u^TAv=\mu u^Tv$, hence $u\perp v$.
+
+Choose a real unit eigenvector $q_1$. Its orthogonal complement is invariant under $A$: if $x\perp q_1$, then $q_1^TAx=(Aq_1)^Tx=\lambda_1q_1^Tx=0$. The restriction of $A$ to this complement is again symmetric. Induction on the dimension produces an orthonormal eigenbasis $q_1,\ldots,q_n$. Taking these vectors as the columns of $Q$ gives $AQ=Q\Lambda$, hence $A=Q\Lambda Q^T$. The converse follows by transposition.
+:::
+
+The matrix $Q$ preserves inner products and lengths, and $Q^{-1}=Q^T$. Thus a symmetric matrix acts by passing to orthonormal eigenvector coordinates, scaling coordinate $i$ by $\lambda_i$, and returning by the inverse orthogonal transformation. In particular, it has no shear hidden in its eigenbasis.
+
+Writing $Q=(q_1\ \cdots\ q_n)$ yields the rank-one form
+$$
+A=\sum_{i=1}^n\lambda_i q_iq_i^T.
+$$
+Here $q_iq_i^T$ is the orthogonal projection onto $\operatorname{span}\{q_i\}$, in the terminology of @sec-IV-2. If an eigenvalue is repeated, the individual basis vectors within its eigenspace are not unique, but the eigenspace and its orthogonal projector are intrinsic.
+
+Grouping equal eigenvalues makes that intrinsic structure explicit. If
+$\mu_1,\ldots,\mu_r$ are the distinct eigenvalues and $P_j$ is the orthogonal projector onto $E_{\mu_j}$, then
+$$
+A=\sum_{j=1}^r\mu_jP_j,
+\qquad
+I=\sum_{j=1}^rP_j,
+\qquad
+P_iP_j=0\quad(i\ne j).
+$$
+This is the spectral decomposition by eigenspaces. The projectors are mutually orthogonal and resolve every vector uniquely as
+$x=\sum_jP_jx$. It avoids choosing coordinates within an eigenspace and is often the cleanest form for algebraic arguments. Its infinite-dimensional analogue is @thm-spectral-compact-self-adjoint.
+
+The theorem also identifies orthogonal diagonalisation with symmetry. A general diagonalisable matrix may require a nonorthogonal $P$, but a real matrix is orthogonally diagonalisable if and only if it is symmetric. The reverse implication is immediate: if $A=Q\Lambda Q^T$ with $\Lambda$ real diagonal, then $A^T=Q\Lambda Q^T=A$. Thus orthogonality is not merely a convenient normalisation; it characterises this matrix class.
+
+For the running matrix, normalising the eigenvectors gives
+$$
+Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad
+\Lambda=\begin{pmatrix}3&0\\0&1\end{pmatrix},
+\qquad
+A=Q\Lambda Q^T.
+$$
+
+The spectral theorem also defines functions of a symmetric matrix without ambiguity:
+$$
+f(A)=Qf(\Lambda)Q^T
+=\sum_{i=1}^n f(\lambda_i)q_iq_i^T.
+$$
+Different orthonormal choices inside a repeated-eigenvalue eigenspace give the same result because $f$ takes the same value on all copies of that eigenvalue.
+
+Several familiar matrix properties can now be read directly from the spectrum. The rank is the number of nonzero eigenvalues counted with multiplicity, the nullity is the multiplicity of zero, and the operator norm induced by the Euclidean norm is
+$$
+\|A\|_2=\max_i|\lambda_i|.
+$$
+Likewise, $A^m=Q\Lambda^mQ^T$, so repeated application amplifies components along eigendirections with large $|\lambda_i|$ and suppresses components along directions with $|\lambda_i|<1$.
+
+## Rayleigh quotient and Courant–Fischer {#sec-IV-4-4}
+
+The Rayleigh quotient measures the value of a symmetric quadratic form per unit squared length.
+
+::: {#def-IV3-rayleigh}
+## Rayleigh quotient
+
+For a symmetric matrix $A\in\mathbb R^{n\times n}$ and $x\ne0$, the **Rayleigh quotient** is
+$$
+R_A(x)=\frac{x^TAx}{x^Tx}.
+$$
+It is invariant under nonzero rescaling: $R_A(cx)=R_A(x)$ for $c\ne0$.
+:::
+
+Let the eigenvalues be ordered $\lambda_1\geq\cdots\geq\lambda_n$, and expand a unit vector as $x=\sum_i c_iq_i$. Then
+$$
+R_A(x)=x^TAx=\sum_{i=1}^n\lambda_i c_i^2,
+\qquad
+\sum_{i=1}^n c_i^2=1.
+$$
+The quotient is therefore a convex combination of the eigenvalues. Consequently,
+$$
+\lambda_n\leq R_A(x)\leq\lambda_1,
+$$
+with equality on the right exactly when $x$ belongs to the top eigenspace, and equality on the left exactly when it belongs to the bottom eigenspace. In particular,
+$$
+\lambda_1=\max_{\|x\|=1}x^TAx,
+\qquad
+\lambda_n=\min_{\|x\|=1}x^TAx.
+$$
+
+For $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, the Rayleigh quotient equals $3$ at $(1,1)^T$, equals $1$ at $(1,-1)^T$, and equals $2$ at $(1,0)^T$. These are respectively its maximum, minimum, and an intermediate value.
+
+The extreme-value formula extends to every eigenvalue.
+
+::: {#thm-courant-fischer}
+## Courant--Fischer min--max theorem
+
+Let $A\in\mathbb R^{n\times n}$ be symmetric, with eigenvalues
+$\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_n$. For $1\leq k\leq n$,
+$$
+\lambda_k
+=\max_{\substack{V\subseteq\mathbb R^n\\ \dim V=k}}
+\ \min_{\substack{x\in V\\x\ne0}}R_A(x)
+=\min_{\substack{W\subseteq\mathbb R^n\\ \dim W=n-k+1}}
+\ \max_{\substack{x\in W\\x\ne0}}R_A(x).
+$$
+Equivalently,
+$$
+\lambda_k
+=\min_{\substack{S\subseteq\mathbb R^n\\ \dim S=k-1}}
+\ \max_{\substack{x\perp S\\x\ne0}}R_A(x)
+=\max_{\substack{S\subseteq\mathbb R^n\\ \dim S=n-k}}
+\ \min_{\substack{x\perp S\\x\ne0}}R_A(x).
+$$
+:::
+
+::: {.proof}
+Let $U_k=\operatorname{span}\{q_1,\ldots,q_k\}$. Every $k$-dimensional $V$ intersects $\operatorname{span}\{q_k,\ldots,q_n\}$ nontrivially, so some nonzero $x\in V$ has $R_A(x)\leq\lambda_k$. Hence the first maximum is at most $\lambda_k$. Taking $V=U_k$ makes every nonzero $x\in V$ satisfy $R_A(x)\geq\lambda_k$, proving equality. The second formula follows by the analogous argument with $\operatorname{span}\{q_k,\ldots,q_n\}$; the orthogonal-complement forms are rearrangements of the same dimension argument.
+:::
+
+The first formula has a useful geometric reading. Among all $k$-dimensional subspaces, the span of the top $k$ eigenvectors maximises the smallest Rayleigh quotient available within the chosen subspace. The second selects a subspace of codimension $k-1$ so that its largest quotient is as small as possible. At $k=1$ and $k=n$, these reduce to the preceding maximum and minimum formulas.
+
+The constraint $\|x\|=1$ gives another derivation of the extreme-eigenvalue statement. The Lagrangian for extremising $x^TAx$ on the unit sphere is
+$$
+L(x,\gamma)=x^TAx-\gamma(x^Tx-1).
+$$
+Since $A$ is symmetric, stationarity in $x$ gives
+$2Ax-2\gamma x=0$. Thus every constrained stationary point is an eigenvector, and its objective value is the corresponding eigenvalue. Compactness of the unit sphere ensures that the maximum and minimum are attained. Courant--Fischer strengthens this observation by imposing orthogonality through subspaces rather than finding only the two extremes.
+
+A direct consequence is monotonicity under the Loewner order introduced below. If $A\succeq B$, then $R_A(x)\geq R_B(x)$ for every nonzero $x$. Applying either min--max formula gives
+$$
+\lambda_k(A)\geq\lambda_k(B),
+\qquad k=1,\ldots,n,
+$$
+when both spectra are listed in decreasing order.
+
+## Positive semidefinite matrices {#sec-IV-4-5}
+
+Positive semidefiniteness is nonnegativity of a symmetric quadratic form in every direction.
+
+::: {#def-psd}
+## Positive semidefinite and positive definite matrices
+
+Let $A\in\mathbb R^{n\times n}$ be symmetric. It is **positive semidefinite** (PSD), written $A\succeq0$, if
+$$
+x^TAx\geq0\qquad\text{for every }x\in\mathbb R^n.
+$$
+It is **positive definite** (PD), written $A\succ0$, if
+$$
+x^TAx>0\qquad\text{for every nonzero }x\in\mathbb R^n.
+$$
+For symmetric $A$ and $B$, the **Loewner order** is defined by
+$A\succeq B$ when $A-B\succeq0$.
+:::
+
+Positive semidefiniteness concerns the quadratic form, not the signs of the entries. For example,
+$$
+\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\succeq0
+$$
+because its quadratic form is $(x_1-x_2)^2$, despite its negative off-diagonal entries. Conversely,
+$\begin{pmatrix}1&2\\2&1\end{pmatrix}$ has positive entries but is not PSD, since its quadratic form at $(1,-1)^T$ is $-2$.
+
+The set of PSD matrices is a closed convex cone. If $A,B\succeq0$ and $s,t\geq0$, then
+$$
+x^T(sA+tB)x=sx^TAx+tx^TBx\geq0,
+$$
+so $sA+tB\succeq0$. Closure follows because each inequality
+$x^TAx\geq0$ is preserved under entrywise limits. The positive definite matrices form the interior of this cone: adding a sufficiently small symmetric perturbation to a PD matrix keeps all eigenvalues positive, whereas a singular PSD matrix lies on the boundary.
+
+::: {#prp-IV3-psd-characterisations}
+## Characterisations of positive semidefiniteness
+
+For a real symmetric matrix $A$, the following are equivalent:
+
+1. $A\succeq0$.
+2. Every eigenvalue of $A$ is nonnegative.
+3. $A=B^TB$ for some real matrix $B$.
+4. $A$ has a symmetric PSD square root: there is a unique $A^{1/2}\succeq0$ such that $(A^{1/2})^2=A$.
+5. Every principal minor of $A$ is nonnegative.
+
+Moreover, $A\succ0$ if and only if every eigenvalue is positive, equivalently if and only if all leading principal minors are positive.
+:::
+
+::: {.proof}
+By the spectral theorem, if $A=Q\Lambda Q^T$ and $y=Q^Tx$, then
+$x^TAx=\sum_i\lambda_i y_i^2$. This proves the equivalence of the first two statements. If the eigenvalues are nonnegative, set
+$A^{1/2}=Q\Lambda^{1/2}Q^T$; then $A=(A^{1/2})^TA^{1/2}$, proving the third and existence in the fourth. Conversely, $A=B^TB$ gives $x^TAx=\|Bx\|^2\geq0$. Uniqueness of the PSD square root follows by applying the spectral theorem on each eigenspace of $A$. The principal-minor criterion follows by applying the determinant test to principal submatrices; the converse can be obtained by a symmetric elimination argument. The strict statements follow in the same way, with Sylvester's criterion giving the leading-minor test.
+:::
+
+The factorisation $A=B^TB$ identifies PSD matrices as Gram matrices: if $b_1,\ldots,b_n$ are the columns of $B$, then $A_{ij}=b_i^Tb_j$. Conversely, every Gram matrix is PSD. A positive definite matrix also admits a unique Cholesky factorisation $A=LL^T$ with $L$ lower triangular and strictly positive diagonal. A PSD matrix has a factorisation of this form with nonnegative diagonal, though the factor need not be unique when $A$ is singular.
+
+::: {#exm-IV3-covariance-pca .column-margin}
+## 📊 Covariance matrices, PSD structure, and PCA
+
+Let $X\in\mathbb R^p$ have mean $\mu$ and covariance $\Sigma$. Then
+$$
+a^T\Sigma a=E[(a^T(X-\mu))^2]=\operatorname{Var}(a^TX)\geq0,
+$$
+so every covariance matrix is PSD. The same identity shows that the sample covariance $\widehat\Sigma=(n-1)^{-1}\sum_jx_jx_j^T$ of centred observations is PSD.
+
+By the spectral theorem,
+$$
+\widehat\Sigma=Q\Lambda Q^T,
+\qquad q^T\widehat\Sigma q=R_{\widehat\Sigma}(q).
+$$
+Courant--Fischer says that the first column of $Q$ maximises projected sample variance; successive columns do so subject to orthogonality. These eigenvectors are the principal-component directions, and their eigenvalues are the corresponding variances.
+:::
+
+::: {#exm-IV3-psd-running}
+## PSD structure of the running matrix
+
+For the running matrix, all the characterisations can be seen explicitly. Its eigenvalues are $3$ and $1$, so it is positive definite. Its quadratic form admits the sum-of-squares representation
+$$
+\begin{pmatrix}x_1&x_2\end{pmatrix}
+\begin{pmatrix}2&1\\1&2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=x_1^2+x_2^2+(x_1+x_2)^2,
+$$
+which is strictly positive away from the origin. Its symmetric positive definite square root is
+$$
+A^{1/2}
+=Q\begin{pmatrix}\sqrt3&0\\0&1\end{pmatrix}Q^T
+=\frac12\begin{pmatrix}\sqrt3+1&\sqrt3-1\\
+\sqrt3-1&\sqrt3+1\end{pmatrix}.
+$$
+Squaring this matrix recovers $A$. The three calculations illustrate different uses of the same structure: eigenvalues settle the sign immediately, a sum of squares proves the quadratic-form condition directly, and the square root supplies a Gram factorisation.
+:::
+
+Principal submatrices inherit semidefiniteness. Indeed, a quadratic form for a principal submatrix is obtained by setting all omitted coordinates of $x$ to zero. Consequently every diagonal entry of a PSD matrix is nonnegative. Moreover, the $2\times2$ principal minors give
+$$
+A_{ii}A_{jj}-A_{ij}^2\geq0,
+\qquad\text{hence}\qquad
+|A_{ij}|\leq\sqrt{A_{ii}A_{jj}}.
+$$
+This inequality is the coordinate form of Cauchy--Schwarz for the Gram vectors representing $A$.
+
+The Loewner order is a partial order on symmetric matrices. It is preserved under congruence: if $A\succeq B$, then for every compatible matrix $C$,
+$$
+C^TAC\succeq C^TBC,
+$$
+because $x^TC^T(A-B)Cx=(Cx)^T(A-B)(Cx)\geq0$. It is not an entrywise order, and multiplication does not generally preserve it unless further commutativity conditions are imposed.
+
+Two other closure properties follow immediately from the spectrum. If $A\succeq0$, then every nonnegative integer power $A^m$ is PSD, and the PSD square root has eigenvalues $\sqrt{\lambda_i}$. If $A\succ0$, then $A^{-1}\succ0$. In contrast, the product of two PSD matrices need not be symmetric and therefore need not be PSD; when the two matrices commute, they have a common orthonormal eigenbasis and their product is PSD.
+
+Finally, the spectral description makes the boundary between PSD and PD precise. A PSD matrix is singular exactly when at least one eigenvalue is zero. Its null space then consists of the directions on which the quadratic form vanishes:
+$$
+x^TAx=0
+\quad\Longleftrightarrow\quad
+A^{1/2}x=0
+\quad\Longleftrightarrow\quad
+Ax=0.
+$$
+For a positive definite matrix, every eigenvalue is positive, the inverse exists, and
+$$
+A^{-1}=Q\operatorname{diag}(\lambda_1^{-1},\ldots,\lambda_n^{-1})Q^T\succ0.
+$$
+The extreme eigenvalues quantify the comparison with Euclidean squared length:
+$$
+\lambda_{\min}\|x\|^2\leq x^TAx\leq\lambda_{\max}\|x\|^2.
+$$
+For $A\succ0$, both bounds are strict for nonzero $x$, and
+$\lambda_{\min}>0$. The ratio
+$\lambda_{\max}/\lambda_{\min}$ measures how differently the quadratic form scales its most and least amplified eigendirections. The eigenvalues therefore govern both the geometry of the quadratic form and the algebraic stability of inversion.
+
+Together, these results give a complete description of a real symmetric matrix: its orthogonal eigenspaces identify independent directions, its eigenvalues give the signed scaling on those directions, the Rayleigh quotient recovers those scalings variationally, and nonnegative eigenvalues characterise the PSD cone. The singular value decomposition in @sec-IV-5 extends the same axis-by-axis viewpoint to rectangular and nonsymmetric matrices, for which an orthonormal eigenbasis need not exist.

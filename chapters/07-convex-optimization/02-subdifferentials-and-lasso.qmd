@@ -1,0 +1,495 @@
+# Subdifferentials and the Lasso {#sec-VII-2}
+
+## Subgradients and the subdifferential {#sec-VII-2-1}
+
+Differentiability is not needed to express first-order support of a convex function.
+
+:::{#def-subdifferential}
+## Subgradient and subdifferential
+
+Let $f:\mathbb R^n\to\mathbb R\cup\{+\infty\}$ be a proper convex function and let $x_0\in\operatorname{dom}f$. A vector $g\in\mathbb R^n$ is a **subgradient** of $f$ at $x_0$ if
+$$
+f(x)\geq f(x_0)+\langle g,x-x_0\rangle
+\qquad\text{for every }x\in\mathbb R^n.
+$$ {#eq-subgradient-inequality}
+The **subdifferential** of $f$ at $x_0$ is
+$$
+\partial f(x_0)=\{g\in\mathbb R^n:g\text{ satisfies @eq-subgradient-inequality}\}.
+$$
+For $x_0\notin\operatorname{dom}f$, set $\partial f(x_0)=\varnothing$.
+:::
+
+Thus $g\in\partial f(x_0)$ precisely when the affine function
+$$
+x\longmapsto f(x_0)+\langle g,x-x_0\rangle
+$$
+supports $f$ from below. In epigraph language, $(g,-1)$ is normal to a supporting hyperplane (@def-VII-1-supporting-hyperplane) of $\operatorname{epi}f$ at $(x_0,f(x_0))$. The inequality is global: a line that lies below the graph only near $x_0$ does not by that fact define a subgradient.
+
+If $f$ is differentiable at $x_0$, convexity (@prp-VII-1-differential-tests) gives
+$$
+f(x)\geq f(x_0)+\langle\nabla f(x_0),x-x_0\rangle,
+$$
+so $\nabla f(x_0)\in\partial f(x_0)$. It is in fact the only subgradient. To see this, take $g\in\partial f(x_0)$, substitute $x=x_0+tv$, divide by $t>0$, and let $t\downarrow0$ to obtain $\langle g,v\rangle\leq\langle\nabla f(x_0),v\rangle$. Applying the same argument to $-v$ gives equality for every $v$, hence $g=\nabla f(x_0)$. Consequently,
+$$
+f\text{ differentiable at }x_0
+\quad\Longrightarrow\quad
+\partial f(x_0)=\{\nabla f(x_0)\}.
+$$
+The converse also holds for a finite convex function on an open set: a singleton subdifferential characterizes differentiability.
+
+The subdifferential is always a closed convex set, though it may be empty at boundary points of the effective domain. Indeed, for fixed $x$, condition @eq-subgradient-inequality is a closed half-space constraint on $g$, and $\partial f(x_0)$ is the intersection of all these half-spaces. For a proper convex function, it is nonempty at every point of $\operatorname{ri}(\operatorname{dom}f)$.
+
+The global inequality can also be tested through one-dimensional restrictions. For a direction $v$, define the one-sided directional derivative
+$$
+f'(x_0;v)=\lim_{t\downarrow0}\frac{f(x_0+tv)-f(x_0)}{t}.
+$$ {#eq-convex-directional-derivative}
+For a convex function this limit exists in $[-\infty,+\infty]$ whenever the ray initially remains in the domain, because its difference quotient is nondecreasing in $t>0$; it is finite whenever $x_0$ is an interior point of the domain, though it can equal $-\infty$ at boundary points. Moreover,
+$$
+g\in\partial f(x_0)
+\quad\Longleftrightarrow\quad
+\langle g,v\rangle\leq f'(x_0;v)
+\quad\text{for every }v.
+$$ {#eq-subgradient-directional}
+The forward implication follows by applying the subgradient inequality at $x_0+tv$ and dividing by $t$. Conversely, convexity makes every secant slope along a ray at least its limiting slope at the endpoint, so the directional inequalities recover the global subgradient inequality. In one dimension this yields
+$$
+\partial f(x_0)=[f'_-(x_0),f'_+(x_0)].
+$$
+A corner produces an interval because its one-sided derivatives differ; differentiability collapses that interval to one point.
+
+:::{#rem-subdifferential-set}
+## 💡 A set-valued derivative
+
+The expression $\partial f(x_0)$ denotes a set of vectors, not a single generalized slope. Thus $0\in\partial f(x_0)$ is a membership statement, while at a differentiability point it reduces to the equation $\nabla f(x_0)=0$.
+:::
+
+:::{#exm-VII2-positive-part}
+## Subdifferential of the positive-part function
+
+Let $h(x)=\max\{0,x\}$. On the two open half-lines, ordinary differentiation gives
+$$
+\partial h(x)=\{0\}\quad(x<0),
+\qquad
+\partial h(x)=\{1\}\quad(x>0).
+$$
+At the corner, $g\in\partial h(0)$ exactly when $\max\{0,x\}\geq gx$ for every $x$. Testing positive and negative $x$ yields $0\leq g\leq1$, so $\partial h(0)=[0,1]$.
+:::
+
+More generally, when a convex function is the maximum of finitely many affine functions, its subdifferential is the convex hull of the slopes of the affine pieces active at the point.
+
+Indeed, if
+$$
+f(x)=\max_{1\leq j\leq m}\{a_j^Tx+b_j\},
+\qquad
+I(x)=\{j:a_j^Tx+b_j=f(x)\},
+$$
+then
+$$
+\partial f(x)=\operatorname{conv}\{a_j:j\in I(x)\}.
+$$ {#eq-affine-max-subdiff}
+For each active $j$,
+$$
+f(y)\geq a_j^Ty+b_j=f(x)+a_j^T(y-x),
+$$
+so $a_j$ and every convex combination of the active slopes are subgradients. The reverse inclusion follows by separating any point outside their convex hull. Formula @eq-affine-max-subdiff shows that nondifferentiability occurs when pieces having distinct slopes are simultaneously active.
+
+Subgradients also inherit the monotonicity of convex slopes. If $g\in\partial f(x)$ and $h\in\partial f(y)$, add the two supporting inequalities based at $x$ and $y$ to obtain
+$$
+\langle g-h,x-y\rangle\geq0.
+$$ {#eq-subdiff-monotone}
+For differentiable $f$ this is monotonicity of the gradient. In one dimension it says that an admissible subgradient cannot decrease as its base point moves to the right.
+
+:::{#rem-fenchel-margin .margin}
+## Fenchel pointer
+
+The Fenchel conjugate $f^*(y)=\sup_x\{\langle y,x\rangle-f(x)\}$ records a function through its affine supporting slopes. For an exponential family, the conjugate of the log-partition function connects natural and mean parametrizations.
+:::
+
+## Two canonical subdifferentials: $|x|$ and the norm {#sec-VII-2-2}
+
+The corner of the absolute-value function is the basic model for nonsmooth convex calculus.
+
+@fig-subgradient-abs shows the supporting slopes available at the corner.
+
+![Supporting lines for the absolute-value function and its interval of subgradients at zero.](../../figures/subgradient-abs.svg){#fig-subgradient-abs}
+
+:::{#prp-subdiff-abs}
+## Subdifferential of the absolute value
+
+For $a(x)=|x|$,
+$$
+\partial a(x)=
+\begin{cases}
+\{-1\},&x<0,\\
+[-1,1],&x=0,\\
+\{1\},&x>0.
+\end{cases}
+$$ {#eq-subdiff-abs}
+:::
+
+::: {.proof}
+For $x\neq0$, $a$ is differentiable with derivative $\operatorname{sgn}(x)$. At zero, the subgradient inequality is $|y|\geq gy$ for all $y$. Positive $y$ requires $g\leq1$, negative $y$ requires $g\geq-1$, and every $g$ in this interval satisfies the inequality.
+:::
+
+At zero, a whole interval of affine functions $y\mapsto gy$ supports the graph from below. For example, $g=1/2$ works because $|y|\geq y/2$ for all $y$, whereas $g=2$ fails at every positive $y$. The interval is therefore a precise replacement for the missing derivative, rather than an arbitrary convention about left and right derivatives.
+
+The corresponding vector formula follows coordinate by coordinate. For $x=(x_1,\ldots,x_n)$,
+$$
+\partial\|x\|_1
+=\left\{g\in\mathbb R^n:
+g_i=
+\begin{cases}
+\operatorname{sgn}(x_i),&x_i\neq0,\\
+t_i\text{ for some }t_i\in[-1,1],&x_i=0
+\end{cases}
+\right\}.
+$$ {#eq-subdiff-l1}
+For instance,
+$$
+\partial\|(3,0,-2)\|_1
+=\{(1,t,-1):t\in[-1,1]\}.
+$$
+Every nonzero coordinate fixes one component of the subgradient, while every zero coordinate leaves an interval of admissible components.
+
+The coordinatewise formula follows directly from separability. If $g_i\in\partial|x_i|$ for every $i$, summing
+$$
+|y_i|\geq|x_i|+g_i(y_i-x_i)
+$$
+over the coordinates proves $g\in\partial\|x\|_1$. Conversely, if $g\in\partial\|x\|_1$, vary only coordinate $i$ in the defining inequality. All other terms cancel, leaving the scalar subgradient inequality for $g_i$ at $x_i$.
+
+If every coordinate of $x$ is nonzero, the subdifferential is the singleton containing the sign vector, and the norm is differentiable there. At the other extreme,
+$$
+\partial\|0\|_1=[-1,1]^n.
+$$
+At an intermediate point, fixing the signs of the nonzero coordinates cuts a face from this cube; its dimension is the number of zero coordinates.
+
+The same pattern has a coordinate-free formulation. Let $\|\cdot\|$ be any norm on $\mathbb R^n$, and define its dual norm by
+$$
+\|g\|_*=\sup_{\|x\|\leq1}\langle g,x\rangle.
+$$
+The dual norm is exactly the quantity needed to decide which linear functions lie below the norm.
+
+:::{#prp-subdiff-norm}
+## Subdifferential of a norm
+
+For any norm $\|\cdot\|$ on $\mathbb R^n$,
+$$
+\partial\|x\|=
+\begin{cases}
+\{g:\|g\|_*\leq1\},&x=0,\\
+\{g:\|g\|_*=1,\ \langle g,x\rangle=\|x\|\},&x\neq0.
+\end{cases}
+$$ {#eq-subdiff-norm}
+:::
+
+::: {.proof}
+At zero, the defining inequality is $\|y\|\geq\langle g,y\rangle$ for all $y$, which is equivalent to $\|g\|_*\leq1$. Now let $x\neq0$. If $g\in\partial\|x\|$, substituting $y=0$ gives $\langle g,x\rangle\geq\|x\|$, while substituting $y=tx$ for $t>1$ gives the reverse inequality. Hence equality holds. The subgradient inequality then implies $\langle g,y\rangle\leq\|y\|$ for all $y$, so $\|g\|_*\leq1$; equality follows from $\langle g,x\rangle=\|x\|$. Conversely, these two conditions and the dual-norm inequality give $\|y\|\geq\langle g,y\rangle=\|x\|+\langle g,y-x\rangle$.
+:::
+
+For the Euclidean norm the dual norm is again Euclidean, and equality in Cauchy--Schwarz determines the unique supporting vector away from zero:
+$$
+\partial\|x\|_2=
+\begin{cases}
+\{g:\|g\|_2\leq1\},&x=0,\\
+\left\{\dfrac{x}{\|x\|_2}\right\},&x\neq0.
+\end{cases}
+$$
+For the $\ell^1$ norm the dual norm is $\ell^\infty$, so at the origin @eq-subdiff-norm gives the cube $[-1,1]^n$, consistently with @eq-subdiff-l1. These examples also distinguish two kinds of nonsmoothness: $\|\cdot\|_2$ is nondifferentiable only when the entire vector is zero, whereas $\|\cdot\|_1$ is nondifferentiable whenever at least one coordinate is zero.
+
+For the $\ell^\infty$ norm, whose dual is $\ell^1$, let
+$$
+I(x)=\{i:|x_i|=\|x\|_\infty\}.
+$$
+At any $x\neq0$, @prp-subdiff-norm gives
+$$
+\partial\|x\|_\infty
+=\operatorname{conv}\{\operatorname{sgn}(x_i)e_i:i\in I(x)\}.
+$$ {#eq-subdiff-linfty}
+Each displayed vector has $\ell^1$ norm one and pairs with $x$ to give $\|x\|_\infty$. Conversely, equality in the dual-norm bound forces all mass of a subgradient onto coordinates attaining the maximum absolute value, with matching signs. A tie between maximum coordinates therefore creates multiple supporting vectors.
+
+For $1<p<\infty$, write $q=p/(p-1)$ for the dual exponent. Away from zero the $\ell^p$ norm has the singleton subdifferential
+$$
+\partial\|x\|_p
+=\left\{\left(
+\frac{\operatorname{sgn}(x_i)|x_i|^{p-1}}{\|x\|_p^{p-1}}
+\right)_{i=1}^n\right\},
+$$
+and at zero $\partial\|0\|_p=\{g:\|g\|_q\leq1\}$. The endpoint norms $p=1$ and $p=\infty$ differ because their unit balls have flat faces and corners, allowing multiple supporting vectors at many nonzero points.
+
+## Subdifferential calculus and optimality ($0\in\partial f$) {#sec-VII-2-3}
+
+The principal calculus rules assemble subdifferentials of convex pieces without reverting to one-sided derivatives.
+
+:::{#prp-subdiff-scaling-sum}
+## Scaling and sum rules
+
+Let $f_1,\ldots,f_m:\mathbb R^n\to\mathbb R\cup\{+\infty\}$ be proper convex functions.
+
+1. If $c>0$, then $\partial(cf)(x)=c\,\partial f(x)$.
+2. One always has
+   $$
+   \partial f_1(x)+\cdots+\partial f_m(x)
+   \subseteq\partial(f_1+\cdots+f_m)(x).
+   $$
+3. If the relative interiors of the domains have a common point, then equality holds in the sum rule:
+   $$
+   \partial(f_1+\cdots+f_m)(x)
+   =\partial f_1(x)+\cdots+\partial f_m(x).
+   $$ {#eq-subdiff-sum}
+
+Here sums on the right are Minkowski sums of sets.
+:::
+
+The scaling rule and the easy inclusion in the sum rule follow by adding subgradient inequalities. The reverse inclusion is the substantive direction and requires a constraint qualification; it follows from the supporting-hyperplane theorem applied to the epigraphs. In the especially common case that one summand is finite and differentiable throughout $\mathbb R^n$, the qualification holds and
+$$
+\partial(f+g)(x)=\{\nabla f(x)\}+\partial g(x).
+$$ {#eq-smooth-plus-nonsmooth}
+
+As a purely algebraic illustration, let
+$$
+q(x)=\frac12(x-c)^2+\lambda|x|,
+\qquad \lambda>0.
+$$
+The first summand is differentiable and the second is convex, so
+$$
+\partial q(x)=\{x-c\}+\lambda\partial|x|.
+$$
+This one expression contains all three cases $x<0$, $x=0$, and $x>0$; the final section solves them through set membership.
+
+Separable sums admit the same componentwise simplification used for $\|x\|_1$. If
+$$
+F(x)=\sum_{i=1}^n f_i(x_i),
+$$
+and the sum-rule qualification holds, then
+$$
+\partial F(x)=\partial f_1(x_1)\times\cdots\times\partial f_n(x_n).
+$$ {#eq-subdiff-separable}
+This is obtained by embedding each scalar function as $x\mapsto f_i(x_i)$ and applying the affine and sum rules. It is useful because the vector inclusion $0\in\partial F(x)$ becomes $n$ independent scalar inclusions.
+
+Pointwise maxima have a complementary rule. If $f_1,\ldots,f_m$ are finite convex functions,
+$$
+f(x)=\max_{1\leq j\leq m}f_j(x),
+\qquad I(x)=\{j:f_j(x)=f(x)\},
+$$
+then
+$$
+\partial f(x)=\operatorname{conv}\left(\bigcup_{j\in I(x)}\partial f_j(x)\right).
+$$ {#eq-subdiff-finite-max}
+Only active functions contribute. When all the functions are differentiable, this becomes the convex hull of their active gradients and reduces to @eq-affine-max-subdiff for affine pieces. A maximum can therefore be nonsmooth even when every constituent function is smooth.
+
+Affine composition supplies the corresponding chain rule.
+
+:::{#prp-subdiff-affine}
+## Affine-composition rule
+
+Let $f:\mathbb R^m\to\mathbb R$ be finite and convex, let $A:\mathbb R^n\to\mathbb R^m$ be linear, and let $b\in\mathbb R^m$. Then
+$$
+\partial\bigl(f(Ax+b)\bigr)=A^T\partial f(Ax+b).
+$$ {#eq-subdiff-affine}
+More generally, the same formula holds for extended-valued $f$ under the standard relative-interior constraint qualification.
+:::
+
+The inclusion from right to left follows immediately: if $g\in\partial f(Ax+b)$, then for every $y$,
+$$
+f(Ay+b)\geq f(Ax+b)+\langle g,A(y-x)\rangle
+=f(Ax+b)+\langle A^Tg,y-x\rangle.
+$$
+
+:::{#exm-VII2-affine-absolute}
+## Absolute value of an affine function
+
+The function $x\mapsto|a^Tx-c|$ has
+$$
+\partial|a^Tx-c|=a\,\partial|a^Tx-c|,
+$$
+where the expression on the left denotes the subdifferential with respect to $x$. Away from the hyperplane $a^Tx=c$ this set is the singleton $\{\operatorname{sgn}(a^Tx-c)a\}$; on the hyperplane it is the segment $\{ta:-1\leq t\leq1\}$.
+:::
+
+The generalized first-order condition for an unconstrained convex problem is exact, not merely necessary.
+
+:::{#thm-subdiff-optimality}
+## Subdifferential optimality criterion
+
+Let $f:\mathbb R^n\to\mathbb R\cup\{+\infty\}$ be proper and convex, and let $x^*\in\operatorname{dom}f$. Then
+$$
+x^*\in\operatorname*{argmin}_{x\in\mathbb R^n}f(x)
+\quad\Longleftrightarrow\quad
+0\in\partial f(x^*).
+$$ {#eq-subdiff-optimality}
+:::
+
+::: {.proof}
+By @def-subdifferential, $0\in\partial f(x^*)$ means
+$$
+f(x)\geq f(x^*)+\langle0,x-x^*\rangle=f(x^*)
+$$
+for every $x$. This is precisely the assertion that $x^*$ is a global minimizer.
+:::
+
+At a differentiability point, @thm-subdiff-optimality is the familiar condition $\nabla f(x^*)=0$. At a corner it asks whether the set of supporting slopes contains zero. Thus $|x|$ is minimized at zero because $0\in[-1,1]=\partial|0|$. The criterion also identifies all minimizers if the objective is not strictly convex. If $f$ is strictly convex, there can be at most one point satisfying it.
+
+The condition gives more than a stationary-point test because convexity makes every local minimizer global. If a local minimizer $x^*$ admitted some $y$ with $f(y)<f(x^*)$, then convexity would give
+$$
+f((1-t)x^*+ty)\leq(1-t)f(x^*)+tf(y)<f(x^*)
+$$
+for every sufficiently small $t>0$, a contradiction. Thus there are no nonoptimal local minima to distinguish. For a nonconvex function, zero in a generalized derivative need not certify global optimality; the equivalence in @thm-subdiff-optimality is specifically convex.
+
+If $f$ is $\mu$-strongly convex, meaning $x\mapsto f(x)-(\mu/2)\|x\|_2^2$ is convex for some $\mu>0$, then any $g\in\partial f(x)$ satisfies
+$$
+f(y)\geq f(x)+\langle g,y-x\rangle+\frac\mu2\|y-x\|_2^2.
+$$ {#eq-strong-subgradient}
+At a point with $0\in\partial f(x^*)$, this bounds the objective gap below by $(\mu/2)\|y-x^*\|_2^2$ and proves uniqueness. The quadratic term in @thm-soft-threshold is strongly convex, so its minimizer is unique even though the absolute-value term is nonsmooth.
+
+Optimality and existence are separate questions. The condition $0\in\partial f(x^*)$ certifies a candidate once one is available, but does not itself guarantee that such a point exists. For example, $f(x)=e^x$ is convex and bounded below by zero, yet never attains its infimum and has $\partial f(x)=\{e^x\}$, which never contains zero. A standard sufficient condition in finite dimensions is that $f$ be proper, lower semicontinuous, and coercive:
+$$
+\|x\|_2\longrightarrow\infty
+\quad\Longrightarrow\quad
+f(x)\longrightarrow+\infty.
+$$
+Then a sufficiently low sublevel set is nonempty and compact, and lower semicontinuity gives attainment there. Strict or strong convexity can then provide uniqueness, but neither is needed for existence.
+
+Constraints can be included without changing the criterion by using the convex indicator
+$$
+\iota_C(x)=
+\begin{cases}
+0,&x\in C,\\
++\infty,&x\notin C
+\end{cases}
+$$
+of a convex set $C$. Minimizing $f$ over $C$ is the same problem as minimizing $f+\iota_C$ over $\mathbb R^n$, so the condition becomes $0\in\partial(f+\iota_C)(x^*)$. This observation is only a reformulation; the detailed geometry of constrained optimality belongs to Chapter @sec-VII-3.
+
+The indicator has a direct geometric subdifferential. For $x\in C$,
+$$
+\partial\iota_C(x)
+=N_C(x)
+:=\{v:\langle v,y-x\rangle\leq0\text{ for every }y\in C\},
+$$ {#eq-indicator-normal-cone}
+and outside $C$ its subdifferential is empty. The set $N_C(x)$ is the normal cone of $C$ at $x$. At a relative-interior point it contains only vectors orthogonal to the affine hull of $C$; at a boundary point it also contains outward-pointing normal vectors. If $f$ is finite and differentiable and the sum rule applies, constrained optimality takes the compact form
+$$
+0\in\nabla f(x^*)+N_C(x^*)
+\quad\Longleftrightarrow\quad
+-\nabla f(x^*)\in N_C(x^*).
+$$ {#eq-constrained-normal-optimality}
+Equivalently,
+$$
+\langle\nabla f(x^*),y-x^*\rangle\geq0
+\qquad\text{for every }y\in C.
+$$
+Thus an unconstrained minimizer requires a zero slope, while at the boundary of a feasible set a nonzero slope may be balanced by an outward normal. This is still the same zero-subgradient principle applied to an extended-valued convex function.
+
+## Soft-thresholding and the closed-form Lasso solution {#sec-VII-2-4}
+
+The zero-subgradient criterion has a closed-form solution for a quadratic plus an absolute value. Define the positive part by $(u)_+=\max\{u,0\}$ and set
+$$
+S_\lambda(z)=\operatorname{sgn}(z)(|z|-\lambda)_+,
+\qquad \operatorname{sgn}(0)=0.
+$$ {#eq-soft-threshold-definition}
+Equivalently,
+$$
+S_\lambda(z)=
+\begin{cases}
+z-\lambda,&z>\lambda,\\
+0,&|z|\leq\lambda,\\
+z+\lambda,&z<-\lambda.
+\end{cases}
+$$ {#eq-soft-threshold-pieces}
+The map deletes inputs within the threshold interval and moves all other inputs toward zero by $\lambda$.
+
+@fig-soft-threshold shows the zero region and the two affine shrinkage branches.
+
+![The soft-thresholding map with its central zero region and affine outer branches.](../../figures/soft-threshold.svg){#fig-soft-threshold}
+
+:::{#thm-soft-threshold}
+## Soft-thresholding theorem
+
+For $z\in\mathbb R$ and $\lambda\geq0$, the function
+$$
+Q_z(b)=\frac12(b-z)^2+\lambda|b|
+$$
+has the unique minimizer
+$$
+\operatorname*{argmin}_{b\in\mathbb R}
+\left\{\frac12(b-z)^2+\lambda|b|\right\}
+=S_\lambda(z).
+$$ {#eq-soft-threshold-minimizer}
+:::
+
+::: {.proof}
+The quadratic term is strictly convex, hence $Q_z$ has at most one minimizer. By the sum rule and @prp-subdiff-abs,
+$$
+0\in\partial Q_z(b)
+\quad\Longleftrightarrow\quad
+0\in b-z+\lambda\partial|b|.
+$$ {#eq-soft-threshold-inclusion}
+If $b>0$, this becomes $0=b-z+\lambda$, giving $b=z-\lambda$; consistency with $b>0$ requires $z>\lambda$. If $b<0$, it becomes $0=b-z-\lambda$, giving $b=z+\lambda$; consistency requires $z<-\lambda$. Finally, at $b=0$ the inclusion is $0\in-z+\lambda[-1,1]$, equivalent to $|z|\leq\lambda$. These exhaustive cases give @eq-soft-threshold-pieces, and @thm-subdiff-optimality proves optimality.
+:::
+
+:::{#exm-univariate-lasso-soft-threshold .column-margin}
+## 📊 Closed-form solution of the univariate Lasso
+
+For a standardized predictor $x\in\mathbb R^n$ with $x^Tx=1$ and response $y$,
+$$
+\widehat b=\operatorname*{argmin}_{b\in\mathbb R}
+\left\{\frac12\|y-xb\|_2^2+\lambda|b|\right\}.
+$$ {#eq-univariate-lasso}
+With $z=x^Ty$ and $C=(\|y\|_2^2-z^2)/2$, completing the square and applying @thm-soft-threshold give
+$$
+\begin{aligned}
+\frac12\|y-xb\|_2^2+\lambda|b|
+&=\frac12(b-z)^2+\lambda|b|+C,\\
+\widehat b=S_\lambda(x^Ty)
+&=\begin{cases}
+x^Ty-\lambda,&x^Ty>\lambda,\\
+0,&|x^Ty|\leq\lambda,\\
+x^Ty+\lambda,&x^Ty<-\lambda.
+\end{cases}
+\end{aligned}
+$$ {#eq-univariate-lasso-solution}
+The interval $\lambda\partial|0|=[-\lambda,\lambda]$ explains the exact zero when $|x^Ty|\leq\lambda$.
+:::
+
+The endpoints $z=\pm\lambda$ belong to the middle case and produce $b=0$. The formula is continuous there, but it is not differentiable: its slope changes from $1$ to $0$ or from $0$ to $1$. Soft-thresholding should also be distinguished from hard thresholding, which would retain $z$ unchanged outside the threshold. Here the nonzero value is reduced by exactly $\lambda$ because the subgradient of $|b|$ off zero is $\pm1$.
+
+Several elementary identities summarize the map. For every $z,w\in\mathbb R$,
+$$
+S_\lambda(-z)=-S_\lambda(z),
+\qquad
+|S_\lambda(z)|\leq|z|,
+\qquad
+|S_\lambda(z)-S_\lambda(w)|\leq|z-w|.
+$$ {#eq-soft-threshold-properties}
+Oddness and shrinkage are immediate from @eq-soft-threshold-definition. The last inequality follows from @eq-soft-threshold-pieces: the map is nondecreasing, continuous, and has slope zero or one on each of its three linear pieces. Thresholding therefore cannot amplify a perturbation of its input.
+
+The optimality inclusion also gives an inverse description. Equation @eq-soft-threshold-inclusion says that $b=S_\lambda(z)$ if and only if
+$$
+z-b\in\lambda\partial|b|.
+$$ {#eq-soft-threshold-residual}
+If $b\neq0$, the residual $z-b$ has magnitude exactly $\lambda$ and the same sign as $b$. If $b=0$, the residual may be any point of $[-\lambda,\lambda]$. This is precisely how a whole interval of inputs collapses to zero while inputs outside it retain a fixed amount of shrinkage.
+
+For fixed $z$, the threshold parameter orders the solutions transparently. If $0\leq\lambda_1\leq\lambda_2$, then
+$$
+|S_{\lambda_2}(z)|\leq|S_{\lambda_1}(z)|,
+$$
+and once $\lambda$ reaches $|z|$ the solution remains zero. At $\lambda=0$, the map is the identity and @eq-soft-threshold-minimizer reduces to minimizing the quadratic alone. Thus the complete solution path in $\lambda$ is continuous and piecewise affine, with a single breakpoint at $\lambda=|z|$.
+
+The vector analogue follows without new calculus. For $z\in\mathbb R^p$,
+$$
+\operatorname*{argmin}_{b\in\mathbb R^p}
+\left\{\frac12\|b-z\|_2^2+\lambda\|b\|_1\right\}
+=\bigl(S_\lambda(z_1),\ldots,S_\lambda(z_p)\bigr),
+$$
+because both terms separate as sums over coordinates. This coordinatewise formula is the proximal map of $\lambda\|\cdot\|_1$ and is the basic nonsmooth step used in the algorithms developed in Chapter @sec-VII-4.
+
+The vector formula can also be read directly from one inclusion. By @eq-smooth-plus-nonsmooth and @eq-subdiff-l1, a vector $b$ minimizes the objective exactly when
+$$
+0\in b-z+\lambda\partial\|b\|_1.
+$$
+In coordinate $i$, this condition is
+$$
+z_i-b_i\in
+\begin{cases}
+\{\lambda\},&b_i>0,\\
+[-\lambda,\lambda],&b_i=0,\\
+\{-\lambda\},&b_i<0.
+\end{cases}
+$$
+Hence each coordinate is determined independently by the same three cases as in @thm-soft-threshold. The quadratic term makes the full objective strongly convex, so the assembled coordinatewise solution is the unique global minimizer. This argument illustrates the whole chapter in one calculation: identify the canonical subdifferential, combine it with a smooth gradient by the sum rule, impose zero membership, and solve the resulting set inclusion.

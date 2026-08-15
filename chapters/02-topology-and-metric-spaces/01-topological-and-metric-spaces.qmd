@@ -1,0 +1,588 @@
+# Topological and Metric Spaces {#sec-II-1}
+
+#### Why This Part {.unnumbered}
+
+Calculus on $\mathbb R^n$ supplies coordinates and a familiar formula for
+distance. Many mathematical spaces have neither feature intrinsically. Part II
+separates the structure needed to speak about neighbourhoods, continuity, and
+convergence from the particular coordinates used to describe points. Topology
+records qualitative closeness through open sets; a metric records quantitative
+closeness through distances. The present chapter introduces these two languages
+and explains how a metric generates a topology. The following chapters develop
+the structural properties that make limiting arguments reliable: completeness,
+compactness, and connectedness. A final concept-level discussion here also
+prepares for spaces that may be curved globally while remaining Euclidean at
+small scales.
+
+Chapter @sec-I-2 supplied the real-number language of inequalities, sequences,
+limits, and $\varepsilon$--$\delta$ arguments. The definitions below retain the
+logical form of those arguments but replace absolute difference by an abstract
+distance, and then replace distance itself by open neighbourhoods.
+
+Later chapters use metric convergence for sequences of functions and random
+objects, and use topologies when no preferred numerical distance is available.
+Open and closed sets generate Borel $\sigma$-algebras (@def-III-1-borel);
+completeness underlies Banach spaces (@sec-V-2); compactness supplies
+convergent subsequences and extrema; and weak topologies (@sec-V-5) express
+convergence through families of continuous functionals. The vocabulary
+established here is therefore the common language for the analysis and
+probability that follow.
+
+## Topologies, open and closed sets {#sec-II-1-1}
+
+A topology specifies which subsets may serve as neighbourhood-scale windows,
+without first assigning numerical distances.
+
+:::{#def-topology}
+## Topology, open sets, and closed sets
+
+A **topology** on a set $X$ is a collection $\tau\subseteq 2^X$ satisfying:
+
+1. $\varnothing,X\in\tau$;
+2. if $\{U_i:i\in I\}\subseteq\tau$, then $\bigcup_{i\in I}U_i\in\tau$;
+3. if $U_1,\ldots,U_n\in\tau$, then $\bigcap_{j=1}^nU_j\in\tau$.
+
+The pair $(X,\tau)$ is a **topological space**, and the members of $\tau$ are
+the **open sets**. A subset $F\subseteq X$ is **closed** if $X\setminus F$ is
+open.
+:::
+
+The intersection in the third axiom must be finite. In the usual topology on
+$\mathbb R$, every interval $(-1/n,1/n)$ is open, whereas
+$\bigcap_{n=1}^{\infty}(-1/n,1/n)=\{0\}$ is not. By taking complements and
+using De Morgan's laws, arbitrary intersections and finite unions of closed
+sets are closed.
+
+:::{#def-II-1-extreme-topologies}
+## Indiscrete, discrete, and clopen
+
+The **indiscrete topology** $\{\varnothing,X\}$ has as few open sets as the
+axioms permit. The **discrete topology** $2^X$ declares every subset open. A
+set that is both open and closed is **clopen**. Thus a set can be open, closed,
+both, or neither; in every topology, $\varnothing$ and $X$ are clopen.
+:::
+
+:::{#exm-II-1-open-closed}
+## Open and closed subsets of the real line
+
+In $\mathbb R$ with its usual topology, $(0,1)$ is open: if $x\in(0,1)$, then
+with $r=\min\{x,1-x\}$ the interval $(x-r,x+r)$ lies in $(0,1)$. The interval
+$[0,1]$ is closed because its complement
+$(-\infty,0)\cup(1,\infty)$ is open. The interval $[0,1)$ is neither open nor
+closed: no open interval about $0$ is contained in it, and its complement is
+not open at $1$.
+
+Thus failure to be open does not imply closedness. The terms describe two
+separate properties defined relative to the ambient topology.
+:::
+
+:::{#def-II-1-interior-closure-boundary}
+## Interior, closure, and boundary
+
+Let $A\subseteq X$ in a topological space $(X,\tau)$.
+
+- The **interior** $A^\circ$ is the union of all open subsets of $A$.
+- The **closure** $\overline A$ is the intersection of all closed sets
+  containing $A$.
+- The **boundary** is $\partial A=\overline A\setminus A^\circ$.
+
+Equivalently, $A^\circ$ is the largest open subset of $A$, and $\overline A$ is
+the smallest closed superset of $A$. A point $x$ belongs to $\overline A$ if
+and only if every open set containing $x$ meets $A$.
+:::
+
+:::{#exm-II-1-interior-closure}
+## Interior, closure, and boundary of a subset of $\mathbb R$
+
+For $A=[0,1)\cup\{2\}\subseteq\mathbb R$,
+$$
+A^\circ=(0,1),\qquad \overline A=[0,1]\cup\{2\},\qquad
+\partial A=\{0,1,2\}.
+$$
+The isolated point $2$ belongs to the closure and boundary but not the
+interior. These operations also characterize openness and closedness:
+$A=A^\circ$ exactly when $A$ is open, and $A=\overline A$ exactly when $A$ is
+closed.
+:::
+
+:::{#def-II-1-neighbourhood}
+## Neighbourhood
+
+A **neighbourhood** of $x$ is a set $N$ such that $x\in N^\circ$. Some authors
+reserve the word for open sets containing $x$; either convention yields the
+same neighbourhood arguments because every neighbourhood contains an open
+neighbourhood.
+:::
+
+The open-set formulation also gives a coordinate-free definition of
+continuity.
+
+:::{#def-II-1-topological-continuity}
+## Topological continuity
+
+Let $(X,\tau_X)$ and $(Y,\tau_Y)$ be topological spaces. A function
+$f:X\to Y$ is **continuous** if $f^{-1}(V)\in\tau_X$ for every
+$V\in\tau_Y$.
+:::
+
+This definition is built from preimages because preimages preserve unions,
+intersections, and complements. It is equivalent to requiring the preimage of
+every closed set to be closed. It is also equivalent to the local condition:
+for every $x\in X$ and every open $V$ containing $f(x)$, there is an open $U$
+containing $x$ such that $f(U)\subseteq V$.
+
+:::{#prp-II-1-continuity-equivalences}
+## Equivalent forms of continuity
+
+For a map $f:X\to Y$, the following are equivalent:
+
+1. $f^{-1}(V)$ is open in $X$ whenever $V$ is open in $Y$;
+2. $f^{-1}(F)$ is closed in $X$ whenever $F$ is closed in $Y$;
+3. for each $x\in X$ and each open $V\ni f(x)$, some open $U\ni x$ satisfies
+   $f(U)\subseteq V$.
+:::
+
+::: {.proof}
+Conditions 1 and 2 are equivalent because
+$f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)$. If 1 holds, apply it to $V$ and
+take $U=f^{-1}(V)$. Conversely, under 3, every $x\in f^{-1}(V)$ has an open
+neighbourhood $U_x\subseteq f^{-1}(V)$, so
+$f^{-1}(V)=\bigcup_{x\in f^{-1}(V)}U_x$ is open.
+:::
+
+:::{#def-II-1-homeomorphism}
+## Homeomorphism
+
+A **homeomorphism** is a bijection $f:X\to Y$ for which both $f$ and $f^{-1}$
+are continuous. Homeomorphic spaces have the same topological structure even
+when their points are represented differently.
+:::
+
+:::{#def-II-1-subspace-topology}
+## Subspace topology
+
+If $(X,\tau)$ is a topological space and $A\subseteq X$, the **subspace
+topology** on $A$ is
+$$
+\tau_A=\{A\cap U:U\in\tau\}.
+$$
+Thus a subset of $A$ is open relative to $A$ precisely when it is the
+intersection of $A$ with an open subset of the ambient space $X$.
+:::
+
+:::{#exm-II-1-relative-topologies}
+## Relative openness and closedness
+
+The subspace topology formalizes the effect of restricting the ambient space.
+For example, $[0,1)$ is open in $[0,\infty)$ because
+$[0,1)=[0,\infty)\cap(-1,1)$, although it is not open in $\mathbb R$.
+Similarly, a set may be closed relative to $A$ without being closed in $X$:
+$(0,1]$ is closed in $(0,2)$ because
+$(0,1]=(0,2)\cap(-\infty,1]$. Relative openness and relative closedness are
+therefore ordinary openness and closedness in the induced topology, not weaker
+versions of those concepts.
+:::
+
+If $X$ is metric and $A\subseteq X$, restricting the metric to $A\times A$
+produces exactly the subspace topology, since
+$$
+B_r^A(a)=A\cap B_r^X(a).
+$$
+This agreement lets one move between topological and metric descriptions of a
+subset without introducing a separate notion of distance.
+
+## Bases and subbases {#sec-II-1-2}
+
+Listing every open set is usually impractical. A basis specifies smaller
+building blocks from which all open sets are assembled.
+
+:::{#def-II-1-basis-subbasis}
+## Basis and subbasis
+
+Let $(X,\tau)$ be a topological space. A collection $\mathcal B\subseteq\tau$
+is a **basis** for $\tau$ if every $U\in\tau$ is a union of members of
+$\mathcal B$. A collection $\mathcal S\subseteq\tau$ is a **subbasis** if the
+finite intersections of members of $\mathcal S$ form a basis.
+:::
+
+Equivalently, $\mathcal B$ is a basis precisely when, for every open $U$ and
+every $x\in U$, there is $B\in\mathcal B$ with $x\in B\subseteq U$. A
+collection $\mathcal B\subseteq2^X$ can itself be used to define a topology if
+it covers $X$ and, whenever $x\in B_1\cap B_2$ with $B_1,B_2\in\mathcal B$,
+there is $B_3\in\mathcal B$ such that
+$x\in B_3\subseteq B_1\cap B_2$. The unions of basis elements then satisfy the
+topology axioms.
+
+:::{#exm-II-1-real-bases}
+## Bases for the usual topology
+
+The open intervals form a basis for the usual topology on $\mathbb R$. The
+smaller countable collection
+$$
+\mathcal B_{\mathbb Q}=\{(a,b):a,b\in\mathbb Q,\ a<b\}
+$$
+is also a basis. Indeed, if $x\in U$ and $U$ is open, some interval
+$(x-r,x+r)$ lies in $U$. Density of $\mathbb Q$ provides rationals
+$a<x<b$ with $(a,b)\subseteq(x-r,x+r)$.
+
+The rays $(-\infty,a)$ and $(b,\infty)$, for $a,b\in\mathbb R$, form a
+subbasis. Their finite intersections include the open intervals, while unions
+of those intervals give every usual open set.
+:::
+
+A basis is not generally a topology: a union of basis elements need not itself
+belong to the basis. Nor is a representation as a union unique. The useful
+fact is local: to verify that a set is open, it suffices to find one basis
+element around each of its points; to verify continuity, it suffices to check
+preimages of basis elements in the codomain.
+
+:::{#prp-II-1-basis-continuity-test}
+## Basis test for continuity
+
+Let $\mathcal B_Y$ be a basis for the topology on $Y$. A map $f:X\to Y$ is
+continuous if and only if $f^{-1}(B)$ is open in $X$ for every
+$B\in\mathcal B_Y$.
+:::
+
+::: {.proof}
+Necessity follows because every basis element is open. Conversely, write any
+open $V\subseteq Y$ as $V=\bigcup_iB_i$. Then
+$f^{-1}(V)=\bigcup_i f^{-1}(B_i)$, which is open if all basis preimages are
+open.
+:::
+
+The analogous subbasis test checks the preimages of subbasic sets: preimages
+commute with finite intersections, so this first verifies basis elements and
+then arbitrary open sets. Bases and subbases are especially valuable when a
+topology is defined by many simultaneous conditions rather than by a single
+distance formula.
+
+## Metric spaces and canonical metrics {#sec-II-1-3}
+
+A metric makes closeness numerical while imposing only the properties needed
+for consistent distance comparisons.
+
+:::{#def-metric}
+## Metric and metric space
+
+A **metric** on a set $X$ is a function $d:X\times X\to[0,\infty)$ such that,
+for all $x,y,z\in X$,
+
+1. $d(x,y)=0$ if and only if $x=y$;
+2. $d(x,y)=d(y,x)$;
+3. $d(x,z)\le d(x,y)+d(y,z)$.
+
+The pair $(X,d)$ is a **metric space**. The three conditions are called
+non-degeneracy, symmetry, and the triangle inequality.
+:::
+
+:::{#def-open-ball}
+## Open ball and metric topology
+
+In a metric space $(X,d)$, the **open ball** of radius $r>0$ centred at $x$ is
+$$
+B_r(x)=\{y\in X:d(x,y)<r\}.
+$$
+The **metric topology** is the topology having all open balls as a basis.
+Equivalently, $U\subseteq X$ is open if and only if every $x\in U$ has some
+$r>0$ for which $B_r(x)\subseteq U$.
+:::
+
+Open balls do form a basis. They cover $X$, since $x\in B_r(x)$ for every
+$r>0$. If $z\in B_r(x)\cap B_s(y)$, then
+$$
+t=\min\{r-d(x,z),\ s-d(y,z)\}>0.
+$$
+For $w\in B_t(z)$, the triangle inequality gives $d(x,w)<r$ and $d(y,w)<s$;
+hence $B_t(z)\subseteq B_r(x)\cap B_s(y)$. Notice that a ball need not look
+round: its shape depends on the metric and on the ambient set.
+
+:::{#exm-II-1-canonical-finite-metrics}
+## Euclidean, $\ell^p$, and supremum metrics
+
+On $\mathbb R^n$, the Euclidean metric is
+$$
+d_2(x,y)=\left(\sum_{i=1}^n|x_i-y_i|^2\right)^{1/2}.
+$$
+More generally, for $1\le p<\infty$,
+$$
+d_p(x,y)=\left(\sum_{i=1}^n|x_i-y_i|^p\right)^{1/p},
+$$
+while $d_\infty(x,y)=\max_{1\le i\le n}|x_i-y_i|$. The triangle inequality
+for $d_p$ is Minkowski's inequality. For $d_\infty$, it follows coordinatewise:
+$$
+|x_i-z_i|\le |x_i-y_i|+|y_i-z_i|
+\le d_\infty(x,y)+d_\infty(y,z),
+$$
+and taking the maximum over $i$ gives the result.
+
+The unit ball for $d_2$ is round, that for $d_1$ is diamond-shaped, and that
+for $d_\infty$ is a cube. Despite these different shapes, all these metrics
+generate the usual topology on finite-dimensional Euclidean space.
+:::
+
+@fig-unit-balls compares the unit balls of these three metrics in $\mathbb R^2$.
+
+![Unit balls for the $\ell^1$, Euclidean, and supremum metrics in $\mathbb R^2$.](../../figures/unit-balls.svg){#fig-unit-balls}
+
+:::{#exm-II-1-function-sup-metric}
+## The supremum metric on bounded functions
+
+Let $X$ be the set of bounded functions $f:[0,1]\to\mathbb R$ and define
+$$
+d_\infty(f,g)=\sup_{t\in[0,1]}|f(t)-g(t)|.
+$$
+Boundedness makes this supremum finite. Non-degeneracy and symmetry follow
+pointwise. For every $t$,
+$$
+|f(t)-h(t)|\le |f(t)-g(t)|+|g(t)-h(t)|
+\le d_\infty(f,g)+d_\infty(g,h).
+$$
+Taking the supremum proves the triangle inequality. Thus functions themselves
+may be treated as points, and $B_\varepsilon(f)$ consists of functions whose
+graphs remain within a vertical tube of half-width $\varepsilon$ around the
+graph of $f$.
+:::
+
+:::{#exm-II-1-discrete-metric}
+## The discrete metric
+
+On any set $X$, define
+$$
+d(x,y)=\begin{cases}0,&x=y,\\1,&x\ne y.\end{cases}
+$$
+This is a metric. Since $B_{1/2}(x)=\{x\}$, every singleton is open, and every
+subset is a union of open singletons. The induced topology is therefore the
+discrete topology.
+:::
+
+:::{#def-II-1-pseudometric}
+## Pseudometric
+
+A **pseudometric** satisfies symmetry and the triangle inequality, and has
+$d(x,x)=0$, but may have $d(x,y)=0$ for distinct points. Identifying points at
+zero pseudodistance produces a genuine metric space. The distinction matters
+whenever mathematical objects are regarded as equal only after passing to an
+equivalence class.
+:::
+
+:::{#def-II-1-equivalent-metrics}
+## Equivalent metrics
+
+Two metrics $d$ and $d'$ on $X$ are **topologically equivalent** if they
+generate the same topology. They are **strongly equivalent** if constants
+$c,C>0$ exist such that
+$$
+c\,d(x,y)\le d'(x,y)\le C\,d(x,y)
+$$
+for every $x,y\in X$.
+:::
+
+Strong equivalence implies topological equivalence: each ball for one metric
+contains a suitably rescaled ball for the other.
+
+:::{#exm-II-1-equivalent-euclidean-metrics}
+## Strongly equivalent metrics on $\mathbb R^n$
+
+On $\mathbb R^n$,
+$$
+d_\infty(x,y)\le d_2(x,y)\le\sqrt n\,d_\infty(x,y),
+$$
+so these metrics are strongly equivalent. Equivalent metrics need not assign
+the same numerical distances. They agree only on the resulting notions of
+open set, continuity, and convergence.
+:::
+
+:::{#exm-II-1-ambient-openness}
+## Openness depends on the ambient space and metric
+
+The ambient space is part of every openness claim. With the usual distance,
+$[0,1)$ is not open in $\mathbb R$, but it is open in the subspace
+$[0,\infty)$ because
+$$
+B_1(0)=\{y\in[0,\infty):|y|<1\}=[0,1).
+$$
+Likewise, $\{0\}$ is not open in the usual metric on $\mathbb R$ but is open
+under the discrete metric. A set is therefore not open or closed in isolation;
+it has that status within a specified topological or metric space.
+:::
+
+## Convergent and Cauchy sequences in a metric space {#sec-II-1-4}
+
+Metric convergence is the real-sequence definition from @def-limit-sequence
+with absolute difference replaced by distance.
+
+:::{#def-II-1-metric-convergence}
+## Convergence in a metric space
+
+A sequence $(x_n)$ in a metric space $(X,d)$ **converges** to $x\in X$, written
+$x_n\to x$, if for every $\varepsilon>0$ there is $N\in\mathbb N$ such that
+$$
+n\ge N\quad\Longrightarrow\quad d(x_n,x)<\varepsilon.
+$$
+Equivalently, the real sequence $d(x_n,x)$ converges to $0$.
+:::
+
+The limit is unique. If $x_n\to x$ and $x_n\to y$, then for sufficiently
+large $n$ both $d(x_n,x)$ and $d(x_n,y)$ are smaller than
+$d(x,y)/3$. If $x\ne y$, the triangle inequality would give
+$$
+d(x,y)\le d(x,x_n)+d(x_n,y)<\frac23d(x,y),
+$$
+a contradiction.
+
+Convergence has an equivalent topological form: $x_n\to x$ if and only if
+every open neighbourhood of $x$ contains all but finitely many terms of the
+sequence. One direction uses an open ball contained in the neighbourhood; the
+other applies the neighbourhood condition to every ball $B_\varepsilon(x)$.
+
+:::{#exm-II-1-convergence-under-metrics}
+## Convergence under different metrics
+
+The meaning of convergence changes with the metric. In the Euclidean metric on
+$\mathbb R^n$, convergence is equivalent to coordinatewise convergence. For
+the supremum metric on bounded functions, $f_n\to f$ means that for every
+$\varepsilon>0$, one index $N$ works simultaneously for every $t\in[0,1]$:
+$$
+n\ge N\quad\Longrightarrow\quad |f_n(t)-f(t)|<\varepsilon
+\quad\text{for all }t.
+$$
+This is uniform convergence. Under the discrete metric, convergence requires
+$d(x_n,x)<1/2$ eventually, so $x_n=x$ eventually.
+:::
+
+:::{#def-cauchy-sequence}
+## Cauchy sequence
+
+A sequence $(x_n)$ in a metric space $(X,d)$ is **Cauchy** if, for every
+$\varepsilon>0$, there exists $N\in\mathbb N$ such that
+$$
+m,n\ge N\quad\Longrightarrow\quad d(x_m,x_n)<\varepsilon.
+$$
+:::
+
+The Cauchy condition compares late terms with one another and does not name a
+candidate limit. It therefore detects when a sequence is internally settling
+down even if its prospective limit is absent from the space.
+
+:::{#prp-II-1-convergent-implies-cauchy}
+## Every convergent sequence is Cauchy
+
+If $x_n\to x$ in a metric space, then $(x_n)$ is Cauchy.
+:::
+
+::: {.proof}
+Given $\varepsilon>0$, choose $N$ such that $d(x_n,x)<\varepsilon/2$ for
+$n\ge N$. For $m,n\ge N$, the triangle inequality gives
+$$
+d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\varepsilon.
+$$
+:::
+
+The converse need not hold. Rational truncations of $\sqrt2$, regarded as a
+sequence in $\mathbb Q$ with the usual metric, are Cauchy but have no rational
+limit. A metric space in which every Cauchy sequence converges to a point of
+the space is called complete; completeness is developed in Chapter @sec-II-2.
+
+:::{#prp-II-1-sequential-continuity}
+## Continuity and sequences in metric spaces
+
+For metric spaces $(X,d_X)$ and $(Y,d_Y)$, a function $f:X\to Y$ is continuous
+if and only if
+$$
+x_n\to x\quad\Longrightarrow\quad f(x_n)\to f(x)
+$$
+for every sequence $(x_n)$ in $X$.
+:::
+
+::: {.proof}
+If $f$ is continuous, the preimage of every neighbourhood of $f(x)$ is a
+neighbourhood of $x$, so an eventually contained sequence maps to an eventually
+contained sequence. Conversely, if $f$ is not continuous at $x$, some
+$\varepsilon>0$ has the property that every $B_{1/n}(x)$ contains a point
+$x_n$ with $d_Y(f(x_n),f(x))\ge\varepsilon$. Then $x_n\to x$ but
+$f(x_n)\not\to f(x)$.
+:::
+
+This sequential characterization relies on the local basis of metric balls.
+In arbitrary topological spaces, sequences may not detect every feature of the
+topology, so open-set continuity remains the fundamental definition.
+
+## Manifolds as a concept: spaces locally like $\mathbb{R}^d$ {#sec-II-1-5}
+
+Some spaces are not Euclidean as wholes but resemble Euclidean space when
+examined near any one point. A manifold isolates this local property.
+
+:::{#def-manifold-concept}
+## Manifold, concept-level definition
+
+Informally, a **$d$-dimensional manifold** is a topological space in which every
+point has a neighbourhood that can be matched continuously and bijectively,
+with continuous inverse, to an open subset of $\mathbb R^d$.
+
+Such a local matching provides temporary coordinates near the chosen point.
+Different neighbourhoods may require different coordinates, and no single
+coordinate system need describe the entire space.
+:::
+
+This definition is deliberately conceptual. A full treatment imposes mild
+global conditions and organizes compatible local coordinate descriptions, but
+the central idea is simply **locally Euclidean**. Dimension counts the number
+of locally free coordinates, not the dimension of an ambient space in which
+the object happens to be drawn.
+
+:::{#exm-II-1-curves-manifolds}
+## Curves as one-dimensional manifolds
+
+The real line is the basic one-dimensional manifold. So is a smooth curve that
+does not cross itself locally, such as the parabola
+$$
+P=\{(x,x^2):x\in\mathbb R\}\subseteq\mathbb R^2.
+$$
+The map $x\mapsto(x,x^2)$ identifies $\mathbb R$ continuously with $P$, and
+projection onto the first coordinate gives its continuous inverse. Although
+$P$ lies in a two-dimensional ambient plane, movement along it has one free
+local coordinate.
+
+The circle $S^1$ is also locally line-like, but it cannot be represented by
+one real coordinate globally without a cut or duplication. Near any point, a
+short arc can be straightened into an open interval. This is the distinction
+between local Euclidean structure and a global Euclidean shape.
+:::
+
+:::{#exm-II-1-sphere-manifold}
+## The sphere as a two-dimensional manifold
+
+The unit sphere
+$$
+S^2=\{(x,y,z)\in\mathbb R^3:x^2+y^2+z^2=1\}
+$$
+is two-dimensional. Near the north pole, for example, the upper hemisphere is
+the graph
+$$
+z=\sqrt{1-x^2-y^2}
+$$
+over the open disc $x^2+y^2<1$. Thus the nearby point on the sphere is
+determined by the two coordinates $(x,y)$. Other parts of the sphere require
+other local descriptions, but every point has a disc-like neighbourhood. The
+sphere is consequently locally like $\mathbb R^2$ even though it is not
+globally a plane.
+:::
+
+⚠️ Boundaries and singularities require care. The closed interval $[0,1]$ has
+endpoints whose neighbourhoods look like half-intervals rather than open
+subsets of $\mathbb R$; it is naturally treated as a manifold with boundary.
+The crossing set $\{(x,y):xy=0\}$ is not locally a one-dimensional manifold at
+the origin because four branches meet there. These examples show that
+dimension alone does not guarantee local Euclidean structure.
+
+:::{#rem-II-1-constrained-parameters .margin}
+## 💡 Constrained parameter spaces
+
+Positive-definite correlation matrices form a constrained parameter space:
+symmetry and unit diagonal remove redundant coordinates, while positive
+definiteness is an open condition within the remaining coordinates. Away from
+degenerate boundary matrices, this space is locally Euclidean and can be
+treated as a manifold; matrices approaching singularity expose the boundary
+where that simple local picture can fail.
+:::

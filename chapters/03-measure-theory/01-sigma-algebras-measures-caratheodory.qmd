@@ -1,0 +1,405 @@
+# $\sigma$-Algebras, Measures, and the Carathéodory Extension {#sec-III-1}
+
+#### Why This Part {-}
+
+Not every subset of $\mathbb R$ can consistently be assigned a size having the expected properties of length. This obstruction is why measure theory begins by specifying which sets are measurable. The Dirichlet example exposes the corresponding limitation of Riemann integration. Enumerate $\mathbb Q\cap[0,1]=\{q_1,q_2,\ldots\}$ and set $f_n=\mathbf 1_{\{q_1,\ldots,q_n\}}$. Each $f_n$ is Riemann integrable with integral $0$, but $f_n\to\mathbf 1_{\mathbb Q\cap[0,1]}$ pointwise, and the limit is discontinuous everywhere and not Riemann integrable. A useful integration theory must recognize that the rationals are negligible despite being dense. Part III supplies that theory by specifying which sets may be assigned a size, constructing countably additive measures from elementary data, and obtaining Lebesgue measure rigorously.
+
+The construction uses countable set operations and the completeness ideas developed in @sec-II-2. Its central move is familiar: begin with a simple object defined on intervals, then extend it while preserving the structure needed for limits. Density also matters: the rationals are dense in $\mathbb R$ yet will have Lebesgue measure zero, showing that topological size and measure-theoretic size answer different questions.
+
+Subsequent chapters turn measurable functions into integrable functions and establish the convergence, product-measure, and change-of-measure results that make Lebesgue integration effective. Measure spaces provide the ambient setting for these results and for Radon--Nikodym derivatives, while function spaces such as $L^p$ identify functions that agree almost everywhere and therefore depend on the notions of null set and completeness introduced here. Probability spaces will likewise be finite measure spaces (see @sec-VI-1), but the present chapter develops only the underlying mathematics.
+
+## Why measurability: not every set has a size {#sec-III-1-1}
+
+One might hope to assign every subset $E\subseteq\mathbb R$ a size $\lambda(E)$ that is countably additive, translation invariant, and gives every interval its length. The following obstruction shows that this is impossible.
+
+:::{#thm-III1-no-universal-measure}
+## No universal translation-invariant length
+
+There is no function $\lambda:2^{\mathbb R}\to[0,\infty]$ that is countably additive, translation invariant, and satisfies $\lambda([a,b])=b-a$ for every finite interval $[a,b]$.
+:::
+
+::: {.proof}
+Define an equivalence relation on $[0,1]$ by
+$$
+x\sim y\quad\Longleftrightarrow\quad x-y\in\mathbb Q.
+$$
+Using the Axiom of Choice, select exactly one representative from each equivalence class and let $V\subseteq[0,1]$ be the set of representatives. Let $Q=\mathbb Q\cap[-1,1]$. The translates $V+q$, $q\in Q$, are pairwise disjoint: if $v+q=w+r$, then $v-w=r-q\in\mathbb Q$, so $v$ and $w$ represent the same class; hence $v=w$ and $q=r$. Moreover,
+$$
+[0,1]\subseteq\bigcup_{q\in Q}(V+q)\subseteq[-1,2],
+$$
+because every $x\in[0,1]$ differs rationally from the representative of its class.
+
+Suppose such a $\lambda$ existed. Translation invariance would give $\lambda(V+q)=\lambda(V)$ for every $q\in Q$. If $\lambda(V)=0$, countable additivity would make the union null, contradicting monotonicity and $\lambda([0,1])=1$. If $\lambda(V)>0$, countable additivity would give the union infinite size, contradicting monotonicity and $\lambda([-1,2])=3$. Thus no such assignment exists.
+:::
+
+The Axiom of Choice enters only when one representative is selected from each of uncountably many equivalence classes with no prescribed selection rule. Since no universal size exists, the domain must be restricted: a $\sigma$-algebra specifies **which** sets are measurable, and a measurable space $(X,\mathcal F)$ is precisely a space together with the sets whose size can be measured. Measurability must therefore be part of every theorem's hypotheses; an expression such as $\lambda(E)$ applies only when $E$ belongs to the measure's domain.
+
+The same restriction of the domain is why integration will be rebuilt on measurable functions in @sec-III-2.
+
+## $\sigma$-algebras: which sets are allowed {#sec-III-1-2}
+
+Section 1 showed that no universal size exists; a $\sigma$-algebra is the bookkeeping device for the sets that do get one.
+
+:::{#def-sigma-algebra}
+## $\sigma$-algebra
+
+A **$\sigma$-algebra** on a set $X$ is a collection $\mathcal F\subseteq 2^X$ such that
+
+1. $\varnothing\in\mathcal F$;
+2. if $A\in\mathcal F$, then $A^c=X\setminus A\in\mathcal F$;
+3. if $A_1,A_2,\ldots\in\mathcal F$, then $\bigcup_{n=1}^{\infty}A_n\in\mathcal F$.
+
+The pair $(X,\mathcal F)$ is a **measurable space**, and the members of $\mathcal F$ are **measurable sets**.
+:::
+
+The axioms imply $X\in\mathcal F$, closure under countable intersections by De Morgan's laws, and closure under finite unions, finite intersections, and set differences. The two extreme examples are the trivial $\sigma$-algebra $\{\varnothing,X\}$ and the power set $2^X$. Between them lie $\sigma$-algebras that preserve only the distinctions relevant to a particular problem.
+
+A $\sigma$-algebra is not a topology. A topology is closed under arbitrary unions and finite intersections, but need not be closed under complements. A $\sigma$-algebra is closed under complements and countable unions, but need not be closed under arbitrary unions. The two structures meet through Borel sets.
+
+Countability is essential: it is strong enough to support sequential limits while avoiding the contradictions that unrestricted additive decompositions would create.
+
+:::{#def-III-1-generated-sigma-algebra}
+## Generated $\sigma$-algebra
+
+For $\mathcal C\subseteq 2^X$, the **$\sigma$-algebra generated by $\mathcal C$** is
+$$
+\sigma(\mathcal C)
+=\bigcap\{\mathcal F:\mathcal C\subseteq\mathcal F
+\text{ and }\mathcal F\text{ is a }\sigma\text{-algebra on }X\}.
+$$
+It is the smallest $\sigma$-algebra containing $\mathcal C$.
+:::
+
+The intersection is nonempty because $2^X$ contains $\mathcal C$, and an arbitrary intersection of $\sigma$-algebras is again a $\sigma$-algebra. This intersection construction is useful because explicitly listing all sets produced by countably many operations is usually impossible.
+
+:::{#exm-III-1-finite-generated}
+## A generated $\sigma$-algebra on four points
+
+Let $X=\{a,b,c,d\}$ and $\mathcal C=\{\{a\},\{a,b\}\}$. The generators separate $a$ and $b$, while $c$ and $d$ remain indistinguishable. The atoms are therefore $\{a\}$, $\{b\}$, and $\{c,d\}$, and every measurable set is a union of atoms. Hence
+$$
+\sigma(\mathcal C)=\{\varnothing,\{a\},\{b\},\{c,d\},
+\{a,b\},\{a,c,d\},\{b,c,d\},X\}.
+$$
+Thus $\sigma(\mathcal C)$ has $2^3=8$ members rather than all $2^4=16$ subsets of $X$.
+:::
+
+:::{#def-III-1-borel}
+## Borel $\sigma$-algebra
+
+If $(X,\tau)$ is a topological space, its **Borel $\sigma$-algebra** is
+$$
+\mathcal B(X)=\sigma(\tau),
+$$
+the $\sigma$-algebra generated by the open sets. Its members are the **Borel sets**.
+:::
+
+Every closed set is Borel, as are every countable union of closed sets and every countable intersection of open sets. On $\mathbb R$, the same $\sigma$-algebra is generated by any of the collections
+$$
+\{(a,b):a<b\},\qquad
+\{(a,b]:a<b\},\qquad
+\{(-\infty,a]:a\in\mathbb R\},
+$$
+and it is enough in each case to restrict the endpoints to rational numbers. For example,
+$$
+(a,b)=\bigcup_{\substack{r,s\in\mathbb Q\\a<r<s<b}}[r,s],
+$$
+while rays and closed intervals can be recovered by complements and countable intersections. Rational endpoints make $\mathcal B(\mathbb R)$ countably generated, although it contains far more than intervals.
+
+## Measures and their basic properties {#sec-III-1-3}
+
+A $\sigma$-algebra specifies the sets to which a size may be assigned. Countable additivity specifies how those sizes fit together.
+
+:::{#def-measure}
+## Measure and measure space
+
+Let $(X,\mathcal F)$ be a measurable space. A **measure** is a function
+$$
+\mu:\mathcal F\longrightarrow[0,\infty]
+$$
+such that
+
+1. $\mu(\varnothing)=0$;
+2. for every pairwise disjoint sequence $(A_n)$ in $\mathcal F$,
+   $$
+   \mu\!\left(\bigcup_{n=1}^{\infty}A_n\right)
+   =\sum_{n=1}^{\infty}\mu(A_n).
+   $$
+
+The triple $(X,\mathcal F,\mu)$ is a **measure space**. The measure is **finite** if $\mu(X)<\infty$ and **$\sigma$-finite** if $X=\bigcup_{n=1}^{\infty}X_n$ for measurable sets $X_n$ with $\mu(X_n)<\infty$.
+:::
+
+:::{#exm-III-1-counting-on-atoms}
+## Counting measure and atomic masses
+
+Counting measure, defined by $\mu(A)=|A|$ when $A$ is finite and $\mu(A)=\infty$ otherwise, is a measure on $2^X$. On the finite $\sigma$-algebra in @exm-III-1-finite-generated, assigning nonnegative masses to the three atoms uniquely determines a measure: the measure of a set is the sum of the masses of its constituent atoms. In particular, if the atom masses are $1,2,3$, then $\mu(X)=6$, while $\mu(\{c\})$ is not defined because $\{c\}$ is not measurable.
+:::
+
+:::{#exm-III-1-weighted-point-masses}
+## Weighted point masses
+
+Fix points $x_1,x_2,\ldots\in X$ and weights $w_n\geq0$. On any $\sigma$-algebra containing the singletons $\{x_n\}$, define
+$$
+\mu(A)=\sum_{n:x_n\in A}w_n.
+$$
+For pairwise disjoint sets $A_k$, each index $n$ contributes its weight to at most one $A_k$, so rearranging the nonnegative double sum gives
+$$
+\mu\!\left(\bigcup_k A_k\right)
+=\sum_n w_n\mathbf 1_{\{x_n\in\cup_k A_k\}}
+=\sum_k\sum_n w_n\mathbf 1_{\{x_n\in A_k\}}
+=\sum_k\mu(A_k).
+$$
+Thus $\mu$ is a measure. This example also shows why the codomain includes $\infty$: the total mass $\sum_nw_n$ need not be finite.
+:::
+
+:::{#def-III-1-dirac-measure}
+## Dirac measure
+
+For $x\in X$, the **Dirac measure** at $x$ is the measure $\delta_x$ characterized by $\delta_x(A)=1$ when $x\in A$ and $0$ otherwise.
+:::
+
+:::{#prp-III-1-basic-measure-properties}
+## Basic properties of a measure
+
+Let $\mu$ be a measure on $(X,\mathcal F)$.
+
+1. **Monotonicity:** if $A\subseteq B$, then $\mu(A)\leq\mu(B)$.
+2. **Difference:** if $A\subseteq B$ and $\mu(A)<\infty$, then
+   $\mu(B\setminus A)=\mu(B)-\mu(A)$.
+3. **Countable subadditivity:** for any $(A_n)\subseteq\mathcal F$,
+   $$
+   \mu\!\left(\bigcup_{n=1}^{\infty}A_n\right)
+   \leq\sum_{n=1}^{\infty}\mu(A_n).
+   $$
+4. **Continuity from below:** if $A_n\uparrow A$, then
+   $\mu(A_n)\uparrow\mu(A)$.
+5. **Continuity from above:** if $A_n\downarrow A$ and $\mu(A_1)<\infty$, then
+   $\mu(A_n)\downarrow\mu(A)$.
+:::
+
+::: {.proof}
+For monotonicity and the difference formula, write $B=A\sqcup(B\setminus A)$. For subadditivity, disjointify the sequence by setting $B_1=A_1$ and $B_n=A_n\setminus\bigcup_{k<n}A_k$; then $\bigcup B_n=\bigcup A_n$ and $B_n\subseteq A_n$.
+
+If $A_n\uparrow A$, the increments $B_1=A_1$ and $B_n=A_n\setminus A_{n-1}$ are disjoint, their union is $A$, and $\mu(A_n)=\sum_{k\leq n}\mu(B_k)$. Taking limits gives continuity from below. If $A_n\downarrow A$, apply continuity from below to $A_1\setminus A_n\uparrow A_1\setminus A$ and subtract from the finite number $\mu(A_1)$.
+:::
+
+⚠️ The finiteness hypothesis in continuity from above cannot be dropped. For Lebesgue measure, $A_n=[n,\infty)$ decreases to $\varnothing$, but every $A_n$ has infinite measure.
+
+Continuity also controls arbitrary sequences through their set limits. Define
+$$
+\liminf_{n\to\infty}A_n
+=\bigcup_{m=1}^{\infty}\bigcap_{n\geq m}A_n,
+\qquad
+\limsup_{n\to\infty}A_n
+=\bigcap_{m=1}^{\infty}\bigcup_{n\geq m}A_n.
+$$
+The first set contains points belonging to all but finitely many $A_n$; the second contains points belonging to infinitely many $A_n$. Since
+$\bigcap_{n\geq m}A_n$ increases with $m$, continuity from below and monotonicity give
+$$
+\mu(\liminf_n A_n)
+\leq\liminf_{n\to\infty}\mu(A_n).
+$$
+When all $A_n$ lie in a common finite-measure set, applying the same statement to complements gives
+$\limsup_n\mu(A_n)\leq\mu(\limsup_n A_n)$. If $\liminf A_n=\limsup A_n=A$, these inequalities recover $\mu(A_n)\to\mu(A)$ under the same finite-measure control.
+
+## Outer measure and the Carathéodory extension {#sec-III-1-4}
+
+Measures are often easiest to specify first on a small collection, such as intervals, and then extend. Carathéodory's construction does this in two stages: cover arbitrary sets to define an outer measure, then retain precisely the sets that split every test set additively.
+
+:::{#def-III-1-algebra-premeasure}
+## Algebra and premeasure
+
+An **algebra** $\mathcal A$ on $X$ is a nonempty collection of subsets closed under complements and finite unions. A **premeasure** on $\mathcal A$ is a function $\mu_0:\mathcal A\to[0,\infty]$ with $\mu_0(\varnothing)=0$ such that, whenever pairwise disjoint $A_1,A_2,\ldots\in\mathcal A$ have $\bigcup_n A_n\in\mathcal A$,
+$$
+\mu_0\!\left(\bigcup_{n=1}^{\infty}A_n\right)
+=\sum_{n=1}^{\infty}\mu_0(A_n).
+$$
+:::
+
+:::{#def-III-1-outer-measure}
+## Outer measure
+
+An **outer measure** on $X$ is a function $\mu^*:2^X\to[0,\infty]$ satisfying
+
+1. $\mu^*(\varnothing)=0$;
+2. $A\subseteq B$ implies $\mu^*(A)\leq\mu^*(B)$;
+3. $\mu^*(\bigcup_n A_n)\leq\sum_n\mu^*(A_n)$ for every sequence $(A_n)$ of subsets of $X$.
+
+Given a premeasure $\mu_0$ on an algebra $\mathcal A$, define
+$$
+\mu^*(E)=\inf\left\{
+\sum_{n=1}^{\infty}\mu_0(A_n):
+A_n\in\mathcal A, E\subseteq\bigcup_{n=1}^{\infty}A_n
+\right\},
+$$
+with the infimum of the empty set interpreted as $\infty$. This covering construction is an outer measure.
+:::
+
+Outer measure is defined for every subset of $X$, but it need not be additive there. Carathéodory measurability identifies the domain on which additivity is recovered.
+
+:::{#exm-III-1-rationals-outer-null}
+## A dense set of outer measure zero
+
+For the interval-length premeasure, the covering formula already detects negligible dense sets. Write $\mathbb Q\cap[0,1]=\{q_1,q_2,\ldots\}$. Given $\varepsilon>0$, cover $q_n$ by an interval $I_n$ of length $\varepsilon2^{-n}$. Then
+$$
+\lambda^*(\mathbb Q\cap[0,1])
+\leq\sum_{n=1}^{\infty}|I_n|=\varepsilon.
+$$
+Since this holds for every $\varepsilon>0$, the outer measure is zero. Notice that the argument uses no measurability assumption on the set being covered. Any set of outer measure zero will subsequently pass the Carathéodory criterion and become measurable.
+:::
+
+:::{#def-III-1-caratheodory-measurable}
+## Carathéodory measurable set
+
+For an outer measure $\mu^*$ on $X$, a set $E\subseteq X$ is **Carathéodory measurable** if
+$$
+\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)
+$$
+for every $A\subseteq X$.
+:::
+
+The reverse inequality is the substantive part of this criterion; subadditivity always gives the forward inequality. A measurable set therefore acts as a clean cut: splitting any set along $E$ loses no outer measure.
+
+@fig-caratheodory-split shows the two pieces in the Carathéodory criterion.
+
+![A test set split by a Carathéodory measurable set.](../../figures/caratheodory-split.svg){#fig-caratheodory-split}
+
+:::{#thm-caratheodory-extension}
+## Carathéodory extension theorem
+
+Let $\mu_0$ be a premeasure on an algebra $\mathcal A$ of subsets of $X$, and let $\mu^*$ be the induced outer measure. Then the collection $\mathcal M$ of Carathéodory measurable sets is a $\sigma$-algebra containing $\mathcal A$, and $\mu^*|_{\mathcal M}$ is a complete measure. Consequently, $\mu=\mu^*|_{\sigma(\mathcal A)}$ is a measure extending $\mu_0$. If $\mu_0$ is $\sigma$-finite, this extension to $\sigma(\mathcal A)$ is unique.
+:::
+
+::: {.proof}
+The outer-measure axioms follow directly from the covering definition. The Carathéodory criterion is preserved by complements and finite unions; continuity of the resulting finite decompositions, together with countable subadditivity, gives closure under countable unions and countable additivity of $\mu^*$ on $\mathcal M$. The premeasure identity shows that every member of $\mathcal A$ passes the criterion and that $\mu^*$ agrees with $\mu_0$ there. Finally, a monotone-class argument gives uniqueness under $\sigma$-finiteness.
+:::
+
+Completeness of $\mu^*|_{\mathcal M}$ is immediate from the criterion. If $N\in\mathcal M$ and $\mu^*(N)=0$, then every $E\subseteq N$ has outer measure zero; for every $A\subseteq X$, subadditivity and monotonicity yield
+$$
+\mu^*(A)\leq\mu^*(A\cap E)+\mu^*(A\setminus E)
+\leq 0+\mu^*(A),
+$$
+so $E\in\mathcal M$.
+
+## Lebesgue measure {#sec-III-1-5}
+
+Apply the extension theorem to geometric volume. On $\mathbb R$, take the algebra of finite disjoint unions of half-open intervals $(a,b]$ and assign each such union the sum of its interval lengths. In $\mathbb R^d$, use finite disjoint unions of half-open rectangles and assign
+$$
+\mu_0\!\left(\prod_{j=1}^d(a_j,b_j]\right)
+=\prod_{j=1}^d(b_j-a_j).
+$$
+
+:::{#def-lebesgue-measure}
+## Lebesgue measure
+
+The **Lebesgue outer measure** of $E\subseteq\mathbb R^d$ is
+$$
+\lambda^*(E)=\inf\left\{
+\sum_{n=1}^{\infty}\operatorname{vol}(R_n):
+E\subseteq\bigcup_{n=1}^{\infty}R_n,
+\ R_n\text{ are half-open rectangles}
+\right\}.
+$$
+The Carathéodory measurable sets for $\lambda^*$ form the **Lebesgue $\sigma$-algebra** $\mathcal L(\mathbb R^d)$, and the restriction
+$$
+\lambda=\lambda^*|_{\mathcal L(\mathbb R^d)}
+$$
+is **Lebesgue measure**. Its restriction to $\mathcal B(\mathbb R^d)$ is the unique measure assigning every half-open rectangle its Euclidean volume.
+:::
+
+Lebesgue measure is translation invariant and homogeneous of degree $d$:
+$$
+\lambda(x+E)=\lambda(E),
+\qquad
+\lambda(cE)=|c|^d\lambda(E)
+$$
+for Lebesgue measurable $E$, $x\in\mathbb R^d$, and $c\neq0$. Both properties hold first for rectangles and then for all Borel sets by uniqueness; completeness extends them to Lebesgue measurable sets.
+
+:::{#exm-III-1-countable-null}
+## Countable sets have measure zero
+
+The covering definition makes small-set calculations direct. For any $x\in\mathbb R$ and $\varepsilon>0$, an interval of length $\varepsilon$ covers $\{x\}$, so $\lambda(\{x\})=0$. Hence every countable set $C=\{x_1,x_2,\ldots\}$ is null: cover $x_n$ by an interval of length $\varepsilon 2^{-n}$ to obtain
+$$
+\lambda^*(C)\leq\sum_{n=1}^{\infty}\varepsilon2^{-n}=\varepsilon,
+$$
+and let $\varepsilon\downarrow0$. In particular, $\mathbb Q$ is dense in $\mathbb R$ but has Lebesgue measure zero.
+:::
+
+For an interval, all usual endpoint conventions have the same measure because their differences are finite sets:
+$$
+\lambda((a,b))=\lambda([a,b])=\lambda((a,b])=b-a.
+$$
+Open subsets of $\mathbb R$ are countable disjoint unions of open intervals, so their measure is the sum of the component lengths. More complicated Borel and Lebesgue sets inherit their measure from the same extension, without requiring an explicit interval decomposition.
+
+:::{#prp-III-1-regularity}
+## Approximation by open and compact sets
+
+For every Lebesgue measurable $E\subseteq\mathbb R^d$,
+$$
+\lambda(E)=\inf\{\lambda(U):E\subseteq U,\ U\text{ open}\}.
+$$
+If $\lambda(E)<\infty$, then also
+$$
+\lambda(E)=\sup\{\lambda(K):K\subseteq E,\ K\text{ compact}\}.
+$$
+Thus, for every $\varepsilon>0$, a finite-measure Lebesgue set lies between a compact $K$ and an open $U$ with $\lambda(U\setminus K)<\varepsilon$.
+:::
+
+::: {.proof}
+Outer approximation is built into the covering construction, after replacing interval covers by open covers with arbitrarily small extra volume. For finite-measure $E$, apply outer approximation to a bounded complement of $E$ and use continuity from below over expanding bounded boxes to obtain inner approximation by closed bounded, hence compact, sets.
+:::
+
+## Null sets, almost everywhere, completeness of a measure {#sec-III-1-6}
+
+Measure theory treats sets of measure zero as negligible, even when they are topologically large or uncountable.
+
+:::{#def-null-ae}
+## Null sets, almost everywhere, and completeness
+
+Let $(X,\mathcal F,\mu)$ be a measure space.
+
+- A set $N\in\mathcal F$ is **null** if $\mu(N)=0$.
+- A property holds **almost everywhere**, abbreviated **a.e.**, if there is a null set $N$ outside which the property holds.
+- The measure space is **complete** if every subset of every null set belongs to $\mathcal F$.
+:::
+
+If $E\subseteq N$ and $N$ is measurable and null, then any measure defined on $E$ must assign it zero by monotonicity. Completeness asserts that such subsets are actually in the domain. The Carathéodory measure on its full measurable $\sigma$-algebra is complete, so Lebesgue measure on $\mathcal L(\mathbb R^d)$ is complete. Its restriction to the Borel $\sigma$-algebra need not be.
+
+The Dirichlet function now has a simple measure-theoretic description:
+$$
+\mathbf 1_{\mathbb Q\cap[0,1]}=0\quad\text{a.e. on }[0,1].
+$$
+Density does not prevent a set from being null. Conversely, nullity does not imply countability.
+
+:::{#exm-III-1-cantor-null}
+## The Cantor set is uncountable and null
+
+Let $C_0=[0,1]$, and obtain $C_n$ by removing the open middle third from every interval in $C_{n-1}$. The Cantor set is $C=\bigcap_{n=0}^{\infty}C_n$. At stage $n$, the set $C_n$ is the union of $2^n$ closed intervals of length $3^{-n}$, so
+$$
+\lambda(C_n)=\left(\frac23\right)^n.
+$$
+Since $C_n\downarrow C$ and $\lambda(C_0)=1$, continuity from above gives $\lambda(C)=0$.
+
+Every sequence $(a_n)$ with $a_n\in\{0,2\}$ determines a point $\sum_{n=1}^{\infty}a_n3^{-n}\in C$. After choosing the nonterminating representation at the countably many ambiguous endpoints, this identifies $C$ with $\{0,2\}^{\mathbb N}$, which is uncountable. Thus a null set may have the cardinality of the continuum.
+:::
+
+There are only continuum many Borel subsets of $\mathbb R$: the Borel $\sigma$-algebra is generated by countably many rational intervals using countable operations. The Cantor set has $2^{2^{\aleph_0}}$ subsets, all of which are Lebesgue measurable because $C$ is null and Lebesgue measure is complete. Therefore
+$$
+\mathcal B(\mathbb R)\subsetneq\mathcal L(\mathbb R).
+$$
+The Lebesgue $\sigma$-algebra is precisely the completion of the Borel $\sigma$-algebra: every Lebesgue measurable set has the form $B\cup N$, where $B$ is Borel and $N$ is contained in a Borel null set. This completion parallels the general operation of adjoining all subsets of measurable null sets.
+
+:::{#def-III-1-completion}
+## Completion of a measure space
+
+The **completion** of $(X,\mathcal F,\mu)$ is obtained by adjoining every set of the form $A\cup N$, where $A\in\mathcal F$ and $N$ is contained in some $Z\in\mathcal F$ with $\mu(Z)=0$. If two such representations describe the same set, their measurable parts differ only within a null set, so assigning $\overline\mu(A\cup N)=\mu(A)$ is well-defined. The resulting $\sigma$-algebra is complete and is the smallest complete $\sigma$-algebra containing $\mathcal F$ to which $\mu$ extends.
+:::
+
+This construction explains exactly what changes when passing from Borel measure to Lebesgue measure: no positive-measure sets are added merely by completion; only arbitrary subsets hidden inside null Borel sets are supplied.
+
+How much is measurable in practice? Borel sets cover all sets constructed from open sets by countably many standard operations, and completion adds every subset of a null Borel set. The Vitali set constructed in @thm-III1-no-universal-measure lies beyond that domain. Thus non-measurable sets do not arise in ordinary interval calculations, but measurability remains an essential hypothesis.
+
+This chapter has separated three layers. A $\sigma$-algebra determines which sets admit a size, a measure assigns sizes countably additively, and Carathéodory's theorem extends elementary sizes to a complete measure. Applied to rectangles, the construction yields Lebesgue measure, under which countable sets are null, almost-everywhere statements are exact, and some choice-dependent subsets remain non-measurable.
+
+## Sources and further reading {.unnumbered}
+
+Standard treatments of this material include @axler-measure, @tao-measure, @schilling, and @durrett.
