@@ -158,10 +158,10 @@ $L^2(P_\theta)$.
 Closedness, convexity, and completeness are exactly the hypotheses needed
 for nearest points to exist uniquely.
 
-@fig-projection shows the orthogonal decomposition associated with projection
+@fig-projection-hilbert shows the orthogonal decomposition associated with projection
 onto a closed subspace.
 
-![Projection of a vector onto a closed subspace, with an orthogonal residual.](../../figures/projection.svg){#fig-projection}
+![Projection of a vector onto a closed subspace, with an orthogonal residual.](../../figures/projection.svg){#fig-projection-hilbert}
 
 :::{#thm-hilbert-projection}
 ## Hilbert projection theorem

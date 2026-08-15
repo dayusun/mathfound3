@@ -18,9 +18,9 @@ book:
         - chapters/00-prerequisites/01-numbers-functions-and-formulas.qmd
         - chapters/00-prerequisites/02-limits-continuity-derivatives.qmd
         - chapters/00-prerequisites/03-integration-one-variable.qmd
-        - chapters/00-prerequisites/04-taylor-and-multivariable-calculus.qmd
-        - chapters/00-prerequisites/05-matrices-and-linear-systems.qmd
-        - chapters/00-prerequisites/06-determinants-inverses-and-rank.qmd
+        - chapters/00-prerequisites/04-matrices-and-linear-systems.qmd
+        - chapters/00-prerequisites/05-determinants-inverses-and-rank.qmd
+        - chapters/00-prerequisites/06-taylor-and-multivariable-calculus.qmd
     - part: "Part I — Mathematical Language and Basic Analysis"
       chapters:
         - chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.qmd

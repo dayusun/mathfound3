@@ -1,0 +1,1326 @@
+# Taylor Formulas and Multivariable Calculus {#sec-0-6}
+
+Many useful functions are difficult to evaluate exactly, but easy to imitate near a chosen input. Taylor polynomials make that idea precise: they replace a function locally by a polynomial assembled from its derivatives. We begin with the tangent-line approximation, add higher-order corrections, and learn how to attach a numerical error bound.
+
+We then let a function have more than one input. Partial derivatives measure change one input at a time, while the gradient and Hessian organize all first and second derivatives. Finally, double integrals add quantities spread across a region, and changes of variables let us choose coordinates that fit the region. These ideas are the calculus foundation for later chapters, so every new calculation is developed one step at a time.
+
+This chapter is placed after the two linear-algebra chapters because it needs their vocabulary. The gradient is a column vector, the Hessian and the Jacobian are matrices, a chain rule for several variables is a matrix product, and a quadratic expression is written $x^TAx$. Column vectors, the transpose, and matrix multiplication were defined in @sec-0-4, and determinants in @sec-0-5; nothing further from linear algebra is assumed.
+
+## Taylor polynomials and the standard expansions {#sec-0-6-1}
+
+A polynomial can be evaluated using only addition, subtraction, multiplication, and division. More complicated functions, such as exponential, logarithmic, and trigonometric functions, therefore become easier to calculate when a nearby polynomial can stand in for them. The central question is not whether the polynomial equals the function everywhere. It is how accurately the polynomial follows the function near one chosen input.
+
+The first approximation uses information already supplied by the derivative. At a point, the function value fixes the height and the derivative fixes the slope. The line with that height and slope is the tangent line, so it is the natural first local replacement.
+
+For a differentiable function $f$ near $a$, the first-order Taylor polynomial is
+$$
+T_1(x;a)=f(a)+f'(a)(x-a).
+$$
+This is the equation of the tangent line to the graph of $f$ at $x=a$.
+
+For example, take $f(x)=e^x$ and expand at $a=0$. Since
+$$
+f(0)=e^0=1
+$$
+and
+$$
+f'(0)=e^0=1,
+$$
+the tangent-line approximation is
+$$
+\begin{aligned}
+T_1(x;0)
+&=f(0)+f'(0)(x-0)\\
+&=1+1\cdot x\\
+&=1+x.
+\end{aligned}
+$$
+At $x=0.1$, this gives
+$$
+\begin{aligned}
+T_1(0.1;0)
+&=1+0.1\\
+&=1.1.
+\end{aligned}
+$$
+The actual value is $e^{0.1}\approx1.105170186$, so the absolute error is
+$$
+\begin{aligned}
+\left|e^{0.1}-T_1(0.1;0)\right|
+&=|1.105170186-1.1|\\
+&=0.005170186.
+\end{aligned}
+$$
+Higher-degree Taylor polynomials add curvature and further local shape information.
+
+::: {#def-P06-taylor-polynomial}
+## Taylor polynomial
+If $f$ has sufficiently many derivatives near $a$, its degree-$n$ Taylor polynomial about $a$ is
+$$
+T_n(x;a)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k.
+$$
+Written term by term, the local expansion is
+$$
+f(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots
++\frac{f^{(n)}(a)}{n!}(x-a)^n+R_n(x),
+$$
+where $R_n(x)=f(x)-T_n(x;a)$ is the remainder.
+:::
+
+The Taylor polynomial is used to calculate a nearby function value, and the remainder records exactly what the polynomial leaves out.
+
+Each coefficient is chosen to make the polynomial agree with one more derivative of the function at the expansion point. The constant term matches the value, the linear term matches the slope, the quadratic term matches the second derivative, and the process continues through derivative number $n$.
+
+![The Taylor polynomials of $e^x$ at $0$ of degrees $1$, $2$, and $3$; each additional term extends the range over which the polynomial tracks the function.](../../figures/taylor-degrees.svg){#fig-taylor-degrees}
+
+The Lagrange remainder turns the word "approximately" into a numerical bound. If $f^{(n+1)}$ is continuous between $a$ and $x$, then there is some number $\xi$ between $a$ and $x$ such that
+$$
+R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.
+$$
+Consequently, if $|f^{(n+1)}(t)|\le M$ at every point $t$ between $a$ and $x$, then
+$$
+|R_n(x)|\le \frac{M}{(n+1)!}|x-a|^{n+1}.
+$$
+No value of the unknown point $\xi$ is needed: a bound on the derivative supplies a bound on the approximation error.
+
+::: {#prp-P06-maclaurin-expansions}
+## Canonical Maclaurin expansions
+The canonical Maclaurin expansions, centered at $0$, are as follows.
+
+| Function | Expansion | Validity of the infinite series |
+|---|---|---|
+| $e^x$ | $\displaystyle \sum_{k=0}^{\infty}\frac{x^k}{k!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots$ | All $x\in\mathbb R$; radius $\infty$ |
+| $\log(1+x)$ | $\displaystyle \sum_{k=1}^{\infty}(-1)^{k+1}\frac{x^k}{k}=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots$ | $|x|<1$; radius $1$ |
+| $(1+x)^\alpha$ | $\displaystyle \sum_{k=0}^{\infty}{\alpha\choose k}x^k=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots$ | $|x|<1$; radius $1$ unless the series terminates |
+| $\sin x$ | $\displaystyle \sum_{k=0}^{\infty}(-1)^k\frac{x^{2k+1}}{(2k+1)!}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots$ | All $x\in\mathbb R$; radius $\infty$ |
+| $\cos x$ | $\displaystyle \sum_{k=0}^{\infty}(-1)^k\frac{x^{2k}}{(2k)!}=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots$ | All $x\in\mathbb R$; radius $\infty$ |
+| $1/(1-x)$ | $\displaystyle \sum_{k=0}^{\infty}x^k=1+x+x^2+x^3+\cdots$ | $|x|<1$; radius $1$ |
+
+Here
+$$
+{\alpha\choose0}=1,
+\qquad
+{\alpha\choose k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}
+\quad(k\ge1).
+$$
+If $\alpha$ is a nonnegative integer, the binomial series terminates and is an identity for every real $x$. At boundary points of a finite radius, convergence must be checked separately; the open interval $|x|<1$ is the uniform working range for the three radius-$1$ entries above.
+:::
+
+These standard expansions provide ready-made Taylor polynomials without differentiating the same functions again each time.
+
+Expansions about a nonzero point are obtained by translating the increment. Set $h=x-a$ and expand in powers of $h$. Scaling can then be handled algebraically; for instance,
+$$
+e^{ch}=1+ch+\frac{c^2h^2}{2}+O(h^3),
+\qquad
+\log(a+h)=\log a+\frac{h}{a}-\frac{h^2}{2a^2}+O(h^3)
+$$
+as $h\to0$, with $a>0$ fixed. When combining expansions, retain all terms through the requested order and absorb higher powers into one remainder term. Substitution into a known series is valid only while the substituted argument remains inside that series' interval of validity.
+
+::: {#exm-P06-nonzero-center}
+## Expanding about a nonzero point
+Approximate $1/2.1$ by finding the degree-two Taylor polynomial of
+$$
+f(x)=\frac1x
+$$
+about $a=2$. The first two derivatives are
+$$
+f'(x)=-\frac1{x^2},
+\qquad
+f''(x)=\frac2{x^3}.
+$$
+Evaluate the function and its derivatives at the expansion point:
+$$
+f(2)=\frac12,
+\qquad
+f'(2)=-\frac1{2^2}=-\frac14,
+$$
+and
+$$
+f''(2)=\frac2{2^3}=\frac28=\frac14.
+$$
+Insert these values into the Taylor formula:
+$$
+\begin{aligned}
+T_2(x;2)
+&=f(2)+f'(2)(x-2)+\frac{f''(2)}{2}(x-2)^2\\
+&=\frac12-\frac14(x-2)+\frac{1/4}{2}(x-2)^2\\
+&=\frac12-\frac14(x-2)+\frac18(x-2)^2.
+\end{aligned}
+$$
+At $x=2.1$, the displacement from the center is
+$$
+x-2=2.1-2=0.1.
+$$
+Therefore
+$$
+\begin{aligned}
+T_2(2.1;2)
+&=\frac12-\frac14(0.1)+\frac18(0.1)^2\\
+&=0.5-0.025+\frac18(0.01)\\
+&=0.5-0.025+0.00125\\
+&=0.47625.
+\end{aligned}
+$$
+The true value is
+$$
+\frac1{2.1}=\frac{10}{21}\approx0.476190476,
+$$
+so the absolute error is
+$$
+\begin{aligned}
+\left|\frac1{2.1}-T_2(2.1;2)\right|
+&\approx|0.476190476-0.47625|\\
+&=0.000059524.
+\end{aligned}
+$$
+The powers must use the displacement $x-2$, not the input $x$ itself.
+:::
+
+The second-order local form to use is
+$$
+f(x+h)\approx f(x)+f'(x)h+\frac12f''(x)h^2
+$$
+for small $h$. The first-order version is $f(x+h)\approx f(x)+f'(x)h$. The approximation symbol suppresses a remainder whose size depends on the available derivatives and on the form of Taylor's theorem being used.
+
+::: {#exm-P06-log-taylor-error}
+## Second-order approximation of $\log(1.1)$
+For $f(h)=\log(1+h)$, the first three terms of the standard expansion are
+$$
+\log(1+h)=h-\frac{h^2}{2}+\frac{h^3}{3}-\cdots.
+$$
+Keeping terms through degree two gives
+$$
+T_2(h)=h-\frac{h^2}{2}.
+$$
+At $h=0.1$,
+$$
+\begin{aligned}
+T_2(0.1)
+&=0.1-\frac{(0.1)^2}{2}\\
+&=0.1-\frac{0.01}{2}\\
+&=0.1-0.005\\
+&=0.095.
+\end{aligned}
+$$
+The actual value is $\log(1.1)\approx0.0953101798$. Therefore the signed error is
+$$
+\begin{aligned}
+\log(1.1)-T_2(0.1)
+&\approx0.0953101798-0.095\\
+&=0.0003101798,
+\end{aligned}
+$$
+and the absolute error is
+$$
+\begin{aligned}
+\left|\log(1.1)-T_2(0.1)\right|
+&\approx|0.0003101798|\\
+&=3.101798\times10^{-4}.
+\end{aligned}
+$$
+The first omitted term is
+$$
+\frac{(0.1)^3}{3}=\frac{0.001}{3}=0.000333\ldots.
+$$
+It has the same sign and scale as the actual error. The following term is negative, so it reduces the error below this first omitted term.
+:::
+
+::: {#exm-P06-sqrt-taylor-error}
+## Degree-two approximation of $\sqrt{1.2}$
+Let $f(x)=\sqrt{1+x}=(1+x)^{1/2}$ and expand at $0$. The needed values are
+$$
+f(0)=1,
+$$
+$$
+f'(x)=\frac12(1+x)^{-1/2},
+\qquad
+f'(0)=\frac12,
+$$
+and
+$$
+f''(x)=-\frac14(1+x)^{-3/2},
+\qquad
+f''(0)=-\frac14.
+$$
+Thus
+$$
+\begin{aligned}
+T_2(x;0)
+&=f(0)+f'(0)x+\frac{f''(0)}{2}x^2\\
+&=1+\frac12x+\frac{-1/4}{2}x^2\\
+&=1+\frac{x}{2}-\frac{x^2}{8}.
+\end{aligned}
+$$
+At $x=0.2$,
+$$
+\begin{aligned}
+T_2(0.2;0)
+&=1+\frac{0.2}{2}-\frac{(0.2)^2}{8}\\
+&=1+0.1-\frac{0.04}{8}\\
+&=1+0.1-0.005\\
+&=1.095.
+\end{aligned}
+$$
+The true value is $\sqrt{1.2}\approx1.095445115$, so
+$$
+\begin{aligned}
+\left|\sqrt{1.2}-T_2(0.2;0)\right|
+&\approx|1.095445115-1.095|\\
+&=0.000445115.
+\end{aligned}
+$$
+To bound the error, differentiate once more:
+$$
+f'''(x)=\frac38(1+x)^{-5/2}.
+$$
+For $0\le x\le0.2$, this derivative is positive and no larger than $3/8$. The Lagrange bound with $M=3/8$ is therefore
+$$
+\begin{aligned}
+|R_2(0.2)|
+&\le\frac{M}{3!}(0.2)^3\\
+&=\frac{3/8}{6}(0.008)\\
+&=\frac{0.003}{6}\\
+&=0.0005.
+\end{aligned}
+$$
+The observed error $0.000445115$ is below the promised bound $0.0005$.
+:::
+
+Several common small-increment equivalents follow from the table:
+$$
+e^h=1+h+\frac12h^2+O(h^3),
+\qquad
+\log(1+h)=h-\frac12h^2+O(h^3),
+$$
+$$
+(1+h)^\alpha=1+\alpha h+\frac{\alpha(\alpha-1)}{2}h^2+O(h^3),
+\qquad
+\sin h=h+O(h^3),
+$$
+$$
+\cos h=1-\frac12h^2+O(h^4),
+\qquad
+\frac{1}{1-h}=1+h+h^2+O(h^3),
+$$
+as $h\to0$. In this notation, $r(h)=O(h^k)$ means that $|r(h)|\le C|h|^k$ for all sufficiently small $|h|$, for some constant $C$.
+
+::: {#rem-P06-taylor-local .margin}
+## ⚠️ Stay near the expansion point
+A Taylor polynomial matches derivatives at its expansion point, but that agreement alone says nothing about distant inputs. Use a remainder bound or a known convergence interval before trusting it far away.
+:::
+
+::: {#rem-P06-taylor-rigor .margin}
+## ⚠️ Where this gets rigorous
+@sec-I-7 states Taylor's theorem with precise remainder forms and develops multivariate Taylor expansions. Those results determine when the approximation is valid and how its error is controlled.
+:::
+
+## Partial derivatives, the gradient, and the Hessian {#sec-0-6-2}
+
+A function with several inputs can change in many ways. If temperature depends on horizontal position and height, for example, moving east may change it differently from moving upward. Before asking about every possible motion at once, we freeze all inputs but one and measure the change caused by that single input. This is a partial derivative.
+
+Collecting all first partial derivatives gives a compact description of local change in every direction. Collecting the second partial derivatives records how those rates of change themselves vary. The resulting lists and square tables are called the gradient and Hessian.
+
+::: {#def-P06-gradient-hessian}
+## Partial derivatives, gradient, Jacobian, and Hessian
+Let $f:U\subseteq\mathbb R^n\to\mathbb R$. Holding all other coordinates fixed, the $i$th partial derivative at $x$ is
+$$
+\partial_i f(x)=\frac{\partial f}{\partial x_i}(x)
+=\lim_{h\to0}\frac{f(x+he_i)-f(x)}{h},
+$$
+when the limit exists. The gradient collects the first partial derivatives as a column:
+$$
+\nabla f(x)=
+\begin{pmatrix}
+\partial_1f(x)\\
+\vdots\\
+\partial_nf(x)
+\end{pmatrix}.
+$$
+For an increment $h\in\mathbb R^n$, the first-order change is
+$$
+f(x+h)\approx f(x)+\nabla f(x)^Th.
+$$
+The superscript $T$ turns a column into a row, so in two variables
+$$
+\nabla f(x,y)^T
+\begin{pmatrix}h\\k\end{pmatrix}
+=f_x(x,y)h+f_y(x,y)k.
+$$
+
+The total differential packages the same approximation as
+$$
+df=\sum_{i=1}^n\partial_i f\,dx_i=\nabla f(x)^Tdx.
+$$
+Partial derivatives measure coordinatewise change, whereas the gradient represents the full first-order linear change. The existence of all partial derivatives at one point alone does not guarantee this full differentiability; continuity of the first partial derivatives in a neighborhood is a standard sufficient condition.
+
+For $f:U\subseteq\mathbb R^n\to\mathbb R^m$, with component functions $f_1,\ldots,f_m$, the Jacobian is the $m\times n$ table
+$$
+J_f(x)=\left(\frac{\partial f_i}{\partial x_j}(x)\right)_{i,j},
+\qquad
+df=J_f\,dx.
+$$
+
+For scalar $f$, the Hessian is the $n\times n$ table of second partial derivatives,
+$$
+\nabla^2f(x)=
+\left(\frac{\partial^2f}{\partial x_i\partial x_j}(x)\right)_{i,j}.
+$$
+When the mixed second partials are continuous near $x$, the Hessian is symmetric.
+:::
+
+These objects are used to approximate, compare, and classify how a multivariable function changes near a point.
+
+::: {#exm-P06-partial-derivatives}
+## First and second partial derivatives
+Consider
+$$
+f(x,y)=x^2y+e^{xy}.
+$$
+To find $f_x$, hold $y$ fixed. The derivative of $x^2y$ with respect to $x$ is $2xy$, and the chain rule gives the derivative of $e^{xy}$ as $e^{xy}y$. Hence
+$$
+\begin{aligned}
+f_x(x,y)
+&=\frac{\partial}{\partial x}\left(x^2y+e^{xy}\right)\\
+&=\frac{\partial}{\partial x}(x^2y)
++\frac{\partial}{\partial x}(e^{xy})\\
+&=2xy+e^{xy}\frac{\partial}{\partial x}(xy)\\
+&=2xy+ye^{xy}.
+\end{aligned}
+$$
+To find $f_y$, hold $x$ fixed:
+$$
+\begin{aligned}
+f_y(x,y)
+&=\frac{\partial}{\partial y}\left(x^2y+e^{xy}\right)\\
+&=\frac{\partial}{\partial y}(x^2y)
++\frac{\partial}{\partial y}(e^{xy})\\
+&=x^2+e^{xy}\frac{\partial}{\partial y}(xy)\\
+&=x^2+xe^{xy}.
+\end{aligned}
+$$
+Differentiate $f_x$ once more with respect to $x$:
+$$
+\begin{aligned}
+f_{xx}(x,y)
+&=\frac{\partial}{\partial x}\left(2xy+ye^{xy}\right)\\
+&=2y+y\left(e^{xy}\frac{\partial}{\partial x}(xy)\right)\\
+&=2y+y\left(ye^{xy}\right)\\
+&=2y+y^2e^{xy}.
+\end{aligned}
+$$
+Differentiate $f_y$ once more with respect to $y$:
+$$
+\begin{aligned}
+f_{yy}(x,y)
+&=\frac{\partial}{\partial y}\left(x^2+xe^{xy}\right)\\
+&=0+x\left(e^{xy}\frac{\partial}{\partial y}(xy)\right)\\
+&=x\left(xe^{xy}\right)\\
+&=x^2e^{xy}.
+\end{aligned}
+$$
+For a mixed partial, first differentiate $f_x$ with respect to $y$:
+$$
+\begin{aligned}
+f_{xy}(x,y)
+&=\frac{\partial}{\partial y}\left(2xy+ye^{xy}\right)\\
+&=2x+\frac{\partial}{\partial y}(ye^{xy})\\
+&=2x+e^{xy}+y\left(e^{xy}\frac{\partial}{\partial y}(xy)\right)\\
+&=2x+e^{xy}+xye^{xy}.
+\end{aligned}
+$$
+Now reverse the order by differentiating $f_y$ with respect to $x$:
+$$
+\begin{aligned}
+f_{yx}(x,y)
+&=\frac{\partial}{\partial x}\left(x^2+xe^{xy}\right)\\
+&=2x+\frac{\partial}{\partial x}(xe^{xy})\\
+&=2x+e^{xy}+x\left(e^{xy}\frac{\partial}{\partial x}(xy)\right)\\
+&=2x+e^{xy}+xye^{xy}.
+\end{aligned}
+$$
+The two orders give the same result for this function.
+:::
+
+::: {#thm-P06-clairaut}
+## Clairaut's theorem
+If the mixed second partial derivatives $f_{xy}$ and $f_{yx}$ are continuous near a point, then
+$$
+f_{xy}=f_{yx}
+$$
+at that point.
+:::
+
+Clairaut's theorem is used to recognize when the off-diagonal entries of the Hessian agree.
+
+::: {#rem-P06-freeze-variable .margin}
+## ⚠️ Freeze the other variables
+When computing $f_x$, treat $y$ as a constant; when computing $f_y$, treat $x$ as a constant. Changing both at once is not a partial derivative.
+:::
+
+::: {#def-P06-directional-derivative}
+## Directional derivative
+Let the direction column $u=(u_1,\ldots,u_n)^T$ satisfy
+$$
+u_1^2+\cdots+u_n^2=1.
+$$
+The directional derivative of a differentiable scalar function $f$ at $x$ in direction $u$ is
+$$
+D_uf(x)=\nabla f(x)^Tu
+=\sum_{i=1}^n\partial_i f(x)u_i.
+$$
+:::
+
+The directional derivative gives the instantaneous rate of change produced by moving in the chosen direction. Geometrically, the gradient points in the direction of steepest increase. It is perpendicular to the level curve through the point, because motion along a level curve produces no first-order change.
+
+For example, let $g(x,y)=x^2+3y$ and consider the point $(1,2)$. Its partial derivatives are
+$$
+g_x(x,y)=2x,
+\qquad
+g_y(x,y)=3,
+$$
+so
+$$
+\nabla g(1,2)=
+\begin{pmatrix}2\\3\end{pmatrix}.
+$$
+The direction $u=(3/5,4/5)^T$ satisfies
+$$
+\left(\frac35\right)^2+\left(\frac45\right)^2
+=\frac9{25}+\frac{16}{25}
+=1.
+$$
+Therefore
+$$
+\begin{aligned}
+D_ug(1,2)
+&=\nabla g(1,2)^Tu\\
+&=2\left(\frac35\right)+3\left(\frac45\right)\\
+&=\frac65+\frac{12}{5}\\
+&=\frac{18}{5}.
+\end{aligned}
+$$
+
+A second calculation shows the connection with a level curve. Let
+$$
+h(x,y)=x^2+y^2.
+$$
+At $(3,4)$,
+$$
+\nabla h(3,4)
+=\begin{pmatrix}2(3)\\2(4)\end{pmatrix}
+=\begin{pmatrix}6\\8\end{pmatrix}.
+$$
+The direction $v=(-4/5,3/5)^T$ satisfies
+$$
+\left(-\frac45\right)^2+\left(\frac35\right)^2
+=\frac{16}{25}+\frac9{25}
+=1.
+$$
+Its directional derivative is
+$$
+\begin{aligned}
+D_vh(3,4)
+&=\nabla h(3,4)^Tv\\
+&=6\left(-\frac45\right)+8\left(\frac35\right)\\
+&=-\frac{24}{5}+\frac{24}{5}\\
+&=0.
+\end{aligned}
+$$
+Thus moving in direction $v$ produces no first-order change. This direction is tangent to the level curve $x^2+y^2=25$ at $(3,4)$, while the gradient is perpendicular to it.
+
+::: {#thm-P06-multivariable-chain-rule}
+## Multivariable chain rule
+If $g:\mathbb R^p\to\mathbb R^n$ and $f:\mathbb R^n\to\mathbb R^m$ are differentiable with compatible domains, then
+$$
+J_{f\circ g}(x)=J_f(g(x))J_g(x).
+$$
+For a scalar outer function $f:\mathbb R^n\to\mathbb R$, this is equivalently
+$$
+\nabla(f\circ g)(x)=J_g(x)^T\nabla f(g(x)).
+$$
+For a path $x(t)\in\mathbb R^n$, the same formula reduces to
+$$
+\frac{d}{dt}f(x(t))=\nabla f(x(t))^Tx'(t).
+$$
+:::
+
+The chain rule differentiates a composition by passing local changes through its successive stages.
+
+For a concrete path calculation, take
+$$
+f(x,y)=x^2+y^2,
+\qquad
+x(t)=t,
+\qquad
+y(t)=t^2.
+$$
+First compute each required derivative:
+$$
+\nabla f(x,y)=
+\begin{pmatrix}2x\\2y\end{pmatrix},
+\qquad
+\begin{pmatrix}x'(t)\\y'(t)\end{pmatrix}
+=\begin{pmatrix}1\\2t\end{pmatrix}.
+$$
+Substituting the path into the gradient gives
+$$
+\nabla f(t,t^2)=
+\begin{pmatrix}2t\\2t^2\end{pmatrix}.
+$$
+The chain rule now gives
+$$
+\begin{aligned}
+\frac{d}{dt}f(t,t^2)
+&=\begin{pmatrix}2t&2t^2\end{pmatrix}
+\begin{pmatrix}1\\2t\end{pmatrix}\\
+&=2t\cdot1+2t^2\cdot2t\\
+&=2t+4t^3.
+\end{aligned}
+$$
+Direct substitution provides a check:
+$$
+\begin{aligned}
+f(t,t^2)&=t^2+(t^2)^2\\
+&=t^2+t^4,
+\end{aligned}
+$$
+and hence
+$$
+\frac{d}{dt}(t^2+t^4)=2t+4t^3.
+$$
+
+The same rule applies when an outer function receives a scalar expression built from several inputs. Define
+$$
+F(s,t)=e^{s^2+3t}.
+$$
+For the derivative with respect to $s$, the outer exponential contributes a copy of itself and the inner expression contributes $2s$:
+$$
+\begin{aligned}
+F_s(s,t)
+&=e^{s^2+3t}\frac{\partial}{\partial s}(s^2+3t)\\
+&=e^{s^2+3t}(2s+0)\\
+&=2se^{s^2+3t}.
+\end{aligned}
+$$
+For the derivative with respect to $t$, the inner derivative changes:
+$$
+\begin{aligned}
+F_t(s,t)
+&=e^{s^2+3t}\frac{\partial}{\partial t}(s^2+3t)\\
+&=e^{s^2+3t}(0+3)\\
+&=3e^{s^2+3t}.
+\end{aligned}
+$$
+At $(s,t)=(1,0)$, these become
+$$
+F_s(1,0)=2e,
+\qquad
+F_t(1,0)=3e.
+$$
+
+The product rule remains componentwise. In particular, for differentiable vector paths $u(t),v(t)\in\mathbb R^n$,
+$$
+\frac{d}{dt}\bigl(u(t)^Tv(t)\bigr)=u'(t)^Tv(t)+u(t)^Tv'(t).
+$$
+
+The Hessian supplies the second-order local term. In two variables, with an increment $(h,k)$ from $(a,b)$, the formula written without matrix shorthand is
+$$
+\begin{aligned}
+f(a+h,b+k)\approx{}&f(a,b)+f_x(a,b)h+f_y(a,b)k\\
+&+\frac12\left(f_{xx}(a,b)h^2
++2f_{xy}(a,b)hk+f_{yy}(a,b)k^2\right).
+\end{aligned}
+$$
+The matrix shorthand for the same expression is
+$$
+f(x+h)\approx f(x)+\nabla f(x)^Th
++\frac12h^T\nabla^2f(x)h.
+$$
+
+::: {#exm-P06-two-variable-taylor}
+## A second-order approximation in two variables
+Approximate
+$$
+p(x,y)=e^x\cos y
+$$
+near $(0,0)$. First evaluate the function:
+$$
+p(0,0)=e^0\cos0=1\cdot1=1.
+$$
+The first partial derivatives are
+$$
+p_x(x,y)=e^x\cos y,
+\qquad
+p_y(x,y)=-e^x\sin y,
+$$
+so
+$$
+p_x(0,0)=1,
+\qquad
+p_y(0,0)=0.
+$$
+Differentiate again:
+$$
+p_{xx}(x,y)=e^x\cos y,
+\qquad
+p_{xy}(x,y)=-e^x\sin y,
+\qquad
+p_{yy}(x,y)=-e^x\cos y.
+$$
+At the expansion point,
+$$
+p_{xx}(0,0)=1,
+\qquad
+p_{xy}(0,0)=0,
+\qquad
+p_{yy}(0,0)=-1.
+$$
+Use increments $h$ in the first coordinate and $k$ in the second coordinate. Substitution into the two-variable formula gives
+$$
+\begin{aligned}
+p(h,k)
+&\approx p(0,0)+p_x(0,0)h+p_y(0,0)k\\
+&\quad+\frac12\left(p_{xx}(0,0)h^2
++2p_{xy}(0,0)hk+p_{yy}(0,0)k^2\right)\\
+&=1+1h+0k+\frac12\left(1h^2+2(0)hk-1k^2\right)\\
+&=1+h+\frac12h^2-\frac12k^2.
+\end{aligned}
+$$
+At $(h,k)=(0.1,0.1)$,
+$$
+\begin{aligned}
+p(0.1,0.1)
+&\approx1+0.1+\frac12(0.1)^2-\frac12(0.1)^2\\
+&=1+0.1+0.005-0.005\\
+&=1.1.
+\end{aligned}
+$$
+The actual value is
+$$
+e^{0.1}\cos(0.1)\approx1.099649666,
+$$
+which differs from the second-order approximation by about $0.000350334$.
+:::
+
+::: {#prp-P06-quadratic-derivatives}
+## Gradients and Hessians of common forms
+For fixed $a\in\mathbb R^n$, fixed $A\in\mathbb R^{n\times n}$, and variable $x\in\mathbb R^n$, the forms used most often are
+
+| $f(x)$ | $\nabla f(x)$ | $\nabla^2f(x)$ |
+|---|---|---|
+| $a^Tx$ | $a$ | $0$ |
+| $x^TAx$ | $(A+A^T)x$ | $A+A^T$ |
+| $x^TAx$ with $A=A^T$ | $2Ax$ | $2A$ |
+
+The symmetric part of $A$ is all that matters in a quadratic form because
+$$
+x^TAx=x^T\left(\frac{A+A^T}{2}\right)x.
+$$
+For an affine form $a^Tx+b$, the constant $b$ changes neither the gradient nor the Hessian. Dimensions provide a consistency check: gradients have the shape of $x$, Hessians act on increments in $\mathbb R^n$, and Jacobian products follow the ordinary rules of matrix multiplication.
+:::
+
+These formulas avoid repeating coordinatewise differentiation for frequently occurring linear and quadratic expressions.
+
+::: {#exm-P06-quadratic-gradient-hessian}
+## Gradient and Hessian of a concrete quadratic
+Let
+$$
+A=\begin{pmatrix}2&1\\1&3\end{pmatrix},
+\qquad
+b=\begin{pmatrix}-1\\4\end{pmatrix},
+\qquad
+f(x)=x^TAx+b^Tx,
+$$
+where $x=(x_1,x_2)^T$. Multiplying out the quadratic expression gives
+$$
+\begin{aligned}
+x^TAx
+&=\begin{pmatrix}x_1&x_2\end{pmatrix}
+\begin{pmatrix}2&1\\1&3\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}\\
+&=\begin{pmatrix}x_1&x_2\end{pmatrix}
+\begin{pmatrix}2x_1+x_2\\x_1+3x_2\end{pmatrix}\\
+&=x_1(2x_1+x_2)+x_2(x_1+3x_2)\\
+&=2x_1^2+x_1x_2+x_1x_2+3x_2^2\\
+&=2x_1^2+2x_1x_2+3x_2^2,
+\end{aligned}
+$$
+while
+$$
+\begin{aligned}
+b^Tx
+&=\begin{pmatrix}-1&4\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}\\
+&=-x_1+4x_2.
+\end{aligned}
+$$
+Therefore
+$$
+f(x_1,x_2)=2x_1^2+2x_1x_2+3x_2^2-x_1+4x_2.
+$$
+Differentiate one variable at a time:
+$$
+\begin{aligned}
+f_{x_1}(x_1,x_2)
+&=4x_1+2x_2-1,\\
+f_{x_2}(x_1,x_2)
+&=2x_1+6x_2+4.
+\end{aligned}
+$$
+Thus
+$$
+\nabla f(x)=
+\begin{pmatrix}
+4x_1+2x_2-1\\
+2x_1+6x_2+4
+\end{pmatrix}
+=2Ax+b.
+$$
+Differentiating the two components again gives
+$$
+\begin{aligned}
+f_{x_1x_1}&=4,
+&f_{x_1x_2}&=2,\\
+f_{x_2x_1}&=2,
+&f_{x_2x_2}&=6,
+\end{aligned}
+$$
+so
+$$
+\nabla^2f(x)=
+\begin{pmatrix}4&2\\2&6\end{pmatrix}
+=2A.
+$$
+At $x=(1,-1)^T$, the function value is
+$$
+\begin{aligned}
+f(1,-1)
+&=2(1)^2+2(1)(-1)+3(-1)^2-1+4(-1)\\
+&=2-2+3-1-4\\
+&=-2.
+\end{aligned}
+$$
+The gradient is
+$$
+\begin{aligned}
+\nabla f(1,-1)
+&=\begin{pmatrix}
+4(1)+2(-1)-1\\
+2(1)+6(-1)+4
+\end{pmatrix}\\
+&=\begin{pmatrix}1\\0\end{pmatrix}.
+\end{aligned}
+$$
+The Hessian is constant, so
+$$
+\nabla^2f(1,-1)=\begin{pmatrix}4&2\\2&6\end{pmatrix}.
+$$
+Because $f$ is exactly quadratic, its second-order expansion has no remainder: for every increment $h$,
+$$
+f(x+h)=f(x)+\nabla f(x)^Th+\frac12h^T\nabla^2f(x)h.
+$$
+:::
+
+A critical point of a two-variable function is a point where both first partial derivatives are zero. At such a point, define
+$$
+D=f_{xx}f_{yy}-(f_{xy})^2.
+$$
+The second-derivative test gives the following classification:
+
+- If $D>0$ and $f_{xx}>0$, the point is a local minimum.
+- If $D>0$ and $f_{xx}<0$, the point is a local maximum.
+- If $D<0$, the point is a saddle point: the function rises in some directions and falls in others.
+- If $D=0$, the test gives no conclusion.
+
+The test reads the local shape encoded by the quadratic part of the Taylor approximation. At a local minimum, every sufficiently small move raises the function, so the graph resembles the bottom of a bowl. At a local maximum, every sufficiently small move lowers it, so the graph resembles the top of a hill. At a saddle point, moves in different directions have opposite effects. The equations for the critical point must always be solved first: the second-derivative test classifies a point where the gradient is zero, not an arbitrary point on the surface. The entries used in $D$ are then evaluated at that critical point. For a quadratic function they are constant, but for a general function their values can change from one critical point to another.
+
+::: {#exm-P06-classify-critical-point}
+## Classifying a critical point
+Consider
+$$
+q(x,y)=x^2+xy+y^2-4x-6y.
+$$
+The first partial derivatives are
+$$
+q_x=2x+y-4,
+\qquad
+q_y=x+2y-6.
+$$
+A critical point must solve
+$$
+2x+y-4=0,
+\qquad
+x+2y-6=0.
+$$
+The first equation gives
+$$
+y=4-2x.
+$$
+Substitute this expression into the second equation:
+$$
+\begin{aligned}
+x+2(4-2x)-6&=0\\
+x+8-4x-6&=0\\
+-3x+2&=0\\
+-3x&=-2\\
+x&=\frac23.
+\end{aligned}
+$$
+Then
+$$
+\begin{aligned}
+y&=4-2\left(\frac23\right)\\
+&=\frac{12}{3}-\frac43\\
+&=\frac83.
+\end{aligned}
+$$
+The only critical point is therefore $(2/3,8/3)$. The second partial derivatives are
+$$
+q_{xx}=2,
+\qquad
+q_{xy}=1,
+\qquad
+q_{yy}=2.
+$$
+At the critical point,
+$$
+\begin{aligned}
+D
+&=q_{xx}q_{yy}-(q_{xy})^2\\
+&=(2)(2)-(1)^2\\
+&=4-1\\
+&=3.
+\end{aligned}
+$$
+Since $D=3>0$ and $q_{xx}=2>0$, the critical point $(2/3,8/3)$ is a local minimum.
+:::
+
+::: {#rem-P06-second-test .margin}
+## ⚠️ Zero determinant means stop
+When $D=0$, the second-derivative test is inconclusive. Do not label the point a minimum, maximum, or saddle without another argument.
+:::
+
+## Double and iterated integrals {#sec-0-6-3}
+
+A one-variable integral adds thin strips to find an area. A double integral repeats the idea across a two-dimensional region: divide the region into small cells, multiply each cell's area by the surface height above it, and add. In the limit, the sum gives a signed volume under the surface.
+
+Most double integrals are evaluated one variable at a time. The inner integral treats the outer variable as fixed, just as a partial derivative freezes the other variables. After the inner integral has produced a one-variable expression, the outer integral finishes the calculation.
+
+::: {#def-P06-double-integral}
+## Double integral over a rectangle
+Let $f$ be continuous on the rectangle
+$$
+R=[a,b]\times[c,d].
+$$
+Divide $R$ into a grid of small rectangles with areas $\Delta A_{ij}$, choose a point $(x_{ij},y_{ij})$ in each small rectangle, and form
+$$
+\sum_i\sum_j f(x_{ij},y_{ij})\Delta A_{ij}.
+$$
+As the grid becomes arbitrarily fine, these sums approach the double integral
+$$
+\iint_R f(x,y)\,dA.
+$$
+:::
+
+The double integral is used to add the values of a function across an entire planar region.
+
+::: {#prp-P06-iterated-integral}
+## Iterated integrals for continuous functions
+If $f$ is continuous on $[a,b]\times[c,d]$, then
+$$
+\iint_R f(x,y)\,dA
+=\int_c^d\left(\int_a^b f(x,y)\,dx\right)dy
+=\int_a^b\left(\int_c^d f(x,y)\,dy\right)dx.
+$$
+Thus either variable may be integrated first over a rectangle.
+:::
+
+This rule converts a two-dimensional sum into two ordinary integrations. Chapter III.4 (@sec-III-4) states the general Fubini theorem and gives the hypotheses needed beyond continuous functions; without suitable hypotheses, exchanging the order can fail.
+
+::: {#exm-P06-rectangle-both-orders}
+## A rectangle computed in both orders
+Compute
+$$
+\int_0^1\int_0^2(x+y^2)\,dx\,dy.
+$$
+The inner integral is with respect to $x$, so $y$ is held fixed:
+$$
+\begin{aligned}
+\int_0^2(x+y^2)\,dx
+&=\left[\frac{x^2}{2}+xy^2\right]_{x=0}^{x=2}\\
+&=\left(\frac{2^2}{2}+2y^2\right)
+-\left(\frac{0^2}{2}+0y^2\right)\\
+&=2+2y^2.
+\end{aligned}
+$$
+Now integrate that result with respect to $y$:
+$$
+\begin{aligned}
+\int_0^1(2+2y^2)\,dy
+&=\left[2y+\frac{2y^3}{3}\right]_{y=0}^{y=1}\\
+&=\left(2+\frac23\right)-(0+0)\\
+&=\frac83.
+\end{aligned}
+$$
+To reverse the order, use the same rectangle: $y$ runs from $0$ to $1$ inside, and $x$ runs from $0$ to $2$ outside. Then
+$$
+\int_0^2\int_0^1(x+y^2)\,dy\,dx.
+$$
+First integrate with respect to $y$, holding $x$ fixed:
+$$
+\begin{aligned}
+\int_0^1(x+y^2)\,dy
+&=\left[xy+\frac{y^3}{3}\right]_{y=0}^{y=1}\\
+&=\left(x+\frac13\right)-(0+0)\\
+&=x+\frac13.
+\end{aligned}
+$$
+Then
+$$
+\begin{aligned}
+\int_0^2\left(x+\frac13\right)dx
+&=\left[\frac{x^2}{2}+\frac{x}{3}\right]_{x=0}^{x=2}\\
+&=\left(\frac{2^2}{2}+\frac23\right)-(0+0)\\
+&=2+\frac23\\
+&=\frac83.
+\end{aligned}
+$$
+Both orders give $8/3$.
+:::
+
+For a non-rectangular region, the inner endpoints usually depend on the outer variable. The safest procedure is to describe the region geometrically before writing either integral.
+
+A reliable bounds procedure has three steps. First choose whether the inner slices will be vertical or horizontal. Second, hold the outer coordinate fixed and find where one such slice enters and leaves the region; these two boundary descriptions become the inner limits. Third, find the smallest and largest values of the outer coordinate attained anywhere in the region; these become the outer limits. The inner limits may contain the outer variable, but the outer limits in the examples here are fixed numbers. After the inner integration, that inner variable should disappear completely. If it remains, either the antiderivative or the endpoint substitution is unfinished.
+
+::: {#exm-P06-triangular-region}
+## Integrating over a triangular region
+Let
+$$
+T=\{(x,y):0\le x\le1,\ 0\le y\le x\}.
+$$
+The inequalities describe the triangle below the line $y=x$, above the line $y=0$, and to the left of $x=1$. If a vertical line is drawn through a fixed $x$, it enters the triangle at $y=0$ and leaves at $y=x$. Thus $y$ belongs in the inner integral, with limits depending on $x$.
+
+For the integrand $x+2y$, the integral is
+$$
+\int_0^1\int_0^x(x+2y)\,dy\,dx.
+$$
+Holding $x$ fixed, compute the inner integral:
+$$
+\begin{aligned}
+\int_0^x(x+2y)\,dy
+&=\left[xy+y^2\right]_{y=0}^{y=x}\\
+&=\left(x\cdot x+x^2\right)-(x\cdot0+0^2)\\
+&=x^2+x^2\\
+&=2x^2.
+\end{aligned}
+$$
+The outer integral is
+$$
+\begin{aligned}
+\int_0^1 2x^2\,dx
+&=\left[\frac{2x^3}{3}\right]_{x=0}^{x=1}\\
+&=\frac23-0\\
+&=\frac23.
+\end{aligned}
+$$
+:::
+
+::: {#exm-P06-reversing-order}
+## Reversing the order on the same triangle
+Use the same triangle and integrand as in @exm-P06-triangular-region, but integrate with respect to $x$ first. A horizontal line at a fixed $y$ enters the triangle at the diagonal $x=y$ and leaves at the vertical side $x=1$. The lowest horizontal line has $y=0$, and the highest has $y=1$. Therefore the reversed bounds are
+$$
+0\le y\le1,
+\qquad
+y\le x\le1.
+$$
+The integral becomes
+$$
+\int_0^1\int_y^1(x+2y)\,dx\,dy.
+$$
+Holding $y$ fixed, evaluate the inner integral:
+$$
+\begin{aligned}
+\int_y^1(x+2y)\,dx
+&=\left[\frac{x^2}{2}+2xy\right]_{x=y}^{x=1}\\
+&=\left(\frac12+2y\right)
+-\left(\frac{y^2}{2}+2y^2\right)\\
+&=\frac12+2y-\frac{y^2}{2}-2y^2\\
+&=\frac12+2y-\frac52y^2.
+\end{aligned}
+$$
+Now integrate with respect to $y$:
+$$
+\begin{aligned}
+\int_0^1\left(\frac12+2y-\frac52y^2\right)dy
+&=\left[\frac{y}{2}+y^2-\frac{5y^3}{6}\right]_{y=0}^{y=1}\\
+&=\left(\frac12+1-\frac56\right)-0\\
+&=\frac36+\frac66-\frac56\\
+&=\frac46\\
+&=\frac23.
+\end{aligned}
+$$
+The value agrees with the vertical-slice calculation.
+:::
+
+::: {#rem-P06-recompute-limits .margin}
+## ⚠️ Recompute every limit
+When the order of integration changes, derive the new limits from the region. Carrying the old limits into the reversed integral usually describes a different region.
+:::
+
+## Change of variables, polar coordinates, and the Gaussian integral {#sec-0-6-4}
+
+An integral that is awkward in one coordinate system can become simple in another. A circular region, for example, is difficult to describe using vertical and horizontal distances but natural to describe using distance from the center and angle. The price of changing coordinates is that equal-sized cells in the new coordinates may stretch into unequal-sized pieces in the old coordinates.
+
+A change-of-variables formula corrects for this stretching. The correction is a local area-scaling factor. Once that factor is included, the integral may be computed in whichever coordinates best fit the function and its region.
+
+The one-variable substitution rule is the model:
+$$
+\int_{T(a)}^{T(b)}f(x)\,dx
+=\int_a^b f(T(u))T'(u)\,du.
+$$
+
+::: {#thm-P06-change-of-variables}
+## Change of variables in several dimensions
+Let $T:U\to T(U)$ be a one-to-one, continuously differentiable change of variables with a continuously differentiable inverse, apart from harmless boundary exceptions. Then
+$$
+\int_{T(U)} f(x)\,dx
+=\int_U f(T(u))\,|\det J_T(u)|\,du.
+$$
+Here $J_T$ is the table of partial derivatives of the coordinate functions of $T$, and $|\det J_T|$ is the local volume-scaling factor.
+:::
+
+The formula is used to transform both the region and the integrand into more convenient coordinates. Determinants were developed in @sec-0-5, and Chapter III.5 (@sec-III-5) gives the measure-theoretic change-of-variables theorem.
+
+::: {#exm-P06-polar-jacobian}
+## The polar-coordinate area factor
+Polar coordinates describe a point by a radius $r\ge0$ and an angle $\theta$:
+$$
+x=r\cos\theta,
+\qquad
+y=r\sin\theta.
+$$
+The table of partial derivatives is
+$$
+\begin{aligned}
+J_T(r,\theta)
+&=\begin{pmatrix}
+\dfrac{\partial x}{\partial r}&\dfrac{\partial x}{\partial\theta}\\[6pt]
+\dfrac{\partial y}{\partial r}&\dfrac{\partial y}{\partial\theta}
+\end{pmatrix}\\
+&=\begin{pmatrix}
+\cos\theta&-r\sin\theta\\
+\sin\theta&r\cos\theta
+\end{pmatrix}.
+\end{aligned}
+$$
+For a two-by-two table, the determinant is the product down the main diagonal minus the product down the other diagonal. Therefore
+$$
+\begin{aligned}
+\det J_T(r,\theta)
+&=(\cos\theta)(r\cos\theta)-(-r\sin\theta)(\sin\theta)\\
+&=r\cos^2\theta+r\sin^2\theta\\
+&=r(\cos^2\theta+\sin^2\theta)\\
+&=r\cdot1\\
+&=r.
+\end{aligned}
+$$
+Because $r\ge0$, the absolute determinant is also $r$. Thus the area element becomes
+$$
+dx\,dy=r\,dr\,d\theta.
+$$
+The factor $r$ says that a small change in angle sweeps out a wider strip farther from the origin.
+:::
+
+::: {#rem-P06-polar-factor .margin}
+## ⚠️ Do not lose the factor $r$
+Replacing $x$ and $y$ in the integrand is only part of a polar substitution. The area element must also change from $dx\,dy$ to $r\,dr\,d\theta$.
+:::
+
+::: {#exm-P06-gaussian-integral}
+## The Gaussian integral
+Set
+$$
+I=\int_{-\infty}^{\infty}e^{-x^2/2}\,dx.
+$$
+The integrand is positive, so $I>0$. Squaring the integral and using a second variable gives
+$$
+\begin{aligned}
+I^2
+&=\left(\int_{-\infty}^{\infty}e^{-x^2/2}\,dx\right)
+\left(\int_{-\infty}^{\infty}e^{-y^2/2}\,dy\right)\\
+&=\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}
+e^{-x^2/2}e^{-y^2/2}\,dx\,dy\\
+&=\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}
+e^{-(x^2+y^2)/2}\,dx\,dy.
+\end{aligned}
+$$
+The Cartesian plane becomes the polar region
+$$
+0\le r<\infty,
+\qquad
+0\le\theta\le2\pi.
+$$
+Since
+$$
+x^2+y^2
+=r^2\cos^2\theta+r^2\sin^2\theta
+=r^2(\cos^2\theta+\sin^2\theta)
+=r^2,
+$$
+and $dx\,dy=r\,dr\,d\theta$, the integral becomes
+$$
+\begin{aligned}
+I^2
+&=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta.
+\end{aligned}
+$$
+Evaluate the inner integral by setting
+$$
+u=\frac{r^2}{2}.
+$$
+Then
+$$
+du=r\,dr.
+$$
+When $r=0$, $u=0$, and as $r\to\infty$, $u\to\infty$. Therefore
+$$
+\begin{aligned}
+\int_0^\infty e^{-r^2/2}r\,dr
+&=\int_0^\infty e^{-u}\,du\\
+&=\left[-e^{-u}\right]_{u=0}^{u=\infty}\\
+&=0-(-1)\\
+&=1.
+\end{aligned}
+$$
+Substitute this value into the outer integral:
+$$
+\begin{aligned}
+I^2
+&=\int_0^{2\pi}1\,d\theta\\
+&=\left[\theta\right]_{\theta=0}^{\theta=2\pi}\\
+&=2\pi-0\\
+&=2\pi.
+\end{aligned}
+$$
+Since $I>0$, take the positive square root:
+$$
+I=\sqrt{2\pi}.
+$$
+Thus
+$$
+\int_{-\infty}^{\infty}e^{-x^2/2}\,dx=\sqrt{2\pi}.
+$$
+:::
+
+::: {#exm-P06-polar-disc-integral}
+## Integrating over a disc in polar coordinates
+Compute
+$$
+\iint_{x^2+y^2\le1}(x^2+y^2)\,dx\,dy.
+$$
+The unit disc is described in polar coordinates by
+$$
+0\le r\le1,
+\qquad
+0\le\theta\le2\pi.
+$$
+Also,
+$$
+x^2+y^2=r^2
+$$
+and
+$$
+dx\,dy=r\,dr\,d\theta.
+$$
+Therefore
+$$
+\begin{aligned}
+\iint_{x^2+y^2\le1}(x^2+y^2)\,dx\,dy
+&=\int_0^{2\pi}\int_0^1 r^2\,r\,dr\,d\theta\\
+&=\int_0^{2\pi}\int_0^1 r^3\,dr\,d\theta\\
+&=\int_0^{2\pi}\left[\frac{r^4}{4}\right]_{r=0}^{r=1}d\theta\\
+&=\int_0^{2\pi}\left(\frac14-0\right)d\theta\\
+&=\left[\frac{\theta}{4}\right]_{\theta=0}^{\theta=2\pi}\\
+&=\frac{2\pi}{4}-0\\
+&=\frac{\pi}{2}.
+\end{aligned}
+$$
+:::
+
+## Practice {#sec-0-6-5}
+
+1. Find the degree-two Maclaurin polynomial for $e^x$. Use it at $x=0.1$ and compare with $e^{0.1}\approx1.105170186$.
+2. For $f(x,y)=x^2+3xy+y^2$, compute the gradient and Hessian.
+3. Find and classify the critical point of $g(x,y)=x^2+y^2-2x+4y$.
+4. Evaluate $\displaystyle\int_0^1\int_0^2 3xy\,dx\,dy$.
+5. Evaluate $\displaystyle\int_0^1\int_0^x x\,dy\,dx$ over the triangle $0\le y\le x\le1$.
+6. Use polar coordinates to evaluate $\displaystyle\iint_{x^2+y^2\le4}1\,dx\,dy$.
+
+**Answers.**
+
+1. Since $f(0)=f'(0)=f''(0)=1$,
+   $$
+   T_2(x)=1+x+\frac{x^2}{2},
+   \qquad
+   T_2(0.1)=1+0.1+\frac{0.01}{2}=1.105.
+   $$
+   Hence
+   $$
+   |e^{0.1}-T_2(0.1)|\approx|1.105170186-1.105|=0.000170186.
+   $$
+
+2. Differentiate first with respect to $x$ and then with respect to $y$:
+   $$
+   \nabla f(x,y)=
+   \begin{pmatrix}2x+3y\\3x+2y\end{pmatrix},
+   \qquad
+   \nabla^2f(x,y)=
+   \begin{pmatrix}2&3\\3&2\end{pmatrix}.
+   $$
+
+3. The critical-point equations give
+   $$
+   g_x=2x-2=0\Rightarrow x=1,
+   \qquad
+   g_y=2y+4=0\Rightarrow y=-2.
+   $$
+   Since
+   $$
+   D=(2)(2)-0^2=4>0,
+   \qquad
+   g_{xx}=2>0,
+   $$
+   the point $(1,-2)$ is a local minimum.
+
+4. Integrate in the stated order:
+   $$
+   \begin{aligned}
+   \int_0^1\int_0^2 3xy\,dx\,dy
+   &=\int_0^1\left[\frac{3x^2y}{2}\right]_{x=0}^{x=2}dy\\
+   &=\int_0^1 6y\,dy
+   =\left[3y^2\right]_{y=0}^{y=1}
+   =3.
+   \end{aligned}
+   $$
+
+5. For fixed $x$, the vertical slice runs from $y=0$ to $y=x$:
+   $$
+   \begin{aligned}
+   \int_0^1\int_0^x x\,dy\,dx
+   &=\int_0^1[xy]_{y=0}^{y=x}dx\\
+   &=\int_0^1x^2\,dx
+   =\left[\frac{x^3}{3}\right]_{x=0}^{x=1}
+   =\frac13.
+   \end{aligned}
+   $$
+
+6. The disc has $0\le r\le2$ and $0\le\theta\le2\pi$, so
+   $$
+   \begin{aligned}
+   \iint_{x^2+y^2\le4}1\,dx\,dy
+   &=\int_0^{2\pi}\int_0^2 r\,dr\,d\theta\\
+   &=\int_0^{2\pi}\left[\frac{r^2}{2}\right]_{r=0}^{r=2}d\theta\\
+   &=\int_0^{2\pi}2\,d\theta
+   =4\pi.
+   \end{aligned}
+   $$

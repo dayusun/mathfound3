@@ -2,8 +2,1415 @@
 
 #### Why This Part {-}
 
-Part 0 is the foundation of the foundation. It teaches from the ground up the undergraduate calculus and linear algebra on which the book builds, assuming no prior exposure. Results are stated without proof and illustrated with worked examples.
+##### What this Part adds
 
-Part I re-develops the calculus rigorously, with precise hypotheses and remainder estimates. The book's notation conventions are collected in the Preface (@sec-notation).
+Part 0 teaches, from the ground up, the undergraduate calculus and linear algebra used throughout this book. No previous exposure is assumed. Results are stated without proof and then made concrete through worked examples in which every algebraic step is shown.
 
-<!-- CODEX: write this chapter from scratch per brief rev5-0.1.md -->
+##### What it builds on
+
+Only ordinary arithmetic is assumed: adding, subtracting, multiplying, and dividing familiar numbers. This first chapter supplies the language of numbers, formulas, functions, and standard notation needed for everything that follows. The book's notation conventions are collected in the [Preface](../../index.qmd#sec-notation).
+
+##### What later Parts will use it for
+
+The remaining chapters of Part 0 use this language to introduce calculus and linear algebra. Part I re-develops the calculus rigorously with precise hypotheses, and Part IV does the same for linear algebra. Later Parts use these tools without pausing to reintroduce them.
+
+## Numbers and inequalities {#sec-0-1-1}
+
+Mathematics uses several kinds of numbers because different questions require different answers. Counting asks for whole numbers, sharing asks for fractions, and measurement asks for numbers that may have no exact fractional description. Inequalities then compare two numbers without requiring them to be equal.
+
+The smallest number system used here is the natural numbers. Enlarging a number system never discards its earlier members; it adds new ones that make more arithmetic operations possible.
+
+The **natural numbers** are the counting numbers
+$$
+\mathbb N=\{0,1,2,3,\ldots\}.
+$$
+The **integers** add negative whole numbers:
+$$
+\mathbb Z=\{\ldots,-3,-2,-1,0,1,2,3,\ldots\}.
+$$
+The **rational numbers** are fractions of integers,
+$$
+\mathbb Q=\left\{\frac{p}{q}:p,q\in\mathbb Z,\ q\ne0\right\}.
+$$
+For example, $3=3/1$, $-7/4$, and $0=0/5$ are rational. A rational number has a decimal expansion that either terminates, as $3/8=0.375$, or eventually repeats, as $1/3=0.333\ldots$ and $7/6=1.1666\ldots$.
+
+The **real numbers** include every rational number and also irrational numbers, whose decimal expansions neither terminate nor eventually repeat. Examples include $\sqrt2=1.4142\ldots$ and the number $\pi=3.1415\ldots$. Thus
+$$
+\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R.
+$$
+The statement $A\subset B$ means that every member of $A$ is also a member of $B$. The fact that $\sqrt2$ is not rational is proved in Chapter I.1 (@sec-I-1); it is not proved here. We take $\mathbb R$ as given throughout the book rather than constructing it; Chapter I.2 discusses the properties of the real line that analysis needs.
+
+The symbols in the chain describe inclusion, not equality. For instance, every natural number is an integer, but not every integer is natural because $-1\in\mathbb Z$ while $-1\notin\mathbb N$. Every integer is rational because an integer $m$ can be written as $m/1$, but $\sqrt2$ shows that not every real number is rational. The symbols $\in$ and $\notin$ mean "is a member of" and "is not a member of."
+
+::: {#def-P01-intervals}
+## Intervals of real numbers
+
+For real numbers $a<b$, interval notation describes all real numbers between two endpoints:
+$$
+\begin{aligned}
+(a,b)&=\{x\in\mathbb R:a<x<b\},\\
+[a,b]&=\{x\in\mathbb R:a\leq x\leq b\},\\
+[a,\infty)&=\{x\in\mathbb R:a\leq x\}.
+\end{aligned}
+$$
+A round parenthesis excludes an endpoint, while a square bracket includes it. The symbols $\infty$ and $-\infty$ are notation for unbounded continuation, not real numbers; an infinite endpoint therefore always has a round parenthesis.
+:::
+
+Intervals let us state domains and solution sets compactly. For example, $[-2,3]$ contains both $-2$ and $3$, whereas $(-2,3)$ contains neither. The inequality $x>4$ has solution set $(4,\infty)$, and $x\leq -1$ has solution set $(-\infty,-1]$.
+
+Intervals can be joined with the union symbol $\cup$, meaning that a number may belong to either piece. For example,
+$$
+(-\infty,-2)\cup(2,\infty)
+$$
+contains the real numbers less than $-2$ together with those greater than $2$. It does not contain either endpoint. By contrast,
+$$
+(-\infty,-2]\cup[2,\infty)
+$$
+also contains $-2$ and $2$. This distinction matters whenever an endpoint makes a denominator zero or changes a strict inequality into an equality.
+
+::: {#def-P01-absolute-value}
+## Absolute value
+
+The **absolute value** of a real number is its distance from zero:
+$$
+|x|=
+\begin{cases}
+x,&x\geq0,\\
+-x,&x<0.
+\end{cases}
+$$
+For $c\geq0$,
+$$
+|x|\leq c\quad\Longleftrightarrow\quad -c\leq x\leq c.
+$$
+:::
+
+Absolute value is used whenever only size, not sign, matters. For instance,
+$$
+|-7|=-(-7)=7,
+\qquad
+|5|=5.
+$$
+Also, $|x-3|$ is the distance from $x$ to $3$. Thus
+$$
+|x-3|\leq2
+\quad\Longleftrightarrow\quad
+-2\leq x-3\leq2
+\quad\Longleftrightarrow\quad
+1\leq x\leq5.
+$$
+
+::: {#thm-P01-triangle-inequality}
+## Triangle inequalities
+
+For all real numbers $x$ and $y$,
+$$
+|x+y|\leq |x|+|y|.
+$$
+The reverse form is
+$$
+\big||x|-|y|\big|\leq |x-y|.
+$$
+:::
+
+This is the single most-used inequality in the entire book. It says that direct distance cannot exceed distance traveled in separate pieces. For $x=-4$ and $y=7$,
+$$
+|x+y|=|-4+7|=|3|=3
+\leq4+7
+=|-4|+|7|=11.
+$$
+For the reverse form with $x=-4$ and $y=7$,
+$$
+\big||x|-|y|\big|
+=|4-7|
+=|-3|
+=3
+\leq|-4-7|
+=|-11|
+=11.
+$$
+
+Inequalities obey a few sign-sensitive rules. Adding the same number preserves the inequality. Multiplication by a positive number preserves it, while multiplication by a negative number reverses it. For example,
+$$
+2<5
+\quad\Longrightarrow\quad
+2+3<5+3
+\quad\Longrightarrow\quad
+5<8,
+$$
+and
+$$
+2<5
+\quad\Longrightarrow\quad
+-2>-5.
+$$
+For a second negative-multiplier example,
+$$
+-1<4
+\quad\Longrightarrow\quad
+3>-12,
+$$
+because both sides were multiplied by $-3$.
+
+If $0<a<b$, reciprocals reverse the order:
+$$
+0<2<5
+\quad\Longrightarrow\quad
+\frac12>\frac15>0.
+$$
+Likewise,
+$$
+0<3<12
+\quad\Longrightarrow\quad
+\frac13>\frac1{12}>0.
+$$
+Squaring preserves order for nonnegative numbers, but not for arbitrary real numbers. Thus
+$$
+0\leq3<5
+\quad\Longrightarrow\quad
+3^2<5^2
+\quad\Longrightarrow\quad
+9<25.
+$$
+In contrast, $-4<2$ but $(-4)^2=16>4=2^2$.
+
+The same rules solve ordinary linear inequalities. To solve $3x-4\leq11$, add $4$ and then divide by the positive number $3$:
+$$
+\begin{aligned}
+3x-4\leq11
+&\Longleftrightarrow 3x\leq15\\
+&\Longleftrightarrow x\leq5.
+\end{aligned}
+$$
+To solve $-2x+1>7$, subtract $1$ and then divide by the negative number $-2$, reversing the inequality at the last step:
+$$
+\begin{aligned}
+-2x+1>7
+&\Longleftrightarrow -2x>6\\
+&\Longleftrightarrow x<-3.
+\end{aligned}
+$$
+
+::: {#rem-P01-inequality-signs}
+## ⚠️ Reversing an inequality
+
+Reverse an inequality sign when multiplying or dividing by a negative number. Do not reverse it when adding, subtracting, or multiplying by a positive number.
+:::
+
+::: {#exm-P01-absolute-value-inequality}
+## Solving an absolute-value inequality
+
+Solve $|2x-3|<5$. The expression inside the absolute value must lie between $-5$ and $5$:
+$$
+|2x-3|<5
+\quad\Longleftrightarrow\quad
+-5<2x-3<5.
+$$
+Add $3$ to all three parts:
+$$
+-5+3<2x-3+3<5+3,
+$$
+so
+$$
+-2<2x<8.
+$$
+Divide all three parts by the positive number $2$:
+$$
+\frac{-2}{2}<\frac{2x}{2}<\frac82,
+$$
+which gives
+$$
+-1<x<4.
+$$
+The solution set is $(-1,4)$.
+
+For comparison, solving $|3x+1|\leq7$ gives
+$$
+\begin{aligned}
+|3x+1|\leq7
+&\Longleftrightarrow -7\leq3x+1\leq7\\
+&\Longleftrightarrow -8\leq3x\leq6\\
+&\Longleftrightarrow -\frac83\leq x\leq2.
+\end{aligned}
+$$
+:::
+
+::: {#exm-P01-rational-inequality}
+## Solving an inequality with a variable denominator
+
+Solve
+$$
+\frac1{x-1}>2.
+$$
+First bring both sides to one fraction:
+$$
+\frac1{x-1}-2>0,
+$$
+$$
+\frac1{x-1}-\frac{2(x-1)}{x-1}>0,
+$$
+$$
+\frac{1-2(x-1)}{x-1}>0,
+$$
+$$
+\frac{3-2x}{x-1}>0.
+$$
+The sign can change where the numerator is zero or the denominator is zero. These points are
+$$
+3-2x=0
+\quad\Longleftrightarrow\quad
+x=\frac32,
+$$
+and
+$$
+x-1=0
+\quad\Longleftrightarrow\quad
+x=1.
+$$
+They split the real line into three intervals. If $x=0$, then
+$$
+\frac{3-2x}{x-1}=\frac3{-1}=-3<0.
+$$
+If $x=5/4$, then
+$$
+\frac{3-2x}{x-1}
+=\frac{3-2(5/4)}{5/4-1}
+=\frac{1/2}{1/4}
+=2>0.
+$$
+If $x=2$, then
+$$
+\frac{3-2x}{x-1}=\frac{-1}{1}=-1<0.
+$$
+The fraction is therefore positive only when $1<x<3/2$. The point $x=1$ is excluded because the original denominator is zero, and $x=3/2$ is excluded because the requested inequality is strict. The solution is $(1,3/2)$.
+:::
+
+::: {#rem-P01-variable-denominator}
+## ⚠️ Do not multiply before knowing the sign
+
+Multiplying $1/(x-1)>2$ by $x-1$ without knowing its sign may preserve or reverse the inequality. Moving everything to one fraction and making a sign table avoids that ambiguity.
+:::
+
+## Sums, products, and binomial coefficients {#sec-0-1-2}
+
+Long additions and multiplications become unreadable when every term is written separately. Compact symbols record the repeated operation, its starting point, and its stopping point. They also make it possible to rearrange a calculation without losing track of its terms.
+
+The letter that counts through the terms is a temporary label. Changing that label does not change the sum or product, just as renaming the positions on a checklist does not change the items checked.
+
+::: {#def-P01-sigma-notation}
+## Sigma and product notation
+
+For numbers $a_1,\ldots,a_n$,
+$$
+\sum_{i=1}^{n}a_i=a_1+a_2+\cdots+a_n,
+\qquad
+\prod_{i=1}^{n}a_i=a_1a_2\cdots a_n.
+$$
+The letter $i$ is the **index**. An empty sum equals $0$, and an empty product equals $1$.
+:::
+
+These conventions let formulas work at boundary cases without special repairs. For example,
+$$
+\sum_{i=1}^{4}i=1+2+3+4=10
+$$
+and
+$$
+\prod_{i=1}^{4}i=1\cdot2\cdot3\cdot4=24.
+$$
+Renaming the index gives the same value:
+$$
+\sum_{i=1}^{4}i=1+2+3+4
+=\sum_{j=1}^{4}j.
+$$
+If the lower endpoint exceeds the upper endpoint, no terms are present. Thus
+$$
+\sum_{i=3}^{2}i=0
+$$
+and
+$$
+\prod_{i=3}^{2}i=1.
+$$
+The values $0$ and $1$ are chosen because adding $0$ and multiplying by $1$ leave an existing calculation unchanged. For example,
+$$
+7+\sum_{i=3}^{2}i=7+0=7,
+\qquad
+7\prod_{i=3}^{2}i=7\cdot1=7.
+$$
+The index is local to its sum. In particular,
+$$
+\sum_{i=1}^{2}\sum_{j=1}^{3}(i+j)
+$$
+means that for each fixed $i$, the inner index $j$ takes the values $1,2,3$.
+
+::: {#prp-P01-finite-sums}
+## Rules and closed forms for finite sums
+
+Finite sums may be shifted, split, and reordered. In particular,
+$$
+\sum_{i=1}^{n}a_i
+=\sum_{i=1}^{m}a_i+\sum_{i=m+1}^{n}a_i
+$$
+when $1\leq m<n$, and a finite double sum satisfies
+$$
+\sum_{i=1}^{m}\sum_{j=1}^{n}a_{ij}
+=\sum_{j=1}^{n}\sum_{i=1}^{m}a_{ij}.
+$$
+Three frequently used closed forms are
+$$
+\sum_{i=1}^{n}i=\frac{n(n+1)}2,
+$$
+$$
+\sum_{i=0}^{n-1}r^i=\frac{1-r^n}{1-r}
+\qquad(r\ne1),
+$$
+and, informally,
+$$
+\sum_{i=0}^{\infty}r^i=\frac1{1-r}
+\qquad(|r|<1).
+$$
+:::
+
+These rules shorten repeated calculations. Chapter I.3 (@sec-I-3) gives infinite series a precise meaning and justifies the infinite geometric formula.
+
+The first closed form replaces a long addition by three operations. For $n=10$,
+$$
+\begin{aligned}
+\sum_{i=1}^{10}i
+&=\frac{10(10+1)}2\\
+&=\frac{10\cdot11}{2}\\
+&=5\cdot11\\
+&=55.
+\end{aligned}
+$$
+For $n=100$,
+$$
+\begin{aligned}
+\sum_{i=1}^{100}i
+&=\frac{100(100+1)}2\\
+&=\frac{100\cdot101}{2}\\
+&=50\cdot101\\
+&=5050.
+\end{aligned}
+$$
+
+The infinite geometric formula is a statement about what finite partial sums approach. With $r=1/2$, the successive partial sums begin
+$$
+1,
+\qquad
+1+\frac12=\frac32,
+\qquad
+1+\frac12+\frac14=\frac74,
+$$
+and approach
+$$
+\frac1{1-1/2}=\frac1{1/2}=2.
+$$
+The condition $|r|<1$ ensures that the powers become smaller. If $r=2$, the terms $1,2,4,8,\ldots$ instead grow, so there is no finite infinite-sum value.
+
+Splitting can be checked by expanding both pieces. For example,
+$$
+\begin{aligned}
+\sum_{i=1}^{5}i
+&=1+2+3+4+5\\
+&=(1+2+3)+(4+5)\\
+&=\sum_{i=1}^{3}i+\sum_{i=4}^{5}i\\
+&=6+9\\
+&=15.
+\end{aligned}
+$$
+A second example is
+$$
+\begin{aligned}
+\sum_{i=1}^{4}i^2
+&=1^2+2^2+3^2+4^2\\
+&=(1^2+2^2)+(3^2+4^2)\\
+&=\sum_{i=1}^{2}i^2+\sum_{i=3}^{4}i^2\\
+&=5+25\\
+&=30.
+\end{aligned}
+$$
+
+For a finite double sum, both orders list the same rectangular collection of terms. With $a_{ij}=i+j$,
+$$
+\begin{aligned}
+\sum_{i=1}^{2}\sum_{j=1}^{2}(i+j)
+&=[(1+1)+(1+2)]+[(2+1)+(2+2)]\\
+&=(2+3)+(3+4)\\
+&=12,
+\end{aligned}
+$$
+while
+$$
+\begin{aligned}
+\sum_{j=1}^{2}\sum_{i=1}^{2}(i+j)
+&=[(1+1)+(2+1)]+[(1+2)+(2+2)]\\
+&=(2+3)+(3+4)\\
+&=12.
+\end{aligned}
+$$
+The corresponding interchange for infinite sums requires extra conditions and is treated in Chapter III.4.
+
+::: {#exm-P01-geometric-sum}
+## Evaluating finite geometric sums
+
+Evaluate $\sum_{i=0}^{4}2^i$. Here $r=2$ and there are five terms, so $n=5$:
+$$
+\begin{aligned}
+\sum_{i=0}^{4}2^i
+&=\frac{1-2^5}{1-2}\\
+&=\frac{1-32}{-1}\\
+&=\frac{-31}{-1}\\
+&=31.
+\end{aligned}
+$$
+Expanding checks the result:
+$$
+2^0+2^1+2^2+2^3+2^4=1+2+4+8+16=31.
+$$
+
+For a second example,
+$$
+\begin{aligned}
+\sum_{i=0}^{3}\left(\frac12\right)^i
+&=\frac{1-(1/2)^4}{1-1/2}\\
+&=\frac{1-1/16}{1/2}\\
+&=\frac{15/16}{1/2}\\
+&=\frac{15}{16}\cdot2\\
+&=\frac{15}{8}.
+\end{aligned}
+$$
+:::
+
+::: {#exm-P01-index-shift}
+## Shifting an index
+
+Rewrite $\sum_{i=1}^{4}(i+1)^2$ so that the summand is $j^2$. Set $j=i+1$. When $i=1$, $j=2$; when $i=4$, $j=5$. Therefore
+$$
+\begin{aligned}
+\sum_{i=1}^{4}(i+1)^2
+&=\sum_{j=2}^{5}j^2\\
+&=2^2+3^2+4^2+5^2\\
+&=4+9+16+25\\
+&=54.
+\end{aligned}
+$$
+
+As a second shift, set $k=i-2$ in $\sum_{i=2}^{5}3^{i-2}$. The lower endpoint $i=2$ becomes $k=0$, and the upper endpoint $i=5$ becomes $k=3$:
+$$
+\begin{aligned}
+\sum_{i=2}^{5}3^{i-2}
+&=\sum_{k=0}^{3}3^k\\
+&=3^0+3^1+3^2+3^3\\
+&=1+3+9+27\\
+&=40.
+\end{aligned}
+$$
+:::
+
+::: {#rem-P01-index-endpoints}
+## ⚠️ Shift the endpoints too
+
+When the index changes, transform both summand and endpoints. Changing only the letter or only the summand produces a different sum.
+:::
+
+For a nonnegative integer $n$, the **factorial** is
+$$
+n!=n(n-1)\cdots2\cdot1,
+\qquad 0!=1.
+$$
+Thus
+$$
+4!=4\cdot3\cdot2\cdot1=24
+$$
+and
+$$
+6!=6\cdot5\cdot4\cdot3\cdot2\cdot1=720.
+$$
+
+::: {#def-P01-binomial-coefficient}
+## Binomial coefficient
+
+For integers $0\leq k\leq n$, the **binomial coefficient** is
+$$
+\binom nk=\frac{n!}{k!(n-k)!}.
+$$
+:::
+
+It counts selections of $k$ objects from $n$ objects when order does not matter. For example,
+$$
+\binom52
+=\frac{5!}{2!3!}
+=\frac{5\cdot4\cdot3!}{(2\cdot1)3!}
+=\frac{5\cdot4}{2}
+=10,
+$$
+and
+$$
+\binom63
+=\frac{6!}{3!3!}
+=\frac{6\cdot5\cdot4\cdot3!}{(3\cdot2\cdot1)3!}
+=\frac{120}{6}
+=20.
+$$
+
+::: {#thm-P01-binomial-theorem}
+## Binomial theorem
+
+For a nonnegative integer $n$,
+$$
+(x+y)^n=\sum_{k=0}^{n}\binom nk x^{n-k}y^k.
+$$
+:::
+
+The binomial theorem expands a power of a two-term expression. For example,
+$$
+\begin{aligned}
+(x+2)^3
+&=\binom30x^3 2^0+\binom31x^2 2^1+\binom32x^1 2^2+\binom33x^0 2^3\\
+&=1\cdot x^3\cdot1+3\cdot x^2\cdot2+3\cdot x\cdot4+1\cdot1\cdot8\\
+&=x^3+6x^2+12x+8.
+\end{aligned}
+$$
+A second expansion is
+$$
+\begin{aligned}
+(1+t)^4
+&=\binom40t^0+\binom41t^1+\binom42t^2+\binom43t^3+\binom44t^4\\
+&=1+4t+6t^2+4t^3+t^4.
+\end{aligned}
+$$
+
+## Functions, graphs, and inverses {#sec-0-1-3}
+
+A formula becomes useful when it describes how one quantity depends on another. A function packages that dependence: give it an allowed input, and it returns one output. A graph makes all those input-output pairs visible at once.
+
+Some formulas can be run backward. An inverse function starts from an output and recovers the input, but this is possible only when distinct inputs do not lead to the same output.
+
+::: {#def-P01-function}
+## Function, domain, codomain, range, and graph
+
+A **function** $f$ assigns exactly one output $f(x)$ to each input $x$ in its **domain**. Its **codomain** is the declared set of possible outputs, and its **range** is the set of outputs actually produced. The **graph** of $f$ consists of all points $(x,f(x))$ with $x$ in the domain.
+:::
+
+This is the working definition used for calculations. Chapter I.1 (@sec-I-1) gives the formal set-theoretic definition.
+
+For example, if $f(x)=x^2$ has domain $\mathbb R$ and codomain $\mathbb R$, its range is $[0,\infty)$ because squares are never negative and every nonnegative real number has a real square root. Its graph is the collection of points $(x,x^2)$.
+
+Domain, codomain, and range answer different questions. For the same rule $f(x)=x^2$, declaring the domain to be $[0,\infty)$ changes which inputs are allowed, while declaring the codomain to be $[0,\infty)$ changes the promised set of possible outputs. In either case, a short input-output table gives points on the graph:
+$$
+\begin{array}{c|ccccc}
+x&-2&-1&0&1&2\\ \hline
+f(x)&4&1&0&1&4
+\end{array}
+$$
+The repeated outputs at $x=-2,2$ and at $x=-1,1$ also show why squaring on all of $\mathbb R$ cannot be run backward as a function.
+
+A formula's **natural domain** contains every real input for which its operations are defined. For
+$$
+f(x)=\frac1{x-2},
+$$
+division by zero excludes $x=2$, so the natural domain is
+$$
+(-\infty,2)\cup(2,\infty).
+$$
+For
+$$
+g(x)=\sqrt{x+3},
+$$
+the expression under a real square root must be nonnegative:
+$$
+x+3\geq0
+\quad\Longleftrightarrow\quad
+x\geq-3.
+$$
+The natural domain is $[-3,\infty)$.
+
+A **piecewise function** uses different formulas on different parts of its domain. Absolute value is one example. Another is
+$$
+h(x)=
+\begin{cases}
+x+1,&x<0,\\
+x^2,&x\geq0.
+\end{cases}
+$$
+The condition chooses the formula: $h(-2)=-2+1=-1$, while $h(3)=3^2=9$.
+
+::: {#def-P01-composition}
+## Composition
+
+If the output of $f$ is an allowed input of $g$, their **composition** is
+$$
+(g\circ f)(x)=g(f(x)).
+$$
+:::
+
+Composition describes a sequence of operations: apply $f$ first, then apply $g$.
+
+::: {#exm-P01-composition}
+## Computing compositions in both orders
+
+Let
+$$
+f(x)=2x+1,
+\qquad
+g(x)=x^2.
+$$
+Then
+$$
+\begin{aligned}
+(g\circ f)(x)
+&=g(f(x))\\
+&=g(2x+1)\\
+&=(2x+1)^2\\
+&=(2x)^2+2(2x)(1)+1^2\\
+&=4x^2+4x+1.
+\end{aligned}
+$$
+In the other order,
+$$
+\begin{aligned}
+(f\circ g)(x)
+&=f(g(x))\\
+&=f(x^2)\\
+&=2x^2+1.
+\end{aligned}
+$$
+The two results differ. At $x=1$,
+$$
+(g\circ f)(1)=4+4+1=9,
+\qquad
+(f\circ g)(1)=2+1=3.
+$$
+:::
+
+::: {#rem-P01-composition-order}
+## ⚠️ Read composition from right to left
+
+In $g\circ f$, apply $f$ first. In general, $g\circ f\ne f\circ g$.
+:::
+
+A function is **one-to-one** if different inputs always give different outputs. Equivalently, $f(x_1)=f(x_2)$ can happen only when $x_1=x_2$. The function $f(x)=2x+1$ is one-to-one, but $g(x)=x^2$ on $\mathbb R$ is not because $g(-2)=4=g(2)$.
+
+::: {#def-P01-inverse-function}
+## Inverse function
+
+If $f$ is one-to-one, its **inverse** $f^{-1}$ reverses its input-output pairs:
+$$
+f^{-1}(f(x))=x,
+\qquad
+f(f^{-1}(y))=y.
+$$
+The domain of $f^{-1}$ is the range of $f$, and the range of $f^{-1}$ is the domain of $f$.
+:::
+
+The graph of $f^{-1}$ is the reflection of the graph of $f$ across the line $y=x$, because each point $(x,y)$ becomes $(y,x)$. To invert $f(x)=3x-4$, write
+$$
+y=3x-4,
+$$
+exchange the roles of input and output,
+$$
+x=3y-4,
+$$
+and solve for $y$:
+$$
+x+4=3y,
+$$
+$$
+y=\frac{x+4}{3}.
+$$
+Hence $f^{-1}(x)=(x+4)/3$.
+
+Both compositions check this simple inverse. First,
+$$
+\begin{aligned}
+f^{-1}(f(x))
+&=\frac{(3x-4)+4}{3}\\
+&=\frac{3x}{3}\\
+&=x.
+\end{aligned}
+$$
+Second,
+$$
+\begin{aligned}
+f(f^{-1}(x))
+&=3\left(\frac{x+4}{3}\right)-4\\
+&=x+4-4\\
+&=x.
+\end{aligned}
+$$
+
+::: {#exm-P01-inverting-a-rational-function}
+## Inverting a rational function
+
+Let
+$$
+f(x)=\frac{2x+1}{x-3},
+\qquad x\ne3.
+$$
+Start with
+$$
+y=\frac{2x+1}{x-3}.
+$$
+Multiply both sides by $x-3$:
+$$
+y(x-3)=2x+1.
+$$
+Expand the left side:
+$$
+yx-3y=2x+1.
+$$
+Collect the terms containing $x$ on the left:
+$$
+yx-2x=3y+1.
+$$
+Factor out $x$:
+$$
+x(y-2)=3y+1.
+$$
+Divide by $y-2$:
+$$
+x=\frac{3y+1}{y-2}.
+$$
+Now rename the input variable $y$ as $x$:
+$$
+f^{-1}(x)=\frac{3x+1}{x-2}.
+$$
+The inverse is undefined at $x=2$, so its domain is $(-\infty,2)\cup(2,\infty)$. This matches the range of the original function: the equation $f(x)=2$ would give
+$$
+\frac{2x+1}{x-3}=2,
+$$
+$$
+2x+1=2(x-3),
+$$
+$$
+2x+1=2x-6,
+$$
+$$
+1=-6,
+$$
+which is impossible.
+
+Check the inverse by composition:
+$$
+\begin{aligned}
+f^{-1}(f(x))
+&=\frac{3\left(\dfrac{2x+1}{x-3}\right)+1}
+{\left(\dfrac{2x+1}{x-3}\right)-2}\\[6pt]
+&=\frac{\dfrac{6x+3}{x-3}+\dfrac{x-3}{x-3}}
+{\dfrac{2x+1}{x-3}-\dfrac{2x-6}{x-3}}\\[6pt]
+&=\frac{\dfrac{7x}{x-3}}{\dfrac7{x-3}}\\[6pt]
+&=\frac{7x}{x-3}\cdot\frac{x-3}{7}\\[6pt]
+&=x.
+\end{aligned}
+$$
+:::
+
+::: {#rem-P01-inverse-reciprocal}
+## ⚠️ Inverse is not reciprocal
+
+The symbol $f^{-1}$ means the function that undoes $f$. It does not mean $1/f$.
+:::
+
+Several words describe the overall behavior of a function. A function is **increasing** if larger inputs give outputs that are at least as large; $f(x)=x$ is increasing. It is **decreasing** if larger inputs give outputs that are at most as large; $f(x)=-x$ is decreasing. It is **even** if $f(-x)=f(x)$, as for $f(x)=x^2$, and **odd** if $f(-x)=-f(x)$, as for $f(x)=x^3$. It is **bounded** if all its outputs remain between two fixed real numbers; the function $f(x)=1/(1+x^2)$ is bounded because
+$$
+0<\frac1{1+x^2}\leq1.
+$$
+
+## The standard functions: powers, exponentials, logarithms, and trigonometry {#sec-0-1-4}
+
+A small family of functions appears in nearly every later chapter. Powers model repeated multiplication, exponentials model repeated multiplication across a changing exponent, logarithms reverse exponentials, and trigonometric functions connect angles with coordinates on a circle.
+
+Their formulas come with domain restrictions and algebraic laws. Learning those restrictions is as important as learning the laws: most errors in manipulating standard functions come from using a valid identity outside its domain or inventing an identity that does not exist.
+
+A **polynomial** is a function of the form
+$$
+p(x)=a_0+a_1x+\cdots+a_nx^n,
+$$
+where the coefficients are real numbers and $a_n\ne0$. Its **degree** is $n$. A **root** is a number $c$ for which $p(c)=0$. For example,
+$$
+p(x)=x^2-5x+6=(x-2)(x-3)
+$$
+has degree $2$ and roots $2$ and $3$, since
+$$
+p(2)=(2-2)(2-3)=0
+$$
+and
+$$
+p(3)=(3-2)(3-3)=0.
+$$
+
+The graph of $x^n$ has two different basic shapes. When $n$ is even, $(-x)^n=x^n$, so the graph is even and both ends rise. When $n$ is odd, $(-x)^n=-x^n$, so the graph is odd and passes from negative values to positive values through the origin.
+
+Factoring exposes roots and their repeated occurrence. For example,
+$$
+q(x)=x^3-2x^2+x=x(x^2-2x+1)=x(x-1)^2.
+$$
+Its roots are $0$ and $1$. The factor $(x-1)$ occurs twice, so $1$ is called a root of multiplicity two. Evaluating verifies both roots:
+$$
+q(0)=0(0-1)^2=0,
+\qquad
+q(1)=1(1-1)^2=0.
+$$
+
+A **rational function** is a quotient of polynomials,
+$$
+r(x)=\frac{p(x)}{q(x)}.
+$$
+It is undefined wherever $q(x)=0$. Thus $(x+1)/(x^2-4)$ is undefined at the solutions of
+$$
+x^2-4=0,
+$$
+$$
+(x-2)(x+2)=0,
+$$
+so $x=2$ and $x=-2$ are excluded.
+
+Canceling a common factor simplifies values but does not restore an excluded input. For example,
+$$
+\frac{x^2-4}{x-2}
+=\frac{(x-2)(x+2)}{x-2}
+=x+2
+\qquad(x\ne2).
+$$
+The original formula is still undefined at $x=2$, even though the simplified formula $x+2$ has a value there. The two formulas agree only on the original domain.
+
+::: {#rem-P01-cancelled-domain}
+## ⚠️ Keep excluded inputs after canceling
+
+A canceled zero factor remains a domain restriction inherited from the original denominator.
+:::
+
+Powers extend beyond positive integer exponents. For positive $x$ and integers $m$ and $n>0$,
+$$
+x^{m/n}=\left(\sqrt[n]{x}\right)^m,
+\qquad
+x^{-m}=\frac1{x^m}.
+$$
+The exponent laws, wherever both sides are defined, are
+$$
+x^a x^b=x^{a+b},
+\qquad
+\frac{x^a}{x^b}=x^{a-b},
+\qquad
+(x^a)^b=x^{ab}.
+$$
+For example,
+$$
+\begin{aligned}
+16^{3/4}
+&=\left(\sqrt[4]{16}\right)^3\\
+&=2^3\\
+&=8,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+2^{-3}2^5
+&=2^{-3+5}\\
+&=2^2\\
+&=4.
+\end{aligned}
+$$
+
+::: {#rem-P01-even-roots}
+## ⚠️ Real even roots need nonnegative inputs
+
+The real expression $\sqrt{x}$ is defined only for $x\geq0$. Odd roots, such as $\sqrt[3]{x}$, are defined for negative inputs as well.
+:::
+
+::: {#def-P01-exponential}
+## Exponential function
+
+For a fixed base $a>0$, the **exponential function** is $a^x$. The special number
+$$
+e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2.71828
+$$
+defines the natural exponential $e^x$. The limit is used informally here and is developed in Chapter 0.2. The function $e^x$ is positive and strictly increasing for every real $x$, and $e^0=1$.
+:::
+
+Exponential functions describe quantities whose multiplicative change is tied to additive changes in the input.
+
+::: {#prp-P01-exponential-laws}
+## Exponential laws
+
+For $a>0$ and real $x,y$,
+$$
+a^{x+y}=a^x a^y,
+\qquad
+(a^x)^y=a^{xy}.
+$$
+In particular, $a^0=1$ and $a^{-x}=1/a^x$.
+:::
+
+For example,
+$$
+\begin{aligned}
+e^{x+2}e^{-x}
+&=e^{x+2-x}\\
+&=e^2,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+(3^{1/2})^4
+&=3^{(1/2)4}\\
+&=3^2\\
+&=9.
+\end{aligned}
+$$
+
+The graph of $a^x$ depends on the base. If $a>1$, it increases as $x$ increases; if $0<a<1$, it decreases. Both remain positive and pass through $(0,1)$ because $a^0=1$. For example,
+$$
+2^{-1}=\frac12,
+\qquad
+2^0=1,
+\qquad
+2^1=2,
+$$
+whereas
+$$
+\left(\frac12\right)^{-1}=2,
+\qquad
+\left(\frac12\right)^0=1,
+\qquad
+\left(\frac12\right)^1=\frac12.
+$$
+
+::: {#def-P01-logarithm}
+## Natural logarithm
+
+The **natural logarithm** is the inverse of the natural exponential:
+$$
+\log x=y
+\quad\Longleftrightarrow\quad
+e^y=x.
+$$
+It is defined only for $x>0$. Throughout this book, $\log$ means the natural logarithm; this makes explicit the convention used alongside the [Preface notation table](../../index.qmd#sec-notation).
+:::
+
+The logarithm turns products into sums and solves equations in which the unknown appears in an exponent. Since it reverses $e^x$,
+$$
+\log(e^x)=x
+$$
+for every real $x$, and
+$$
+e^{\log x}=x
+$$
+for every $x>0$.
+
+::: {#prp-P01-logarithm-laws}
+## Logarithm laws
+
+For $x>0$, $y>0$, and real $r$ for which the power is defined,
+$$
+\log(xy)=\log x+\log y,
+$$
+$$
+\log\left(\frac{x}{y}\right)=\log x-\log y,
+$$
+and
+$$
+\log(x^r)=r\log x.
+$$
+For $a>0$ with $a\ne1$, change of base gives
+$$
+\log_a x=\frac{\log x}{\log a}.
+$$
+:::
+
+For example,
+$$
+\begin{aligned}
+\log(2e^3)
+&=\log2+\log(e^3)\\
+&=\log2+3,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+\log\left(\frac{x^2}{y}\right)
+&=\log(x^2)-\log y\\
+&=2\log x-\log y
+\end{aligned}
+$$
+when $x>0$ and $y>0$.
+
+Change of base converts a logarithm with any valid base into natural logarithms. For example,
+$$
+\begin{aligned}
+\log_2 8
+&=\frac{\log8}{\log2}\\
+&=\frac{\log(2^3)}{\log2}\\
+&=\frac{3\log2}{\log2}\\
+&=3.
+\end{aligned}
+$$
+Similarly,
+$$
+\begin{aligned}
+\log_3\left(\frac19\right)
+&=\frac{\log(1/9)}{\log3}\\
+&=\frac{\log(3^{-2})}{\log3}\\
+&=\frac{-2\log3}{\log3}\\
+&=-2.
+\end{aligned}
+$$
+
+::: {#exm-P01-solving-exponential-equation}
+## Solving with exponentials and logarithms
+
+Solve $3e^{2x}=12$. Divide both sides by $3$:
+$$
+\frac{3e^{2x}}3=\frac{12}3,
+$$
+so
+$$
+e^{2x}=4.
+$$
+Apply $\log$ to both positive sides:
+$$
+\log(e^{2x})=\log4.
+$$
+Because $\log$ reverses the exponential,
+$$
+2x=\log4.
+$$
+Divide by $2$:
+$$
+x=\frac{\log4}{2}.
+$$
+The power law gives a second form:
+$$
+\log4=\log(2^2)=2\log2,
+$$
+so
+$$
+x=\frac{2\log2}{2}=\log2.
+$$
+
+Any positive-base exponential can be rewritten using $e$. For $a>0$,
+$$
+a=e^{\log a}.
+$$
+Raise both sides to the power $x$:
+$$
+a^x=(e^{\log a})^x.
+$$
+Apply the exponential power law:
+$$
+a^x=e^{x\log a}.
+$$
+For example,
+$$
+5^3=e^{3\log5}.
+$$
+Taking logarithms verifies the equality:
+$$
+\log(5^3)=3\log5
+$$
+and
+$$
+\log(e^{3\log5})=3\log5.
+$$
+:::
+
+::: {#rem-P01-log-domain}
+## ⚠️ Logarithms have a restricted domain
+
+Over the real numbers, $\log x$ is undefined for $x\leq0$. Also,
+$$
+\log(x+y)\ne\log x+\log y
+$$
+in general; the addition law applies to a product $xy$, not a sum $x+y$.
+:::
+
+::: {#prp-P01-growth-comparison}
+## Growth comparison
+
+For every $r>0$ and $a>1$,
+$$
+\log x\ll x^r\ll a^x
+\qquad\text{as }x\to\infty.
+$$
+Here $f(x)\ll g(x)$ informally means that $f$ grows much more slowly than $g$ for large $x$.
+:::
+
+This comparison lies behind almost every later asymptotic estimate: logarithms grow more slowly than positive powers, and positive powers grow more slowly than exponentials. A precise meaning for the comparison is given after limits are introduced.
+
+Angles can be measured in degrees or **radians**. One complete turn is $2\pi$ radians, so $180$ degrees equals $\pi$ radians. Calculus uses radians because they measure an angle by arc length on a unit circle; with this convention, its basic formulas have no extra conversion factor.
+
+To convert degrees to radians, multiply by $\pi/180$. For example,
+$$
+60\text{ degrees}
+=60\cdot\frac{\pi}{180}
+=\frac{60\pi}{180}
+=\frac\pi3.
+$$
+To convert radians to degrees, multiply by $180/\pi$. For example,
+$$
+\frac{3\pi}{4}\text{ radians}
+=\frac{3\pi}{4}\cdot\frac{180}{\pi}
+=\frac{3\cdot180}{4}
+=135\text{ degrees}.
+$$
+
+::: {#def-P01-trigonometric-functions}
+## Trigonometric functions
+
+On the circle of radius $1$ centered at the origin, the point reached by turning through an angle $\theta$ from $(1,0)$ has coordinates
+$$
+(\cos\theta,\sin\theta).
+$$
+Where $\cos\theta\ne0$,
+$$
+\tan\theta=\frac{\sin\theta}{\cos\theta}.
+$$
+:::
+
+These functions translate between angles and coordinates. As $\theta$ increases, the point travels around the circle repeatedly. Consequently, sine and cosine have repeating, or **periodic**, graphs:
+$$
+\sin(\theta+2\pi)=\sin\theta,
+\qquad
+\cos(\theta+2\pi)=\cos\theta.
+$$
+Their values remain between $-1$ and $1$. The tangent graph repeats every $\pi$ and is undefined where $\cos\theta=0$.
+
+| $\theta$ | $0$ | $\pi/6$ | $\pi/4$ | $\pi/3$ | $\pi/2$ |
+|---|---:|---:|---:|---:|---:|
+| $\sin\theta$ | $0$ | $1/2$ | $\sqrt2/2$ | $\sqrt3/2$ | $1$ |
+| $\cos\theta$ | $1$ | $\sqrt3/2$ | $\sqrt2/2$ | $1/2$ | $0$ |
+
+::: {#prp-P01-trigonometric-identities}
+## Trigonometric identities used in this book
+
+For all real angles $\alpha$ and $\beta$,
+$$
+\sin^2\alpha+\cos^2\alpha=1,
+$$
+$$
+\sin(\alpha+\beta)
+=\sin\alpha\cos\beta+\cos\alpha\sin\beta,
+$$
+$$
+\cos(\alpha+\beta)
+=\cos\alpha\cos\beta-\sin\alpha\sin\beta,
+$$
+$$
+\sin(2\alpha)=2\sin\alpha\cos\alpha,
+\qquad
+\cos(2\alpha)=\cos^2\alpha-\sin^2\alpha,
+$$
+and
+$$
+\sin(-\alpha)=-\sin\alpha,
+\qquad
+\cos(-\alpha)=\cos\alpha.
+$$
+:::
+
+These identities reduce trigonometric expressions to known values and supply the parity facts used in later calculus.
+
+Two further pieces of standard trigonometric notation appear in the tables of later chapters. The **secant** is the reciprocal of the cosine,
+$$
+\sec\theta=\frac{1}{\cos\theta}
+\qquad(\cos\theta\ne0),
+$$
+so that dividing $\sin^2\alpha+\cos^2\alpha=1$ by $\cos^2\alpha$ gives $\tan^2\alpha+1=\sec^2\alpha$.
+
+Sine, cosine, and tangent repeat their values and so are not one-to-one on all of $\mathbb R$. Each is made invertible by restricting its domain to one stretch on which it is strictly monotone, and the inverse of that restriction is named as follows.
+
+::: {#def-P01-inverse-trigonometric}
+## Inverse trigonometric functions
+
+The function $\arcsin$ inverts the sine restricted to $[-\pi/2,\pi/2]$: for $-1\le x\le1$, $\arcsin x$ is the unique angle $\theta$ in $[-\pi/2,\pi/2]$ with $\sin\theta=x$.
+
+The function $\arccos$ inverts the cosine restricted to $[0,\pi]$: for $-1\le x\le1$, $\arccos x$ is the unique angle $\theta$ in $[0,\pi]$ with $\cos\theta=x$.
+
+The function $\arctan$ inverts the tangent restricted to $(-\pi/2,\pi/2)$: for every real $x$, $\arctan x$ is the unique angle $\theta$ in $(-\pi/2,\pi/2)$ with $\tan\theta=x$.
+:::
+
+For example, $\arcsin(1/2)=\pi/6$ and $\arctan 1=\pi/4$, since the table above gives $\sin(\pi/6)=1/2$, and $\sin(\pi/4)=\cos(\pi/4)$ makes $\tan(\pi/4)=1$. The restriction matters: $\sin(5\pi/6)=1/2$ as well, but $5\pi/6$ lies outside $[-\pi/2,\pi/2]$, so it is not the value of $\arcsin(1/2)$.
+
+::: {#exm-P01-unit-circle-values}
+## Evaluating trigonometric expressions
+
+Evaluate $\sin(\pi/3)+\cos(\pi/3)$. From the table,
+$$
+\sin\left(\frac\pi3\right)=\frac{\sqrt3}{2}
+$$
+and
+$$
+\cos\left(\frac\pi3\right)=\frac12.
+$$
+Therefore
+$$
+\sin\left(\frac\pi3\right)+\cos\left(\frac\pi3\right)
+=\frac{\sqrt3}{2}+\frac12
+=\frac{\sqrt3+1}{2}.
+$$
+
+For a second example, use the angle-sum formula to find $\sin(\pi/2)$. Since $\pi/2=\pi/6+\pi/3$,
+$$
+\begin{aligned}
+\sin\left(\frac\pi2\right)
+&=\sin\left(\frac\pi6+\frac\pi3\right)\\
+&=\sin\left(\frac\pi6\right)\cos\left(\frac\pi3\right)
++\cos\left(\frac\pi6\right)\sin\left(\frac\pi3\right)\\
+&=\left(\frac12\right)\left(\frac12\right)
++\left(\frac{\sqrt3}{2}\right)\left(\frac{\sqrt3}{2}\right)\\
+&=\frac14+\frac34\\
+&=1.
+\end{aligned}
+$$
+:::
+
+::: {#rem-P01-radians}
+## ⚠️ Check the angle unit
+
+The formulas in this book use radians. A numerical angle written without a degree sign is interpreted in radians.
+:::
+
+## Complex numbers in brief {#sec-0-1-5}
+
+Real numbers cannot solve every polynomial equation: no real number has square equal to a negative number. Complex numbers add one new number that makes such equations solvable, while retaining the familiar rules of arithmetic.
+
+Only a small amount of complex arithmetic is needed here. The later uses are matrix eigenvalues in Part IV and characteristic functions in Part VI; neither topic is developed in this chapter.
+
+::: {#def-P01-complex-number}
+## Complex number
+
+The number $i$ is defined by $i^2=-1$. A **complex number** has the form
+$$
+z=a+bi,
+$$
+where $a,b\in\mathbb R$. Its real part is $a$, its imaginary part is $b$, its conjugate is $\bar z=a-bi$, and its modulus is
+$$
+|z|=\sqrt{a^2+b^2}.
+$$
+Moreover,
+$$
+z\bar z=|z|^2.
+$$
+:::
+
+Addition combines real and imaginary parts separately. Multiplication uses the usual distributive law and then replaces $i^2$ by $-1$. Division is reduced to real-number division by multiplying numerator and denominator by the denominator's conjugate.
+
+Every polynomial of degree $n$ has $n$ complex roots when roots are counted with multiplicity. This statement, called the fundamental theorem of algebra, is the main reason the larger number system $\mathbb C$ is needed.
+
+Euler's formula connects complex exponentials with trigonometry:
+$$
+e^{i\theta}=\cos\theta+i\sin\theta.
+$$
+Its modulus is
+$$
+|e^{i\theta}|
+=\sqrt{\cos^2\theta+\sin^2\theta}
+=\sqrt1
+=1.
+$$
+
+::: {#exm-P01-complex-arithmetic}
+## Multiplication and division of complex numbers
+
+First compute $(2+3i)(1-i)$:
+$$
+\begin{aligned}
+(2+3i)(1-i)
+&=2(1)+2(-i)+3i(1)+3i(-i)\\
+&=2-2i+3i-3i^2\\
+&=2+i-3(-1)\\
+&=2+i+3\\
+&=5+i.
+\end{aligned}
+$$
+
+To compute $1/(2+3i)$, multiply by the conjugate $2-3i$:
+$$
+\begin{aligned}
+\frac1{2+3i}
+&=\frac1{2+3i}\cdot\frac{2-3i}{2-3i}\\
+&=\frac{2-3i}{(2+3i)(2-3i)}\\
+&=\frac{2-3i}{2^2-(3i)^2}\\
+&=\frac{2-3i}{4-9i^2}\\
+&=\frac{2-3i}{4+9}\\
+&=\frac{2-3i}{13}\\
+&=\frac2{13}-\frac3{13}i.
+\end{aligned}
+$$
+:::
+
+::: {#rem-P01-complex-modulus}
+## ⚠️ Conjugate before dividing
+
+Multiplying by the conjugate makes the denominator real because $(a+bi)(a-bi)=a^2+b^2$.
+:::
+
+## Practice {#sec-0-1-6}
+
+These five problems give one repetition of each main computational skill. Write the intermediate lines before checking the worked answers.
+
+1. Solve $|3x-2|\leq10$.
+2. Evaluate $\sum_{i=0}^{5}3^i$.
+3. Let $f(x)=x-2$ and $g(x)=x^2+1$. Find $(g\circ f)(x)$.
+4. Solve $2e^{3x}=10$.
+5. Compute $(1+2i)(3-i)$.
+
+**Answers.**
+
+1. Convert the absolute-value inequality to a double inequality, then isolate $x$:
+   $$
+   \begin{aligned}
+   |3x-2|\leq10
+   &\Longleftrightarrow -10\leq3x-2\leq10\\
+   &\Longleftrightarrow -8\leq3x\leq12\\
+   &\Longleftrightarrow -\frac83\leq x\leq4.
+   \end{aligned}
+   $$
+
+2. Use the finite geometric formula with $r=3$ and $n=6$:
+   $$
+   \begin{aligned}
+   \sum_{i=0}^{5}3^i
+   &=\frac{1-3^6}{1-3}\\
+   &=\frac{1-729}{-2}\\
+   &=\frac{-728}{-2}\\
+   &=364.
+   \end{aligned}
+   $$
+
+3. Apply $f$ first and then $g$:
+   $$
+   \begin{aligned}
+   (g\circ f)(x)
+   &=g(f(x))\\
+   &=g(x-2)\\
+   &=(x-2)^2+1\\
+   &=x^2-4x+4+1\\
+   &=x^2-4x+5.
+   \end{aligned}
+   $$
+
+4. Isolate the exponential, take logarithms, and solve:
+   $$
+   \begin{aligned}
+   2e^{3x}=10
+   &\Longleftrightarrow e^{3x}=5\\
+   &\Longleftrightarrow \log(e^{3x})=\log5\\
+   &\Longleftrightarrow 3x=\log5\\
+   &\Longleftrightarrow x=\frac{\log5}{3}.
+   \end{aligned}
+   $$
+
+5. Distribute and use $i^2=-1$:
+   $$
+   \begin{aligned}
+   (1+2i)(3-i)
+   &=3-i+6i-2i^2\\
+   &=3+5i-2(-1)\\
+   &=3+5i+2\\
+   &=5+5i.
+   \end{aligned}
+   $$

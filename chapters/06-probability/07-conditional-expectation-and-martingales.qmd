@@ -176,9 +176,9 @@ L^2(\mathcal G):=L^2(\Omega,\mathcal G,P)
 $$
 is a closed linear subspace of the Hilbert space $L^2(\mathcal F)$. Closedness follows because an $L^2$-convergent sequence has an almost-surely convergent subsequence, and an almost-sure limit of $\mathcal G$-measurable functions is $\mathcal G$-measurable after modification on a null set.
 
-@fig-projection shows the orthogonal decomposition of $Y$ into its conditional expectation and residual.
+@fig-projection-conditional shows the orthogonal decomposition of $Y$ into its conditional expectation and residual.
 
-![Conditional expectation projects a random variable onto the subspace determined by the available information.](../../figures/projection.svg){#fig-projection}
+![Conditional expectation projects a random variable onto the subspace determined by the available information.](../../figures/projection.svg){#fig-projection-conditional}
 
 ::: {#thm-ce-l2-projection}
 ## Conditional expectation is an orthogonal projection

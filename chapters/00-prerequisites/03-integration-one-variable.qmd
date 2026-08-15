@@ -1,24 +1,395 @@
 # Integration in One Variable {#sec-0-3}
 
-## Standard integrals, substitution, and integration by parts {#sec-0-3-1}
+Integration is the mathematics of accumulation. It answers questions such as how much area is swept out under a changing height, how much distance is traveled when speed changes, and how a small contribution repeated across an interval builds a total. The central idea is to cut an interval into short pieces, approximate the contribution on each piece by a rectangle, and add.
 
-::: {#def-P03-antiderivative}
-## Antiderivative
-An antiderivative of $f$ on an interval is a function $F$ satisfying $F'=f$. All antiderivatives differ by a constant, recorded as
+That rectangle procedure explains what an integral means, but it is usually a poor way to obtain an exact answer. The Fundamental Theorem of Calculus connects accumulation to derivatives and turns many area problems into algebra. This chapter develops that connection, the main techniques for finding integrals, and the limits needed when an interval or an integrand is unbounded.
+
+## Area under a curve and the Riemann integral {#sec-0-3-1}
+
+Imagine estimating the area of a curved region using only rectangles. A wide rectangle is a rough approximation because the curve changes across its base. Cutting the base into more pieces produces thinner rectangles, and their total area usually follows the curve more closely. The integral is the number approached by these rectangle totals as the widest piece becomes arbitrarily thin.
+
+::: {#exm-P03-rectangle-estimate}
+## Four rectangles under a parabola
+Estimate the area represented by
 $$
-\int f(x)\,dx=F(x)+C.
+\int_0^1 x^2\,dx
+$$
+using four equal subintervals and the right endpoint of each subinterval as the rectangle height.
+
+The interval has length
+$$
+1-0=1,
+$$
+so each of the four rectangles has width
+$$
+\Delta x=\frac{1-0}{4}=\frac14.
+$$
+The subintervals are
+$$
+\left[0,\frac14\right],\quad
+\left[\frac14,\frac12\right],\quad
+\left[\frac12,\frac34\right],\quad
+\left[\frac34,1\right].
+$$
+Their right endpoints are
+$$
+x_1^*=\frac14,\qquad
+x_2^*=\frac12,\qquad
+x_3^*=\frac34,\qquad
+x_4^*=1.
+$$
+The corresponding heights are
+$$
+f\!\left(\frac14\right)=\left(\frac14\right)^2=\frac1{16},
+$$
+$$
+f\!\left(\frac12\right)=\left(\frac12\right)^2=\frac14,
+$$
+$$
+f\!\left(\frac34\right)=\left(\frac34\right)^2=\frac9{16},
+$$
+and
+$$
+f(1)=1^2=1.
+$$
+Therefore the rectangle estimate is
+$$
+\begin{aligned}
+\sum_{i=1}^4 f(x_i^*)\,\Delta x_i
+&=\frac1{16}\cdot\frac14
++\frac14\cdot\frac14
++\frac9{16}\cdot\frac14
++1\cdot\frac14\\
+&=\frac1{64}+\frac4{64}+\frac9{64}+\frac{16}{64}\\
+&=\frac{30}{64}\\
+&=\frac{15}{32}\\
+&=0.46875.
+\end{aligned}
+$$
+Because the function increases across the interval, each right-endpoint rectangle lies above the graph except at its right edge. The estimate is therefore larger than the exact area, which will be computed in @exm-P03-ftc-recomputes-area.
+:::
+
+To describe arbitrary rectangles, first choose points that cut the interval into pieces.
+
+::: {#def-P03-riemann-integral}
+## Riemann integral
+A **partition** of $[a,b]$ is a finite ordered collection
+$$
+a=x_0<x_1<\cdots<x_n=b.
+$$
+The width of the $i$th subinterval is
+$$
+\Delta x_i=x_i-x_{i-1},
+$$
+and a sample point $x_i^*$ is chosen in $[x_{i-1},x_i]$. The resulting **Riemann sum** is
+$$
+\sum_{i=1}^n f(x_i^*)\,\Delta x_i.
+$$
+The **mesh** of the partition is the width of its widest subinterval,
+$$
+\max_{1\le i\le n}\Delta x_i.
+$$
+If every Riemann sum approaches the same finite number as the mesh approaches zero, independently of the partitions and sample points, that number is the **Riemann integral** of $f$ on $[a,b]$ and is written
+$$
+\int_a^b f(x)\,dx.
+$$
+The function is then called **Riemann integrable** on $[a,b]$.
+:::
+
+This definition is used to turn increasingly fine local rectangle approximations into one exact accumulated total.
+
+![Rectangles over a partition of $[a,b]$; refining the partition drives the total rectangle area to the area under the graph.](../../figures/riemann-rectangles.svg){#fig-riemann-rectangles}
+
+The sample point determines the rectangle height, while the subinterval determines its width. The product $f(x_i^*)\Delta x_i$ is its signed area. Positive heights contribute positively and negative heights contribute negatively. When the widths are equal, each width is $(b-a)/n$, but unequal widths are allowed and are often useful.
+
+The notation records every part of the construction. In
+$$
+\int_a^b f(x)\,dx,
+$$
+the stretched letter $\int$ signals accumulation, $a$ is the lower limit, $b$ is the upper limit, $f(x)$ is the integrand, and $dx$ names the variable whose interval is being divided. The letter used for that variable has no effect on the value. For example,
+$$
+\int_0^1 x^2\,dx=\int_0^1 t^2\,dt
+$$
+because both expressions describe the same heights over the same interval. The variable must, however, be used consistently inside one integral. The notation $dx$ also recalls the small widths $\Delta x_i$ in a Riemann sum: each contribution is a height multiplied by a width, and the integral accumulates all such contributions in the limiting process.
+
+::: {#exm-P03-unequal-rectangle-estimate}
+## Rectangles with unequal widths
+Estimate
+$$
+\int_0^2(x+1)\,dx
+$$
+using the partition
+$$
+0<\frac12<\frac32<2
+$$
+and the right endpoint of each subinterval as its sample point. The three subintervals are
+$$
+\left[0,\frac12\right],
+\qquad
+\left[\frac12,\frac32\right],
+\qquad
+\left[\frac32,2\right].
+$$
+Their widths must be computed separately:
+$$
+\Delta x_1=\frac12-0=\frac12,
+$$
+$$
+\Delta x_2=\frac32-\frac12=1,
+$$
+and
+$$
+\Delta x_3=2-\frac32=\frac12.
+$$
+The right-endpoint sample points are
+$$
+x_1^*=\frac12,
+\qquad
+x_2^*=\frac32,
+\qquad
+x_3^*=2.
+$$
+For $f(x)=x+1$, the rectangle heights are
+$$
+f\!\left(\frac12\right)=\frac12+1=\frac32,
+$$
+$$
+f\!\left(\frac32\right)=\frac32+1=\frac52,
+$$
+and
+$$
+f(2)=2+1=3.
+$$
+Now multiply each height by its own width before adding:
+$$
+\begin{aligned}
+\sum_{i=1}^3 f(x_i^*)\,\Delta x_i
+&=\frac32\cdot\frac12
++\frac52\cdot1
++3\cdot\frac12\\
+&=\frac34+\frac52+\frac32\\
+&=\frac34+\frac{10}{4}+\frac64\\
+&=\frac{19}{4}\\
+&=4.75.
+\end{aligned}
+$$
+This example uses the same Riemann-sum rule as @exm-P03-rectangle-estimate, but it shows why unequal subinterval widths cannot be replaced by one common value.
+:::
+
+In this unequal partition, the three widths are $1/2$, $1$, and $1/2$, so the mesh is
+$$
+\max\left\{\frac12,1,\frac12\right\}=1.
+$$
+Refining a partition means making its mesh smaller, not merely adding more partition points. A partition could contain many very short subintervals and still contain one wide subinterval. The rectangles over that wide piece would remain crude. Requiring the mesh to approach zero guarantees that every subinterval becomes short. The Riemann-integral definition also requires the same limiting value for every permitted choice of sample points. A limit obtained only from right endpoints, for example, would not yet establish the full definition.
+
+Continuous curves have no jumps or breaks on the interval, and they always admit this kind of rectangle limit.
+
+::: {#prp-P03-integral-properties}
+## Basic properties of the integral
+Every continuous function on a closed interval $[a,b]$ is Riemann integrable. For integrable functions $f$ and $g$, constants $c$ and $d$, and a point $r$ in $[a,b]$, the following properties hold.
+
+1. **Linearity:**
+   $$
+   \int_a^b\bigl(cf(x)+dg(x)\bigr)\,dx
+   =c\int_a^b f(x)\,dx+d\int_a^b g(x)\,dx.
+   $$
+2. **Additivity over adjacent intervals:**
+   $$
+   \int_a^b f(x)\,dx
+   =\int_a^r f(x)\,dx+\int_r^b f(x)\,dx.
+   $$
+3. **Monotonicity:** if $f(x)\le g(x)$ for every $x$ in $[a,b]$, then
+   $$
+   \int_a^b f(x)\,dx\le\int_a^b g(x)\,dx.
+   $$
+4. **Absolute-value bound:**
+   $$
+   \left|\int_a^b f(x)\,dx\right|
+   \le\int_a^b |f(x)|\,dx.
+   $$
+
+Reversing the limits changes the sign:
+$$
+\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx,
+$$
+and integrating over an interval of zero length gives
+$$
+\int_a^a f(x)\,dx=0.
 $$
 :::
 
+These properties are used to split, combine, compare, and bound integrals without returning to rectangle sums.
+
+For example, suppose two integrals are already known:
+$$
+\int_0^2 f(x)\,dx=3
+\qquad\text{and}\qquad
+\int_0^2 g(x)\,dx=-1.
+$$
+Linearity evaluates a new combination without any antiderivatives:
+$$
+\begin{aligned}
+\int_0^2\bigl(4f(x)-2g(x)\bigr)\,dx
+&=4\int_0^2f(x)\,dx-2\int_0^2g(x)\,dx\\
+&=4(3)-2(-1)\\
+&=12+2\\
+&=14.
+\end{aligned}
+$$
+In symbolic form, the same rule separates a sum and moves constants outside:
+$$
+\begin{aligned}
+\int_0^1\bigl(3x^2+2x\bigr)\,dx
+&=\int_0^1 3x^2\,dx+\int_0^1 2x\,dx\\
+&=3\int_0^1 x^2\,dx+2\int_0^1 x\,dx.
+\end{aligned}
+$$
+Additivity can split an interval at a convenient point:
+$$
+\int_0^3 f(x)\,dx
+=\int_0^1 f(x)\,dx+\int_1^3 f(x)\,dx.
+$$
+For instance, if the two integrals on the right are $2$ and $5$, respectively, then
+$$
+\int_0^3f(x)\,dx=2+5=7,
+$$
+and reversing the endpoints gives
+$$
+\int_3^0f(x)\,dx=-\int_0^3f(x)\,dx=-7.
+$$
+
+Monotonicity also produces numerical bounds. If
+$$
+2\le h(x)\le5
+$$
+throughout $[1,4]$, then integrating all three parts gives
+$$
+\int_1^4 2\,dx\le\int_1^4h(x)\,dx\le\int_1^4 5\,dx.
+$$
+The two constant integrals are rectangle areas:
+$$
+\int_1^4 2\,dx=2(4-1)=6
+$$
+and
+$$
+\int_1^4 5\,dx=5(4-1)=15.
+$$
+Thus
+$$
+6\le\int_1^4h(x)\,dx\le15.
+$$
+This conclusion does not require knowing a formula for $h$.
+
+::: {#rem-P03-signed-area}
+## ⚠️ Area below the axis is signed
+The ordinary geometric area of a region is nonnegative, but an integral records signed area. If $f(x)=-2$ on $[0,3]$, then each rectangle has height $-2$, and
+$$
+\int_0^3 -2\,dx=(-2)(3-0)=-6.
+$$
+The geometric area of the rectangle is $6$, whereas its integral is $-6$.
+:::
+
+The construction above is made fully rigorous in @sec-I-5. It is replaced by a stronger construction in @sec-III-2, which opens by explaining exactly which limitations of Riemann integration require that replacement.
+
+## Antiderivatives and the fundamental theorem {#sec-0-3-2}
+
+Rectangle sums explain an integral, but computing a limit of sums for every new curve would be slow. Derivatives provide a shortcut. If differentiating a function produces the integrand, then the original function can be used to calculate the accumulated total directly.
+
+::: {#def-P03-antiderivative}
+## Antiderivative
+An **antiderivative** of $f$ on an interval is a function $F$ satisfying
+$$
+F'(x)=f(x)
+$$
+throughout that interval. All antiderivatives of the same function differ by a constant, recorded as
+$$
+\int f(x)\,dx=F(x)+C.
+$$
+The expression on the left is called an **indefinite integral**, and $C$ is the **constant of integration**.
+:::
+
+Antiderivatives are used to reverse differentiation and, through the Fundamental Theorem, evaluate definite integrals.
+
+The constant is necessary because differentiating any constant gives zero. For example,
+$$
+\frac{d}{dx}(x^2)=2x,
+$$
+$$
+\frac{d}{dx}(x^2+5)=2x+0=2x,
+$$
+and
+$$
+\frac{d}{dx}(x^2-11)=2x-0=2x.
+$$
+Thus
+$$
+\int 2x\,dx=x^2+C.
+$$
+
+The Fundamental Theorem is remarkable because it says that the two central operations of calculus undo each other. Accumulating a function and then differentiating returns the function, while finding an antiderivative and subtracting its endpoint values gives the accumulated area. Exact areas can therefore be computed without explicitly taking a limit of rectangle sums.
+
 ::: {#thm-P03-ftc}
 ## Fundamental Theorem of Calculus
-For continuous $f$ on $[a,b]$, the Fundamental Theorem of Calculus gives
+Let $f$ be continuous on $[a,b]$.
+
+1. **Differentiating an accumulation:** if
+   $$
+   A(x)=\int_a^x f(t)\,dt,
+   $$
+   then
+   $$
+   A'(x)=\frac{d}{dx}\int_a^x f(t)\,dt=f(x).
+   $$
+   In words, the derivative of the amount accumulated up to the moving endpoint is the current value of the function.
+
+2. **Evaluating by an antiderivative:** if $F'(x)=f(x)$ on $[a,b]$, then
+   $$
+   \int_a^b f(x)\,dx=F(b)-F(a).
+   $$
+   The notation
+   $$
+   [F(x)]_a^b=F(b)-F(a)
+   $$
+   abbreviates this endpoint subtraction. In words, a definite integral equals the change in any antiderivative from the lower endpoint to the upper endpoint.
+:::
+
+The first direction is used to differentiate functions defined by accumulation; the second is used to compute exact definite integrals.
+
+::: {#exm-P03-ftc-recomputes-area}
+## Recomputing the area under the parabola
+Compute the integral estimated by four rectangles in @exm-P03-rectangle-estimate:
 $$
-\int_a^b f(x)\,dx=F(b)-F(a),
-\qquad
-\frac{d}{dx}\int_a^x f(t)\,dt=f(x).
+\int_0^1 x^2\,dx.
 $$
-Reversing limits changes sign, adjacent intervals add, and integration is linear. If $f\le g$ on $[a,b]$, then $\int_a^b f\le\int_a^b g$.
+The power rule for derivatives gives
+$$
+\frac{d}{dx}\left(\frac{x^3}{3}\right)
+=\frac13\cdot 3x^2
+=x^2,
+$$
+so an antiderivative is
+$$
+F(x)=\frac{x^3}{3}.
+$$
+The second direction of @thm-P03-ftc gives
+$$
+\begin{aligned}
+\int_0^1 x^2\,dx
+&=\left[\frac{x^3}{3}\right]_0^1\\
+&=\frac{1^3}{3}-\frac{0^3}{3}\\
+&=\frac13-0\\
+&=\frac13.
+\end{aligned}
+$$
+The four-rectangle estimate was $15/32$. Its excess over the exact value is
+$$
+\begin{aligned}
+\frac{15}{32}-\frac13
+&=\frac{45}{96}-\frac{32}{96}\\
+&=\frac{13}{96}.
+\end{aligned}
+$$
+The estimate is larger, as expected for right-endpoint rectangles under an increasing curve.
 :::
 
 ::: {#exm-P03-ftc-accumulation}
@@ -27,27 +398,58 @@ Define
 $$
 F(x)=\int_1^{x^2}\log t\,dt
 $$
-for $x\ne0$. Write $G(u)=\int_1^u\log t\,dt$, so $F(x)=G(x^2)$. The second identity in @thm-P03-ftc gives $G'(u)=\log u$, and the chain rule gives
+for $x\ne0$. The upper endpoint is itself a function of $x$, so introduce
 $$
-F'(x)=G'(x^2)(2x)=2x\log(x^2).
+G(u)=\int_1^u\log t\,dt.
 $$
-To check the calculation, use the antiderivative $t\log t-t$:
+Then
 $$
-F(x)=\left[t\log t-t\right]_1^{x^2}
-=x^2\log(x^2)-x^2+1.
+F(x)=G(x^2).
 $$
-Differentiating this expression again gives $2x\log(x^2)$: the extra $2x$ produced by differentiating $x^2\log(x^2)$ cancels the derivative of $-x^2$.
+The first direction of @thm-P03-ftc gives
+$$
+G'(u)=\log u.
+$$
+Apply the chain rule one factor at a time:
+$$
+\begin{aligned}
+F'(x)
+&=G'(x^2)\frac{d}{dx}(x^2)\\
+&=G'(x^2)(2x)\\
+&=\log(x^2)(2x)\\
+&=2x\log(x^2).
+\end{aligned}
+$$
+To check the calculation, use the antiderivative
+$$
+\int\log t\,dt=t\log t-t+C.
+$$
+Then
+$$
+\begin{aligned}
+F(x)
+&=\left[t\log t-t\right]_1^{x^2}\\
+&=\bigl(x^2\log(x^2)-x^2\bigr)-\bigl(1\log 1-1\bigr)\\
+&=x^2\log(x^2)-x^2-(0-1)\\
+&=x^2\log(x^2)-x^2+1.
+\end{aligned}
+$$
+Differentiating this expression gives
+$$
+\begin{aligned}
+F'(x)
+&=\frac{d}{dx}\bigl(x^2\log(x^2)\bigr)-\frac{d}{dx}(x^2)+\frac{d}{dx}(1)\\
+&=\left(2x\log(x^2)+x^2\frac{2x}{x^2}\right)-2x+0\\
+&=2x\log(x^2)+2x-2x\\
+&=2x\log(x^2).
+\end{aligned}
+$$
 :::
 
-Symmetry often removes half the work. If $f$ is even and integrable on $[-a,a]$, then
-$$
-\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx;
-$$
-if $f$ is odd, the integral over $[-a,a]$ is $0$. An improper integral is defined through a limit, for example
-$$
-\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^b f(x)\,dx.
-$$
-If an integrand is singular at an interior point, split the interval there and require both one-sided improper integrals to exist. Cancellation across the singularity does not by itself make the improper integral converge.
+The derivative rules from @sec-0-2 produce a table of antiderivatives that serves as the starting point for most calculations.
+
+::: {#prp-P03-standard-antiderivatives}
+## Standard antiderivatives
 
 | Integrand $f(x)$ | Antiderivative $F(x)+C$ | Conditions |
 |---|---|---|
@@ -60,12 +462,215 @@ If an integrand is singular at an interior point, split the interval there and r
 | $\sec^2x$ | $\tan x+C$ |  |
 | $1/(1+x^2)$ | $\arctan x+C$ |  |
 | $1/\sqrt{1-x^2}$ | $\arcsin x+C$ | $|x|<1$ |
-| $\sinh x$ | $\cosh x+C$ |  |
-| $\cosh x$ | $\sinh x+C$ |  |
+:::
+
+This table is used by matching an integrand to a known derivative, sometimes after algebra or one of the transformations in the next section.
+
+::: {#exm-P03-antiderivative-sum}
+## An antiderivative of a sum
+Find an antiderivative of
+$$
+3x^2+4e^x.
+$$
+Integrate the two terms separately and keep their constant factors:
+$$
+\begin{aligned}
+\int(3x^2+4e^x)\,dx
+&=3\int x^2\,dx+4\int e^x\,dx\\
+&=3\left(\frac{x^3}{3}\right)+4e^x+C\\
+&=x^3+4e^x+C.
+\end{aligned}
+$$
+Differentiate the result to check both terms:
+$$
+\begin{aligned}
+\frac{d}{dx}(x^3+4e^x+C)
+&=3x^2+4e^x+0\\
+&=3x^2+4e^x.
+\end{aligned}
+$$
+:::
+
+::: {#exm-P03-antiderivative-log-trig}
+## Combining logarithmic and trigonometric entries
+On an interval that does not contain zero, find
+$$
+\int\left(\frac2x-\sin x\right)\,dx.
+$$
+Separate the terms:
+$$
+\begin{aligned}
+\int\left(\frac2x-\sin x\right)\,dx
+&=2\int\frac1x\,dx-\int\sin x\,dx\\
+&=2\log|x|-(-\cos x)+C\\
+&=2\log|x|+\cos x+C.
+\end{aligned}
+$$
+The derivative check is
+$$
+\begin{aligned}
+\frac{d}{dx}\bigl(2\log|x|+\cos x+C\bigr)
+&=\frac2x-\sin x+0\\
+&=\frac2x-\sin x.
+\end{aligned}
+$$
+:::
+
+For a definite integral, the constant of integration cancels:
+$$
+\begin{aligned}
+[(F(x)+C)]_a^b
+&=(F(b)+C)-(F(a)+C)\\
+&=F(b)+C-F(a)-C\\
+&=F(b)-F(a).
+\end{aligned}
+$$
+There is therefore no need to write $C$ when evaluating a definite integral.
+
+An indefinite integral and a definite integral answer different questions. The indefinite expression
+$$
+\int(2x+1)\,dx
+$$
+asks for every function whose derivative is $2x+1$. Term-by-term antidifferentiation gives
+$$
+\begin{aligned}
+\int(2x+1)\,dx
+&=2\int x\,dx+\int1\,dx\\
+&=2\left(\frac{x^2}{2}\right)+x+C\\
+&=x^2+x+C.
+\end{aligned}
+$$
+This answer is a family of functions. In contrast, the definite integral
+$$
+\int_1^3(2x+1)\,dx
+$$
+asks for one accumulated number. Using $F(x)=x^2+x$ gives
+$$
+\begin{aligned}
+\int_1^3(2x+1)\,dx
+&=[x^2+x]_1^3\\
+&=(3^2+3)-(1^2+1)\\
+&=(9+3)-(1+1)\\
+&=12-2\\
+&=10.
+\end{aligned}
+$$
+Reversing the direction reverses the endpoint subtraction:
+$$
+\begin{aligned}
+\int_3^1(2x+1)\,dx
+&=[x^2+x]_3^1\\
+&=(1^2+1)-(3^2+3)\\
+&=2-12\\
+&=-10.
+\end{aligned}
+$$
+Splitting at an intermediate point gives the same original total. The first piece is
+$$
+\begin{aligned}
+\int_1^2(2x+1)\,dx
+&=[x^2+x]_1^2\\
+&=(4+2)-(1+1)\\
+&=6-2\\
+&=4,
+\end{aligned}
+$$
+and the second piece is
+$$
+\begin{aligned}
+\int_2^3(2x+1)\,dx
+&=[x^2+x]_2^3\\
+&=(9+3)-(4+2)\\
+&=12-6\\
+&=6.
+\end{aligned}
+$$
+Adding them produces
+$$
+4+6=10,
+$$
+which agrees with the direct calculation over the whole interval.
+
+For example, the table gives
+$$
+\begin{aligned}
+\int_0^{\pi/2}\cos x\,dx
+&=[\sin x]_0^{\pi/2}\\
+&=\sin(\pi/2)-\sin 0\\
+&=1-0\\
+&=1,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+\int_0^1\frac{1}{1+x^2}\,dx
+&=[\arctan x]_0^1\\
+&=\arctan 1-\arctan 0\\
+&=\frac{\pi}{4}-0\\
+&=\frac{\pi}{4}.
+\end{aligned}
+$$
+
+::: {#rem-P03-log-absolute-value}
+## ⚠️ Keep the absolute value
+On any interval that does not cross zero,
+$$
+\int\frac1x\,dx=\log|x|+C,
+$$
+not merely $\log x+C$. For negative $x$,
+$$
+\frac{d}{dx}\log|x|=\frac1{|x|}\frac{d}{dx}|x|
+=\frac1{-x}(-1)
+=\frac1x.
+$$
+:::
+
+Symmetry often removes half the work. If $f$ is even and integrable on $[-a,a]$, then
+$$
+\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx.
+$$
+For example,
+$$
+\begin{aligned}
+\int_{-2}^2 x^2\,dx
+&=2\int_0^2 x^2\,dx\\
+&=2\left[\frac{x^3}{3}\right]_0^2\\
+&=2\left(\frac{2^3}{3}-\frac{0^3}{3}\right)\\
+&=2\left(\frac83-0\right)\\
+&=\frac{16}{3}.
+\end{aligned}
+$$
+If $f$ is odd, its integral over $[-a,a]$ is zero. Thus
+$$
+\begin{aligned}
+\int_{-3}^3 (x^3+x)\,dx
+&=\left[\frac{x^4}{4}+\frac{x^2}{2}\right]_{-3}^3\\
+&=\left(\frac{3^4}{4}+\frac{3^2}{2}\right)
+-\left(\frac{(-3)^4}{4}+\frac{(-3)^2}{2}\right)\\
+&=\left(\frac{81}{4}+\frac92\right)
+-\left(\frac{81}{4}+\frac92\right)\\
+&=0,
+\end{aligned}
+$$
+because replacing $x$ by $-x$ gives
+$$
+(-x)^3+(-x)=-x^3-x=-(x^3+x).
+$$
+
+## Substitution and integration by parts {#sec-0-3-3}
+
+The standard table does not directly match every integrand. Two reversal rules enlarge its reach. Substitution is designed for a composition in which an inner function and its derivative both appear. Integration by parts is designed for a product in which differentiating one factor makes that factor simpler.
+
+These techniques are not new definitions of integration. Each rewrites an integral into another one with the same value but a more recognizable form.
 
 ::: {#prp-P03-substitution}
 ## Substitution rule
 Substitution reverses the chain rule. If $u=g(x)$, then
+$$
+du=g'(x)\,dx
+$$
+and
 $$
 \int f(g(x))g'(x)\,dx=\int f(u)\,du.
 $$
@@ -77,70 +682,649 @@ $$
 This formula already accounts for orientation; no separate sign adjustment is needed when $g(a)>g(b)$.
 :::
 
+This rule is used when naming the inner expression turns a composite integrand into a standard one.
+
 ::: {#exm-P03-substitution-bounds}
 ## Substitution with transformed bounds
 Evaluate
 $$
 \int_0^1 2x e^{x^2}\,dx.
 $$
-Set $u=x^2$, so $du=2x\,dx$. The old endpoints $x=0$ and $x=1$ become $u=0$ and $u=1$, respectively. Therefore
+The exponential contains the inner expression $x^2$, whose derivative $2x$ also appears. Set
 $$
+u=x^2.
+$$
+Then
+$$
+du=2x\,dx.
+$$
+Transform each endpoint using the same equation:
+$$
+x=0\quad\Longrightarrow\quad u=0^2=0,
+$$
+and
+$$
+x=1\quad\Longrightarrow\quad u=1^2=1.
+$$
+Therefore
+$$
+\begin{aligned}
 \int_0^1 2x e^{x^2}\,dx
-=\int_0^1 e^u\,du
-=\left[e^u\right]_0^1=e-1.
+&=\int_0^1 e^u\,du\\
+&=[e^u]_0^1\\
+&=e^1-e^0\\
+&=e-1.
+\end{aligned}
 $$
 Changing the bounds removes any need to return to the variable $x$.
+:::
+
+::: {#exm-P03-substitution-square-root}
+## A square-root substitution with new bounds
+Evaluate
+$$
+\int_0^2\frac{x}{\sqrt{x^2+1}}\,dx.
+$$
+The expression inside the square root is $x^2+1$, and its derivative contributes the factor $x$. Set
+$$
+u=x^2+1.
+$$
+Differentiate both sides:
+$$
+du=2x\,dx.
+$$
+Solve for the factor that occurs in the integral:
+$$
+x\,dx=\frac12\,du.
+$$
+Transform the bounds:
+$$
+x=0\quad\Longrightarrow\quad u=0^2+1=1,
+$$
+and
+$$
+x=2\quad\Longrightarrow\quad u=2^2+1=5.
+$$
+Now every occurrence of $x$ has been replaced:
+$$
+\begin{aligned}
+\int_0^2\frac{x}{\sqrt{x^2+1}}\,dx
+&=\frac12\int_1^5 u^{-1/2}\,du\\
+&=\frac12\left[\frac{u^{1/2}}{1/2}\right]_1^5\\
+&=\frac12[2\sqrt{u}]_1^5\\
+&=[\sqrt{u}]_1^5\\
+&=\sqrt5-\sqrt1\\
+&=\sqrt5-1.
+\end{aligned}
+$$
+:::
+
+::: {#rem-P03-substitution-bounds}
+## ⚠️ Do not mix old variables with new bounds
+For a definite integral, either change the bounds to values of $u$ and finish entirely in $u$, or find an antiderivative in $u$, substitute back to $x$, and then use the original bounds. Using $u$ in the integrand with bounds that are still values of $x$ mixes two different coordinate systems.
 :::
 
 ::: {#prp-P03-integration-by-parts}
 ## Integration by parts
 Integration by parts reverses the product rule:
 $$
-\int u\,dv=uv-\int v\,du,
+\int u\,dv=uv-\int v\,du.
 $$
-or, on a finite interval,
+In function notation,
+$$
+\int u(x)v'(x)\,dx
+=u(x)v(x)-\int u'(x)v(x)\,dx.
+$$
+On a finite interval,
 $$
 \int_a^b u(x)v'(x)\,dx
-=[u(x)v(x)]_a^b-\int_a^b u'(x)v(x)\,dx.
+=[u(x)v(x)]_a^b-
+\int_a^b u'(x)v(x)\,dx.
 $$
 For improper integrals, apply the identity on finite intervals and then take the relevant limits; boundary terms must be checked rather than discarded automatically.
 :::
 
+This rule is used for a product when one factor becomes simpler after differentiation and the other can be integrated.
+
 ::: {#exm-P03-integration-by-parts}
 ## Integrating $xe^{-x}$
-To compute $\int xe^{-x}\,dx$, take $u=x$ and $dv=e^{-x}\,dx$. Then $du=dx$ and $v=-e^{-x}$, so @prp-P03-integration-by-parts yields
+Compute
 $$
+\int xe^{-x}\,dx.
+$$
+Choose the factor that simplifies when differentiated as
+$$
+u=x,
+$$
+and put the remaining factor into
+$$
+dv=e^{-x}\,dx.
+$$
+Then
+$$
+du=dx
+$$
+and
+$$
+v=\int e^{-x}\,dx=-e^{-x}.
+$$
+Applying @prp-P03-integration-by-parts gives
+$$
+\begin{aligned}
 \int xe^{-x}\,dx
-=-xe^{-x}+\int e^{-x}\,dx
-=-(x+1)e^{-x}+C.
+&=x(-e^{-x})-\int(-e^{-x})\,dx\\
+&=-xe^{-x}+\int e^{-x}\,dx\\
+&=-xe^{-x}-e^{-x}+C\\
+&=-(x+1)e^{-x}+C.
+\end{aligned}
 $$
 A differentiation check gives
 $$
+\begin{aligned}
 \frac{d}{dx}\left[-(x+1)e^{-x}\right]
-=-e^{-x}+(x+1)e^{-x}=xe^{-x}.
+&=-\left(1\cdot e^{-x}+(x+1)(-e^{-x})\right)\\
+&=-e^{-x}+(x+1)e^{-x}\\
+&=(-1+x+1)e^{-x}\\
+&=xe^{-x}.
+\end{aligned}
 $$
 For example, the corresponding improper integral is
 $$
+\begin{aligned}
 \int_0^\infty xe^{-x}\,dx
-=\lim_{b\to\infty}\left[-(x+1)e^{-x}\right]_0^b=1,
+&=\lim_{b\to\infty}\int_0^b xe^{-x}\,dx\\
+&=\lim_{b\to\infty}\left[-(x+1)e^{-x}\right]_0^b\\
+&=\lim_{b\to\infty}\left(-(b+1)e^{-b}-(-(0+1)e^0)\right)\\
+&=\lim_{b\to\infty}\left(-(b+1)e^{-b}+1\right)\\
+&=0+1\\
+&=1,
+\end{aligned}
 $$
 because $(b+1)e^{-b}\to0$.
 :::
 
+::: {#exm-P03-integration-by-parts-twice}
+## Applying integration by parts twice
+Compute
+$$
+\int x^2e^{-x}\,dx.
+$$
+For the first application, choose
+$$
+u=x^2,
+\qquad
+dv=e^{-x}\,dx.
+$$
+Then
+$$
+du=2x\,dx,
+\qquad
+v=-e^{-x}.
+$$
+Substitute into the rule:
+$$
+\begin{aligned}
+\int x^2e^{-x}\,dx
+&=x^2(-e^{-x})-\int(-e^{-x})(2x\,dx)\\
+&=-x^2e^{-x}+2\int xe^{-x}\,dx.
+\end{aligned}
+$$
+The remaining integral still contains a product. Apply the rule again with
+$$
+u=x,
+\qquad
+dv=e^{-x}\,dx,
+$$
+so that
+$$
+du=dx,
+\qquad
+v=-e^{-x}.
+$$
+Thus
+$$
+\begin{aligned}
+\int xe^{-x}\,dx
+&=x(-e^{-x})-\int(-e^{-x})\,dx\\
+&=-xe^{-x}+\int e^{-x}\,dx\\
+&=-xe^{-x}-e^{-x}+C.
+\end{aligned}
+$$
+Insert this result into the first calculation:
+$$
+\begin{aligned}
+\int x^2e^{-x}\,dx
+&=-x^2e^{-x}+2(-xe^{-x}-e^{-x})+C\\
+&=-x^2e^{-x}-2xe^{-x}-2e^{-x}+C\\
+&=-(x^2+2x+2)e^{-x}+C.
+\end{aligned}
+$$
+Differentiate the result to check every term:
+$$
+\begin{aligned}
+\frac{d}{dx}\left[-(x^2+2x+2)e^{-x}\right]
+&=-(2x+2)e^{-x}+(x^2+2x+2)e^{-x}\\
+&=(-2x-2+x^2+2x+2)e^{-x}\\
+&=x^2e^{-x}.
+\end{aligned}
+$$
+:::
+
+## Improper integrals {#sec-0-3-4}
+
+So far, every interval has had two finite endpoints and every integrand has stayed finite throughout it. Many useful integrals fail one of those conditions. An interval may continue forever, or a function may grow without bound near an endpoint or inside the interval.
+
+An improper integral handles such a case by first stopping short of the problematic location. This creates an ordinary definite integral. The stopping point is then moved toward the infinite endpoint or vertical asymptote, and convergence means that the resulting values approach a finite number.
+
+::: {#def-P03-improper-integral}
+## Improper integral
+For an unbounded interval to the right, define
+$$
+\int_a^\infty f(x)\,dx
+=\lim_{b\to\infty}\int_a^b f(x)\,dx
+$$
+when the limit exists and is finite. For an unbounded interval to the left, define
+$$
+\int_{-\infty}^b f(x)\,dx
+=\lim_{a\to-\infty}\int_a^b f(x)\,dx.
+$$
+
+If $f$ has a vertical asymptote at the right endpoint $b$, define
+$$
+\int_a^b f(x)\,dx
+=\lim_{c\to b^-}\int_a^c f(x)\,dx.
+$$
+If the asymptote is at the left endpoint $a$, define
+$$
+\int_a^b f(x)\,dx
+=\lim_{c\to a^+}\int_c^b f(x)\,dx.
+$$
+If an integrand is singular at an interior point $r$, split the interval there:
+$$
+\int_a^b f(x)\,dx
+=\int_a^r f(x)\,dx+\int_r^b f(x)\,dx,
+$$
+and require both one-sided improper integrals to converge.
+
+For the whole real line, choose any finite splitting point $c$ and define
+$$
+\int_{-\infty}^{\infty}f(x)\,dx
+=\int_{-\infty}^c f(x)\,dx
++\int_c^{\infty}f(x)\,dx,
+$$
+provided both limits converge independently. An improper integral is **convergent** if all required limits exist and are finite; otherwise it is **divergent**.
+:::
+
+This definition is used to replace every infinite endpoint or unbounded value by a one-sided limit that can be checked separately. Independent limits matter because cancellation between two divergent pieces does not create a convergent improper integral.
+
+The powers $x^{-p}$ provide the two benchmark tests for behavior far from zero and near zero.
+
+::: {#prp-P03-power-integrals}
+## Power improper integrals
+For a real number $p$,
+$$
+\int_1^\infty x^{-p}\,dx
+$$
+converges exactly when $p>1$. When it converges,
+$$
+\int_1^\infty x^{-p}\,dx=\frac1{p-1}.
+$$
+At the other endpoint,
+$$
+\int_0^1 x^{-p}\,dx
+$$
+converges exactly when $p<1$. When it converges,
+$$
+\int_0^1 x^{-p}\,dx=\frac1{1-p}.
+$$
+:::
+
+These formulas are used as benchmarks for deciding whether other nonnegative integrands are small enough near an improper endpoint.
+
+For the integral extending to infinity, first suppose $p\ne1$. Stop at a finite number $b>1$:
+$$
+\begin{aligned}
+\int_1^b x^{-p}\,dx
+&=\left[\frac{x^{1-p}}{1-p}\right]_1^b\\
+&=\frac{b^{1-p}}{1-p}-\frac{1^{1-p}}{1-p}\\
+&=\frac{b^{1-p}-1}{1-p}.
+\end{aligned}
+$$
+If $p>1$, then $p-1>0$ and
+$$
+b^{1-p}=\frac1{b^{p-1}}\longrightarrow0.
+$$
+Consequently,
+$$
+\begin{aligned}
+\int_1^\infty x^{-p}\,dx
+&=\lim_{b\to\infty}\frac{b^{1-p}-1}{1-p}\\
+&=\frac{0-1}{1-p}\\
+&=\frac{-1}{1-p}\\
+&=\frac1{p-1}.
+\end{aligned}
+$$
+If $p<1$, then $1-p>0$ and
+$$
+b^{1-p}\longrightarrow\infty,
+$$
+so
+$$
+\frac{b^{1-p}-1}{1-p}\longrightarrow\infty.
+$$
+The integral diverges. The remaining case is $p=1$:
+$$
+\begin{aligned}
+\int_1^b x^{-1}\,dx
+&=[\log x]_1^b\\
+&=\log b-\log1\\
+&=\log b\\
+&\longrightarrow\infty.
+\end{aligned}
+$$
+This case also diverges, so convergence occurs exactly when $p>1$.
+
+For the integral near zero, first suppose $p\ne1$ and stop at a positive number $\varepsilon<1$:
+$$
+\begin{aligned}
+\int_\varepsilon^1 x^{-p}\,dx
+&=\left[\frac{x^{1-p}}{1-p}\right]_\varepsilon^1\\
+&=\frac{1^{1-p}}{1-p}-\frac{\varepsilon^{1-p}}{1-p}\\
+&=\frac{1-\varepsilon^{1-p}}{1-p}.
+\end{aligned}
+$$
+If $p<1$, then $1-p>0$ and
+$$
+\varepsilon^{1-p}\longrightarrow0
+\qquad\text{as }\varepsilon\to0^+.
+$$
+Therefore
+$$
+\begin{aligned}
+\int_0^1 x^{-p}\,dx
+&=\lim_{\varepsilon\to0^+}\frac{1-\varepsilon^{1-p}}{1-p}\\
+&=\frac{1-0}{1-p}\\
+&=\frac1{1-p}.
+\end{aligned}
+$$
+If $p>1$, then $p-1>0$ and
+$$
+\varepsilon^{1-p}=\frac1{\varepsilon^{p-1}}\longrightarrow\infty.
+$$
+Both the numerator and denominator are then negative for sufficiently small $\varepsilon$, and
+$$
+\frac{1-\varepsilon^{1-p}}{1-p}\longrightarrow\infty.
+$$
+The integral diverges. If $p=1$, then
+$$
+\begin{aligned}
+\int_\varepsilon^1 x^{-1}\,dx
+&=[\log x]_\varepsilon^1\\
+&=\log1-\log\varepsilon\\
+&=-\log\varepsilon\\
+&\longrightarrow\infty.
+\end{aligned}
+$$
+Thus the integral near zero converges exactly when $p<1$.
+
+::: {#exm-P03-exponential-integrals}
+## Two exponential improper integrals
+First compute
+$$
+\int_0^\infty e^{-x}\,dx.
+$$
+Stop at a finite upper endpoint $b$ and use the antiderivative $-e^{-x}$:
+$$
+\begin{aligned}
+\int_0^\infty e^{-x}\,dx
+&=\lim_{b\to\infty}\int_0^b e^{-x}\,dx\\
+&=\lim_{b\to\infty}[-e^{-x}]_0^b\\
+&=\lim_{b\to\infty}\left(-e^{-b}-(-e^0)\right)\\
+&=\lim_{b\to\infty}\left(-e^{-b}+1\right)\\
+&=-0+1\\
+&=1.
+\end{aligned}
+$$
+
+Next compute
+$$
+\int_0^\infty xe^{-x}\,dx.
+$$
+The antiderivative found in @exm-P03-integration-by-parts is $-(x+1)e^{-x}$. Hence
+$$
+\begin{aligned}
+\int_0^\infty xe^{-x}\,dx
+&=\lim_{b\to\infty}\int_0^b xe^{-x}\,dx\\
+&=\lim_{b\to\infty}[-(x+1)e^{-x}]_0^b\\
+&=\lim_{b\to\infty}\left(-(b+1)e^{-b}-(-(0+1)e^0)\right)\\
+&=\lim_{b\to\infty}\left(-(b+1)e^{-b}+1\right)\\
+&=-0+1\\
+&=1.
+\end{aligned}
+$$
+In each calculation, convergence is decided only after the finite-interval integral has been evaluated and its limit has been taken.
+:::
+
+Comparison can avoid finding an antiderivative for a complicated integrand.
+
+::: {#prp-P03-comparison-test}
+## Comparison test
+Suppose $f$ and $g$ are nonnegative on $[a,\infty)$.
+
+- If $0\le f(x)\le g(x)$ and $\int_a^\infty g(x)\,dx$ converges, then $\int_a^\infty f(x)\,dx$ converges.
+- If $0\le g(x)\le f(x)$ and $\int_a^\infty g(x)\,dx$ diverges, then $\int_a^\infty f(x)\,dx$ diverges.
+
+The same statements hold near a finite improper endpoint when all inequalities are restricted to a sufficiently small one-sided interval near that endpoint.
+:::
+
+This test is used to transfer a convergence verdict from a benchmark integrand to one that can be bounded above or below by it.
+
+For a convergence comparison, when $x\ge1$,
+$$
+0\le\frac1{x^2+1}\le\frac1{x^2}.
+$$
+The benchmark integral satisfies
+$$
+\begin{aligned}
+\int_1^\infty\frac1{x^2}\,dx
+&=\lim_{b\to\infty}\left[-\frac1x\right]_1^b\\
+&=\lim_{b\to\infty}\left(-\frac1b+1\right)\\
+&=1.
+\end{aligned}
+$$
+Therefore
+$$
+\int_1^\infty\frac1{x^2+1}\,dx
+$$
+converges by the first part of the comparison test.
+
+For a divergence comparison, when $x\ge1$, the inequality $\sqrt{x}\ge1$ gives
+$$
+\sqrt{x}+1\le2\sqrt{x}.
+$$
+All quantities are positive, so taking reciprocals reverses the inequality:
+$$
+\frac1{\sqrt{x}+1}\ge\frac1{2\sqrt{x}}.
+$$
+The benchmark integral diverges because
+$$
+\begin{aligned}
+\int_1^b\frac1{2\sqrt{x}}\,dx
+&=\frac12\int_1^b x^{-1/2}\,dx\\
+&=\frac12[2x^{1/2}]_1^b\\
+&=[\sqrt{x}]_1^b\\
+&=\sqrt{b}-1\\
+&\longrightarrow\infty.
+\end{aligned}
+$$
+Therefore
+$$
+\int_1^\infty\frac1{\sqrt{x}+1}\,dx
+$$
+diverges by the second part of the comparison test.
+
+::: {#rem-P03-symmetric-limits}
+## ⚠️ Symmetric cancellation is not convergence
+The integral
+$$
+\int_{-\infty}^{\infty}x\,dx
+$$
+does not converge. Its right-hand part is
+$$
+\begin{aligned}
+\int_0^\infty x\,dx
+&=\lim_{b\to\infty}\left[\frac{x^2}{2}\right]_0^b\\
+&=\lim_{b\to\infty}\frac{b^2}{2}\\
+&=\infty,
+\end{aligned}
+$$
+and its left-hand part also fails to have a finite limit. Symmetric truncations do vanish,
+$$
+\int_{-b}^b x\,dx
+=\left[\frac{x^2}{2}\right]_{-b}^b
+=\frac{b^2}{2}-\frac{(-b)^2}{2}
+=0,
+$$
+but cancellation across two divergent pieces is not the definition of an improper integral.
+:::
+
+## Differentiating under the integral sign {#sec-0-3-5}
+
+Sometimes an integral depends on a parameter, and the goal is to learn how the accumulated value changes when that parameter changes. Differentiating the integrand first can be much easier than evaluating the integral first. The issue is that differentiation itself involves a limit, so exchanging the order of the two operations requires conditions.
+
+Informally, the interchange is safe when the parameter derivative varies regularly and is bounded in absolute value by one integrable function that does not depend on the parameter. The precise calculus and later measure-theoretic conditions prevent a moving spike or singularity from escaping the integral.
+
+An integrand such as $f(x,t)$ depends on two variables at once, and the notation $\frac{\partial}{\partial t}f(x,t)$ means: treat $x$ as a fixed constant and differentiate in $t$ by the ordinary rules of @sec-0-2. That is the only thing the symbol $\partial$ does here, and it is all this section needs; functions of several variables and their partial derivatives are developed properly in @sec-0-6.
+
 ::: {#prp-P03-leibniz-rule}
 ## Differentiation under the integral sign
-Differentiation under the integral sign takes the form
+For fixed finite endpoints,
 $$
 \frac{d}{dt}\int_a^b f(x,t)\,dx
 =\int_a^b\frac{\partial}{\partial t}f(x,t)\,dx,
 $$
 provided hypotheses justify interchanging differentiation and integration. When the endpoints also depend on $t$, the Leibniz rule is
 $$
+\begin{aligned}
 \frac{d}{dt}\int_{a(t)}^{b(t)}f(x,t)\,dx
-=f(b(t),t)b'(t)-f(a(t),t)a'(t)
-+\int_{a(t)}^{b(t)}\frac{\partial f}{\partial t}(x,t)\,dx.
+&=f(b(t),t)b'(t)-f(a(t),t)a'(t)\\
+&\quad+\int_{a(t)}^{b(t)}\frac{\partial f}{\partial t}(x,t)\,dx.
+\end{aligned}
 $$
 These identities require conditions that permit the limiting operation defining the derivative to pass through the integral.
+:::
+
+This rule is used to differentiate parameter-dependent accumulated quantities without first finding a closed form for the integral.
+
+::: {#exm-P03-fixed-endpoint-leibniz}
+## Differentiating with fixed endpoints
+Let
+$$
+I(t)=\int_0^1(x+t)^2\,dx.
+$$
+The endpoints do not depend on $t$. Differentiate the integrand with respect to $t$ while treating $x$ as fixed:
+$$
+\begin{aligned}
+\frac{\partial}{\partial t}(x+t)^2
+&=2(x+t)\frac{\partial}{\partial t}(x+t)\\
+&=2(x+t)(1)\\
+&=2(x+t).
+\end{aligned}
+$$
+The fixed-endpoint rule gives
+$$
+\begin{aligned}
+I'(t)
+&=\int_0^1 2(x+t)\,dx\\
+&=\int_0^1(2x+2t)\,dx\\
+&=[x^2+2tx]_0^1\\
+&=(1^2+2t\cdot1)-(0^2+2t\cdot0)\\
+&=1+2t.
+\end{aligned}
+$$
+The calculation can be checked by evaluating the integral first:
+$$
+\begin{aligned}
+I(t)
+&=\left[\frac{(x+t)^3}{3}\right]_0^1\\
+&=\frac{(1+t)^3}{3}-\frac{t^3}{3}\\
+&=\frac{1+3t+3t^2+t^3-t^3}{3}\\
+&=\frac13+t+t^2.
+\end{aligned}
+$$
+Differentiating the resulting polynomial gives
+$$
+I'(t)=0+1+2t=1+2t,
+$$
+which matches the calculation under the integral sign.
+:::
+
+::: {#exm-P03-moving-endpoint-leibniz}
+## Differentiating with two moving endpoints
+For $t>1$, let
+$$
+H(t)=\int_t^{t^2}(x+t)\,dx.
+$$
+Write
+$$
+f(x,t)=x+t,
+\qquad
+a(t)=t,
+\qquad
+b(t)=t^2.
+$$
+The ingredients in the Leibniz rule are
+$$
+a'(t)=1,
+$$
+$$
+b'(t)=2t,
+$$
+and
+$$
+\frac{\partial f}{\partial t}(x,t)=1.
+$$
+Evaluate the integrand at the moving endpoints:
+$$
+f(b(t),t)=f(t^2,t)=t^2+t,
+$$
+and
+$$
+f(a(t),t)=f(t,t)=t+t=2t.
+$$
+Insert these pieces into the rule in the order in which they appear:
+$$
+\begin{aligned}
+H'(t)
+&=f(b(t),t)b'(t)-f(a(t),t)a'(t)
++\int_{a(t)}^{b(t)}\frac{\partial f}{\partial t}(x,t)\,dx\\
+&=(t^2+t)(2t)-(2t)(1)+\int_t^{t^2}1\,dx\\
+&=2t^3+2t^2-2t+[x]_t^{t^2}\\
+&=2t^3+2t^2-2t+(t^2-t)\\
+&=2t^3+3t^2-3t.
+\end{aligned}
+$$
+For a direct check, evaluate $H(t)$ before differentiating:
+$$
+\begin{aligned}
+H(t)
+&=\left[\frac{x^2}{2}+tx\right]_t^{t^2}\\
+&=\left(\frac{(t^2)^2}{2}+t(t^2)\right)
+-\left(\frac{t^2}{2}+t(t)\right)\\
+&=\left(\frac{t^4}{2}+t^3\right)
+-\left(\frac{t^2}{2}+t^2\right)\\
+&=\frac{t^4}{2}+t^3-\frac{3t^2}{2}.
+\end{aligned}
+$$
+Term-by-term differentiation gives
+$$
+\begin{aligned}
+H'(t)
+&=\frac12(4t^3)+3t^2-\frac32(2t)\\
+&=2t^3+3t^2-3t,
+\end{aligned}
+$$
+the same result as the moving-endpoint rule.
 :::
 
 ::: {#exm-P03-gaussian-rescaling}
@@ -149,16 +1333,105 @@ The Gaussian integral in the normalization used throughout the book is
 $$
 \int_{-\infty}^{\infty}e^{-x^2/2}\,dx=\sqrt{2\pi}.
 $$
-By the substitution $x=\sigma u+\mu$, with $\sigma>0$,
+This value is quoted here and derived in @sec-0-6, where a change to polar coordinates makes the computation possible.
+Use the substitution
+$$
+x=\sigma u+\mu,
+\qquad \sigma>0,
+$$
+to evaluate
 $$
 \int_{-\infty}^{\infty}
-\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)dx
-=\sigma\sqrt{2\pi}.
+\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\,dx.
 $$
-Indeed, $u=(x-\mu)/\sigma$ gives $dx=\sigma\,du$ and preserves the infinite endpoints because $\sigma>0$.
+Solve the substitution for the new variable and differentiate:
+$$
+u=\frac{x-\mu}{\sigma},
+$$
+$$
+dx=\sigma\,du.
+$$
+Because $\sigma>0$, the endpoints transform as
+$$
+x\to-\infty\quad\Longrightarrow\quad
+u=\frac{x-\mu}{\sigma}\to-\infty,
+$$
+and
+$$
+x\to\infty\quad\Longrightarrow\quad
+u=\frac{x-\mu}{\sigma}\to\infty.
+$$
+The exponent becomes
+$$
+\begin{aligned}
+-\frac{(x-\mu)^2}{2\sigma^2}
+&=-\frac{(\sigma u+\mu-\mu)^2}{2\sigma^2}\\
+&=-\frac{(\sigma u)^2}{2\sigma^2}\\
+&=-\frac{\sigma^2u^2}{2\sigma^2}\\
+&=-\frac{u^2}{2}.
+\end{aligned}
+$$
+Therefore
+$$
+\begin{aligned}
+\int_{-\infty}^{\infty}
+\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\,dx
+&=\int_{-\infty}^{\infty}e^{-u^2/2}\sigma\,du\\
+&=\sigma\int_{-\infty}^{\infty}e^{-u^2/2}\,du\\
+&=\sigma\sqrt{2\pi}.
+\end{aligned}
+$$
 :::
 
 ::: {#rem-P03-integral-rigor .margin}
 ## ⚠️ Where this gets rigorous
-The convergence theorems of @sec-III-3 give conditions that justify exchanging integration with limiting operations. Until then, treat the displayed identities as rules whose hypotheses must be checked.
+Chapter I.6 supplies calculus-level conditions for differentiation under the integral sign. The convergence theorems of @sec-III-3 give the measure-theoretic version that justifies exchanging integration with limiting operations. Until then, treat the displayed identities as rules whose hypotheses must be checked.
 :::
+
+## Practice {#sec-0-3-6}
+
+1. Use four equal subintervals and right endpoints to estimate $\int_0^2(x+1)\,dx$.
+2. Evaluate $\int_0^2(3x^2-2x+1)\,dx$ using the Fundamental Theorem of Calculus.
+3. Evaluate $\int_0^1 6x(1+3x^2)^2\,dx$ by substitution, transforming the bounds.
+4. Evaluate $\int_0^1 xe^x\,dx$ by integration by parts.
+5. Decide whether $\int_1^\infty x^{-3}\,dx$ converges, and find its value if it does.
+
+**Answers.**
+
+1. Here $\Delta x=(2-0)/4=1/2$ and the right endpoints are $1/2,1,3/2,2$. Thus
+   $$
+   \frac12\left[\left(\frac12+1\right)+(1+1)+\left(\frac32+1\right)+(2+1)\right]
+   =\frac12\left(\frac32+2+\frac52+3\right)
+   =\frac12(9)
+   =\frac92.
+   $$
+2. An antiderivative is $x^3-x^2+x$, so
+   $$
+   \int_0^2(3x^2-2x+1)\,dx
+   =[x^3-x^2+x]_0^2
+   =(8-4+2)-(0-0+0)
+   =6.
+   $$
+3. Set $u=1+3x^2$, so $du=6x\,dx$; the bounds become $u=1$ and $u=4$. Therefore
+   $$
+   \int_0^1 6x(1+3x^2)^2\,dx
+   =\int_1^4u^2\,du
+   =\left[\frac{u^3}{3}\right]_1^4
+   =\frac{64-1}{3}
+   =21.
+   $$
+4. Take $u=x$ and $dv=e^x\,dx$, so $du=dx$ and $v=e^x$. Then
+   $$
+   \int_0^1xe^x\,dx
+   =[xe^x]_0^1-\int_0^1e^x\,dx
+   =e-[e^x]_0^1
+   =e-(e-1)
+   =1.
+   $$
+5. Since $p=3>1$, the integral converges. Directly,
+   $$
+   \int_1^\infty x^{-3}\,dx
+   =\lim_{b\to\infty}\left[-\frac1{2x^2}\right]_1^b
+   =\lim_{b\to\infty}\left(-\frac1{2b^2}+\frac12\right)
+   =\frac12.
+   $$

@@ -1,6 +1,22 @@
 # Limits, Continuity, and Derivatives {#sec-0-2}
 
-## Limits and continuity: the working rules {#sec-0-2-1}
+Functions describe how one quantity depends on another, but a formula alone does not answer every useful question. We often need to know what its output is approaching, whether a small change in the input causes a small change in the output, or how fast the output is changing at one instant.
+
+This chapter develops three connected tools for those questions. Limits describe approach, continuity rules out jumps and holes, and derivatives measure instantaneous change. The definitions come first, but the worked calculations are the real guide: each new rule is shown in use before it is asked of the reader.
+
+## Limits and continuity {#sec-0-2-1}
+
+A limit answers either of two questions: "What value is the function heading for near a particular input?" and "What happens eventually as the input grows?" The first question looks close to a point without necessarily using the value at that point. The second looks far along the number line and describes long-run behavior.
+
+Numerical evidence often suggests an answer before algebra confirms it. Measure angles in radians and examine the ratio of a sine to its input near zero:
+
+| Input $x$ | $\sin x$ | $\dfrac{\sin x}{x}$ |
+|---:|---:|---:|
+| $1$ | $0.84147098$ | $0.84147098$ |
+| $0.1$ | $0.09983342$ | $0.99833417$ |
+| $0.01$ | $0.00999983$ | $0.99998333$ |
+
+The ratio is heading toward $1$ as the nonzero input heads toward $0$. A limit turns that observation into a precise statement.
 
 ::: {#def-P02-limit}
 ## Limit
@@ -15,9 +31,27 @@ $$
 The value $f(a)$ need not be defined and, when it is defined, need not equal $L$.
 :::
 
-Limits at infinity, such as $\lim_{x\to\infty}f(x)=L$, describe eventual behavior as the argument grows without bound. An infinite limit, such as $\lim_{x\to a}f(x)=\infty$, describes unbounded growth rather than a finite limiting value. The definitions replace the punctured $\delta$-neighborhood by a sufficiently large argument or replace closeness to $L$ by exceeding any prescribed bound.
+This definition is used to make the informal phrase "heads toward" mathematically exact.
 
-The one-sided limits $\lim_{x\to a^-}f(x)$ and $\lim_{x\to a^+}f(x)$ approach $a$ from below and above. A finite two-sided limit exists exactly when both one-sided limits exist and are equal.
+Read its last sentence as a challenge: you name a positive output tolerance $\varepsilon$, and I must supply a positive input closeness $\delta$ that works. Whenever the input is within that closeness of $a$, apart from $a$ itself, the output must be within the requested tolerance of $L$. Smaller requested tolerances may require smaller choices of closeness. We will read this definition, not perform calculations with it here; Chapter I.2 (@sec-I-2) develops the rigorous arguments.
+
+The one-sided limits
+$$
+\lim_{x\to a^-}f(x)
+\qquad\text{and}\qquad
+\lim_{x\to a^+}f(x)
+$$
+approach $a$ from below and above. A finite two-sided limit exists exactly when both one-sided limits exist and are equal. For example, if the left-hand outputs head toward $2$ while the right-hand outputs head toward $5$, there is no single number that the function approaches from both sides.
+
+Limits at infinity, such as
+$$
+\lim_{x\to\infty}f(x)=L,
+$$
+describe eventual behavior as the input grows without bound. An infinite limit, such as
+$$
+\lim_{x\to a}f(x)=\infty,
+$$
+describes unbounded growth rather than approach to a finite value. The definitions replace closeness of the input to $a$ by a sufficiently large input, or replace closeness of the output to $L$ by exceeding any prescribed bound.
 
 ::: {#thm-P02-limit-laws}
 ## Limit laws
@@ -37,12 +71,67 @@ $$
 Order is preserved: if $f(x)\le g(x)$ near $a$, then $L\le M$. The squeeze rule says that $f(x)\le g(x)\le h(x)$ near $a$ and $f(x),h(x)\to L$ imply $g(x)\to L$.
 :::
 
-The same algebra applies to sequence limits after replacing $x\to a$ by $n\to\infty$. In particular, if $a_n\to a$ and $f$ is continuous at $a$, then $f(a_n)\to f(a)$. For rational expressions at infinity, divide numerator and denominator by the highest relevant power of the variable. A polynomial's leading term determines its eventual scale, while exponential growth dominates every fixed positive power:
+These laws are used to replace one complicated limit by limits of simpler pieces.
+
+For a sum, difference, product, or permitted quotient of functions that behave well at the point, direct substitution is the shortest calculation. Here are two complete examples.
+
+::: {#exm-P02-direct-limit-laws}
+## Two limits by direct substitution
+First compute
 $$
-\lim_{x\to\infty}\frac{x^r}{e^x}=0
-\qquad(r>0).
+\lim_{x\to2}(3x^2-4x+1).
 $$
-Expressions such as $0/0$, $\infty/\infty$, $0\cdot\infty$, $\infty-\infty$, $1^\infty$, $0^0$, and $\infty^0$ are indeterminate forms, not values. They signal that algebraic rewriting, a standard limit, or an appropriate differentiation rule is needed.
+The power, constant-multiple, sum, and difference laws give
+$$
+\begin{aligned}
+\lim_{x\to2}(3x^2-4x+1)
+&=3\lim_{x\to2}x^2-4\lim_{x\to2}x+\lim_{x\to2}1\\
+&=3\left(\lim_{x\to2}x\right)^2-4\lim_{x\to2}x+1\\
+&=3(2)^2-4(2)+1\\
+&=3\cdot4-8+1\\
+&=12-8+1\\
+&=5.
+\end{aligned}
+$$
+
+Next compute
+$$
+\lim_{x\to3}\frac{x+1}{x^2+2}.
+$$
+The denominator heads toward a nonzero number, because
+$$
+\begin{aligned}
+\lim_{x\to3}(x^2+2)
+&=\left(\lim_{x\to3}x\right)^2+2\\
+&=3^2+2\\
+&=9+2\\
+&=11.
+\end{aligned}
+$$
+The quotient law therefore applies:
+$$
+\begin{aligned}
+\lim_{x\to3}\frac{x+1}{x^2+2}
+&=\frac{\lim_{x\to3}(x+1)}{\lim_{x\to3}(x^2+2)}\\
+&=\frac{\lim_{x\to3}x+1}{11}\\
+&=\frac{3+1}{11}\\
+&=\frac{4}{11}.
+\end{aligned}
+$$
+:::
+
+::: {#rem-P02-zero-over-zero}
+## ⚠️ Check before using the quotient law
+The quotient law requires the denominator limit $M$ to be nonzero. The symbol $0/0$ is not a number and cannot be cancelled as written; it is an instruction to rewrite the expression before taking the limit.
+:::
+
+Expressions such as
+$$
+\frac{0}{0},\qquad \frac{\infty}{\infty},\qquad 0\cdot\infty,
+\qquad \infty-\infty,\qquad 1^\infty,\qquad 0^0,
+\qquad\text{and}\qquad \infty^0
+$$
+are indeterminate forms, not values. Two expressions with the same listed form can have different limits. The form signals that algebraic rewriting, a standard limit, or an appropriate differentiation rule is needed.
 
 ::: {#def-P02-continuity}
 ## Continuity
@@ -52,6 +141,10 @@ $$
 $$
 It is continuous on a set when it is continuous at each point, using the appropriate one-sided condition at an endpoint. Sums and products of continuous functions are continuous; quotients are continuous wherever the denominator is nonzero; and compositions of continuous functions are continuous. Polynomials are continuous on $\mathbb R$, rational functions on their domains, and the exponential, logarithmic, trigonometric, and inverse trigonometric functions on their usual domains.
 :::
+
+This definition is used to identify points where substitution into a function gives the same answer as approaching that point.
+
+Informally, a continuous graph has no jump, hole, or break at the point under discussion. Continuity has three requirements: the function value must exist, the limit must exist, and the two must agree. Failure of any one requirement means discontinuity.
 
 ::: {#prp-P02-standard-limits}
 ## Standard limits
@@ -73,21 +166,52 @@ $$
 $$
 :::
 
+These standard limits are used as known building blocks when direct substitution produces an indeterminate form.
+
 ::: {#exm-P02-removable-discontinuity}
 ## Removing a discontinuity
 Let
 $$
 f(x)=\frac{x^2-1}{x-1},\qquad x\ne1.
 $$
-Direct substitution gives the indeterminate expression $0/0$, but factoring before taking the limit gives
+Direct substitution gives
 $$
-f(x)=\frac{(x-1)(x+1)}{x-1}=x+1
+\frac{1^2-1}{1-1}
+=\frac{1-1}{0}
+=\frac00,
 $$
-whenever $x\ne1$. Hence
+so the quotient law does not apply. Factor the difference of squares before taking the limit:
 $$
-\lim_{x\to1}f(x)=\lim_{x\to1}(x+1)=2.
+\begin{aligned}
+f(x)
+&=\frac{x^2-1}{x-1}\\
+&=\frac{(x-1)(x+1)}{x-1}\\
+&=x+1,\qquad x\ne1.
+\end{aligned}
 $$
-The original function is not continuous at $1$ because $f(1)$ is undefined. Defining a new function $\widetilde f$ by $\widetilde f(x)=f(x)$ for $x\ne1$ and $\widetilde f(1)=2$ makes it continuous. This is a removable discontinuity: changing one function value repairs continuity because the finite limit already exists. If instead one assigned any value other than $2$, the limit would remain $2$ but continuity would still fail.
+The cancellation is valid near $1$ because a limit excludes $x=1$. Hence
+$$
+\begin{aligned}
+\lim_{x\to1}f(x)
+&=\lim_{x\to1}(x+1)\\
+&=\lim_{x\to1}x+1\\
+&=1+1\\
+&=2.
+\end{aligned}
+$$
+The original function is not continuous at $1$ because $f(1)$ is undefined. Define a new function by
+$$
+\widetilde f(x)=
+\begin{cases}
+f(x),&x\ne1,\\
+2,&x=1.
+\end{cases}
+$$
+Then
+$$
+\lim_{x\to1}\widetilde f(x)=2=\widetilde f(1),
+$$
+so $\widetilde f$ is continuous at $1$. This is a removable discontinuity: changing one function value repairs continuity because the finite limit already exists. Assigning any value other than $2$ would leave the limit equal to $2$ while continuity still failed.
 
 The calculation uses only values near $1$, whereas continuity additionally compares that limiting behavior with the value assigned at $1$ itself.
 :::
@@ -98,18 +222,226 @@ Consider
 $$
 \lim_{x\to0}x^2\sin(1/x).
 $$
-The oscillating factor $\sin(1/x)$ has no limit as $x\to0$, so the product law cannot be applied directly. Nevertheless, $|\sin(1/x)|\le1$ gives
+The factor $\sin(1/x)$ oscillates as $x$ approaches $0$, so the product law cannot combine two existing limits. For every nonzero $x$,
+$$
+-1\le\sin(1/x)\le1.
+$$
+Because $x^2\ge0$, multiplying every part by $x^2$ preserves the inequality:
 $$
 -x^2\le x^2\sin(1/x)\le x^2.
 $$
-Both bounding functions tend to $0$. The squeeze rule in @thm-P02-limit-laws therefore gives
+The two outside limits are
+$$
+\begin{aligned}
+\lim_{x\to0}(-x^2)
+&=-\left(\lim_{x\to0}x\right)^2\\
+&=-(0)^2\\
+&=0,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+\lim_{x\to0}x^2
+&=\left(\lim_{x\to0}x\right)^2\\
+&=0^2\\
+&=0.
+\end{aligned}
+$$
+The middle expression is trapped between two expressions with limit $0$. The squeeze rule in @thm-P02-limit-laws gives
 $$
 \lim_{x\to0}x^2\sin(1/x)=0.
 $$
-Defining the function to equal $0$ at $x=0$ makes it continuous there, even though its oscillatory factor alone remains discontinuous. More generally, if $|g(x)|\le M$, then $|f(x)g(x)|\le M|f(x)|\to0$ whenever $f(x)\to0$.
+Defining the function to equal $0$ at $x=0$ makes it continuous there, even though its oscillatory factor alone remains discontinuous. More generally, if $|g(x)|\le M$, then
+$$
+|f(x)g(x)|\le M|f(x)|,
+$$
+so a bounded factor times a factor tending to zero also tends to zero.
 :::
 
-## Differentiation rules {#sec-0-2-2}
+For a rational expression at infinity, divide every term in the numerator and denominator by the highest power that appears. This exposes the terms that vanish and the leading terms that remain.
+
+::: {#exm-P02-rational-limit-infinity}
+## A rational-function limit at infinity
+Compute
+$$
+\lim_{x\to\infty}\frac{5x^2-3x+1}{2x^2+7}.
+$$
+The highest power is $x^2$. Divide every numerator and denominator term by $x^2$:
+$$
+\begin{aligned}
+\frac{5x^2-3x+1}{2x^2+7}
+&=\frac{\dfrac{5x^2}{x^2}-\dfrac{3x}{x^2}+\dfrac{1}{x^2}}
+{\dfrac{2x^2}{x^2}+\dfrac{7}{x^2}}\\
+&=\frac{5-\dfrac3x+\dfrac1{x^2}}
+{2+\dfrac7{x^2}}.
+\end{aligned}
+$$
+Now
+$$
+\lim_{x\to\infty}\frac1x=0
+\qquad\text{and}\qquad
+\lim_{x\to\infty}\frac1{x^2}=0.
+$$
+The denominator limit is $2$, which is nonzero, so
+$$
+\begin{aligned}
+\lim_{x\to\infty}\frac{5x^2-3x+1}{2x^2+7}
+&=\frac{5-3(0)+0}{2+7(0)}\\
+&=\frac{5-0+0}{2+0}\\
+&=\frac52.
+\end{aligned}
+$$
+Thus the leading coefficients determine this limit. More generally, a polynomial's leading term determines its eventual scale, while exponential growth dominates every fixed positive power:
+$$
+\lim_{x\to\infty}\frac{x^r}{e^x}=0
+\qquad(r>0).
+$$
+:::
+
+::: {#rem-P02-limits-rigorous .margin}
+## ⚠️ Where this gets rigorous
+Chapter I.2 proves the limit laws and standard limiting principles from completeness. Here the laws are computational tools, and no $\varepsilon$-$\delta$ proofs are required.
+:::
+
+## Limits of sequences {#sec-0-2-2}
+
+A sequence is an ordered list that continues: first term, second term, third term, and so on. Unlike a function limit near one input, a sequence limit asks what happens far out in the list. Initial terms may be irregular; convergence concerns the eventual tail.
+
+This idea matters whenever a process is repeated. If later terms settle as close as desired to one number, that number summarizes the list's long-run behavior. If different tails keep returning to separated values, no single number can serve as that summary.
+
+We write a sequence as
+$$
+(a_n)_{n\ge1}=a_1,a_2,a_3,\ldots,
+$$
+where $n$ is the position and $a_n$ is the term in that position.
+
+::: {#def-P02-sequence-limit}
+## Limit of a sequence
+The sequence $(a_n)_{n\ge1}$ converges to $a$, written
+$$
+a_n\to a
+\qquad\text{or}\qquad
+\lim_{n\to\infty}a_n=a,
+$$
+when for every tolerance $\varepsilon>0$ there is a position $N$ such that
+$$
+n\ge N\implies |a_n-a|<\varepsilon.
+$$
+If no such $a$ exists, the sequence diverges.
+:::
+
+This definition is used to state precisely that every sufficiently late term lies as close as requested to one number.
+
+The tolerance reading is the same challenge as for function limits. You name how close the terms must be to $a$; I must name a position after which every term meets that request. A few early terms outside the requested band do not matter.
+
+::: {#prp-P02-sequence-facts}
+## Basic facts about convergent sequences
+The sum, difference, product, quotient with nonzero denominator limit, power, order, and squeeze laws in @thm-P02-limit-laws carry over verbatim to sequence limits. In addition:
+
+1. Every convergent sequence is bounded: all of its terms lie between two finite numbers.
+2. Every bounded increasing sequence converges.
+3. If $a_n\to a$ and $f$ is continuous at $a$, then $f(a_n)\to f(a)$.
+4. Three standard limits are
+   $$
+   \frac1n\to0,
+   \qquad
+   r^n\to0\quad\text{when }|r|<1,
+   \qquad
+   \left(1+\frac{x}{n}\right)^n\to e^x
+   $$
+   for each fixed real number $x$.
+:::
+
+These facts are used to calculate sequence limits and to recognize convergence without finding a formula for every late term.
+
+Bounded means that some finite lower and upper barriers contain every term. Increasing means $a_{n+1}\ge a_n$ for every position. An increasing sequence can converge only if it cannot climb without bound; its limit is the least upper barrier supplied by completeness. Chapter I.2 proves these statements.
+
+::: {#exm-P02-rational-sequence}
+## A rational sequence
+Find the limit of
+$$
+a_n=\frac{3n^2-n}{2n^2+5}.
+$$
+Divide every term by the highest power, $n^2$:
+$$
+\begin{aligned}
+a_n
+&=\frac{\dfrac{3n^2}{n^2}-\dfrac{n}{n^2}}
+{\dfrac{2n^2}{n^2}+\dfrac5{n^2}}\\
+&=\frac{3-\dfrac1n}{2+\dfrac5{n^2}}.
+\end{aligned}
+$$
+The standard limit $1/n\to0$ also gives
+$$
+\frac1{n^2}=\left(\frac1n\right)^2\to0^2=0.
+$$
+The denominator tends to $2$, so the quotient law applies:
+$$
+\begin{aligned}
+\lim_{n\to\infty}a_n
+&=\frac{3-\lim_{n\to\infty}\dfrac1n}
+{2+5\lim_{n\to\infty}\dfrac1{n^2}}\\
+&=\frac{3-0}{2+5(0)}\\
+&=\frac3{2}.
+\end{aligned}
+$$
+Therefore $a_n\to3/2$.
+:::
+
+::: {#exm-P02-divergent-sequence}
+## A sequence that does not converge
+Let
+$$
+a_n=(-1)^n.
+$$
+The first six terms are
+$$
+a_1=-1,\quad a_2=1,\quad a_3=-1,\quad
+a_4=1,\quad a_5=-1,\quad a_6=1.
+$$
+Every even-indexed term equals $1$:
+$$
+a_{2k}=(-1)^{2k}=\left((-1)^2\right)^k=1^k=1.
+$$
+Every odd-indexed term equals $-1$:
+$$
+\begin{aligned}
+a_{2k+1}
+&=(-1)^{2k+1}\\
+&=(-1)^{2k}(-1)\\
+&=1(-1)\\
+&=-1.
+\end{aligned}
+$$
+The sequence therefore keeps returning to two values separated by $2$, no matter how far out one goes. Its even terms head to $1$ while its odd terms head to $-1$. A convergent sequence cannot have two different tail limits, so $((-1)^n)_{n\ge1}$ diverges.
+:::
+
+::: {#rem-P02-bounded-not-convergent}
+## ⚠️ Bounded does not mean convergent
+Every convergent sequence is bounded, but the reverse statement is false. The sequence $((-1)^n)_{n\ge1}$ stays between $-1$ and $1$ and still does not converge.
+:::
+
+::: {#rem-P02-sequences-rigorous .margin}
+## ⚠️ Where this gets rigorous
+Chapter I.2 derives sequence convergence, boundedness of convergent sequences, and monotone convergence from the completeness of the real numbers.
+:::
+
+## The derivative {#sec-0-2-3}
+
+Suppose a graph rises between two points. Dividing its vertical change by its horizontal change gives the average rate of change, which is the slope of the secant line through those points. That average describes an interval, not what happens at one instant.
+
+To focus on one point, move the second point closer to the first. If the secant slopes approach one number, the limiting line is the tangent line and that number is the derivative. Thus a derivative is built from a limit of average rates.
+
+For a function $f$, the average rate of change from input $x$ to input $x+h$ is
+$$
+\frac{f(x+h)-f(x)}{(x+h)-x}
+=\frac{f(x+h)-f(x)}{h},
+\qquad h\ne0.
+$$
+As $h$ approaches zero, the second input approaches the first.
+
+![Secant lines through $(x,f(x))$ and $(x+h,f(x+h))$ approach the tangent line as $h\to0$; the derivative is the tangent's slope.](../../figures/secant-tangent.svg){#fig-secant-tangent}
 
 ::: {#def-P02-derivative}
 ## Derivative
@@ -119,6 +451,137 @@ f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h},
 $$
 when this limit exists. Differentiability implies continuity at the same point. Higher derivatives are written $f''$, $f^{(3)}$, and in general $f^{(k)}$, with $f^{(0)}=f$.
 :::
+
+This definition is used to turn an average rate over a shrinking interval into an instantaneous rate at one input.
+
+There are two useful readings of $f'(x)$. Geometrically, it is the slope of the tangent line to the graph at the point. In a changing process, it is the instantaneous rate at which the output changes with the input. The notations
+$$
+f'(x),\qquad \frac{df}{dx},\qquad\text{and}\qquad
+\frac{d}{dx}f(x)
+$$
+name the same single-variable derivative. The symbol $d/dx$ can be read as an instruction: differentiate the expression that follows with respect to $x$.
+
+::: {#exm-P02-derivative-from-definition}
+## Two derivatives from the definition
+First let $f(x)=x^2$. Substitute this formula into the difference quotient:
+$$
+\begin{aligned}
+f'(x)
+&=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\\
+&=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}.
+\end{aligned}
+$$
+Expand the square and simplify while $h\ne0$:
+$$
+\begin{aligned}
+\frac{(x+h)^2-x^2}{h}
+&=\frac{x^2+2xh+h^2-x^2}{h}\\
+&=\frac{2xh+h^2}{h}\\
+&=\frac{h(2x+h)}{h}\\
+&=2x+h.
+\end{aligned}
+$$
+Now take the limit:
+$$
+\begin{aligned}
+f'(x)
+&=\lim_{h\to0}(2x+h)\\
+&=2x+0\\
+&=2x.
+\end{aligned}
+$$
+For example, at $x=3$ the tangent slope is
+$$
+f'(3)=2(3)=6.
+$$
+
+Next let $g(x)=1/x$, where $x\ne0$. The definition gives
+$$
+\begin{aligned}
+g'(x)
+&=\lim_{h\to0}\frac{g(x+h)-g(x)}{h}\\
+&=\lim_{h\to0}\frac{\dfrac1{x+h}-\dfrac1x}{h}.
+\end{aligned}
+$$
+Put the two fractions over their common denominator:
+$$
+\begin{aligned}
+\frac1{x+h}-\frac1x
+&=\frac{x}{x(x+h)}-\frac{x+h}{x(x+h)}\\
+&=\frac{x-(x+h)}{x(x+h)}\\
+&=\frac{x-x-h}{x(x+h)}\\
+&=\frac{-h}{x(x+h)}.
+\end{aligned}
+$$
+Substitute this result into the difference quotient and cancel only while $h\ne0$:
+$$
+\begin{aligned}
+\frac{\dfrac1{x+h}-\dfrac1x}{h}
+&=\frac{-h}{x(x+h)}\cdot\frac1h\\
+&=\frac{-h}{hx(x+h)}\\
+&=-\frac1{x(x+h)}.
+\end{aligned}
+$$
+Therefore
+$$
+\begin{aligned}
+g'(x)
+&=\lim_{h\to0}\left(-\frac1{x(x+h)}\right)\\
+&=-\frac1{x(x+0)}\\
+&=-\frac1{x^2}.
+\end{aligned}
+$$
+:::
+
+A two-sided derivative exists only when the difference quotient has the same limit from negative and positive values of $h$. These are the left-hand and right-hand derivatives.
+
+::: {#exm-P02-absolute-value-not-differentiable}
+## A corner with no derivative
+Let $f(x)=|x|$ and examine $x=0$. Because $f(0)=0$, the difference quotient is
+$$
+\begin{aligned}
+\frac{f(0+h)-f(0)}{h}
+&=\frac{|h|-|0|}{h}\\
+&=\frac{|h|-0}{h}\\
+&=\frac{|h|}{h}.
+\end{aligned}
+$$
+For $h>0$, $|h|=h$, so the right-hand derivative is
+$$
+\begin{aligned}
+\lim_{h\to0^+}\frac{|h|}{h}
+&=\lim_{h\to0^+}\frac{h}{h}\\
+&=\lim_{h\to0^+}1\\
+&=1.
+\end{aligned}
+$$
+For $h<0$, $|h|=-h$, so the left-hand derivative is
+$$
+\begin{aligned}
+\lim_{h\to0^-}\frac{|h|}{h}
+&=\lim_{h\to0^-}\frac{-h}{h}\\
+&=\lim_{h\to0^-}(-1)\\
+&=-1.
+\end{aligned}
+$$
+The one-sided derivatives are different. Hence $f'(0)$ does not exist. The graph is continuous at $0$ but has a corner there, showing that continuity does not imply differentiability.
+:::
+
+::: {#rem-P02-derivative-slips}
+## ⚠️ Do not substitute zero too early
+In a difference quotient, substituting $h=0$ first produces division by zero. Keep $h\ne0$, simplify the quotient, and only then take the limit as $h$ approaches zero.
+:::
+
+::: {#rem-P02-derivatives-rigorous .margin}
+## ⚠️ Where this gets rigorous
+Chapter I.4 develops derivatives from limits and explains precisely why differentiability implies continuity and when one-sided derivatives combine.
+:::
+
+## Differentiation rules {#sec-0-2-4}
+
+Computing every derivative from the difference quotient would repeat the same algebra many times. Differentiation rules package those repeated arguments. Once the pieces of an expression are recognized, a rule turns the derivative into a shorter calculation.
+
+The important skill is choosing the rule from the expression's outer structure. A sum calls for linearity, a multiplication calls for the product rule, a division calls for the quotient rule, and one function placed inside another calls for the chain rule.
 
 ::: {#thm-P02-differentiation-rules}
 ## Differentiation rules
@@ -161,9 +624,11 @@ Derivative notation is interchangeable when dimensions are clear: $f'(x)$, $df/d
 | $\arcsin x$ | $1/\sqrt{1-x^2}$ | $|x|<1$ |
 | $\arccos x$ | $-1/\sqrt{1-x^2}$ | $|x|<1$ |
 | $\arctan x$ | $1/(1+x^2)$ | $x\in\mathbb R$ |
-| $\sinh x$ | $\cosh x$ | $x\in\mathbb R$ |
-| $\cosh x$ | $\sinh x$ | $x\in\mathbb R$ |
 :::
+
+These rules are used to differentiate formulas by their arithmetic and compositional structure.
+
+Use the linearity rule when an expression is a sum of constant multiples. Use the product rule when two varying factors are multiplied; differentiating only one factor at a time accounts for both sources of change. Use the quotient rule when one varying expression is divided by another and the denominator is nonzero. Use the chain rule when an outer function receives the output of an inner function. Use the inverse-function rule when a known one-to-one function has been solved backward. Use logarithmic differentiation when logarithms turn a difficult product, quotient, or variable power into simpler sums and multiples. Use implicit differentiation when the dependent variable has not been isolated. Use the parameter form when both the input and output are described through another variable.
 
 For a composite expression, the table entries acquire the inner derivative. For example,
 $$
@@ -174,34 +639,227 @@ $$
 \frac{d}{dx}[g(x)]^r=r[g(x)]^{r-1}g'(x).
 $$
 
-::: {#exm-P02-implicit-differentiation}
-## Implicit differentiation of a circle
-Suppose $x$ and $y=y(x)$ satisfy $x^2+y^2=25$. Differentiating both sides with respect to $x$ and applying the chain rule to $y(x)^2$ gives
+::: {#exm-P02-two-product-rules}
+## Two product-rule calculations
+Let
 $$
-2x+2y\frac{dy}{dx}=0.
+p(x)=x^2e^x.
 $$
-At points where $y\ne0$,
+Choose the two factors
 $$
-\frac{dy}{dx}=-\frac{x}{y}.
+f(x)=x^2,\qquad g(x)=e^x,\qquad
+f'(x)=2x,\qquad g'(x)=e^x.
 $$
-On the upper semicircle, $y=\sqrt{25-x^2}$, direct differentiation gives the same result. At $(3,4)$ the tangent slope is $-3/4$. At $(5,0)$ the formula has zero denominator, corresponding to a vertical tangent rather than a finite derivative $dy/dx$. Thus the algebraic restriction $y\ne0$ records a genuine geometric boundary of this coordinate description.
+Substitute all four pieces into $(fg)'=f'g+fg'$ before simplifying:
+$$
+\begin{aligned}
+p'(x)
+&=f'(x)g(x)+f(x)g'(x)\\
+&=(2x)e^x+(x^2)e^x\\
+&=e^x(2x+x^2)\\
+&=xe^x(x+2).
+\end{aligned}
+$$
+
+For a second example, let
+$$
+q(x)=(x+1)\sin x.
+$$
+Now choose
+$$
+f(x)=x+1,\qquad g(x)=\sin x,\qquad
+f'(x)=1,\qquad g'(x)=\cos x.
+$$
+The product rule gives
+$$
+\begin{aligned}
+q'(x)
+&=f'(x)g(x)+f(x)g'(x)\\
+&=(1)(\sin x)+(x+1)(\cos x)\\
+&=\sin x+(x+1)\cos x.
+\end{aligned}
+$$
+:::
+
+::: {#exm-P02-two-quotient-rules}
+## Two quotient-rule calculations
+Let
+$$
+r(x)=\frac{x^2+1}{x},\qquad x\ne0.
+$$
+Set
+$$
+f(x)=x^2+1,\qquad g(x)=x,\qquad
+f'(x)=2x,\qquad g'(x)=1.
+$$
+Substitute into the quotient rule:
+$$
+\begin{aligned}
+r'(x)
+&=\frac{f'(x)g(x)-f(x)g'(x)}{[g(x)]^2}\\
+&=\frac{(2x)(x)-(x^2+1)(1)}{x^2}\\
+&=\frac{2x^2-x^2-1}{x^2}\\
+&=\frac{x^2-1}{x^2}.
+\end{aligned}
+$$
+
+For a second example, let
+$$
+s(x)=\frac{e^x}{1+x},\qquad x\ne-1.
+$$
+Choose
+$$
+f(x)=e^x,\qquad g(x)=1+x,\qquad
+f'(x)=e^x,\qquad g'(x)=1.
+$$
+Then
+$$
+\begin{aligned}
+s'(x)
+&=\frac{f'(x)g(x)-f(x)g'(x)}{[g(x)]^2}\\
+&=\frac{e^x(1+x)-e^x(1)}{(1+x)^2}\\
+&=\frac{e^x(1+x-1)}{(1+x)^2}\\
+&=\frac{xe^x}{(1+x)^2}.
+\end{aligned}
+$$
 :::
 
 ::: {#exm-P02-chain-rule}
 ## Chain rule for a Gaussian-shaped exponential
-Let $q(x)=e^{-x^2/2}$. With outer function $F(u)=e^u$ and inner function $u(x)=-x^2/2$, the chain rule gives
+Let
 $$
-q'(x)=F'(u(x))u'(x)=e^{-x^2/2}(-x)=-xe^{-x^2/2}.
+q(x)=e^{-x^2/2}.
 $$
-Differentiating once more, now using the product rule as well as the chain rule,
+Choose outer function $F(u)=e^u$ and inner function
 $$
-q''(x)=-e^{-x^2/2}+x^2e^{-x^2/2}=(x^2-1)e^{-x^2/2}.
+u(x)=-\frac{x^2}{2}.
 $$
-The factors have distinct origins: $-x$ is the derivative of the exponent, while the exponential is unchanged by the outer differentiation.
+Their derivatives are
+$$
+F'(u)=e^u
+\qquad\text{and}\qquad
+u'(x)=-\frac{2x}{2}=-x.
+$$
+Substitute into the chain rule:
+$$
+\begin{aligned}
+q'(x)
+&=F'(u(x))u'(x)\\
+&=e^{-x^2/2}(-x)\\
+&=-xe^{-x^2/2}.
+\end{aligned}
+$$
+Differentiate once more. Write
+$$
+q'(x)=f(x)g(x),\qquad
+f(x)=-x,\qquad g(x)=e^{-x^2/2}.
+$$
+The needed derivatives are
+$$
+f'(x)=-1
+\qquad\text{and}\qquad
+g'(x)=-xe^{-x^2/2}.
+$$
+Substitution into the product rule gives
+$$
+\begin{aligned}
+q''(x)
+&=f'(x)g(x)+f(x)g'(x)\\
+&=(-1)e^{-x^2/2}+(-x)(-xe^{-x^2/2})\\
+&=-e^{-x^2/2}+x^2e^{-x^2/2}\\
+&=(x^2-1)e^{-x^2/2}.
+\end{aligned}
+$$
+The factor $-x$ in the first derivative comes from differentiating the exponent; it cannot be omitted.
+:::
+
+::: {#exm-P02-twofold-chain-rule}
+## A two-fold chain rule
+Differentiate
+$$
+h(x)=\log\!\left(1+e^{-x^2}\right).
+$$
+This expression has three layers. Set
+$$
+u(x)=-x^2,\qquad v(u)=1+e^u,\qquad F(v)=\log v.
+$$
+Then
+$$
+u'(x)=-2x,\qquad v'(u)=e^u,\qquad F'(v)=\frac1v.
+$$
+The chain rule across all layers is
+$$
+h'(x)=F'(v(u(x)))\,v'(u(x))\,u'(x).
+$$
+Substitute each piece before simplifying:
+$$
+\begin{aligned}
+h'(x)
+&=\frac{1}{1+e^{-x^2}}\,e^{-x^2}(-2x)\\
+&=\frac{-2xe^{-x^2}}{1+e^{-x^2}}.
+\end{aligned}
+$$
+Multiplying numerator and denominator by $e^{x^2}$ gives an equivalent form:
+$$
+\begin{aligned}
+h'(x)
+&=\frac{-2xe^{-x^2}e^{x^2}}{(1+e^{-x^2})e^{x^2}}\\
+&=\frac{-2xe^0}{e^{x^2}+e^0}\\
+&=-\frac{2x}{1+e^{x^2}}.
+\end{aligned}
+$$
+:::
+
+::: {#exm-P02-implicit-differentiation}
+## Implicit differentiation of a circle
+Suppose $x$ and $y=y(x)$ satisfy
+$$
+x^2+y^2=25.
+$$
+Differentiate every term with respect to $x$:
+$$
+\frac{d}{dx}(x^2)+\frac{d}{dx}(y(x)^2)
+=\frac{d}{dx}(25).
+$$
+The power rule gives $2x$ for the first term. The second term needs the chain rule because $y$ depends on $x$:
+$$
+\frac{d}{dx}(y(x)^2)=2y(x)\frac{dy}{dx}.
+$$
+Therefore
+$$
+2x+2y\frac{dy}{dx}=0.
+$$
+Solve for the derivative one algebraic step at a time:
+$$
+\begin{aligned}
+2y\frac{dy}{dx}&=-2x,\\
+\frac{dy}{dx}&=\frac{-2x}{2y},\\
+\frac{dy}{dx}&=-\frac{x}{y},\qquad y\ne0.
+\end{aligned}
+$$
+On the upper semicircle,
+$$
+y=\sqrt{25-x^2}=(25-x^2)^{1/2}.
+$$
+Direct differentiation gives the same result:
+$$
+\begin{aligned}
+\frac{dy}{dx}
+&=\frac12(25-x^2)^{-1/2}(-2x)\\
+&=-x(25-x^2)^{-1/2}\\
+&=-\frac{x}{\sqrt{25-x^2}}\\
+&=-\frac{x}{y}.
+\end{aligned}
+$$
+At $(3,4)$ the tangent slope is
+$$
+\left.\frac{dy}{dx}\right|_{(3,4)}=-\frac34.
+$$
+At $(5,0)$ the formula has a zero denominator, corresponding to a vertical tangent rather than a finite derivative $dy/dx$. Thus the restriction $y\ne0$ records a geometric boundary of this coordinate description.
 :::
 
 ::: {#thm-P02-lhopital}
-## L'Hôpital's rule
+## L'Hopital's rule
 Suppose $f$ and $g$ are differentiable on a punctured one-sided neighborhood of a limiting point, $g'(x)\ne0$ there, and $f(x)/g(x)$ has the indeterminate form $0/0$ or $\infty/\infty$. If $\lim f'(x)/g'(x)$ exists as a finite or infinite limit, then
 $$
 \lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}.
@@ -209,15 +867,321 @@ $$
 The limiting point may be finite or infinite. Products, differences, and powers must first be rewritten into a quotient with one of the two admissible indeterminate forms; expressions such as $0\cdot\infty$, $\infty-\infty$, $1^\infty$, $0^0$, and $\infty^0$ are not direct inputs to the rule.
 :::
 
+This rule is used to evaluate a quotient limit only after substitution produces $0/0$ or $\infty/\infty$ and its hypotheses are checked.
+
 ::: {#exm-P02-lhopital-cosine}
 ## Evaluating a trigonometric limit
-For
+Consider
 $$
-\lim_{x\to0}\frac{1-\cos x}{x^2},
+\lim_{x\to0}\frac{1-\cos x}{x^2}.
 $$
-both numerator and denominator tend to $0$. One application of @thm-P02-lhopital gives $\lim_{x\to0}\sin x/(2x)$, which is still of type $0/0$. A second application gives
+Substitution into the numerator and denominator gives
 $$
-\lim_{x\to0}\frac{\cos x}{2}=\frac12.
+1-\cos0=1-1=0
+\qquad\text{and}\qquad
+0^2=0,
 $$
-The same value follows from the standard limit $(1-\cos x)/x^2\to1/2$; L'Hôpital's rule supplies an independent calculation once its hypotheses are met.
+so the form is $0/0$. Differentiate the numerator and denominator separately:
+$$
+\frac{d}{dx}(1-\cos x)=0-(-\sin x)=\sin x
+$$
+and
+$$
+\frac{d}{dx}(x^2)=2x.
+$$
+One application of @thm-P02-lhopital gives
+$$
+\lim_{x\to0}\frac{1-\cos x}{x^2}
+=\lim_{x\to0}\frac{\sin x}{2x}.
+$$
+Substitution again gives $0/0$, because
+$$
+\sin0=0
+\qquad\text{and}\qquad
+2(0)=0.
+$$
+Differentiate numerator and denominator again:
+$$
+\frac{d}{dx}(\sin x)=\cos x
+\qquad\text{and}\qquad
+\frac{d}{dx}(2x)=2.
+$$
+The second application gives
+$$
+\begin{aligned}
+\lim_{x\to0}\frac{\sin x}{2x}
+&=\lim_{x\to0}\frac{\cos x}{2}\\
+&=\frac{\cos0}{2}\\
+&=\frac12.
+\end{aligned}
+$$
+The same value is listed in @prp-P02-standard-limits; L'Hopital's rule supplies another calculation once its hypotheses are met.
 :::
+
+::: {#rem-P02-differentiation-slips}
+## ⚠️ Three common differentiation slips
+Do not forget the inner derivative in the chain rule. Do not differentiate a product as $f'g'$; use $f'g+fg'$. Do not apply L'Hopital's rule unless a quotient first has the form $0/0$ or $\infty/\infty$.
+:::
+
+::: {#rem-P02-differentiation-rigorous .margin}
+## ⚠️ Where this gets rigorous
+Chapter I.4 derives the differentiation rules and L'Hopital's rule from limit arguments. This chapter concentrates on recognizing and applying them.
+:::
+
+## What derivatives are for: monotonicity, extrema, and convexity {#sec-0-2-5}
+
+A derivative does more than report a tangent slope. Its sign tells whether a graph is rising or falling. Changes in that sign locate peaks and valleys, so derivatives turn a geometric search into a calculation.
+
+On a finite closed interval, the largest and smallest outputs may occur at an interior turning point or at an endpoint. A reliable procedure is therefore to find all interior candidates, evaluate the function at every candidate and endpoint, and compare the resulting values.
+
+::: {#prp-P02-monotonicity}
+## Derivative signs and monotonicity
+Let $f$ be differentiable on an interval.
+
+- If $f'(x)>0$ throughout the interval, then $f$ is strictly increasing there.
+- If $f'(x)<0$ throughout the interval, then $f$ is strictly decreasing there.
+- If $f'(x)=0$ throughout the interval, then $f$ is constant there.
+:::
+
+This proposition is used to read the direction of a graph from the sign of its derivative.
+
+The one-line reason is the mean value theorem: the change between any two function values equals a derivative value between them times the change in input. Chapter I.4 (@sec-I-4) states and proves that theorem.
+
+::: {#def-P02-critical-point}
+## Extrema and critical points
+A local maximum of $f$ at $c$ is a value $f(c)$ at least as large as nearby function values, and a local minimum is a value at most as large as nearby function values. An absolute maximum or minimum compares $f(c)$ with every value on the entire domain under consideration.
+
+An interior point $c$ in the domain of $f$ is a critical point when
+$$
+f'(c)=0
+$$
+or when $f'(c)$ does not exist. Every interior local extremum occurs at a critical point, although a critical point need not be an extremum.
+:::
+
+This definition is used to create the list of interior candidates for maxima and minima.
+
+The qualification "interior" matters because endpoints can be absolute extrema without having two-sided derivatives. The qualification "candidate" matters because a horizontal tangent can occur where a function keeps increasing rather than turns.
+
+::: {#prp-P02-derivative-tests}
+## First- and second-derivative tests
+At a critical point $c$:
+
+- If $f'$ changes from positive to negative at $c$, then $f(c)$ is a local maximum.
+- If $f'$ changes from negative to positive at $c$, then $f(c)$ is a local minimum.
+- If $f'$ has the same sign on both sides of $c$, then $f(c)$ is neither a local maximum nor a local minimum.
+- If $f'(c)=0$ and $f''(c)>0$, then $f(c)$ is a local minimum.
+- If $f'(c)=0$ and $f''(c)<0$, then $f(c)$ is a local maximum.
+
+For a continuous function on a closed bounded interval, absolute extrema can be found by comparing the values at all interior critical points and both endpoints.
+:::
+
+These tests are used to classify critical points and to find absolute extrema on closed bounded intervals.
+
+If $f''(c)=0$, the second-derivative test gives no answer; use the first-derivative test or another direct comparison. The existence of absolute maximum and minimum values on a closed bounded interval is guaranteed by the extreme value theorem of Chapter I.4 (@sec-I-4).
+
+::: {#exm-P02-classify-extrema}
+## Classifying extrema on the real line
+Find and classify the extrema of
+$$
+f(x)=x^3-3x
+$$
+on $\mathbb R$. Differentiate term by term:
+$$
+\begin{aligned}
+f'(x)
+&=\frac{d}{dx}(x^3)-\frac{d}{dx}(3x)\\
+&=3x^2-3\\
+&=3(x^2-1)\\
+&=3(x-1)(x+1).
+\end{aligned}
+$$
+The derivative exists everywhere, so critical points occur where it is zero:
+$$
+\begin{aligned}
+3(x-1)(x+1)&=0,\\
+(x-1)(x+1)&=0,\\
+x-1=0&\quad\text{or}\quad x+1=0,\\
+x=1&\quad\text{or}\quad x=-1.
+\end{aligned}
+$$
+Test one input in each of the three intervals cut out by these points. For $x=-2$,
+$$
+\begin{aligned}
+f'(-2)
+&=3(-2-1)(-2+1)\\
+&=3(-3)(-1)\\
+&=9>0.
+\end{aligned}
+$$
+For $x=0$,
+$$
+\begin{aligned}
+f'(0)
+&=3(0-1)(0+1)\\
+&=3(-1)(1)\\
+&=-3<0.
+\end{aligned}
+$$
+For $x=2$,
+$$
+\begin{aligned}
+f'(2)
+&=3(2-1)(2+1)\\
+&=3(1)(3)\\
+&=9>0.
+\end{aligned}
+$$
+Thus $f$ increases before $-1$, decreases between $-1$ and $1$, and increases after $1$. The sign changes from positive to negative at $-1$, so there is a local maximum there. Its value is
+$$
+\begin{aligned}
+f(-1)
+&=(-1)^3-3(-1)\\
+&=-1+3\\
+&=2.
+\end{aligned}
+$$
+The sign changes from negative to positive at $1$, so there is a local minimum there. Its value is
+$$
+\begin{aligned}
+f(1)
+&=1^3-3(1)\\
+&=1-3\\
+&=-2.
+\end{aligned}
+$$
+There are no absolute extrema on $\mathbb R$. As positive inputs grow, $x^3-3x$ grows without bound, and as negative inputs decrease without bound, $x^3-3x$ decreases without bound.
+:::
+
+::: {#exm-P02-extrema-on-interval}
+## Absolute extrema on a closed interval
+Find the maximum and minimum of
+$$
+f(x)=xe^{-x}
+$$
+on $[0,3]$. Apply the product rule with
+$$
+u(x)=x,\qquad v(x)=e^{-x},\qquad
+u'(x)=1,\qquad v'(x)=-e^{-x}.
+$$
+Then
+$$
+\begin{aligned}
+f'(x)
+&=u'(x)v(x)+u(x)v'(x)\\
+&=(1)e^{-x}+x(-e^{-x})\\
+&=e^{-x}-xe^{-x}\\
+&=e^{-x}(1-x).
+\end{aligned}
+$$
+The exponential factor is positive for every real $x$, so $f'(x)=0$ exactly when
+$$
+\begin{aligned}
+e^{-x}(1-x)&=0,\\
+1-x&=0,\\
+x&=1.
+\end{aligned}
+$$
+The interior critical point is $1$. Evaluate the function at that point and at both endpoints:
+$$
+\begin{aligned}
+f(0)&=0e^0=0(1)=0,\\
+f(1)&=1e^{-1}=\frac1e,\\
+f(3)&=3e^{-3}=\frac3{e^3}.
+\end{aligned}
+$$
+All values except $f(0)$ are positive, so $f(0)=0$ is the absolute minimum. For the other two values,
+$$
+\frac1e\approx0.3679
+\qquad\text{and}\qquad
+\frac3{e^3}\approx0.1494.
+$$
+Therefore
+$$
+\frac1e>\frac3{e^3},
+$$
+and the absolute maximum is $f(1)=1/e$. The complete result is
+$$
+\text{absolute minimum }0\text{ at }x=0,
+\qquad
+\text{absolute maximum }\frac1e\text{ at }x=1.
+$$
+:::
+
+::: {#rem-P02-convexity-pointer .margin}
+## Convexity points forward
+When $f''(x)\ge0$ on an interval, the graph bends upward: it lies above each tangent line and below each chord joining two graph points. This is the informal picture; Part VII (@sec-VII-1) develops the precise theory of convex functions.
+:::
+
+::: {#rem-P02-extrema-slips}
+## ⚠️ Check all candidates
+Solving $f'(x)=0$ finds candidates, not guaranteed extrema. Include points where the derivative fails to exist, classify interior candidates, and include both endpoints when finding absolute extrema on a closed interval.
+:::
+
+::: {#rem-P02-extrema-rigorous .margin}
+## ⚠️ Where this gets rigorous
+Chapter I.4 supplies the mean value arguments behind derivative tests, Chapter II.2 proves the extreme value theorem, and Part VII gives the full definition and theory of convexity.
+:::
+
+## Practice {#sec-0-2-6}
+
+Work each problem by writing the relevant rule before simplifying.
+
+1. Compute $\displaystyle\lim_{x\to3}\frac{x^2-9}{x-3}$ by algebra.
+2. Find $\displaystyle\lim_{n\to\infty}\frac{4n+1}{2n-3}$.
+3. Use the definition of the derivative to differentiate $f(x)=x^2+3x$.
+4. Differentiate $g(x)=x^2\sin(x^3)$ using the product and chain rules.
+5. Find and classify the extrema of $h(x)=x^2-4x+1$ on $\mathbb R$.
+
+**Answers.**
+
+1. Factor, cancel for $x\ne3$, and then take the limit:
+   $$
+   \begin{aligned}
+   \lim_{x\to3}\frac{x^2-9}{x-3}
+   &=\lim_{x\to3}\frac{(x-3)(x+3)}{x-3}\\
+   &=\lim_{x\to3}(x+3)\\
+   &=3+3=6.
+   \end{aligned}
+   $$
+2. Divide numerator and denominator by $n$:
+   $$
+   \begin{aligned}
+   \lim_{n\to\infty}\frac{4n+1}{2n-3}
+   &=\lim_{n\to\infty}\frac{4+1/n}{2-3/n}\\
+   &=\frac{4+0}{2-0}\\
+   &=2.
+   \end{aligned}
+   $$
+3. Form, expand, cancel, and take the limit:
+   $$
+   \begin{aligned}
+   f'(x)
+   &=\lim_{h\to0}\frac{(x+h)^2+3(x+h)-(x^2+3x)}h\\
+   &=\lim_{h\to0}\frac{x^2+2xh+h^2+3x+3h-x^2-3x}{h}\\
+   &=\lim_{h\to0}\frac{h(2x+h+3)}h\\
+   &=\lim_{h\to0}(2x+h+3)=2x+3.
+   \end{aligned}
+   $$
+4. Let $u=x^2$ and $v=\sin(x^3)$, so $u'=2x$ and $v'=\cos(x^3)(3x^2)$. Then
+   $$
+   \begin{aligned}
+   g'(x)
+   &=u'v+uv'\\
+   &=(2x)\sin(x^3)+x^2\bigl(\cos(x^3)(3x^2)\bigr)\\
+   &=2x\sin(x^3)+3x^4\cos(x^3).
+   \end{aligned}
+   $$
+5. Differentiate and solve for the critical point:
+   $$
+   \begin{aligned}
+   h'(x)&=2x-4,\\
+   2x-4&=0,\\
+   2x&=4,\\
+   x&=2.
+   \end{aligned}
+   $$
+   Since $h'(x)<0$ for $x<2$ and $h'(x)>0$ for $x>2$, this is a minimum, with
+   $$
+   h(2)=2^2-4(2)+1=4-8+1=-3.
+   $$
+   Because $h(x)$ grows without bound as $|x|$ grows, this is the absolute minimum and there is no maximum on $\mathbb R$.

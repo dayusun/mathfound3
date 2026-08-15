@@ -1,0 +1,1662 @@
+# Determinants, Inverses, and Rank {#sec-0-5}
+
+A square matrix can send many input vectors to output vectors, but one number already reveals whether that action can be undone. That number is the determinant. When it is nonzero, the matrix has an inverse and every compatible square system has exactly one solution. When it is zero, some direction has been collapsed and no inverse exists.
+
+This chapter develops three views of the same issue. Determinants detect collapse, inverses undo matrix multiplication, and rank counts the independent information that remains. The calculations begin with small determinants, proceed through two complete methods for finding a three-by-three inverse, and end with rank computed from pivots.
+
+## The determinant of a $2\times2$ and $3\times3$ matrix {#sec-0-5-1}
+
+Think of a matrix as a rule that moves every point in space. A two-dimensional matrix can stretch a unit square into a parallelogram, and a three-dimensional matrix can stretch a unit cube into a slanted box. The determinant is the single number that records the signed scale factor of this change.
+
+The absolute value of the determinant is the factor by which area or volume is scaled. Its sign records whether orientation is reversed. If the image is flattened into a line or a plane of lower dimension, its area or volume is zero, so the determinant is zero. Thus the determinant answers one central question: does the matrix collapse space?
+
+![The unit square and its image under a $2\times2$ matrix; the area of the image parallelogram is $|\det A|$.](../../figures/det-area.svg){#fig-det-area}
+
+::: {#def-P05-determinant}
+## Determinants in dimensions two and three
+For a two-by-two matrix,
+$$
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+$$
+its determinant is
+$$
+\det(A)
+=\det\begin{pmatrix}a&b\\c&d\end{pmatrix}
+=ad-bc.
+$$
+For a three-by-three matrix, its determinant is the number obtained by a cofactor expansion along any one row or any one column.
+:::
+
+The determinant is used to decide whether a square matrix collapses space and, equivalently, whether it can be inverted.
+
+For example, let
+$$
+A=\begin{pmatrix}2&1\\3&4\end{pmatrix}.
+$$
+Then
+$$
+\begin{aligned}
+\det(A)
+&=2(4)-1(3)\\
+&=8-3\\
+&=5.
+\end{aligned}
+$$
+The associated transformation multiplies area by $|5|=5$ and does not reverse orientation because the determinant is positive. By contrast, if
+$$
+B=\begin{pmatrix}1&2\\2&4\end{pmatrix},
+$$
+then
+$$
+\begin{aligned}
+\det(B)
+&=1(4)-2(2)\\
+&=4-4\\
+&=0.
+\end{aligned}
+$$
+The second row is twice the first, so the transformation collapses the plane onto a line.
+
+::: {#def-P05-cofactor}
+## Minors and cofactors
+For a square matrix $A=(a_{ij})$, delete row $i$ and column $j$. The determinant of the matrix that remains is the minor $M_{ij}$. The corresponding cofactor is
+$$
+C_{ij}=(-1)^{i+j}M_{ij}.
+$$
+The signs of the cofactors follow the checkerboard pattern
+$$
+\begin{pmatrix}
++&-&+&\cdots\\
+-&+&-&\cdots\\
++&-&+&\cdots\\
+\vdots&\vdots&\vdots&\ddots
+\end{pmatrix}.
+$$
+:::
+
+Minors and cofactors are used to reduce a determinant to determinants of smaller matrices.
+
+::: {#thm-P05-cofactor-expansion}
+## Cofactor expansion
+For any fixed row $i$ of an $n\times n$ matrix $A$,
+$$
+\det(A)=a_{i1}C_{i1}+a_{i2}C_{i2}+\cdots+a_{in}C_{in}.
+$$
+For any fixed column $j$,
+$$
+\det(A)=a_{1j}C_{1j}+a_{2j}C_{2j}+\cdots+a_{nj}C_{nj}.
+$$
+Every row and every column gives the same determinant.
+:::
+
+Cofactor expansion is used to compute small determinants by replacing one large calculation with several smaller ones.
+
+::: {#exm-P05-determinant-3x3}
+## A $3\times3$ determinant by cofactors
+Consider
+$$
+C=\begin{pmatrix}1&2&0\\3&-1&4\\2&1&5\end{pmatrix}.
+$$
+Expand along the first row. Its signs are $+,-,+$. The three minors are
+$$
+M_{11}=\det\begin{pmatrix}-1&4\\1&5\end{pmatrix},
+\qquad
+M_{12}=\det\begin{pmatrix}3&4\\2&5\end{pmatrix},
+\qquad
+M_{13}=\det\begin{pmatrix}3&-1\\2&1\end{pmatrix}.
+$$
+Compute each minor without skipping a step:
+$$
+\begin{aligned}
+M_{11}
+&=(-1)(5)-4(1)\\
+&=-5-4\\
+&=-9,
+\end{aligned}
+\qquad
+\begin{aligned}
+M_{12}
+&=3(5)-4(2)\\
+&=15-8\\
+&=7,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+M_{13}
+&=3(1)-(-1)(2)\\
+&=3-(-2)\\
+&=5.
+\end{aligned}
+$$
+Now include the alternating signs:
+$$
+\begin{aligned}
+\det(C)
+&=1M_{11}-2M_{12}+0M_{13}\\
+&=1(-9)-2(7)+0(5)\\
+&=-9-14+0\\
+&=-23.
+\end{aligned}
+$$
+The nonzero answer will later tell us that $C$ is invertible.
+:::
+
+::: {#exm-P05-determinant-two-expansions}
+## The same determinant expanded two ways
+Let
+$$
+D=\begin{pmatrix}2&1&0\\3&-1&4\\0&2&5\end{pmatrix}.
+$$
+First expand along the first row. All three minors are displayed, even though the last coefficient is zero:
+$$
+\begin{aligned}
+\det(D)
+&=2\det\begin{pmatrix}-1&4\\2&5\end{pmatrix}
+-1\det\begin{pmatrix}3&4\\0&5\end{pmatrix}
++0\det\begin{pmatrix}3&-1\\0&2\end{pmatrix}\\
+&=2\bigl((-1)(5)-4(2)\bigr)
+-1\bigl(3(5)-4(0)\bigr)
++0\bigl(3(2)-(-1)(0)\bigr)\\
+&=2(-5-8)-1(15-0)+0(6-0)\\
+&=2(-13)-15+0\\
+&=-26-15\\
+&=-41.
+\end{aligned}
+$$
+
+Now expand down the first column, which contains a zero. The signs down that column are $+,-,+$:
+$$
+\begin{aligned}
+\det(D)
+&=2\det\begin{pmatrix}-1&4\\2&5\end{pmatrix}
+-3\det\begin{pmatrix}1&0\\2&5\end{pmatrix}
++0\det\begin{pmatrix}1&0\\-1&4\end{pmatrix}\\
+&=2\bigl((-1)(5)-4(2)\bigr)
+-3\bigl(1(5)-0(2)\bigr)
++0\bigl(1(4)-0(-1)\bigr)\\
+&=2(-5-8)-3(5-0)+0(4-0)\\
+&=2(-13)-3(5)+0\\
+&=-26-15\\
+&=-41.
+\end{aligned}
+$$
+Both expansions give the same number. The first-column expansion requires only two nonzero terms, so choosing the column with a zero saves work.
+:::
+
+For a three-by-three matrix, the Sarrus diagonal rule is a mnemonic for the same determinant calculation, but it works only for $3\times3$ matrices.
+
+::: {#rem-P05-sarrus}
+## ⚠️ Sarrus does not generalize
+Do not apply the diagonal mnemonic to a matrix of any other size. Cofactor expansion and row reduction work for square matrices of every size.
+:::
+
+## Properties of the determinant {#sec-0-5-2}
+
+Direct cofactor expansion becomes expensive as a matrix grows because every expansion produces several smaller determinants. Row operations provide a faster route: simplify the matrix until it is triangular, then multiply its diagonal entries.
+
+This shortcut works only if the effect of every row operation is recorded. A row replacement preserves the determinant, a row swap reverses its sign, and a row scaling changes its size. The following identities collect these facts and the other rules needed for determinant calculations.
+
+::: {#prp-P05-determinant-identities}
+## Determinant identities
+For $n\times n$ matrices $A$ and $B$ and a scalar $c$,
+$$
+\det(AB)=\det(A)\det(B),
+\qquad
+\det(A^T)=\det(A),
+\qquad
+\det(cA)=c^n\det(A).
+$$
+If $A$ is invertible, then
+$$
+\det(A^{-1})=\frac{1}{\det(A)}.
+$$
+The determinant of a triangular matrix is the product of its diagonal entries.
+
+The three elementary row operations have these effects:
+
+1. Swapping two rows negates the determinant.
+2. Multiplying one row by $c$ multiplies the determinant by $c$.
+3. Adding a multiple of one row to another row leaves the determinant unchanged.
+:::
+
+These identities are used to transform determinant problems into shorter calculations without changing the answer unknowingly.
+
+The scaling identity has exponent $n$ because multiplying the entire matrix by $c$ scales each of its $n$ rows. For example, with
+$$
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix},
+$$
+we have
+$$
+\begin{aligned}
+\det(A)
+&=1(4)-2(3)\\
+&=4-6\\
+&=-2.
+\end{aligned}
+$$
+Since $2A$ has both rows scaled by $2$,
+$$
+\begin{aligned}
+\det(2A)
+&=\det\begin{pmatrix}2&4\\6&8\end{pmatrix}\\
+&=2(8)-4(6)\\
+&=16-24\\
+&=-8,
+\end{aligned}
+$$
+while the identity gives
+$$
+2^2\det(A)=4(-2)=-8.
+$$
+
+The row-scaling rule concerns one row rather than the whole matrix. Scaling only the first row of $A$ by $5$ gives
+$$
+A'=\begin{pmatrix}5&10\\3&4\end{pmatrix}.
+$$
+Direct calculation gives
+$$
+\begin{aligned}
+\det(A')
+&=5(4)-10(3)\\
+&=20-30\\
+&=-10,
+\end{aligned}
+$$
+and the row rule gives the same result:
+$$
+5\det(A)=5(-2)=-10.
+$$
+
+The product, transpose, triangular, and inverse identities can all be checked on small matrices. Let
+$$
+F=\begin{pmatrix}1&2\\0&3\end{pmatrix},
+\qquad
+G=\begin{pmatrix}2&0\\1&1\end{pmatrix}.
+$$
+Because $F$ is triangular,
+$$
+\begin{aligned}
+\det(F)
+&=1(3)\\
+&=3.
+\end{aligned}
+$$
+Direct calculation for $G$ gives
+$$
+\begin{aligned}
+\det(G)
+&=2(1)-0(1)\\
+&=2-0\\
+&=2.
+\end{aligned}
+$$
+First multiply the matrices, showing every entry:
+$$
+\begin{aligned}
+FG
+&=\begin{pmatrix}1&2\\0&3\end{pmatrix}
+\begin{pmatrix}2&0\\1&1\end{pmatrix}\\
+&=\begin{pmatrix}
+1(2)+2(1)&1(0)+2(1)\\
+0(2)+3(1)&0(0)+3(1)
+\end{pmatrix}\\
+&=\begin{pmatrix}2+2&0+2\\0+3&0+3\end{pmatrix}\\
+&=\begin{pmatrix}4&2\\3&3\end{pmatrix}.
+\end{aligned}
+$$
+Its determinant is
+$$
+\begin{aligned}
+\det(FG)
+&=4(3)-2(3)\\
+&=12-6\\
+&=6.
+\end{aligned}
+$$
+The product identity gives the same answer:
+$$
+\begin{aligned}
+\det(F)\det(G)
+&=3(2)\\
+&=6.
+\end{aligned}
+$$
+
+Transposing $F$ reflects its entries across the main diagonal:
+$$
+F^T=\begin{pmatrix}1&0\\2&3\end{pmatrix}.
+$$
+Then
+$$
+\begin{aligned}
+\det(F^T)
+&=1(3)-0(2)\\
+&=3-0\\
+&=3\\
+&=\det(F).
+\end{aligned}
+$$
+Finally, @thm-P05-invertibility-2x2 below gives
+$$
+F^{-1}
+=\frac13\begin{pmatrix}3&-2\\0&1\end{pmatrix}
+=\begin{pmatrix}1&-\frac23\\0&\frac13\end{pmatrix}.
+$$
+Its determinant is
+$$
+\begin{aligned}
+\det(F^{-1})
+&=1\left(\frac13\right)-\left(-\frac23\right)(0)\\
+&=\frac13-0\\
+&=\frac13\\
+&=\frac{1}{\det(F)}.
+\end{aligned}
+$$
+
+::: {#rem-P05-det-not-additive}
+## ⚠️ The determinant is not additive
+In general, $\det(A+B)\ne\det(A)+\det(B)$. Take $A=B=I_2$. Then
+$$
+\begin{aligned}
+\det(A+B)
+&=\det(2I_2)\\
+&=\det\begin{pmatrix}2&0\\0&2\end{pmatrix}\\
+&=2(2)-0(0)\\
+&=4,
+\end{aligned}
+$$
+whereas
+$$
+\begin{aligned}
+\det(A)+\det(B)
+&=\det(I_2)+\det(I_2)\\
+&=1+1\\
+&=2.
+\end{aligned}
+$$
+:::
+
+::: {#exm-P05-determinant-row-reduction}
+## Determinant by row reduction
+Consider
+$$
+B=\begin{pmatrix}1&2&1\\2&1&0\\3&0&2\end{pmatrix}.
+$$
+Start with a row replacement, $R_2\leftarrow R_2-2R_1$:
+$$
+\begin{pmatrix}1&2&1\\2&1&0\\3&0&2\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&2&1\\0&-3&-2\\3&0&2\end{pmatrix}.
+$$
+The new second row was computed entry by entry as
+$$
+(2,1,0)-2(1,2,1)
+=(2-2,1-4,0-2)
+=(0,-3,-2).
+$$
+Next use $R_3\leftarrow R_3-3R_1$:
+$$
+\begin{pmatrix}1&2&1\\0&-3&-2\\3&0&2\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&2&1\\0&-3&-2\\0&-6&-1\end{pmatrix}.
+$$
+Here
+$$
+(3,0,2)-3(1,2,1)
+=(3-3,0-6,2-3)
+=(0,-6,-1).
+$$
+Finally use $R_3\leftarrow R_3-2R_2$:
+$$
+\begin{pmatrix}1&2&1\\0&-3&-2\\0&-6&-1\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&2&1\\0&-3&-2\\0&0&3\end{pmatrix},
+$$
+because
+$$
+(0,-6,-1)-2(0,-3,-2)
+=(0,-6+6,-1+4)
+=(0,0,3).
+$$
+All three operations were row replacements, so none changed the determinant. The final matrix is upper triangular. Therefore
+$$
+\begin{aligned}
+\det(B)
+&=1(-3)(3)\\
+&=-3(3)\\
+&=-9.
+\end{aligned}
+$$
+:::
+
+A swap must be tracked separately. For
+$$
+E=\begin{pmatrix}0&2&1\\1&1&0\\0&3&4\end{pmatrix},
+$$
+swap the first two rows:
+$$
+\begin{pmatrix}0&2&1\\1&1&0\\0&3&4\end{pmatrix}
+\xrightarrow{R_1\leftrightarrow R_2}
+\begin{pmatrix}1&1&0\\0&2&1\\0&3&4\end{pmatrix}.
+$$
+Then use $R_3\leftarrow R_3-\frac32R_2$:
+$$
+\begin{pmatrix}1&1&0\\0&2&1\\0&3&4\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&1&0\\0&2&1\\0&0&\frac52\end{pmatrix}.
+$$
+The determinant after the swap is
+$$
+1(2)\left(\frac52\right)=5.
+$$
+The row replacement did not change it, but the earlier swap negated the original determinant. Hence
+$$
+\det(E)=-5.
+$$
+
+Computing determinants by elimination is usually cheaper than cofactor expansion for larger matrices because elimination avoids the branching collection of smaller determinants.
+
+::: {#thm-P05-invertibility-2x2}
+## The $2\times2$ inverse formula
+For
+$$
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+$$
+$A$ is invertible exactly when $ad-bc\ne0$, and then
+$$
+A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+$$
+:::
+
+This formula is used to invert a two-by-two matrix directly from its four entries.
+
+::: {#thm-P05-invertibility-equivalences}
+## Invertibility equivalences
+For an $n\times n$ matrix $A$, the following statements are equivalent:
+
+1. $\det(A)\ne0$.
+2. $A$ is invertible.
+3. The columns of $A$ are linearly independent.
+4. The rows of $A$ are linearly independent.
+5. The equation $Ax=0$ has only the solution $x=0$.
+6. Every system $Ax=b$ has a unique solution.
+:::
+
+These equivalences are used to move between geometric, algebraic, and computational tests for the same property.
+
+A square matrix with a zero row, two equal rows, or one row that is a combination of the others has determinant zero. Row reduction then produces a zero row. By @thm-P05-invertibility-equivalences, such a matrix is not invertible.
+
+## Computing the inverse of a matrix {#sec-0-5-3}
+
+An inverse matrix reverses the action of the original matrix. It plays the same role for matrix multiplication that a reciprocal plays for multiplication of ordinary nonzero numbers: applying the matrix and then its inverse returns every input to where it started.
+
+There are two useful hand methods. The adjugate method exposes the determinant and cofactors, while Gauss-Jordan elimination performs systematic row operations. Before using either method, check that the determinant is nonzero; otherwise no inverse can exist.
+
+::: {#thm-P05-inverse-criterion}
+## Inverse criterion
+A square matrix $A$ is invertible if and only if
+$$
+\det(A)\ne0.
+$$
+:::
+
+This criterion is used to decide whether an inverse calculation is possible before attempting it.
+
+Here is why the criterion matches the idea of undoing a transformation. If a matrix collapses two distinct inputs to the same output, no later operation can tell those inputs apart. A zero determinant records exactly that collapse. When the determinant is nonzero, the transformation has not lost a direction, and either method below constructs the operation that reverses it. This is also why an inverse is unique: two different alleged inverses would both have to send every output back to the same original input.
+
+For a hand calculation, use the criterion as a three-step check. First compute the determinant. If it is zero, stop and report that no inverse exists. If it is nonzero, choose the adjugate method for a small or symbolic matrix and Gauss-Jordan elimination for a larger numerical matrix. After finding a candidate, multiply it by the original matrix. An identity product checks every entry of the answer at once; a single nonidentity entry reveals an arithmetic error.
+
+### Method 1: the adjugate formula
+
+::: {#def-P05-adjugate}
+## Adjugate
+Let $C=(C_{ij})$ be the matrix of cofactors of a square matrix $A$. The adjugate of $A$ is the transpose of the cofactor matrix:
+$$
+\operatorname{adj}(A)=C^T.
+$$
+:::
+
+The adjugate is used to assemble the entries of an inverse from signed minors.
+
+The transpose in this definition matters. A cofactor $C_{ij}$ is computed by deleting row $i$ and column $j$, but it occupies position $(j,i)$ in the adjugate. For a three-by-three matrix, this means computing nine signed two-by-two determinants, placing them in a cofactor matrix, and only then reflecting that matrix across its main diagonal. Transposing too early is a common source of misplaced entries.
+
+::: {#thm-P05-adjugate-formula}
+## Adjugate formula for an inverse
+If $\det(A)\ne0$, then
+$$
+A^{-1}=\frac{1}{\det(A)}\operatorname{adj}(A).
+$$
+:::
+
+The formula is used for small numerical matrices and for matrices whose entries are symbolic expressions.
+
+For a two-by-two matrix, the cofactor matrix and its transpose are
+$$
+C=\begin{pmatrix}d&-c\\-b&a\end{pmatrix},
+\qquad
+C^T=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+$$
+Substitution into @thm-P05-adjugate-formula gives the special case in @thm-P05-invertibility-2x2.
+
+::: {#exm-P05-inverse-2x2}
+## A $2\times2$ inverse from the adjugate formula
+For
+$$
+A=\begin{pmatrix}3&1\\5&2\end{pmatrix},
+$$
+first compute
+$$
+\begin{aligned}
+\det(A)
+&=3(2)-1(5)\\
+&=6-5\\
+&=1.
+\end{aligned}
+$$
+Swap the diagonal entries and negate the off-diagonal entries:
+$$
+\begin{aligned}
+A^{-1}
+&=\frac{1}{1}\begin{pmatrix}2&-1\\-5&3\end{pmatrix}\\
+&=\begin{pmatrix}2&-1\\-5&3\end{pmatrix}.
+\end{aligned}
+$$
+Verify the product entry by entry:
+$$
+\begin{aligned}
+AA^{-1}
+&=\begin{pmatrix}3&1\\5&2\end{pmatrix}
+\begin{pmatrix}2&-1\\-5&3\end{pmatrix}\\
+&=\begin{pmatrix}
+3(2)+1(-5)&3(-1)+1(3)\\
+5(2)+2(-5)&5(-1)+2(3)
+\end{pmatrix}\\
+&=\begin{pmatrix}6-5&-3+3\\10-10&-5+6\end{pmatrix}\\
+&=\begin{pmatrix}1&0\\0&1\end{pmatrix}\\
+&=I_2.
+\end{aligned}
+$$
+
+The system
+$$
+3x_1+x_2=7,
+\qquad
+5x_1+2x_2=12
+$$
+has coefficient matrix $A$ and right-hand side $b=(7,12)^T$. Therefore
+$$
+\begin{aligned}
+x
+&=A^{-1}b\\
+&=\begin{pmatrix}2&-1\\-5&3\end{pmatrix}
+\begin{pmatrix}7\\12\end{pmatrix}\\
+&=\begin{pmatrix}2(7)+(-1)(12)\\-5(7)+3(12)\end{pmatrix}\\
+&=\begin{pmatrix}14-12\\-35+36\end{pmatrix}\\
+&=\begin{pmatrix}2\\1\end{pmatrix}.
+\end{aligned}
+$$
+Substitution checks both equations:
+$$
+3(2)+1=6+1=7,
+$$
+and
+$$
+5(2)+2(1)=10+2=12.
+$$
+:::
+
+::: {#exm-P05-inverse-3x3-adjugate}
+## A complete $3\times3$ inverse by the adjugate method
+Let
+$$
+A=\begin{pmatrix}1&2&0\\0&1&1\\1&0&1\end{pmatrix}.
+$$
+First compute its determinant by expansion along the first row:
+$$
+\begin{aligned}
+\det(A)
+&=1\det\begin{pmatrix}1&1\\0&1\end{pmatrix}
+-2\det\begin{pmatrix}0&1\\1&1\end{pmatrix}
++0\det\begin{pmatrix}0&1\\1&0\end{pmatrix}\\
+&=1\bigl(1(1)-1(0)\bigr)
+-2\bigl(0(1)-1(1)\bigr)
++0\bigl(0(0)-1(1)\bigr)\\
+&=1(1-0)-2(0-1)+0(0-1)\\
+&=1-2(-1)+0(-1)\\
+&=1+2+0\\
+&=3.
+\end{aligned}
+$$
+Because $3\ne0$, the inverse exists.
+
+Now compute all nine cofactors individually. The first row gives
+$$
+\begin{aligned}
+C_{11}
+&=(+1)\det\begin{pmatrix}1&1\\0&1\end{pmatrix}\\
+&=(+1)\bigl(1(1)-1(0)\bigr)\\
+&=(+1)(1-0)\\
+&=1,
+\end{aligned}
+$$
+$$
+\begin{aligned}
+C_{12}
+&=(-1)\det\begin{pmatrix}0&1\\1&1\end{pmatrix}\\
+&=(-1)\bigl(0(1)-1(1)\bigr)\\
+&=(-1)(0-1)\\
+&=1,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+C_{13}
+&=(+1)\det\begin{pmatrix}0&1\\1&0\end{pmatrix}\\
+&=(+1)\bigl(0(0)-1(1)\bigr)\\
+&=(+1)(0-1)\\
+&=-1.
+\end{aligned}
+$$
+
+The second row gives
+$$
+\begin{aligned}
+C_{21}
+&=(-1)\det\begin{pmatrix}2&0\\0&1\end{pmatrix}\\
+&=(-1)\bigl(2(1)-0(0)\bigr)\\
+&=(-1)(2-0)\\
+&=-2,
+\end{aligned}
+$$
+$$
+\begin{aligned}
+C_{22}
+&=(+1)\det\begin{pmatrix}1&0\\1&1\end{pmatrix}\\
+&=(+1)\bigl(1(1)-0(1)\bigr)\\
+&=(+1)(1-0)\\
+&=1,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+C_{23}
+&=(-1)\det\begin{pmatrix}1&2\\1&0\end{pmatrix}\\
+&=(-1)\bigl(1(0)-2(1)\bigr)\\
+&=(-1)(0-2)\\
+&=2.
+\end{aligned}
+$$
+
+The third row gives
+$$
+\begin{aligned}
+C_{31}
+&=(+1)\det\begin{pmatrix}2&0\\1&1\end{pmatrix}\\
+&=(+1)\bigl(2(1)-0(1)\bigr)\\
+&=(+1)(2-0)\\
+&=2,
+\end{aligned}
+$$
+$$
+\begin{aligned}
+C_{32}
+&=(-1)\det\begin{pmatrix}1&0\\0&1\end{pmatrix}\\
+&=(-1)\bigl(1(1)-0(0)\bigr)\\
+&=(-1)(1-0)\\
+&=-1,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+C_{33}
+&=(+1)\det\begin{pmatrix}1&2\\0&1\end{pmatrix}\\
+&=(+1)\bigl(1(1)-2(0)\bigr)\\
+&=(+1)(1-0)\\
+&=1.
+\end{aligned}
+$$
+
+Assemble these nine entries in their original positions to form the cofactor matrix:
+$$
+C=\begin{pmatrix}
+1&1&-1\\
+-2&1&2\\
+2&-1&1
+\end{pmatrix}.
+$$
+Transpose the cofactor matrix to obtain the adjugate:
+$$
+\operatorname{adj}(A)
+=C^T
+=\begin{pmatrix}
+1&-2&2\\
+1&1&-1\\
+-1&2&1
+\end{pmatrix}.
+$$
+Divide by the determinant:
+$$
+\begin{aligned}
+A^{-1}
+&=\frac{1}{\det(A)}\operatorname{adj}(A)\\
+&=\frac13\begin{pmatrix}
+1&-2&2\\
+1&1&-1\\
+-1&2&1
+\end{pmatrix}.
+\end{aligned}
+$$
+
+Finally, verify $AA^{-1}=I_3$ by multiplying all nine entries:
+$$
+\begin{aligned}
+AA^{-1}
+&=\begin{pmatrix}1&2&0\\0&1&1\\1&0&1\end{pmatrix}
+\frac13\begin{pmatrix}1&-2&2\\1&1&-1\\-1&2&1\end{pmatrix}\\
+&=\frac13\begin{pmatrix}
+1(1)+2(1)+0(-1)&1(-2)+2(1)+0(2)&1(2)+2(-1)+0(1)\\
+0(1)+1(1)+1(-1)&0(-2)+1(1)+1(2)&0(2)+1(-1)+1(1)\\
+1(1)+0(1)+1(-1)&1(-2)+0(1)+1(2)&1(2)+0(-1)+1(1)
+\end{pmatrix}\\
+&=\frac13\begin{pmatrix}
+1+2+0&-2+2+0&2-2+0\\
+0+1-1&0+1+2&0-1+1\\
+1+0-1&-2+0+2&2+0+1
+\end{pmatrix}\\
+&=\frac13\begin{pmatrix}3&0&0\\0&3&0\\0&0&3\end{pmatrix}\\
+&=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}\\
+&=I_3.
+\end{aligned}
+$$
+:::
+
+### Method 2: Gauss-Jordan elimination
+
+Place the matrix beside the identity matrix to form an augmented array. Row-reduce the left block to the identity. The same row operations that turn the original matrix into the identity turn the identity block into the inverse.
+
+::: {#exm-P05-inverse-3x3-gauss-jordan}
+## The same $3\times3$ inverse by Gauss-Jordan elimination
+Begin with the same matrix used in @exm-P05-inverse-3x3-adjugate:
+$$
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&1&0&1&0\\
+1&0&1&0&0&1
+\end{array}\right].
+$$
+Use $R_3\leftarrow R_3-R_1$:
+$$
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&1&0&1&0\\
+1&0&1&0&0&1
+\end{array}\right]
+\longrightarrow
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&1&0&1&0\\
+0&-2&1&-1&0&1
+\end{array}\right].
+$$
+The new third row is
+$$
+(1,0,1\mid0,0,1)-(1,2,0\mid1,0,0)
+=(0,-2,1\mid-1,0,1).
+$$
+
+Use $R_3\leftarrow R_3+2R_2$:
+$$
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&1&0&1&0\\
+0&-2&1&-1&0&1
+\end{array}\right]
+\longrightarrow
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&1&0&1&0\\
+0&0&3&-1&2&1
+\end{array}\right].
+$$
+The new third row is
+$$
+(0,-2,1\mid-1,0,1)+2(0,1,1\mid0,1,0)
+=(0,0,3\mid-1,2,1).
+$$
+
+Use $R_3\leftarrow\frac13R_3$:
+$$
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&1&0&1&0\\
+0&0&3&-1&2&1
+\end{array}\right]
+\longrightarrow
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&1&0&1&0\\
+0&0&1&-\frac13&\frac23&\frac13
+\end{array}\right].
+$$
+
+Use $R_2\leftarrow R_2-R_3$:
+$$
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&1&0&1&0\\
+0&0&1&-\frac13&\frac23&\frac13
+\end{array}\right]
+\longrightarrow
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&0&\frac13&\frac13&-\frac13\\
+0&0&1&-\frac13&\frac23&\frac13
+\end{array}\right].
+$$
+The new second row is
+$$
+(0,1,1\mid0,1,0)-(0,0,1\mid-\tfrac13,\tfrac23,\tfrac13)
+=(0,1,0\mid\tfrac13,\tfrac13,-\tfrac13).
+$$
+
+Finally use $R_1\leftarrow R_1-2R_2$:
+$$
+\left[\begin{array}{ccc|ccc}
+1&2&0&1&0&0\\
+0&1&0&\frac13&\frac13&-\frac13\\
+0&0&1&-\frac13&\frac23&\frac13
+\end{array}\right]
+\longrightarrow
+\left[\begin{array}{ccc|ccc}
+1&0&0&\frac13&-\frac23&\frac23\\
+0&1&0&\frac13&\frac13&-\frac13\\
+0&0&1&-\frac13&\frac23&\frac13
+\end{array}\right].
+$$
+The new first row is
+$$
+(1,2,0\mid1,0,0)-2(0,1,0\mid\tfrac13,\tfrac13,-\tfrac13)
+=(1,0,0\mid\tfrac13,-\tfrac23,\tfrac23).
+$$
+
+The left block is now $I_3$, so the right block is
+$$
+A^{-1}
+=\begin{pmatrix}
+\frac13&-\frac23&\frac23\\
+\frac13&\frac13&-\frac13\\
+-\frac13&\frac23&\frac13
+\end{pmatrix}
+=\frac13\begin{pmatrix}1&-2&2\\1&1&-1\\-1&2&1\end{pmatrix}.
+$$
+This agrees with the adjugate answer.
+:::
+
+The adjugate formula is convenient for two-by-two matrices and symbolic entries; elimination is usually the practical hand method for anything larger.
+
+### Solving a system with an inverse
+
+If a square coefficient matrix is invertible, multiplying both sides of the system by its inverse isolates the unknown vector. This is the matrix version of dividing both sides of an ordinary equation by a nonzero coefficient.
+
+::: {#exm-P05-solving-with-inverse}
+## Solving a $3\times3$ system with the inverse
+Use the same matrix and take
+$$
+b=\begin{pmatrix}5\\1\\0\end{pmatrix}.
+$$
+The system is
+$$
+\begin{aligned}
+x_1+2x_2&=5,\\
+x_2+x_3&=1,\\
+x_1+x_3&=0.
+\end{aligned}
+$$
+Since $Ax=b$, multiply by the inverse:
+$$
+\begin{aligned}
+x
+&=A^{-1}b\\
+&=\frac13\begin{pmatrix}1&-2&2\\1&1&-1\\-1&2&1\end{pmatrix}
+\begin{pmatrix}5\\1\\0\end{pmatrix}\\
+&=\frac13\begin{pmatrix}
+1(5)+(-2)(1)+2(0)\\
+1(5)+1(1)+(-1)(0)\\
+(-1)(5)+2(1)+1(0)
+\end{pmatrix}\\
+&=\frac13\begin{pmatrix}5-2+0\\5+1+0\\-5+2+0\end{pmatrix}\\
+&=\frac13\begin{pmatrix}3\\6\\-3\end{pmatrix}\\
+&=\begin{pmatrix}1\\2\\-1\end{pmatrix}.
+\end{aligned}
+$$
+Check all three original equations:
+$$
+\begin{aligned}
+x_1+2x_2
+&=1+2(2)\\
+&=1+4\\
+&=5,
+\end{aligned}
+$$
+$$
+\begin{aligned}
+x_2+x_3
+&=2+(-1)\\
+&=1,
+\end{aligned}
+$$
+and
+$$
+\begin{aligned}
+x_1+x_3
+&=1+(-1)\\
+&=0.
+\end{aligned}
+$$
+Thus the solution is $x_1=1$, $x_2=2$, and $x_3=-1$.
+:::
+
+Elimination from @sec-0-4 reaches the same solution with less arithmetic. Inverses are therefore used mainly to express structure and formulas rather than to solve one numerical system.
+
+::: {#thm-P05-cramers-rule}
+## Cramer's rule
+Let $A$ be an invertible $n\times n$ matrix, and consider $Ax=b$. For each $i$, let $A_i$ be the matrix obtained by replacing column $i$ of $A$ with $b$. Then the unique solution satisfies
+$$
+x_i=\frac{\det(A_i)}{\det(A)},
+\qquad i=1,\ldots,n.
+$$
+:::
+
+Cramer's rule is used to write individual solution coordinates as determinant formulas.
+
+::: {#exm-P05-cramers-rule-3x3}
+## The same system by Cramer's rule
+For the system in @exm-P05-solving-with-inverse,
+$$
+A=\begin{pmatrix}1&2&0\\0&1&1\\1&0&1\end{pmatrix},
+\qquad
+b=\begin{pmatrix}5\\1\\0\end{pmatrix},
+\qquad
+\det(A)=3.
+$$
+Replace the first column by $b$:
+$$
+A_1=\begin{pmatrix}5&2&0\\1&1&1\\0&0&1\end{pmatrix}.
+$$
+Expanding along the first row gives
+$$
+\begin{aligned}
+\det(A_1)
+&=5\det\begin{pmatrix}1&1\\0&1\end{pmatrix}
+-2\det\begin{pmatrix}1&1\\0&1\end{pmatrix}
++0\det\begin{pmatrix}1&1\\0&0\end{pmatrix}\\
+&=5\bigl(1(1)-1(0)\bigr)-2\bigl(1(1)-1(0)\bigr)+0\\
+&=5(1)-2(1)+0\\
+&=5-2\\
+&=3.
+\end{aligned}
+$$
+Therefore
+$$
+x_1=\frac{\det(A_1)}{\det(A)}=\frac33=1.
+$$
+
+Replace the second column by $b$:
+$$
+A_2=\begin{pmatrix}1&5&0\\0&1&1\\1&0&1\end{pmatrix}.
+$$
+Expanding along the first row gives
+$$
+\begin{aligned}
+\det(A_2)
+&=1\det\begin{pmatrix}1&1\\0&1\end{pmatrix}
+-5\det\begin{pmatrix}0&1\\1&1\end{pmatrix}
++0\det\begin{pmatrix}0&1\\1&0\end{pmatrix}\\
+&=1\bigl(1(1)-1(0)\bigr)-5\bigl(0(1)-1(1)\bigr)+0\\
+&=1(1)-5(-1)+0\\
+&=1+5\\
+&=6.
+\end{aligned}
+$$
+Therefore
+$$
+x_2=\frac{\det(A_2)}{\det(A)}=\frac63=2.
+$$
+
+Replace the third column by $b$:
+$$
+A_3=\begin{pmatrix}1&2&5\\0&1&1\\1&0&0\end{pmatrix}.
+$$
+Expanding along the third row, which contains two zeros, gives
+$$
+\begin{aligned}
+\det(A_3)
+&=1\det\begin{pmatrix}2&5\\1&1\end{pmatrix}
+-0\det\begin{pmatrix}1&5\\0&1\end{pmatrix}
++0\det\begin{pmatrix}1&2\\0&1\end{pmatrix}\\
+&=1\bigl(2(1)-5(1)\bigr)-0+0\\
+&=2-5\\
+&=-3.
+\end{aligned}
+$$
+Therefore
+$$
+x_3=\frac{\det(A_3)}{\det(A)}=\frac{-3}{3}=-1.
+$$
+Cramer's rule gives the same solution, $(x_1,x_2,x_3)=(1,2,-1)$, for the third time.
+:::
+
+::: {#rem-P05-singular-inverse}
+## ⚠️ Never divide by a zero determinant
+A singular matrix has no inverse, and $\det(A)=0$ is exactly the signal. The adjugate and Cramer formulas cannot be used because their denominators would be zero; Gauss-Jordan elimination cannot turn the left block into the identity.
+
+For example, let
+$$
+N=\begin{pmatrix}1&2&3\\2&4&6\\0&1&1\end{pmatrix}.
+$$
+Use $R_2\leftarrow R_2-2R_1$:
+$$
+\begin{pmatrix}1&2&3\\2&4&6\\0&1&1\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&2&3\\0&0&0\\0&1&1\end{pmatrix}.
+$$
+The zero row shows that $\det(N)=0$. Therefore $N^{-1}$ does not exist, and writing $1/\det(N)$ would mean dividing by zero.
+:::
+
+## Span, linear independence, and rank {#sec-0-5-4}
+
+The previous section treated square systems whose coefficient matrices were invertible. A general system may instead have one solution, no solution, or infinitely many solutions. Rank helps distinguish these outcomes by counting how many equations or column directions carry genuinely independent information.
+
+To define rank, we first need precise language for combining vectors and detecting redundancy. Everything here remains concrete: the vectors are finite lists of real numbers, and the calculations use the row operations from @sec-0-4.
+
+::: {#def-P05-linear-combination}
+## Linear combination
+Given vectors $v_1,\ldots,v_k$ in $\mathbb R^m$ and scalars $c_1,\ldots,c_k$, a linear combination of the vectors is
+$$
+c_1v_1+c_2v_2+\cdots+c_kv_k.
+$$
+:::
+
+Linear combinations are used to describe every vector that can be built by scaling and adding a given collection.
+
+For example, with
+$$
+v_1=\begin{pmatrix}1\\0\\2\end{pmatrix},
+\qquad
+v_2=\begin{pmatrix}0\\1\\-1\end{pmatrix},
+$$
+the linear combination using coefficients $3$ and $-2$ is
+$$
+\begin{aligned}
+3v_1-2v_2
+&=3\begin{pmatrix}1\\0\\2\end{pmatrix}
+-2\begin{pmatrix}0\\1\\-1\end{pmatrix}\\
+&=\begin{pmatrix}3(1)\\3(0)\\3(2)\end{pmatrix}
++\begin{pmatrix}-2(0)\\-2(1)\\-2(-1)\end{pmatrix}\\
+&=\begin{pmatrix}3\\0\\6\end{pmatrix}
++\begin{pmatrix}0\\-2\\2\end{pmatrix}\\
+&=\begin{pmatrix}3+0\\0-2\\6+2\end{pmatrix}\\
+&=\begin{pmatrix}3\\-2\\8\end{pmatrix}.
+\end{aligned}
+$$
+
+The same calculation can be run backward to test whether a target is obtainable. For
+$$
+w=\begin{pmatrix}4\\1\\7\end{pmatrix},
+$$
+ask whether scalars $c_1$ and $c_2$ satisfy
+$$
+c_1v_1+c_2v_2=w.
+$$
+Writing one equation for each coordinate gives
+$$
+\begin{aligned}
+c_1&=4,\\
+c_2&=1,\\
+2c_1-c_2&=7.
+\end{aligned}
+$$
+The first two equations force $c_1=4$ and $c_2=1$. Check these values in the third equation:
+$$
+\begin{aligned}
+2c_1-c_2
+&=2(4)-1\\
+&=8-1\\
+&=7.
+\end{aligned}
+$$
+All three coordinates agree, so
+$$
+\begin{aligned}
+w
+&=4v_1+v_2\\
+&=4\begin{pmatrix}1\\0\\2\end{pmatrix}
++\begin{pmatrix}0\\1\\-1\end{pmatrix}\\
+&=\begin{pmatrix}4\\0\\8\end{pmatrix}
++\begin{pmatrix}0\\1\\-1\end{pmatrix}\\
+&=\begin{pmatrix}4\\1\\7\end{pmatrix}.
+\end{aligned}
+$$
+
+::: {#def-P05-span-independence}
+## Span and linear independence
+The span of $v_1,\ldots,v_k\in\mathbb R^m$ is the set of all linear combinations
+$$
+c_1v_1+\cdots+c_kv_k.
+$$
+The vectors are linearly independent if
+$$
+c_1v_1+\cdots+c_kv_k=0
+$$
+implies
+$$
+c_1=\cdots=c_k=0.
+$$
+Otherwise, the vectors are linearly dependent.
+:::
+
+Span describes what the vectors can produce, while independence says whether any vector in the collection is redundant.
+
+If $A=(a_1\ \cdots\ a_n)$ and $x=(x_1,\ldots,x_n)^T$, then matrix multiplication gives
+$$
+Ax=x_1a_1+\cdots+x_na_n.
+$$
+Thus the possible outputs of multiplication by $A$ are exactly the span of its columns. In a dependent collection, at least one vector can be written as a linear combination of the others.
+
+For a concrete dependent collection, take
+$$
+u_1=\begin{pmatrix}1\\0\\1\end{pmatrix},
+\qquad
+u_2=\begin{pmatrix}0\\1\\1\end{pmatrix},
+\qquad
+u_3=\begin{pmatrix}1\\1\\2\end{pmatrix}.
+$$
+Adding the first two vectors gives
+$$
+\begin{aligned}
+u_1+u_2
+&=\begin{pmatrix}1\\0\\1\end{pmatrix}
++\begin{pmatrix}0\\1\\1\end{pmatrix}\\
+&=\begin{pmatrix}1+0\\0+1\\1+1\end{pmatrix}\\
+&=\begin{pmatrix}1\\1\\2\end{pmatrix}\\
+&=u_3.
+\end{aligned}
+$$
+Therefore
+$$
+u_1+u_2-u_3=0
+$$
+uses coefficients that are not all zero, so the three vectors are dependent. A collection containing the zero vector is also dependent, and more than $m$ vectors in $\mathbb R^m$ cannot be independent.
+
+::: {#exm-P05-independence-test}
+## Testing three vectors for independence
+Test
+$$
+v_1=\begin{pmatrix}1\\1\\0\end{pmatrix},
+\qquad
+v_2=\begin{pmatrix}2\\1\\1\end{pmatrix},
+\qquad
+v_3=\begin{pmatrix}0\\1\\1\end{pmatrix}.
+$$
+The equation
+$$
+c_1v_1+c_2v_2+c_3v_3=0
+$$
+is the homogeneous system
+$$
+\begin{pmatrix}
+1&2&0\\
+1&1&1\\
+0&1&1
+\end{pmatrix}
+\begin{pmatrix}c_1\\c_2\\c_3\end{pmatrix}
+=\begin{pmatrix}0\\0\\0\end{pmatrix}.
+$$
+Row-reduce the coefficient matrix. First use $R_2\leftarrow R_2-R_1$:
+$$
+\begin{pmatrix}1&2&0\\1&1&1\\0&1&1\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&2&0\\0&-1&1\\0&1&1\end{pmatrix}.
+$$
+The new second row is
+$$
+(1,1,1)-(1,2,0)=(0,-1,1).
+$$
+Next use $R_3\leftarrow R_3+R_2$:
+$$
+\begin{pmatrix}1&2&0\\0&-1&1\\0&1&1\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&2&0\\0&-1&1\\0&0&2\end{pmatrix}.
+$$
+The new third row is
+$$
+(0,1,1)+(0,-1,1)=(0,0,2).
+$$
+There is a pivot in every column. The last equation is
+$$
+2c_3=0,
+$$
+so
+$$
+c_3=0.
+$$
+The second equation is
+$$
+-c_2+c_3=0,
+$$
+and substitution gives
+$$
+-c_2+0=0,
+$$
+so
+$$
+c_2=0.
+$$
+The first equation is
+$$
+c_1+2c_2=0,
+$$
+and substitution gives
+$$
+c_1+2(0)=0,
+$$
+so
+$$
+c_1=0.
+$$
+Only the zero coefficients work; therefore the three vectors are linearly independent.
+:::
+
+::: {#def-P05-rank}
+## Rank
+The rank of a matrix $A$, written $\operatorname{rank}(A)$, is the maximum number of linearly independent columns. It is also the maximum number of linearly independent rows and the number of pivots in any row-echelon form of $A$.
+:::
+
+Rank is used to count the independent directions or equations represented by a matrix.
+
+For an $m\times n$ matrix,
+$$
+0\leq\operatorname{rank}(A)\leq\min(m,n).
+$$
+The matrix has full column rank when its rank is $n$, full row rank when its rank is $m$, and full rank when its rank is $\min(m,n)$. A square matrix has full rank exactly when its determinant is nonzero and exactly when it is invertible, by @thm-P05-invertibility-equivalences. Elementary row operations preserve rank, so pivots may be counted after row reduction.
+
+::: {#exm-P05-rank-row-reduction}
+## Rank by row reduction
+Consider
+$$
+R=\begin{pmatrix}1&2&3\\2&4&6\\1&1&2\end{pmatrix}.
+$$
+First use $R_2\leftarrow R_2-2R_1$:
+$$
+\begin{pmatrix}1&2&3\\2&4&6\\1&1&2\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&2&3\\0&0&0\\1&1&2\end{pmatrix},
+$$
+because
+$$
+(2,4,6)-2(1,2,3)
+=(2-2,4-4,6-6)
+=(0,0,0).
+$$
+Next use $R_3\leftarrow R_3-R_1$:
+$$
+\begin{pmatrix}1&2&3\\0&0&0\\1&1&2\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&2&3\\0&0&0\\0&-1&-1\end{pmatrix},
+$$
+because
+$$
+(1,1,2)-(1,2,3)
+=(1-1,1-2,2-3)
+=(0,-1,-1).
+$$
+Move the nonzero row above the zero row and scale it by $-1$:
+$$
+\begin{pmatrix}1&2&3\\0&0&0\\0&-1&-1\end{pmatrix}
+\xrightarrow{R_2\leftrightarrow R_3}
+\begin{pmatrix}1&2&3\\0&-1&-1\\0&0&0\end{pmatrix}
+\xrightarrow{R_2\leftarrow-R_2}
+\begin{pmatrix}1&2&3\\0&1&1\\0&0&0\end{pmatrix}.
+$$
+There are two pivots, so
+$$
+\operatorname{rank}(R)=2.
+$$
+The same redundancy is visible among the columns:
+$$
+\begin{aligned}
+\begin{pmatrix}1\\2\\1\end{pmatrix}
++\begin{pmatrix}2\\4\\1\end{pmatrix}
+&=\begin{pmatrix}1+2\\2+4\\1+1\end{pmatrix}\\
+&=\begin{pmatrix}3\\6\\2\end{pmatrix}.
+\end{aligned}
+$$
+Thus the third column is the sum of the first two, while the first two are not scalar multiples of one another.
+:::
+
+If an echelon form has $r$ pivots, it has $r$ pivot columns and $n-r$ nonpivot columns. The equation $Ax=0$ has only the zero solution exactly when $A$ has full column rank. The equation $Ax=b$ is solvable exactly when $b$ lies in the span of the columns of $A$.
+
+Pivot positions connect rank with the three system outcomes from Chapter 0.4. A pivot in every column leaves no free variable in a homogeneous system. A pivot in every row prevents a contradictory augmented row when a right-hand side is added. A tall matrix can have full column rank but cannot have full row rank, while a wide matrix can have full row rank but cannot have full column rank.
+
+::: {#exm-P05-rank-system-outcomes}
+## Rank distinguishes system outcomes
+Consider the rank-one coefficient matrix
+$$
+H=\begin{pmatrix}1&1\\2&2\end{pmatrix}.
+$$
+Its second row is twice its first. With right-hand side $(3,6)^T$, row reduction gives
+$$
+\left[\begin{array}{cc|c}1&1&3\\2&2&6\end{array}\right]
+\xrightarrow{R_2\leftarrow R_2-2R_1}
+\left[\begin{array}{cc|c}1&1&3\\0&0&0\end{array}\right].
+$$
+The second row was computed as
+$$
+(2,2\mid6)-2(1,1\mid3)
+=(2-2,2-2\mid6-6)
+=(0,0\mid0).
+$$
+There is one pivot and one free variable. Let $x_2=t$. The remaining equation gives
+$$
+\begin{aligned}
+x_1+x_2&=3,\\
+x_1+t&=3,\\
+x_1&=3-t.
+\end{aligned}
+$$
+Thus the system has infinitely many solutions,
+$$
+x=\begin{pmatrix}3-t\\t\end{pmatrix}.
+$$
+
+Keep the same coefficient matrix but change the right-hand side to $(3,7)^T$. Then
+$$
+\left[\begin{array}{cc|c}1&1&3\\2&2&7\end{array}\right]
+\xrightarrow{R_2\leftarrow R_2-2R_1}
+\left[\begin{array}{cc|c}1&1&3\\0&0&1\end{array}\right],
+$$
+because
+$$
+(2,2\mid7)-2(1,1\mid3)
+=(2-2,2-2\mid7-6)
+=(0,0\mid1).
+$$
+The last row represents $0=1$, so this system has no solution. The coefficient matrix has not changed; only the right-hand side has changed whether that right-hand side belongs to the column span.
+
+For comparison,
+$$
+K=\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+$$
+has two pivots:
+$$
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\xrightarrow{R_2\leftarrow R_2-R_1}
+\begin{pmatrix}1&1\\0&-2\end{pmatrix}.
+$$
+Therefore $\operatorname{rank}(K)=2$. The square matrix has full rank, so @thm-P05-invertibility-equivalences says that every system with coefficient matrix $K$ has one solution.
+:::
+
+For the matrix in @exm-P05-rank-row-reduction, the echelon system for $Rx=0$ is
+$$
+\begin{aligned}
+x_1+2x_2+3x_3&=0,\\
+x_2+x_3&=0.
+\end{aligned}
+$$
+Let $x_3=t$. The second equation gives
+$$
+\begin{aligned}
+x_2+t&=0,\\
+x_2&=-t.
+\end{aligned}
+$$
+Substitute into the first equation:
+$$
+\begin{aligned}
+x_1+2(-t)+3t&=0,\\
+x_1-2t+3t&=0,\\
+x_1+t&=0,\\
+x_1&=-t.
+\end{aligned}
+$$
+Therefore
+$$
+x=\begin{pmatrix}-t\\-t\\t\end{pmatrix}
+=t\begin{pmatrix}-1\\-1\\1\end{pmatrix}.
+$$
+These nonzero solutions match the column relation
+$$
+-r_1-r_2+r_3=0.
+$$
+
+::: {#prp-P05-rank-product}
+## Rank of a product
+Whenever $AB$ is defined,
+$$
+\operatorname{rank}(AB)
+\leq
+\min\{\operatorname{rank}(A),\operatorname{rank}(B)\}.
+$$
+If $P$ and $Q$ are compatible invertible matrices, then
+$$
+\operatorname{rank}(PA)=\operatorname{rank}(A)
+=\operatorname{rank}(AQ).
+$$
+:::
+
+This result is used to see that multiplication cannot create more independent directions than either factor already supplies, while invertible row or column changes preserve rank.
+
+For a concrete product, take
+$$
+U=\begin{pmatrix}1&1\\2&2\\0&0\end{pmatrix},
+\qquad
+V=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}.
+$$
+The two columns of $U$ are equal, and the first column is nonzero, so
+$$
+\operatorname{rank}(U)=1.
+$$
+The matrix $V$ already has a pivot in its first column and a pivot in its second column, so
+$$
+\operatorname{rank}(V)=2.
+$$
+Multiply the matrices entry by entry:
+$$
+\begin{aligned}
+UV
+&=\begin{pmatrix}1&1\\2&2\\0&0\end{pmatrix}
+\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}\\
+&=\begin{pmatrix}
+1(1)+1(0)&1(0)+1(1)&1(1)+1(1)\\
+2(1)+2(0)&2(0)+2(1)&2(1)+2(1)\\
+0(1)+0(0)&0(0)+0(1)&0(1)+0(1)
+\end{pmatrix}\\
+&=\begin{pmatrix}1&1&2\\2&2&4\\0&0&0\end{pmatrix}.
+\end{aligned}
+$$
+Use $R_2\leftarrow R_2-2R_1$:
+$$
+\begin{pmatrix}1&1&2\\2&2&4\\0&0&0\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&1&2\\0&0&0\\0&0&0\end{pmatrix}.
+$$
+There is one pivot, so
+$$
+\operatorname{rank}(UV)=1.
+$$
+This reaches the upper bound in the product inequality because
+$$
+\min\{\operatorname{rank}(U),\operatorname{rank}(V)\}
+=\min\{1,2\}
+=1.
+$$
+
+Chapter IV.2 develops the four-subspaces theory and the rank-nullity relation; those ideas are not needed for the concrete pivot calculations here.
+
+::: {#rem-P05-subspaces .margin}
+## Where this gets rigorous
+Chapter IV.2 explains the four fundamental subspaces, rank-nullity, and generalized-inverse solution formulas, making precise what remains solvable when a matrix is rectangular or rank deficient.
+:::
+
+## Practice {#sec-0-5-5}
+
+These exercises give one mechanical repetition of each main calculation. Write the relevant determinant signs or row operation beside every step so that the arithmetic can be checked.
+
+1. Compute
+   $$
+   \det\begin{pmatrix}2&0&1\\3&1&2\\1&-1&0\end{pmatrix}
+   $$
+   by cofactor expansion along the first row.
+2. Compute
+   $$
+   \det(T),
+   \qquad
+   T=\begin{pmatrix}1&1&0\\2&3&1\\0&2&4\end{pmatrix},
+   $$
+   by row reduction.
+3. Find the inverse of
+   $$
+   P=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}
+   $$
+   by Gauss-Jordan elimination.
+4. Verify the answer to Problem 3 by multiplying $PP^{-1}$.
+5. Use Cramer's rule to solve
+   $$
+   Px=\begin{pmatrix}3\\5\\3\end{pmatrix}.
+   $$
+6. Find the rank of
+   $$
+   S=\begin{pmatrix}1&2&1&3\\2&4&0&4\\1&2&2&4\end{pmatrix}.
+   $$
+
+**Answers.**
+
+1. Expand with signs $+,-,+$:
+   $$
+   \begin{aligned}
+   \det\begin{pmatrix}2&0&1\\3&1&2\\1&-1&0\end{pmatrix}
+   &=2\det\begin{pmatrix}1&2\\-1&0\end{pmatrix}
+   -0\det\begin{pmatrix}3&2\\1&0\end{pmatrix}
+   +1\det\begin{pmatrix}3&1\\1&-1\end{pmatrix}\\
+   &=2\bigl(1(0)-2(-1)\bigr)+\bigl(3(-1)-1(1)\bigr)\\
+   &=2(2)+(-3-1)\\
+   &=4-4\\
+   &=0.
+   \end{aligned}
+   $$
+2. Use $R_2\leftarrow R_2-2R_1$ and then $R_3\leftarrow R_3-2R_2$:
+   $$
+   \begin{pmatrix}1&1&0\\2&3&1\\0&2&4\end{pmatrix}
+   \longrightarrow
+   \begin{pmatrix}1&1&0\\0&1&1\\0&2&4\end{pmatrix}
+   \longrightarrow
+   \begin{pmatrix}1&1&0\\0&1&1\\0&0&2\end{pmatrix}.
+   $$
+   Both are row replacements, so
+   $$
+   \det(T)=1(1)(2)=2.
+   $$
+3. Start with the augmented matrix. Use $R_2\leftarrow R_2-R_3$, followed by $R_1\leftarrow R_1-R_2$:
+   $$
+   \left[\begin{array}{ccc|ccc}1&1&0&1&0&0\\0&1&1&0&1&0\\0&0&1&0&0&1\end{array}\right]
+   \longrightarrow
+   \left[\begin{array}{ccc|ccc}1&1&0&1&0&0\\0&1&0&0&1&-1\\0&0&1&0&0&1\end{array}\right]
+   \longrightarrow
+   \left[\begin{array}{ccc|ccc}1&0&0&1&-1&1\\0&1&0&0&1&-1\\0&0&1&0&0&1\end{array}\right].
+   $$
+   Therefore
+   $$
+   P^{-1}=\begin{pmatrix}1&-1&1\\0&1&-1\\0&0&1\end{pmatrix}.
+   $$
+4. Multiply entry by entry:
+   $$
+   \begin{aligned}
+   PP^{-1}
+   &=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}
+   \begin{pmatrix}1&-1&1\\0&1&-1\\0&0&1\end{pmatrix}\\
+   &=\begin{pmatrix}
+   1(1)+1(0)+0(0)&1(-1)+1(1)+0(0)&1(1)+1(-1)+0(1)\\
+   0(1)+1(0)+1(0)&0(-1)+1(1)+1(0)&0(1)+1(-1)+1(1)\\
+   0(1)+0(0)+1(0)&0(-1)+0(1)+1(0)&0(1)+0(-1)+1(1)
+   \end{pmatrix}\\
+   &=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=I_3.
+   \end{aligned}
+   $$
+5. Since $P$ is triangular,
+   $$
+   \begin{aligned}
+   \det(P)
+   &=1(1)(1)\\
+   &=1.
+   \end{aligned}
+   $$
+   Replace each column in turn:
+   $$
+   P_1=\begin{pmatrix}3&1&0\\5&1&1\\3&0&1\end{pmatrix},
+   \quad
+   P_2=\begin{pmatrix}1&3&0\\0&5&1\\0&3&1\end{pmatrix},
+   \quad
+   P_3=\begin{pmatrix}1&1&3\\0&1&5\\0&0&3\end{pmatrix}.
+   $$
+   Their determinants are
+   $$
+   \begin{aligned}
+   \det(P_1)
+   &=3\bigl(1(1)-1(0)\bigr)-1\bigl(5(1)-1(3)\bigr)+0\\
+   &=3(1)-(5-3)\\
+   &=3-2\\
+   &=1,
+   \end{aligned}
+   $$
+   $$
+   \begin{aligned}
+   \det(P_2)
+   &=1\det\begin{pmatrix}5&1\\3&1\end{pmatrix}\\
+   &=1\bigl(5(1)-1(3)\bigr)\\
+   &=5-3\\
+   &=2,
+   \end{aligned}
+   $$
+   and
+   $$
+   \begin{aligned}
+   \det(P_3)
+   &=1(1)(3)\\
+   &=3.
+   \end{aligned}
+   $$
+   Therefore
+   $$
+   x_1=\frac11=1,
+   \qquad
+   x_2=\frac21=2,
+   \qquad
+   x_3=\frac31=3,
+   $$
+   so
+   $$
+   x=\begin{pmatrix}1\\2\\3\end{pmatrix}.
+   $$
+6. Use $R_2\leftarrow R_2-2R_1$ and $R_3\leftarrow R_3-R_1$:
+   $$
+   \begin{pmatrix}1&2&1&3\\2&4&0&4\\1&2&2&4\end{pmatrix}
+   \longrightarrow
+   \begin{pmatrix}1&2&1&3\\0&0&-2&-2\\1&2&2&4\end{pmatrix}
+   \longrightarrow
+   \begin{pmatrix}1&2&1&3\\0&0&-2&-2\\0&0&1&1\end{pmatrix}.
+   $$
+   Use $R_3\leftarrow R_3+\frac12R_2$:
+   $$
+   \begin{pmatrix}1&2&1&3\\0&0&-2&-2\\0&0&1&1\end{pmatrix}
+   \longrightarrow
+   \begin{pmatrix}1&2&1&3\\0&0&-2&-2\\0&0&0&0\end{pmatrix}.
+   $$
+   There are two pivots, so
+   $$
+   \operatorname{rank}(S)=2.
+   $$

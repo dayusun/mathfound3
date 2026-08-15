@@ -441,9 +441,9 @@ Thus one formula handles both defects: $AA^+$ removes the unattainable component
 
 An orthogonal projector sends each vector to its closest point in a fixed subspace. Symmetry and idempotence characterize such matrices completely.
 
-@fig-projection depicts the orthogonal decomposition into projected and residual components.
+@fig-projection-svd depicts the orthogonal decomposition into projected and residual components.
 
-![Orthogonal projection decomposes a vector into a component in the subspace and a perpendicular residual.](../../figures/projection.svg){#fig-projection}
+![Orthogonal projection decomposes a vector into a component in the subspace and a perpendicular residual.](../../figures/projection.svg){#fig-projection-svd}
 
 ::: {#prp-projection-matrices}
 ## Orthogonal projection matrices
