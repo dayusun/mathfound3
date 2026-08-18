@@ -1,10 +1,18 @@
 # Preface {.unnumbered}
 
-This book is a set of comprehensive reference notes on the mathematical foundations needed to read and write methodological work in biostatistics. It develops the parts of real analysis, measure theory, linear algebra, functional analysis, probability, and convex optimization that recur across modern research. Definitions and results are presented in a form intended both for systematic study and for later consultation when a proof or paper calls on a fact whose hypotheses matter.
+This book is a set of comprehensive notes on the mathematical foundations needed to read and write methodological work in biostatistics, statistics, and data science.
 
-The book is about mathematics, not statistics. Statistical connections appear only in short margin notes marked 📊, where they identify how a mathematical object or theorem enters statistical reasoning without turning that connection into a treatment of the statistical method itself. The main text is therefore organized by mathematical dependence: each Part establishes the language and results used by those that follow.
+Its subject is the mathematics used by statistics and data science rather than statistics itself, and its intended readers are preparing for doctoral-level methodological research in those fields. The focus is the analysis and linear algebra that recur throughout modern statistics and data science, beyond the master's-level sequence in statistical inference. The aim is to give the reader the background required to follow and contribute to work on empirical processes, M- and Z-estimation, semiparametric and nonparametric methods, high-dimensional data, machine learning, deep learning, and generative models.
 
 No memory of calculus or linear algebra is assumed, and the reader need not have taken either subject previously. Part 0 begins with numbers and functions and develops, from the ground up, the limits, derivatives, integrals, Taylor formulas, vectors, matrices, and linear systems the later Parts require. Readers with a secure command of those subjects may use Part 0 as a concise review and reference; others can begin there without first consulting a separate preliminary text.
+
+The main text is organized by mathematical dependence: each Part establishes the language and results used by those that follow. It develops the portions of real analysis, measure theory, linear algebra, functional analysis, probability, and convex optimization that recur across modern research, and excludes machinery developed within statistics itself, such as martingale theory for counting processes and the theory of empirical processes.
+Definitions and results are presented in a form intended both for systematic study and for later consultation when a proof or paper calls on a fact whose hypotheses matter.
+Statistical connections appear only in short margin notes marked 📊, where they identify how a mathematical object or theorem enters statistical reasoning.
+
+::: {.callout-note}
+This book is currently being developed actively with the assistance of AI agents, mainly Claude and Codex. The content can change as the agents are updated and as the authors refine the presentation. The authors welcome feedback on errors, omissions, and unclear explanations.
+:::
 
 ## How this book is organized {.unnumbered}
 
