@@ -11,7 +11,7 @@ Definitions and results are presented in a form intended both for systematic stu
 Statistical connections appear only in short margin notes marked 📊, where they identify how a mathematical object or theorem enters statistical reasoning.
 
 ::: {.callout-note}
-This book is currently being developed actively with the assistance of AI agents, mainly Claude and Codex. The content can change as the agents are updated and as the authors refine the presentation. The authors welcome feedback on errors, omissions, and unclear explanations.
+This book is currently being developed actively with the assistance of AI agents, mainly Claude and Codex. The content can change as the agents update and as the authors refine the presentation. The authors welcome feedback on errors, omissions, and unclear explanations.
 :::
 
 ## How this book is organized {.unnumbered}
