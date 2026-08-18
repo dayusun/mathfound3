@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>31&nbsp; Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" rel="next">
+<link href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html">Part V — Functional Analysis: From Finite to Infinite Dimensions</a></li><li class="breadcrumb-item"><a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-V-4-1" id="toc-sec-V-4-1" class="nav-link active" data-scroll-target="#sec-V-4-1"><span class="header-section-number">31.1</span> Hahn–Banach: extending a linear measurement</a></li>
+  <li><a href="#sec-V-4-2" id="toc-sec-V-4-2" class="nav-link" data-scroll-target="#sec-V-4-2"><span class="header-section-number">31.2</span> Open Mapping, Closed Graph, Bounded Inverse</a></li>
+  <li><a href="#sec-V-4-3" id="toc-sec-V-4-3" class="nav-link" data-scroll-target="#sec-V-4-3"><span class="header-section-number">31.3</span> Banach–Steinhaus (Uniform Boundedness)</a></li>
+  <li><a href="#sec-V-4-4" id="toc-sec-V-4-4" class="nav-link" data-scroll-target="#sec-V-4-4"><span class="header-section-number">31.4</span> What the pillars are for: a use-case tour</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html">Part V — Functional Analysis: From Finite to Infinite Dimensions</a></li><li class="breadcrumb-item"><a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-V-4" class="quarto-section-identifier"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The results in this chapter turn completeness and linearity into four structural guarantees. Hahn–Banach supplies continuous linear functionals; the Open Mapping and Closed Graph theorems control linear operators between Banach spaces; and Banach–Steinhaus converts pointwise bounds for a family of operators into a uniform norm bound. The normed-space and dual-space terminology is that of <a href="02-banach-spaces-lp-bounded-operators.html" class="quarto-xref"><span>Chapter 29</span></a>.</p>
+<section id="sec-V-4-1" class="level2" data-number="31.1">
+<h2 data-number="31.1" class="anchored" data-anchor-id="sec-V-4-1"><span class="header-section-number">31.1</span> Hahn–Banach: extending a linear measurement</h2>
+<p>The central question is whether a bounded linear functional defined on a subspace can be extended without increasing its norm.</p>
+<div id="thm-hahn-banach" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 31.1 (Hahn–Banach theorem)</strong></span> Let <span class="math inline">\(X\)</span> be a real normed space, let <span class="math inline">\(M\subseteq X\)</span> be a linear subspace, and let <span class="math inline">\(f\in M^*\)</span>. There exists <span class="math inline">\(F\in X^*\)</span> such that <span class="math display">\[
+F|_M=f
+\qquad\text{and}\qquad
+\|F\|_{X^*}=\|f\|_{M^*}.
+\]</span></p>
+<p>For a complex normed space the same conclusion holds for complex-linear functionals.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For the real case, first extend across one new direction. If <span class="math inline">\(x_0\notin M\)</span>, an extension to <span class="math inline">\(M+\mathbb R x_0\)</span> must have the form <span class="math display">\[
+F(m+t x_0)=f(m)+t c.
+\]</span> The domination condition <span class="math inline">\(|F(x)|\leq \|f\|\|x\|\)</span> imposes lower and upper bounds on <span class="math inline">\(c\)</span>; the triangle inequality shows that the resulting intervals have a common point. Partially order all norm-preserving extensions by inclusion. A maximal extension exists by Zorn’s lemma, and the one-direction argument shows that its domain must be all of <span class="math inline">\(X\)</span>. The complex case follows by extending the real part and recovering the complex functional from it.</p>
+</div>
+<p>Completeness of <span class="math inline">\(X\)</span> is not required. Hahn–Banach is therefore different in origin from the other three pillars: its engine is an extension principle, not the Baire category theorem. The norm equality is the important clause. Arbitrary algebraic extensions can be discontinuous, while a larger-norm continuous extension loses the sharp control already available on <span class="math inline">\(M\)</span>.</p>
+<div id="exm-V4-norm-preserving-extension" class="theorem example">
+<p><span class="theorem-title"><strong>Example 31.1 (A norm-preserving extension)</strong></span> Let <span class="math inline">\(X=\mathbb R^2\)</span> with the Euclidean norm, let <span class="math inline">\(M=\{(s,0):s\in\mathbb R\}\)</span>, and define <span class="math inline">\(f(s,0)=s\)</span>. The functional <span class="math inline">\(F(s,t)=s\)</span> extends <span class="math inline">\(f\)</span> and has norm one. The functional <span class="math inline">\(G(s,t)=s+10t\)</span> also extends <span class="math inline">\(f\)</span>, but <span class="math inline">\(\|G\|=\sqrt{101}\)</span>. The theorem guarantees an extension of the first, norm-preserving kind even when no coordinates or inner product are available.</p>
+</div>
+<div id="exm-V4-nonunique-extension" class="theorem example">
+<p><span class="theorem-title"><strong>Example 31.2 (Nonuniqueness of norm-preserving extensions)</strong></span> The extension need not be unique. If <span class="math inline">\(X=\mathbb R^2\)</span> has the norm <span class="math inline">\(\|(s,t)\|_1=|s|+|t|\)</span> and <span class="math inline">\(f(s,0)=s\)</span>, then <span class="math display">\[
+F_a(s,t)=s+a t,
+\qquad |a|\leq1,
+\]</span> all extend <span class="math inline">\(f\)</span> with norm one. Hahn–Banach asserts existence with exact norm control, not a canonical choice. In a Hilbert space, orthogonal projection (<a href="03-hilbert-spaces-projection-riesz.html#thm-hilbert-projection" class="quarto-xref">Theorem&nbsp;<span>30.2</span></a>) often singles out a natural extension; a general normed space has no corresponding selection rule.</p>
+</div>
+<div id="cor-hahn-banach-norming" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 31.1 (Existence of a norming functional)</strong></span> If <span class="math inline">\(x_0\neq 0\)</span> in a normed space <span class="math inline">\(X\)</span>, then there is <span class="math inline">\(F\in X^*\)</span> such that <span class="math display">\[
+\|F\|=1
+\qquad\text{and}\qquad
+F(x_0)=\|x_0\|.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>On <span class="math inline">\(M=\operatorname{span}\{x_0\}\)</span> define <span class="math inline">\(f(t x_0)=t\|x_0\|\)</span> in the real case. Then <span class="math inline">\(\|f\|=1\)</span>, so <a href="#thm-hahn-banach" class="quarto-xref">Theorem&nbsp;<span>31.1</span></a> gives the required extension. In the complex case use the same complex-linear definition.</p>
+</div>
+<p>Thus the dual separates points: if <span class="math inline">\(x\neq y\)</span>, some <span class="math inline">\(F\in X^*\)</span> satisfies <span class="math inline">\(F(x)\neq F(y)\)</span>. More sharply, <span class="math display">\[
+\|x\|=\sup_{\|F\|\leq 1}|F(x)|.
+\]</span> The inequality from right to left follows from the definition of the dual norm, and the reverse inequality follows from a norming functional. Consequently, the canonical map <span class="math display">\[
+J:X\longrightarrow X^{**},
+\qquad
+(Jx)(F)=F(x),
+\]</span> is an isometry. Hahn–Banach proves that <span class="math inline">\(X\)</span> embeds isometrically in its bidual; it does not assert that <span class="math inline">\(J\)</span> is surjective.</p>
+<p>If <span class="math inline">\(M\)</span> is a closed subspace of <span class="math inline">\(X\)</span>, Hahn–Banach also gives the distance formula <span class="math display">\[
+\operatorname{dist}(x,M)
+=\sup\{|F(x)|:F\in M^\perp,\ \|F\|\leq1\}.
+\]</span> Every functional in the supremum satisfies <span class="math inline">\(|F(x)|=|F(x-m)|\leq\|x-m\|\)</span> for all <span class="math inline">\(m\in M\)</span>, giving one inequality. For the other, take a norming functional for the coset <span class="math inline">\(x+M\)</span> in <span class="math inline">\(X/M\)</span> and compose it with the quotient map. Thus continuous linear measurements that ignore <span class="math inline">\(M\)</span> recover exactly how far <span class="math inline">\(x\)</span> lies from <span class="math inline">\(M\)</span>.</p>
+<p>The theorem also describes quotients and annihilators. For a subspace <span class="math inline">\(M\subseteq X\)</span>, define <span class="math display">\[
+M^\perp=\{F\in X^*:F(m)=0\text{ for every }m\in M\}.
+\]</span> If <span class="math inline">\(M\)</span> is closed and <span class="math inline">\(x\notin M\)</span>, then the quotient norm of <span class="math inline">\(x+M\)</span> is <span class="math display">\[
+\|x+M\|_{X/M}=\inf_{m\in M}\|x-m\|&gt;0.
+\]</span> Applying the norming-functional conclusion in <span class="math inline">\(X/M\)</span> and composing with the quotient map gives <span class="math inline">\(F\in M^\perp\)</span> with <span class="math inline">\(F(x)\neq0\)</span>. Hence a closed subspace is exactly the intersection of the kernels of all continuous linear functionals that vanish on it.</p>
+<div id="rem-hahn-banach-separation" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 31.1</em> (Separation is deferred). </span>The supporting-hyperplane statement in <a href="../07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html#thm-supporting-hyperplane" class="quarto-xref">Theorem&nbsp;<span>41.3</span></a> gives the geometric separation consequence of Hahn–Banach. Here we use only the extension form and its dual-space consequences.</p>
+</div>
+</section>
+<section id="sec-V-4-2" class="level2" data-number="31.2">
+<h2 data-number="31.2" class="anchored" data-anchor-id="sec-V-4-2"><span class="header-section-number">31.2</span> Open Mapping, Closed Graph, Bounded Inverse</h2>
+<p>For operators between Banach spaces, surjectivity has a quantitative consequence.</p>
+<div id="thm-open-mapping" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 31.2 (Open Mapping theorem)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be Banach spaces, and let <span class="math inline">\(T\in B(X,Y)\)</span> be surjective. Then <span class="math inline">\(T\)</span> is open: if <span class="math inline">\(U\subseteq X\)</span> is open, then <span class="math inline">\(T(U)\)</span> is open in <span class="math inline">\(Y\)</span>.</p>
+</div>
+<p>It is enough to prove that the image of the open unit ball contains a neighborhood of zero. Indeed, linearity and scaling then give the claim around every point of every open set.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math display">\[
+Y=\bigcup_{n=1}^{\infty}T\bigl(n\overline B_X\bigr),
+\]</span> the Baire category theorem implies that the closure of some <span class="math inline">\(T(n\overline B_X)\)</span> has nonempty interior. Taking differences and using linearity shows that, for some <span class="math inline">\(r&gt;0\)</span>, <span class="math inline">\(B_Y(0,r)\)</span> lies in the closure of <span class="math inline">\(T(B_X(0,1))\)</span>, after rescaling constants.</p>
+<p>The closure can be removed by successive approximation. Given <span class="math inline">\(y\in B_Y(0,r/2)\)</span>, choose <span class="math inline">\(x_1\)</span> in a suitably shrunken ball so that <span class="math inline">\(y-Tx_1\)</span> is smaller; repeat for the residual. The constructed series <span class="math inline">\(\sum_k x_k\)</span> converges because <span class="math inline">\(X\)</span> is complete, its sum lies in <span class="math inline">\(B_X(0,1)\)</span>, and continuity of <span class="math inline">\(T\)</span> gives <span class="math inline">\(T(\sum_kx_k)=y\)</span>. Thus <span class="math inline">\(T(B_X(0,1))\)</span> contains a ball about zero.</p>
+</div>
+<p>Equivalently, there is a constant <span class="math inline">\(c&gt;0\)</span> such that for every <span class="math inline">\(y\in Y\)</span> one can solve <span class="math inline">\(Tx=y\)</span> with <span class="math display">\[
+\|x\|\leq c\|y\|.
+\]</span> When <span class="math inline">\(T\)</span> has a nontrivial kernel, this does not select a unique solution; it asserts the existence of a controlled one.</p>
+<div id="exm-V4-quotient-map" class="theorem example">
+<p><span class="theorem-title"><strong>Example 31.3 (The quotient map)</strong></span> If <span class="math inline">\(M\)</span> is a closed subspace of a Banach space <span class="math inline">\(X\)</span>, then <span class="math inline">\(X/M\)</span> is Banach and <span class="math display">\[
+Q:X\to X/M,
+\qquad Qx=x+M,
+\]</span> is a bounded surjection. Open Mapping says that images of open sets under <span class="math inline">\(Q\)</span> are open. Directly, <span class="math inline">\(Q(B_X(0,r))\)</span> contains <span class="math inline">\(B_{X/M}(0,r)\)</span>: whenever <span class="math inline">\(\|x+M\|&lt;r\)</span>, some representative <span class="math inline">\(x-m\)</span> has norm less than <span class="math inline">\(r\)</span>. For a general surjective operator, the theorem supplies an analogous representative estimate even when no explicit choice is available.</p>
+</div>
+<div id="cor-bounded-inverse" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 31.2 (Bounded Inverse theorem)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be Banach spaces. If <span class="math inline">\(T\in B(X,Y)\)</span> is bijective, then <span class="math inline">\(T^{-1}:Y\to X\)</span> is bounded.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-open-mapping" class="quarto-xref">Theorem&nbsp;<span>31.2</span></a>, <span class="math inline">\(T\)</span> maps open sets to open sets. Therefore <span class="math inline">\((T^{-1})^{-1}(U)=T(U)\)</span> is open for every open <span class="math inline">\(U\subseteq X\)</span>, so <span class="math inline">\(T^{-1}\)</span> is continuous.</p>
+</div>
+<div id="exm-V4-incomplete-range" class="theorem example">
+<p><span class="theorem-title"><strong>Example 31.4 (An inverse on an incomplete range)</strong></span> The completeness assumptions cannot simply be omitted. Let <span class="math inline">\(X=C[0,1]\)</span> with the supremum norm and define <span class="math display">\[
+(Tf)(t)=\int_0^t f(s)\,ds.
+\]</span> As a map from <span class="math inline">\(X\)</span> onto its range <span class="math inline">\(R=T(X)\)</span> equipped with the supremum norm, <span class="math inline">\(T\)</span> is a bounded linear bijection. Its inverse on <span class="math inline">\(R\)</span> is differentiation. For <span class="math inline">\(g_n(t)=\sin(nt)/n\)</span>, one has <span class="math inline">\(\|g_n\|_\infty\leq 1/n\)</span> but <span class="math inline">\(\|g_n'\|_\infty=1\)</span>, so the inverse is not continuous. There is no contradiction: <span class="math inline">\(R\)</span> is not complete in the supremum norm.</p>
+</div>
+<p>A frequently useful consequence concerns two complete norms on one vector space. Suppose <span class="math inline">\((V,\|\cdot\|_1)\)</span> and <span class="math inline">\((V,\|\cdot\|_2)\)</span> are Banach spaces and <span class="math display">\[
+\|v\|_2\leq C\|v\|_1
+\qquad(v\in V).
+\]</span> The identity from the first normed space to the second is a bounded linear bijection. Its inverse is bounded by the Bounded Inverse theorem, so <span class="math inline">\(\|v\|_1\leq C'\|v\|_2\)</span>. One comparison and completeness therefore imply equivalence of the two norms.</p>
+<p>More generally, if <span class="math inline">\(T\in B(X,Y)\)</span> is injective, then <span class="math inline">\(T^{-1}:T(X)\to X\)</span> is bounded exactly when there is <span class="math inline">\(c&gt;0\)</span> such that <span class="math display">\[
+\|Tx\|\geq c\|x\|
+\qquad(x\in X).
+\]</span> Such a lower bound implies that <span class="math inline">\(T(X)\)</span> is closed when <span class="math inline">\(X\)</span> is Banach: if <span class="math inline">\(Tx_n\)</span> is Cauchy, then <span class="math inline">\(x_n\)</span> is Cauchy, so <span class="math inline">\(x_n\to x\)</span> and <span class="math inline">\(Tx_n\to Tx\)</span>. Conversely, if <span class="math inline">\(T(X)\)</span> is closed, it is Banach, and Bounded Inverse applied to <span class="math inline">\(T:X\to T(X)\)</span> supplies the lower bound. The obstruction to a bounded inverse for an injective operator is therefore typically a nonclosed range.</p>
+<p>The graph criterion often makes boundedness easier to verify than a direct norm estimate.</p>
+<div id="thm-closed-graph" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 31.3 (Closed Graph theorem)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be Banach spaces, and let <span class="math inline">\(T:X\to Y\)</span> be an everywhere-defined linear map. Then <span class="math inline">\(T\)</span> is bounded if and only if <span class="math display">\[
+\Gamma(T)=\{(x,Tx):x\in X\}
+\]</span> is closed in the Banach space <span class="math inline">\(X\times Y\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(T\)</span> is bounded and <span class="math inline">\((x_n,Tx_n)\to(x,y)\)</span>, continuity gives <span class="math inline">\(Tx_n\to Tx\)</span>, hence <span class="math inline">\(y=Tx\)</span> and the graph is closed. Conversely, if the graph is closed, then <span class="math inline">\(\Gamma(T)\)</span> is Banach. The coordinate projection <span class="math display">\[
+P:\Gamma(T)\to X,
+\qquad P(x,Tx)=x,
+\]</span> is a bounded linear bijection. By the Bounded Inverse theorem, <span class="math inline">\(P^{-1}:x\mapsto(x,Tx)\)</span> is bounded. Composing <span class="math inline">\(P^{-1}\)</span> with the second coordinate projection shows that <span class="math inline">\(T\)</span> is bounded.</p>
+</div>
+<p>In sequential form, the condition to check is <span class="math display">\[
+x_n\to x\text{ in }X,\quad Tx_n\to y\text{ in }Y
+\quad\Longrightarrow\quad
+y=Tx.
+\]</span> This criterion supplies convergence of <span class="math inline">\(Tx_n\)</span> as a hypothesis. One need only identify its proposed limit, which can be much simpler than proving directly that <span class="math inline">\(Tx_n\to Tx\)</span> whenever <span class="math inline">\(x_n\to x\)</span>.</p>
+<p>The phrase <em>everywhere-defined</em> matters. Many important unbounded operators have a closed graph but are defined only on a proper subspace <span class="math inline">\(D(T)\subsetneq X\)</span>. The Closed Graph theorem does not force such an operator to be bounded on all of <span class="math inline">\(X\)</span>. It says that a closed linear operator whose domain already equals the whole Banach space cannot be unbounded.</p>
+<div id="exm-V4-closed-unbounded-operator" class="theorem example">
+<p><span class="theorem-title"><strong>Example 31.5 (A closed unbounded differentiation operator)</strong></span> Take <span class="math inline">\(X=Y=C[0,1]\)</span> with the supremum norm and <span class="math display">\[
+D(T)=C^1[0,1],
+\qquad Tf=f'.
+\]</span> If <span class="math inline">\(f_n\to f\)</span> uniformly and <span class="math inline">\(f_n'\to g\)</span> uniformly, then <span class="math display">\[
+f_n(t)-f_n(0)=\int_0^t f_n'(s)\,ds
+\]</span> passes to the limit, giving <span class="math inline">\(f(t)-f(0)=\int_0^t g(s)\,ds\)</span>. Hence <span class="math inline">\(f\in C^1[0,1]\)</span> and <span class="math inline">\(f'=g\)</span>, so the graph is closed. Yet <span class="math inline">\(T\)</span> is unbounded in the supremum norm because <span class="math inline">\(f_n(t)=\sin(nt)\)</span> has <span class="math inline">\(\|f_n\|_\infty\leq1\)</span> and <span class="math inline">\(\|f_n'\|_\infty=n\)</span>. The proper domain is precisely why <a href="#thm-closed-graph" class="quarto-xref">Theorem&nbsp;<span>31.3</span></a> does not apply.</p>
+</div>
+<p>Open Mapping, Bounded Inverse, and Closed Graph are closely linked. Open Mapping immediately gives Bounded Inverse, and Bounded Inverse applied to a coordinate projection on a closed graph gives Closed Graph. Their common rigidity comes from completeness, ultimately through Baire category.</p>
+<p>In finite-dimensional spaces these conclusions follow from compactness of the unit sphere and elementary matrix theory. The infinite-dimensional statements are stronger precisely because bounded sets need not be compact. Baire category replaces that missing compactness: it cannot produce a convergent subsequence from every bounded sequence, but it does prevent a complete space from being assembled from countably many closed sets with empty interior. Open Mapping extracts a ball from that principle; Closed Graph inherits the result through Bounded Inverse.</p>
+</section>
+<section id="sec-V-4-3" class="level2" data-number="31.3">
+<h2 data-number="31.3" class="anchored" data-anchor-id="sec-V-4-3"><span class="header-section-number">31.3</span> Banach–Steinhaus (Uniform Boundedness)</h2>
+<p>Pointwise boundedness is usually weaker than uniform boundedness. For families of bounded linear operators with Banach domain, it is not.</p>
+<div id="thm-banach-steinhaus" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 31.4 (Banach–Steinhaus theorem)</strong></span> Let <span class="math inline">\(X\)</span> be a Banach space, let <span class="math inline">\(Y\)</span> be a normed space, and let <span class="math inline">\(\{T_\alpha\}_{\alpha\in A}\subseteq B(X,Y)\)</span>. If <span class="math display">\[
+\sup_{\alpha\in A}\|T_\alpha x\|&lt;\infty
+\qquad\text{for every }x\in X,
+\]</span> then <span class="math display">\[
+\sup_{\alpha\in A}\|T_\alpha\|&lt;\infty.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(n\geq1\)</span>, set <span class="math display">\[
+E_n=\left\{x\in X:\sup_{\alpha\in A}\|T_\alpha x\|\leq n\right\}.
+\]</span> Each <span class="math inline">\(E_n\)</span> is closed, and pointwise boundedness gives <span class="math inline">\(X=\bigcup_{n\geq1}E_n\)</span>. By Baire category, some <span class="math inline">\(E_N\)</span> contains a ball <span class="math inline">\(B(x_0,r)\)</span>. If <span class="math inline">\(\|h\|&lt;r\)</span>, then <span class="math inline">\(x_0+h\)</span> and <span class="math inline">\(x_0\)</span> lie in the relevant bounds, so <span class="math display">\[
+\|T_\alpha h\|\leq \|T_\alpha(x_0+h)\|+\|T_\alpha x_0\|\leq2N
+\]</span> for every <span class="math inline">\(\alpha\)</span>. Scaling <span class="math inline">\(h\)</span> gives <span class="math inline">\(\|T_\alpha\|\leq2N/r\)</span> for all <span class="math inline">\(\alpha\)</span>.</p>
+</div>
+<p>Neither the index set <span class="math inline">\(A\)</span> nor the codomain <span class="math inline">\(Y\)</span> needs to be complete. The domain does: Baire category is applied to <span class="math inline">\(X\)</span>. The theorem is also called the <strong>Uniform Boundedness Principle</strong> because it promotes a separate bound at each <span class="math inline">\(x\)</span> to a single bound on the operator norms.</p>
+<p>Its contrapositive is often the more useful form: <span class="math display">\[
+\sup_{\alpha}\|T_\alpha\|=\infty
+\quad\Longrightarrow\quad
+\text{there exists }x\in X\text{ with }\sup_\alpha\|T_\alpha x\|=\infty.
+\]</span> Thus an unbounded family of operator norms must reveal its growth at one fixed input. The theorem guarantees such a witness without constructing it.</p>
+<div id="exm-V4-incomplete-domain" class="theorem example">
+<p><span class="theorem-title"><strong>Example 31.6 (Failure on an incomplete domain)</strong></span> Completeness is essential. Let <span class="math inline">\(c_{00}\)</span> be the normed space of finitely supported scalar sequences with the supremum norm, and define <span class="math display">\[
+T_n(x)=n x_n.
+\]</span> Each <span class="math inline">\(T_n\)</span> is bounded and <span class="math inline">\(\|T_n\|=n\)</span>. For any fixed <span class="math inline">\(x\in c_{00}\)</span>, however, <span class="math inline">\(T_n(x)=0\)</span> for all sufficiently large <span class="math inline">\(n\)</span>, so <span class="math inline">\(\sup_n|T_n(x)|&lt;\infty\)</span>. Pointwise boundedness therefore holds while uniform boundedness fails. The completion <span class="math inline">\(c_0\)</span> contains sequences whose slowly decaying coordinates expose the missing blow-up.</p>
+</div>
+<div id="cor-pointwise-operator-limit" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 31.3 (Boundedness of a pointwise operator limit)</strong></span> Let <span class="math inline">\(X\)</span> be Banach, let <span class="math inline">\(Y\)</span> be normed, and let <span class="math inline">\(T_n\in B(X,Y)\)</span>. If <span class="math inline">\(T_nx\)</span> converges in <span class="math inline">\(Y\)</span> for every <span class="math inline">\(x\in X\)</span>, then <span class="math display">\[
+T x=\lim_{n\to\infty}T_nx
+\]</span> defines a bounded linear operator <span class="math inline">\(T:X\to Y\)</span>, and <span class="math inline">\(\|T\|\leq\sup_n\|T_n\|&lt;\infty\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Convergence makes <span class="math inline">\(\{T_nx:n\geq1\}\)</span> bounded for each <span class="math inline">\(x\)</span>. Apply <a href="#thm-banach-steinhaus" class="quarto-xref">Theorem&nbsp;<span>31.4</span></a>, then pass to the pointwise limit in linearity and in <span class="math inline">\(\|T_nx\|\leq (\sup_n\|T_n\|)\|x\|\)</span>.</p>
+</div>
+<div id="exm-V4-pointwise-not-norm" class="theorem example">
+<p><span class="theorem-title"><strong>Example 31.7 (Pointwise convergence without norm convergence)</strong></span> Pointwise convergence of bounded operators need not be convergence in operator norm. Banach–Steinhaus gives a uniform bound on the norms, not <span class="math inline">\(\|T_n-T\|\to0\)</span>. The coordinate projections <span class="math display">\[
+P_n(x_1,x_2,\ldots)=(x_1,\ldots,x_n,0,0,\ldots)
+\]</span> on <span class="math inline">\(\ell^2\)</span> satisfy <span class="math inline">\(P_nx\to x\)</span> for every <span class="math inline">\(x\)</span> and <span class="math inline">\(\|P_n\|=1\)</span>, but <span class="math inline">\(\|P_n-I\|=1\)</span> for every <span class="math inline">\(n\)</span>.</p>
+</div>
+<p>For scalar-valued operators, the theorem says that a pointwise bounded collection <span class="math inline">\(A\subseteq X^*\)</span> is norm bounded. Indeed, if <span class="math display">\[
+\sup_{F\in A}|F(x)|&lt;\infty
+\qquad(x\in X),
+\]</span> then <span class="math inline">\(\sup_{F\in A}\|F\|&lt;\infty\)</span>. This is stronger than saying separately that every <span class="math inline">\(F\)</span> is continuous: one constant <span class="math inline">\(C\)</span> satisfies <span class="math inline">\(|F(x)|\leq C\|x\|\)</span> simultaneously for all <span class="math inline">\(F\in A\)</span>.</p>
+<p>The contrapositive supports nonconstructive divergence arguments. Suppose <span class="math inline">\(T_n:X\to Y\)</span> are bounded linear approximation operators and their norms are unbounded. Uniform boundedness produces an <span class="math inline">\(x\in X\)</span> for which <span class="math inline">\(\sup_n\|T_nx\|=\infty\)</span>, so the approximations cannot converge for every input. The force is the quantifier reversal: estimates of <span class="math inline">\(\|T_n\|\)</span> alone establish one fixed bad input, although the nearly maximizing input used to estimate <span class="math inline">\(\|T_n\|\)</span> may depend on <span class="math inline">\(n\)</span>.</p>
+</section>
+<section id="sec-V-4-4" class="level2" data-number="31.4">
+<h2 data-number="31.4" class="anchored" data-anchor-id="sec-V-4-4"><span class="header-section-number">31.4</span> What the pillars are for: a use-case tour</h2>
+<p>The four pillars are most useful as recognition rules: each replaces a difficult direct estimate with a structural hypothesis.</p>
+<p><strong>Producing a functional.</strong> If an argument needs a continuous linear functional that attains the norm of a given vector, separates a point from a closed subspace, or represents the quotient distance from that subspace, use Hahn–Banach. The construction should normally be made first on a one-dimensional space or a quotient, where the functional is evident, and then extended. The result also justifies the norm identity <span class="math display">\[
+\|x\|=\sup_{F\in B_{X^*}}|F(x)|,
+\]</span> which converts questions about vectors into questions about scalar evaluations.</p>
+<p><strong>Controlling solutions of a linear equation.</strong> If <span class="math inline">\(T:X\to Y\)</span> is a bounded surjection between Banach spaces, Open Mapping gives a constant <span class="math inline">\(c\)</span> for which every <span class="math inline">\(y\)</span> has some preimage satisfying <span class="math inline">\(\|x\|\leq c\|y\|\)</span>. If the solution is unique, Bounded Inverse gives the stability estimate <span class="math display">\[
+\|x\|\leq \|T^{-1}\|\,\|Tx\|.
+\]</span> This is the abstract form of an a priori estimate: existence and uniqueness, together with the Banach-space hypotheses, force continuous dependence on the right-hand side.</p>
+<p><strong>Comparing complete norms.</strong> If two Banach norms live on the same vector space, try to prove only one inequality. The identity map and Bounded Inverse then supply the other. This shortcut applies only after both normed spaces have been shown complete; finite-dimensional equivalence of norms is not the reason it works in an infinite-dimensional space.</p>
+<p><strong>Proving an operator is bounded.</strong> If a linear map is defined on all of a Banach space but a direct estimate is awkward, test whether its graph is closed. Start with <span class="math inline">\(x_n\to x\)</span> and <span class="math inline">\(Tx_n\to y\)</span>, and identify <span class="math inline">\(y\)</span> as <span class="math inline">\(Tx\)</span>. Closed Graph then supplies boundedness. If the operator is defined only on a dense proper domain, keep the distinction between <em>closed</em> and <em>bounded</em>: the theorem no longer applies in its everywhere-defined form.</p>
+<p><strong>Controlling a family.</strong> If every orbit <span class="math inline">\(\{T_\alpha x\}_\alpha\)</span> is bounded and the domain is Banach, Banach–Steinhaus yields a common operator-norm bound. Conversely, if the norms are visibly unbounded, the contrapositive supplies a single input on which the family is unbounded. This is especially effective for existence arguments in which finding the bad input explicitly would be difficult.</p>
+<p>The direction of the desired conclusion usually identifies the theorem. To create a scalar-valued map while preserving a bound, invoke Hahn–Banach. To turn surjectivity into a neighborhood or solution estimate, invoke Open Mapping. To control the inverse of a bijection, invoke Bounded Inverse. To deduce continuity of one everywhere-defined operator from compatibility of limits, invoke Closed Graph. To obtain one constant for many operators from bounds at each input, invoke Banach–Steinhaus. These are not interchangeable slogans: each packages a distinct order of quantifiers.</p>
+<p>For instance, compare Closed Graph with Banach–Steinhaus. Closed Graph concerns one map <span class="math inline">\(T\)</span> and assumes convergence of both <span class="math inline">\(x_n\)</span> and <span class="math inline">\(Tx_n\)</span> in order to identify the limit; its conclusion is a bound for <span class="math inline">\(T\)</span>. Banach–Steinhaus concerns many already-bounded maps <span class="math inline">\(T_\alpha\)</span> and assumes a possibly different finite bound at every <span class="math inline">\(x\)</span>; its conclusion is a constant uniform in <span class="math inline">\(\alpha\)</span>. Open Mapping begins instead with a range condition, while Hahn–Banach begins with a functional on only part of the domain. Writing the hypotheses in this quantifier-first form often prevents a misapplication.</p>
+<p>Finally, none of the pillars manufactures a numerical constant unless the proof supplies additional information. Open Mapping and Bounded Inverse guarantee that some stability constant exists; Closed Graph guarantees some operator bound; Banach–Steinhaus guarantees a common family bound. When an application requires a sharp value, a direct estimate remains necessary. The structural theorem first establishes that searching for such an estimate is meaningful and that failure cannot be hidden in an exceptional sequence.</p>
+<p>Completeness should be checked in the norm actually used by the operator. A vector space may be complete under one norm and incomplete under another, and an operator range may inherit a norm under which it is not closed. Replacing a space by its completion can help with Banach–Steinhaus, but it does not automatically extend every operator or make a non-surjective map surjective. Likewise, replacing the codomain by the range helps with Bounded Inverse only when that range is closed and therefore complete. These routine checks account for most of the apparent counterexamples to the pillars.</p>
+<p>The hypotheses provide a compact diagnostic. Hahn–Banach needs a normed space and a bounded functional on a subspace, but not completeness. Open Mapping and Bounded Inverse need Banach spaces on both sides. Closed Graph needs Banach spaces, an everywhere-defined linear map, and a closed graph. Banach–Steinhaus needs completeness only of the domain, while its codomain may be any normed space. These operator results hold over both the real and complex scalar fields. Checking exactly these assumptions is usually the shortest route to the correct pillar.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="pagination-link" aria-label="Hilbert Spaces, Projection, and Riesz Representation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="pagination-link" aria-label="Compact Operators, the Spectral Theorem, and Weak Topologies">
+        <span class="nav-page-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

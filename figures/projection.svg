@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="374.4pt" height="216pt" viewBox="0 0 374.4 216" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-08-10T14:46:23.230957</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 216 
+L 374.4 216 
+L 374.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 61.504615 193.029231 
+L 305.501538 71.030769 
+" clip-path="url(#pfe471a6473)" style="fill: none; stroke: #3b6fb6; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 187.2 41.455385 
+L 222.690462 112.436308 
+" clip-path="url(#pfe471a6473)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #4d9a4d; stroke-width: 1.5"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 84.872355 180.328617 
+Q 135.443628 111.696175 185.351684 43.963814 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 180.970485 46.201022 
+L 185.351684 43.963814 
+L 184.512731 48.811097 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 85.472067 181.045505 
+Q 153.187218 147.18793 219.902368 113.830355 
+" style="fill: none; stroke: #e0762e; stroke-linecap: round"/>
+    <path d="M 214.983018 113.830355 
+L 219.902368 113.830355 
+L 216.950758 117.765834 
+" style="fill: none; stroke: #e0762e; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- $y$ -->
+    <g transform="translate(190.896923 37.758462)">
+     <text>
+      <tspan x="0" y="-0.984375" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">y</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- $Py$ -->
+    <g style="fill: #e0762e" transform="translate(228.605538 125.745231)">
+     <text>
+      <tspan x="0" y="-0.984375" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'; fill: #e0762e">P</tspan>
+      <tspan x="6.633301" y="-0.984375" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'; fill: #e0762e">y</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- $y-Py\perp M$ -->
+    <g style="fill: #4d9a4d" transform="translate(212.339077 76.945846)">
+     <text>
+      <tspan x="0" y="-0.4375" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #4d9a4d">y</tspan>
+      <tspan x="16.374023" y="-0.4375" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #4d9a4d">P</tspan>
+      <tspan x="21.80127" y="-0.4375" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #4d9a4d">y</tspan>
+      <tspan x="36.871277" y="-0.4375" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'; fill: #4d9a4d">M</tspan>
+      <tspan x="7.07959" y="-0.4375" style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #4d9a4d">−</tspan>
+      <tspan x="28.880859" y="-0.4375" style="font-size: 9px; font-family: 'STIXGeneral'; fill: #4d9a4d">⟂</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- $M$ -->
+    <g style="fill: #3b6fb6" transform="translate(275.926154 100.606154)">
+     <text>
+      <tspan x="0" y="-0.25" style="font-style: oblique; font-size: 12px; font-family: 'DejaVu Sans'; fill: #3b6fb6">M</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfe471a6473">
+   <rect x="54.110769" y="11.88" width="266.178462" height="192.24"/>
+  </clipPath>
+ </defs>
+</svg>

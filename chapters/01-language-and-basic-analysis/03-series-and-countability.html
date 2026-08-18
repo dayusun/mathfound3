@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Series and Countability – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" rel="next">
+<link href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html">Part I — Mathematical Language and Basic Analysis</a></li><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-I-3-1" id="toc-sec-I-3-1" class="nav-link active" data-scroll-target="#sec-I-3-1"><span class="header-section-number">9.1</span> Series and the three convergence tests</a></li>
+  <li><a href="#sec-I-3-2" id="toc-sec-I-3-2" class="nav-link" data-scroll-target="#sec-I-3-2"><span class="header-section-number">9.2</span> Absolute vs.&nbsp;conditional convergence and rearrangement</a></li>
+  <li><a href="#sec-I-3-3" id="toc-sec-I-3-3" class="nav-link" data-scroll-target="#sec-I-3-3"><span class="header-section-number">9.3</span> Countability; the uncountability of <span class="math inline">\(\mathbb R\)</span></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html">Part I — Mathematical Language and Basic Analysis</a></li><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-I-3" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Infinite sums and infinite sets both demand care with limits. This chapter treats convergence of series and the distinction between countable and uncountable infinities.</p>
+<section id="sec-I-3-1" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="sec-I-3-1"><span class="header-section-number">9.1</span> Series and the three convergence tests</h2>
+<p>An infinite series is defined through the ordinary convergence of its partial sums.</p>
+<div id="def-I2-series" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9.1 (Convergent series)</strong></span> For a real sequence <span class="math inline">\((a_n)\)</span>, let <span class="math inline">\(S_N=\sum_{n=1}^N a_n\)</span>. The series <span class="math inline">\(\sum_{n=1}^{\infty}a_n\)</span> <strong>converges</strong> to <span class="math inline">\(S\)</span> if <span class="math inline">\(S_N\to S\)</span>, in which case <span class="math display">\[\sum_{n=1}^{\infty}a_n=S.\]</span> Otherwise it diverges.</p>
+</div>
+<p>⚠️ Convergence requires <span class="math inline">\(a_n\to0\)</span>, since <span class="math inline">\(a_n=S_n-S_{n-1}\)</span>, but this condition is not sufficient.</p>
+<div id="exm-I2-harmonic-geometric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9.1 (Harmonic and geometric series)</strong></span> The harmonic series diverges: grouping its positive terms gives <span class="math display">\[
+1+\frac12+\left(\frac13+\frac14\right)
++\left(\frac15+\cdots+\frac18\right)+\cdots,
+\]</span> and every displayed block after the first contributes at least <span class="math inline">\(1/2\)</span>. By contrast, for <span class="math inline">\(|r|&lt;1\)</span>, <span class="math display">\[
+\sum_{n=0}^{\infty}r^n=\frac1{1-r},
+\]</span> because the partial sum is <span class="math inline">\((1-r^{N+1})/(1-r)\)</span> and <span class="math inline">\(r^{N+1}\to0\)</span>.</p>
+</div>
+<div id="prp-I2-series-cauchy" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 9.1 (Cauchy criterion for series)</strong></span> The series <span class="math inline">\(\sum_{n=1}^{\infty}a_n\)</span> converges if and only if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is an <span class="math inline">\(N\)</span> such that <span class="math display">\[
+\left|\sum_{k=n}^{M}a_k\right|&lt;\varepsilon
+\qquad\text{whenever }M\geq n\geq N.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Apply <a href="02-real-numbers-sequences-epsilon-delta.html#thm-cauchy-criterion" class="quarto-xref">Theorem&nbsp;<span>8.4</span></a> to the partial sums, observing that <span class="math inline">\(S_M-S_{n-1}=\sum_{k=n}^M a_k\)</span>.</p>
+</div>
+<p>The following three tests reduce unfamiliar series to geometric or otherwise known series.</p>
+<div id="thm-I2-comparison-test" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9.1 (Comparison test)</strong></span> Suppose <span class="math inline">\(0\leq a_n\leq b_n\)</span> eventually. If <span class="math inline">\(\sum b_n\)</span> converges, then <span class="math inline">\(\sum a_n\)</span> converges. If <span class="math inline">\(\sum a_n\)</span> diverges, then <span class="math inline">\(\sum b_n\)</span> diverges.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The partial sums of <span class="math inline">\(\sum a_n\)</span> are nondecreasing and bounded above by a fixed partial sum correction plus the bounded partial sums of <span class="math inline">\(\sum b_n\)</span>. Apply <a href="02-real-numbers-sequences-epsilon-delta.html#thm-monotone-convergence-seq" class="quarto-xref">Theorem&nbsp;<span>8.3</span></a>.</p>
+</div>
+<div id="exm-I2-p-series" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9.2 (Classification of the p-series)</strong></span> When <span class="math inline">\(n\geq2\)</span>, <span class="math display">\[
+\frac1{n^2}\leq\frac1{n(n-1)}=\frac1{n-1}-\frac1n.
+\]</span> The series on the right telescopes, so <span class="math inline">\(\sum n^{-2}\)</span> converges. More generally, the <span class="math inline">\(p\)</span>-series <span class="math inline">\(\sum n^{-p}\)</span> converges exactly when <span class="math inline">\(p&gt;1\)</span>; the harmonic case gives divergence at <span class="math inline">\(p=1\)</span>, and comparison handles <span class="math inline">\(p&lt;1\)</span>.</p>
+<p>For <span class="math inline">\(p&gt;1\)</span>, a dyadic grouping proves convergence without computing the sum. In the block <span class="math inline">\(2^k\leq n&lt;2^{k+1}\)</span> there are <span class="math inline">\(2^k\)</span> terms, each at most <span class="math inline">\(2^{-kp}\)</span>, so the block sum is at most <span class="math inline">\(2^{-k(p-1)}\)</span>. These bounds form a convergent geometric series. For <span class="math inline">\(0&lt;p&lt;1\)</span>, <span class="math inline">\(n^{-p}\geq n^{-1}\)</span>; for <span class="math inline">\(p\leq0\)</span>, the terms do not even tend to zero. This proves the stated classification.</p>
+</div>
+<div id="thm-I2-ratio-test" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9.2 (Ratio test)</strong></span> Let <span class="math inline">\(a_n\neq0\)</span> eventually. If <span class="math display">\[\limsup_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|&lt;1,\]</span> then <span class="math inline">\(\sum a_n\)</span> converges absolutely. If <span class="math display">\[\liminf_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|&gt;1,\]</span> then the series diverges. When the ratio tends to <span class="math inline">\(1\)</span>, the test is inconclusive.</p>
+</div>
+<div id="thm-I2-root-test" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9.3 (Root test)</strong></span> Let <span class="math inline">\(L=\limsup_{n\to\infty}|a_n|^{1/n}\)</span>. If <span class="math inline">\(L&lt;1\)</span>, then <span class="math inline">\(\sum a_n\)</span> converges absolutely; if <span class="math inline">\(L&gt;1\)</span>, then the series diverges. When <span class="math inline">\(L=1\)</span>, the test is inconclusive.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For either convergence assertion choose <span class="math inline">\(r\)</span> strictly between the relevant limit superior and <span class="math inline">\(1\)</span>. Eventually the ratio bound yields <span class="math inline">\(|a_n|\leq Cr^n\)</span>, or the root bound yields <span class="math inline">\(|a_n|\leq r^n\)</span>; compare with a geometric series. In either divergence assertion, the terms fail to tend to zero.</p>
+</div>
+<p>⚠️ Neither the ratio nor root test resolves <span class="math inline">\(p\)</span>-series, since both limiting quantities equal <span class="math inline">\(1\)</span>. The root test can apply when successive ratios oscillate, so it is at least as broadly applicable as the ratio test.</p>
+</section>
+<section id="sec-I-3-2" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="sec-I-3-2"><span class="header-section-number">9.2</span> Absolute vs.&nbsp;conditional convergence and rearrangement</h2>
+<div id="def-I2-absolute-convergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9.2 (Absolute and conditional convergence)</strong></span> A series <span class="math inline">\(\sum a_n\)</span> is <strong>absolutely convergent</strong> if <span class="math inline">\(\sum|a_n|\)</span> converges. It is <strong>conditionally convergent</strong> if <span class="math inline">\(\sum a_n\)</span> converges but <span class="math inline">\(\sum|a_n|\)</span> diverges.</p>
+</div>
+<p>Absolute convergence implies convergence: the Cauchy criterion and <span class="math display">\[
+\left|\sum_{k=n}^{M}a_k\right|\leq\sum_{k=n}^{M}|a_k|
+\]</span> show that the partial sums of <span class="math inline">\(\sum a_n\)</span> are Cauchy. Moreover, absolute convergence makes the sum invariant under every permutation of the terms.</p>
+<p>Indeed, let <span class="math inline">\(\sigma\)</span> be a permutation and fix <span class="math inline">\(\varepsilon&gt;0\)</span>. Choose <span class="math inline">\(N\)</span> so that <span class="math inline">\(\sum_{n&gt;N}|a_n|&lt;\varepsilon\)</span>. A sufficiently long rearranged partial sum contains every one of <span class="math inline">\(a_1,\ldots,a_N\)</span>; its difference from the original sum therefore consists only of terms from the absolute tail and has magnitude below <span class="math inline">\(\varepsilon\)</span>. Thus rearrangement preserves both convergence and value.</p>
+<div id="exm-I2-alternating-harmonic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9.3 (The alternating harmonic series)</strong></span> The alternating harmonic series is the standard conditional example: <span class="math display">\[
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}n
+=1-\frac12+\frac13-\frac14+\cdots=\log2.
+\]</span> Its terms decrease in absolute value to zero, so the alternating-series criterion gives convergence; its absolute series is harmonic and diverges.</p>
+</div>
+<div id="prp-I2-alternating-test" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 9.2 (Alternating-series test)</strong></span> If <span class="math inline">\(b_n\geq0\)</span>, <span class="math inline">\(b_{n+1}\leq b_n\)</span>, and <span class="math inline">\(b_n\to0\)</span>, then <span class="math inline">\(\sum_{n=1}^{\infty}(-1)^{n+1}b_n\)</span> converges. Its sum lies between every pair of consecutive partial sums, and the error after <span class="math inline">\(N\)</span> terms has absolute value at most <span class="math inline">\(b_{N+1}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The even partial sums increase, the odd partial sums decrease, and every even partial sum is at most every odd one. Their gap is <span class="math inline">\(b_{2n+1}\to0\)</span>, so monotone convergence gives a common limit and the stated remainder bound.</p>
+</div>
+<div id="thm-riemann-rearrangement" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9.4 (Riemann rearrangement theorem)</strong></span> Let <span class="math inline">\(\sum a_n\)</span> be conditionally convergent. For every <span class="math inline">\(L\in\mathbb R\)</span> there is a bijection <span class="math inline">\(\sigma:\mathbb N\to\mathbb N\)</span> such that <span class="math display">\[\sum_{n=1}^{\infty}a_{\sigma(n)}=L.\]</span> There are also rearrangements whose partial sums tend to <span class="math inline">\(+\infty\)</span>, tend to <span class="math inline">\(-\infty\)</span>, or fail to have a limit.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The positive terms have sum <span class="math inline">\(+\infty\)</span> and the negative terms have sum <span class="math inline">\(-\infty\)</span>; otherwise the original series would converge absolutely. To obtain <span class="math inline">\(L\)</span>, add unused positive terms until the partial sum first exceeds <span class="math inline">\(L\)</span>, then unused negative terms until it first falls below <span class="math inline">\(L\)</span>, and repeat. Since <span class="math inline">\(a_n\to0\)</span>, the overshoots vanish. Variants of the selection rule give the extended or oscillatory outcomes.</p>
+</div>
+<p>Thus order is harmless for absolutely convergent series but can determine the value of a conditionally convergent one.</p>
+</section>
+<section id="sec-I-3-3" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="sec-I-3-3"><span class="header-section-number">9.3</span> Countability; the uncountability of <span class="math inline">\(\mathbb R\)</span></h2>
+<div id="def-I2-countability" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9.3 (Countable and uncountable sets)</strong></span> <a href="#fig-cantor-diagonal" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> shows the diagonal construction at the heart of the proof.</p>
+<div id="fig-cantor-diagonal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cantor-diagonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/cantor-diagonal.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cantor-diagonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: Cantor’s diagonal argument: altering the boxed digits produces a number absent from any claimed enumeration.
+</figcaption>
+</figure>
+</div>
+<p>A set <span class="math inline">\(A\)</span> is <strong>countable</strong> if there is an injection <span class="math inline">\(A\to\mathbb N\)</span>. Equivalently, <span class="math inline">\(A\)</span> is finite or there is a bijection from <span class="math inline">\(A\)</span> to <span class="math inline">\(\mathbb N\)</span>. A set that is not countable is <strong>uncountable</strong>; an infinite countable set is <strong>countably infinite</strong>.</p>
+</div>
+<p>Countability means that the elements can be listed as a sequence, allowing repetitions if necessary. The following closure properties are fundamental.</p>
+<div id="exm-I2-elementary-enumerations" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9.4 (Elementary enumerations)</strong></span> An infinite subset of <span class="math inline">\(\mathbb N\)</span> can be enumerated increasingly: choose its least element, then the least element not yet chosen, and continue. The integers are countable through the listing <span class="math display">\[
+0,1,-1,2,-2,3,-3,\ldots.
+\]</span> These elementary enumerations also clarify why repetitions do not matter. A surjective list can be converted to an injective one by retaining only the first occurrence of each element; conversely, a finite set can be listed indefinitely by repeating its last element.</p>
+</div>
+<div id="prp-I2-countable-closure" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 9.3 (Closure properties of countable sets)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>Every subset of a countable set is countable.</li>
+<li>Every finite Cartesian product of countable sets is countable.</li>
+<li>Every countable union of countable sets is countable.</li>
+<li>The image of a countable set under any function is countable.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Subsets inherit an injection into <span class="math inline">\(\mathbb N\)</span>, and images inherit an enumeration. For products, enumerate <span class="math inline">\(\mathbb N^2\)</span> by antidiagonals, <span class="math display">\[
+(1,1),(1,2),(2,1),(1,3),(2,2),(3,1),\ldots,
+\]</span> and iterate for finite products. If <span class="math inline">\(A_n\)</span> is countable, choose enumerations <span class="math inline">\(a_{n,1},a_{n,2},\ldots\)</span>; the same diagonal enumeration lists every <span class="math inline">\(a_{n,k}\)</span> in <span class="math inline">\(\bigcup_n A_n\)</span>.</p>
+</div>
+<div id="thm-I2-rationals-countable" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9.5 (The rationals are countable)</strong></span> <span class="math inline">\(\mathbb Q\)</span> is countable.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Every rational is <span class="math inline">\(p/q\)</span> for some <span class="math inline">\((p,q)\in\mathbb Z\times\mathbb N\)</span>. Both factors are countable, their product is countable by <a href="#prp-I2-countable-closure" class="quarto-xref">Proposition&nbsp;<span>9.3</span></a>, and the image of that product under <span class="math inline">\((p,q)\mapsto p/q\)</span> is countable.</p>
+</div>
+<p>Density therefore does not imply large cardinality: the countable set <span class="math inline">\(\mathbb Q\)</span> meets every nonempty open interval. The real line has a strictly larger size.</p>
+<div id="thm-cantor-uncountable" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9.6 (Cantor’s uncountability theorem)</strong></span> <span class="math inline">\(\mathbb R\)</span> is uncountable. Equivalently, there is no surjection <span class="math inline">\(\mathbb N\to\mathbb R\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>It suffices to prove that <span class="math inline">\([0,1]\)</span> is uncountable. Suppose it had a listing <span class="math inline">\(a_1,a_2,\ldots\)</span>. Write each number in a decimal expansion that does not end in recurring nines, <span class="math display">\[
+a_n=0.d_{n1}d_{n2}d_{n3}\cdots.
+\]</span> Construct <span class="math inline">\(b=0.b_1b_2b_3\cdots\)</span> by taking <span class="math inline">\(b_n=1\)</span> when <span class="math inline">\(d_{nn}\neq1\)</span> and <span class="math inline">\(b_n=2\)</span> when <span class="math inline">\(d_{nn}=1\)</span>. The digits of <span class="math inline">\(b\)</span> are never <span class="math inline">\(9\)</span>, and <span class="math inline">\(b\)</span> differs from <span class="math inline">\(a_n\)</span> in its <span class="math inline">\(n\)</span>th digit for every <span class="math inline">\(n\)</span>. Thus <span class="math inline">\(b\in[0,1]\)</span> is absent from the purported listing, a contradiction.</p>
+</div>
+<p>The contrast is sharp: <span class="math inline">\(\mathbb Q\)</span> is countable and dense in <span class="math inline">\(\mathbb R\)</span>, while every nondegenerate real interval is uncountable. Completeness, sequential convergence, infinite summation, and this cardinality distinction form the basic analytic language used throughout the later chapters.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="pagination-link" aria-label="Real Numbers, Sequences, and the ε–δ Language">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="pagination-link" aria-label="Differentiation and the Mean Value Theorem">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

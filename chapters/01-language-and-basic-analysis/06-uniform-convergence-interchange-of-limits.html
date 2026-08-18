@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Uniform Convergence and the Interchange of Limits – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" rel="next">
+<link href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html">Part I — Mathematical Language and Basic Analysis</a></li><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-I-6-1" id="toc-sec-I-6-1" class="nav-link active" data-scroll-target="#sec-I-6-1"><span class="header-section-number">12.1</span> I.4.1 — Pointwise vs.&nbsp;uniform convergence</a></li>
+  <li><a href="#sec-I-6-2" id="toc-sec-I-6-2" class="nav-link" data-scroll-target="#sec-I-6-2"><span class="header-section-number">12.2</span> I.4.2 — What uniform convergence preserves</a></li>
+  <li><a href="#sec-I-6-3" id="toc-sec-I-6-3" class="nav-link" data-scroll-target="#sec-I-6-3"><span class="header-section-number">12.3</span> I.4.3 — The Weierstrass M-test</a></li>
+  <li><a href="#sec-I-6-4" id="toc-sec-I-6-4" class="nav-link" data-scroll-target="#sec-I-6-4"><span class="header-section-number">12.4</span> I.4.4 — Term-by-term differentiation and integration</a></li>
+  <li><a href="#sec-I-6-5" id="toc-sec-I-6-5" class="nav-link" data-scroll-target="#sec-I-6-5"><span class="header-section-number">12.5</span> I.4.5 — Power series in one section</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html">Part I — Mathematical Language and Basic Analysis</a></li><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-I-6" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-I-6-1" class="level2 page-columns page-full" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-I-6-1"><span class="header-section-number">12.1</span> I.4.1 — Pointwise vs.&nbsp;uniform convergence</h2>
+<p>Let <span class="math inline">\(D\subseteq\mathbb R\)</span>. A sequence of functions <span class="math inline">\(f_n:D\to\mathbb R\)</span> may converge at every fixed point while retaining a large error at a point that changes with <span class="math inline">\(n\)</span>. Pointwise and uniform convergence distinguish these possibilities by the order of their quantifiers.</p>
+<div id="def-uniform-convergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12.1 (Pointwise and uniform convergence)</strong></span> Let <span class="math inline">\(f_n,f:D\to\mathbb R\)</span>.</p>
+<ul>
+<li>The sequence <span class="math inline">\((f_n)\)</span> <strong>converges pointwise</strong> to <span class="math inline">\(f\)</span> on <span class="math inline">\(D\)</span> if <span class="math display">\[
+\forall x\in D\;\forall\varepsilon&gt;0\;\exists N=N(x,\varepsilon)\;\forall n\geq N:
+|f_n(x)-f(x)|&lt;\varepsilon.
+\]</span></li>
+<li>The sequence <span class="math inline">\((f_n)\)</span> <strong>converges uniformly</strong> to <span class="math inline">\(f\)</span> on <span class="math inline">\(D\)</span> if <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists N=N(\varepsilon)\;\forall n\geq N\;\forall x\in D:
+|f_n(x)-f(x)|&lt;\varepsilon.
+\]</span></li>
+</ul>
+<p>When the supremum is finite, uniform convergence is equivalently <span class="math display">\[
+\lVert f_n-f\rVert_\infty:=\sup_{x\in D}|f_n(x)-f(x)|\longrightarrow0.
+\]</span></p>
+</div>
+<p>Uniform convergence implies pointwise convergence. The converse fails because pointwise convergence permits the threshold <span class="math inline">\(N\)</span> to depend on <span class="math inline">\(x\)</span>: every point may have its own timetable.</p>
+
+<div class="no-row-height column-margin column-container"><div id="exm-uniform-LLN-via-bracketing" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.1 (📊 Uniform laws of large numbers and Glivenko–Cantelli)</strong></span> Let <span class="math inline">\(X_1,X_2,\ldots\)</span> be observations and let <span class="math inline">\(\mathcal G\)</span> be a class of real-valued functions. Write <span class="math inline">\(P_ng=n^{-1}\sum_{i=1}^n g(X_i)\)</span> and <span class="math inline">\(Pg=E[g(X_1)]\)</span>. The law of large numbers <a href="../06-probability/03-laws-of-large-numbers.html#thm-slln" class="quarto-xref">Theorem&nbsp;<span>35.2</span></a> applied to each fixed <span class="math inline">\(g\)</span> gives only pointwise convergence; a uniform law asserts <span class="math display">\[
+\sup_{g\in\mathcal G}|P_ng-Pg|\longrightarrow0.
+\]</span> For <span class="math inline">\(g_t(x)=\mathbf 1_{(-\infty,t]}(x)\)</span>, the empirical and population distribution functions are <span class="math inline">\(P_ng_t=F_n(t)\)</span> and <span class="math inline">\(Pg_t=F(t)\)</span>, and Glivenko–Cantelli says <span class="math display">\[
+\sup_{t\in\mathbb R}|F_n(t)-F(t)|\longrightarrow0.
+\]</span> Thus <span class="math inline">\(t\)</span> plays the role of <span class="math inline">\(x\)</span> in <a href="#def-uniform-convergence" class="quarto-xref">Definition&nbsp;<span>12.1</span></a>. Finite lower and upper brackets with small expectation gaps can turn pointwise control of their endpoints into uniform control of the class.</p>
+</div></div><p>The supremum formulation is particularly useful when the functions are bounded. It turns a question about a sequence of functions into an ordinary question about the numerical errors <span class="math display">\[
+e_n=\lVert f_n-f\rVert_\infty.
+\]</span> To prove uniform convergence, estimate <span class="math inline">\(e_n\)</span> by a quantity tending to zero. To disprove it, find <span class="math inline">\(\varepsilon_0&gt;0\)</span> and points <span class="math inline">\(x_n\in D\)</span> such that <span class="math inline">\(|f_n(x_n)-f(x_n)|\geq\varepsilon_0\)</span> along an infinite subsequence. The points are allowed to move with <span class="math inline">\(n\)</span> because uniform convergence must control every point at each sufficiently late stage.</p>
+<p>The uniform limit, when it exists, is unique. Indeed, if <span class="math inline">\(f_n\to f\)</span> and <span class="math inline">\(f_n\to g\)</span> uniformly, then <span class="math display">\[
+\lVert f-g\rVert_\infty
+\leq\lVert f-f_n\rVert_\infty+\lVert f_n-g\rVert_\infty\longrightarrow0,
+\]</span> so <span class="math inline">\(f=g\)</span>. Pointwise limits are also unique, but the supremum estimate will be useful repeatedly.</p>
+<div id="exm-I4-pointwise-not-uniform" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.2 (Powers on the unit interval)</strong></span> Set <span class="math inline">\(f_n(x)=x^n\)</span> on <span class="math inline">\([0,1]\)</span>. For each fixed <span class="math inline">\(x&lt;1\)</span>, <span class="math inline">\(x^n\to0\)</span>, whereas <span class="math inline">\(f_n(1)=1\)</span>. Thus the pointwise limit is <span class="math display">\[
+f(x)=
+\begin{cases}
+0,&amp;0\leq x&lt;1,\\
+1,&amp;x=1.
+\end{cases}
+\]</span> The convergence is not uniform. Indeed, <span class="math display">\[
+\sup_{x\in[0,1]}|f_n(x)-f(x)|=1
+\]</span> for every <span class="math inline">\(n\)</span>: on <span class="math inline">\([0,1)\)</span> the values <span class="math inline">\(x^n\)</span> approach <span class="math inline">\(1\)</span> as <span class="math inline">\(x\uparrow1\)</span>. Equivalently, choosing <span class="math inline">\(x_n=2^{-1/n}\)</span> gives <span class="math inline">\(f_n(x_n)=1/2\)</span> and <span class="math inline">\(f(x_n)=0\)</span>.</p>
+<p>On each smaller interval <span class="math inline">\([0,r]\)</span>, <span class="math inline">\(0&lt;r&lt;1\)</span>, however, <span class="math display">\[
+\sup_{x\in[0,r]}|x^n|=r^n\longrightarrow0.
+\]</span> Hence the same sequence converges uniformly on every such interval. This distinction between local uniform control away from a boundary and failure of global uniform control recurs for power series.</p>
+</div>
+<p><a href="#fig-pointwise-vs-uniform" class="quarto-xref">Figure&nbsp;<span>12.1</span></a> contrasts the fixed-point timetable of pointwise convergence with the single timetable required for uniform convergence.</p>
+<div id="fig-pointwise-vs-uniform" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pointwise-vs-uniform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/pointwise-vs-uniform.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pointwise-vs-uniform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: Pointwise convergence allows the error peak to move, whereas uniform convergence forces the worst-case error to vanish.
+</figcaption>
+</figure>
+</div>
+<div id="exm-I4-unbounded-domain" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.3 (Pointwise convergence on an unbounded domain)</strong></span> The functions <span class="math inline">\(f_n(x)=x/n\)</span> converge pointwise to <span class="math inline">\(0\)</span> on <span class="math inline">\(\mathbb R\)</span>, but <span class="math display">\[
+\sup_{x\in\mathbb R}|f_n(x)|=+\infty
+\]</span> for every <span class="math inline">\(n\)</span>. On each bounded interval <span class="math inline">\([-R,R]\)</span>, the supremum error is <span class="math inline">\(R/n\)</span>, so convergence is uniform there.</p>
+</div>
+<p>Uniform convergence is compatible with the elementary algebra of limits. If <span class="math inline">\(f_n\to f\)</span> and <span class="math inline">\(g_n\to g\)</span> uniformly, then <span class="math inline">\(f_n+g_n\to f+g\)</span> uniformly. If, in addition, both sequences are uniformly bounded, then <span class="math inline">\(f_ng_n\to fg\)</span> uniformly, because <span class="math display">\[
+|f_ng_n-fg|
+\leq |f_n|\,|g_n-g|+|g|\,|f_n-f|.
+\]</span> Uniform boundedness supplies constants independent of <span class="math inline">\(x\)</span> for the two factors. On a compact domain, a uniformly convergent sequence of continuous functions is uniformly bounded: one sufficiently late function is bounded, uniform closeness bounds the tail, and the finitely many earlier functions are bounded separately.</p>
+<p>Uniform convergence can be recognized without first knowing the limit.</p>
+<div id="prp-I4-uniform-cauchy" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 12.1 (Uniform Cauchy criterion)</strong></span> A sequence <span class="math inline">\(f_n:D\to\mathbb R\)</span> converges uniformly to a real-valued function on <span class="math inline">\(D\)</span> if and only if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is <span class="math inline">\(N\)</span> such that <span class="math display">\[
+|f_n(x)-f_m(x)|&lt;\varepsilon
+\]</span> for all <span class="math inline">\(m,n\geq N\)</span> and all <span class="math inline">\(x\in D\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Uniform convergence implies the condition by the triangle inequality. Conversely, for each fixed <span class="math inline">\(x\)</span>, the condition makes <span class="math inline">\((f_n(x))\)</span> Cauchy, hence convergent in <span class="math inline">\(\mathbb R\)</span>; call its limit <span class="math inline">\(f(x)\)</span>. Letting <span class="math inline">\(m\to\infty\)</span> in the displayed inequality gives <span class="math inline">\(|f_n(x)-f(x)|\leq\varepsilon\)</span> uniformly in <span class="math inline">\(x\)</span> (or begin with <span class="math inline">\(\varepsilon/2\)</span> to obtain a strict inequality).</p>
+</div>
+<p>The criterion applies directly to a function series <span class="math inline">\(\sum_{k=1}^\infty u_k\)</span>. Its partial sums converge uniformly precisely when their tails satisfy <span class="math display">\[
+\sup_{x\in D}\left|\sum_{k=n+1}^{m}u_k(x)\right|\longrightarrow0
+\]</span> uniformly as <span class="math inline">\(m&gt;n\to\infty\)</span>.</p>
+<p>This tail formulation is often the shortest route because it avoids identifying the limiting function before uniform convergence has been established.</p>
+<div id="exm-I4-rational-uniform" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.4 (A rational sequence converging uniformly)</strong></span> Let <span class="math inline">\(f_n(x)=x/(1+nx)\)</span> on <span class="math inline">\([0,1]\)</span>. The sequence converges pointwise to <span class="math inline">\(0\)</span>: at <span class="math inline">\(x=0\)</span> this is immediate, and for <span class="math inline">\(x&gt;0\)</span> the denominator grows linearly in <span class="math inline">\(n\)</span>. In fact the convergence is uniform because <span class="math inline">\(f_n\)</span> is increasing in <span class="math inline">\(x\)</span> and <span class="math display">\[
+\lVert f_n\rVert_\infty=f_n(1)=\frac1{n+1}\longrightarrow0.
+\]</span> This calculation illustrates the standard workflow: identify the pointwise limit, locate or bound the largest error, and examine whether that bound vanishes.</p>
+</div>
+</section>
+<section id="sec-I-6-2" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-I-6-2"><span class="header-section-number">12.2</span> I.4.2 — What uniform convergence preserves</h2>
+<p>Uniformity permits one limiting operation to be passed through another. Its first consequence is that continuity survives passage to the limit.</p>
+<div id="thm-uniform-limit-continuous" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 12.1 (Uniform limit theorem)</strong></span> If every <span class="math inline">\(f_n:D\to\mathbb R\)</span> is continuous and <span class="math inline">\(f_n\to f\)</span> uniformly on <span class="math inline">\(D\)</span>, then <span class="math inline">\(f\)</span> is continuous on <span class="math inline">\(D\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Fix <span class="math inline">\(x_0\in D\)</span> and <span class="math inline">\(\varepsilon&gt;0\)</span>. Choose <span class="math inline">\(N\)</span> with <span class="math inline">\(\lVert f_N-f\rVert_\infty&lt;\varepsilon/3\)</span>. Continuity of <span class="math inline">\(f_N\)</span> at <span class="math inline">\(x_0\)</span> gives a neighborhood in which <span class="math inline">\(|f_N(x)-f_N(x_0)|&lt;\varepsilon/3\)</span>. There, <span class="math display">\[
+|f(x)-f(x_0)|
+\leq |f(x)-f_N(x)|+|f_N(x)-f_N(x_0)|+|f_N(x_0)-f(x_0)|
+&lt;\varepsilon.
+\]</span> The same index <span class="math inline">\(N\)</span> controls both endpoints; pointwise convergence does not provide that control.</p>
+</div>
+<p>The discontinuous pointwise limit in <a href="#exm-I4-pointwise-not-uniform" class="quarto-xref">Example&nbsp;<span>12.2</span></a> therefore gives a second proof that <span class="math inline">\(x^n\)</span> cannot converge uniformly on <span class="math inline">\([0,1]\)</span>.</p>
+<p>Continuity is a local condition, but the proof needs global-in-<span class="math inline">\(x\)</span> control only long enough to select a single approximating function <span class="math inline">\(f_N\)</span>. Once <span class="math inline">\(N\)</span> is fixed, the ordinary local continuity of <span class="math inline">\(f_N\)</span> completes the argument. The three-term estimate—limit to approximant, movement within the approximant, approximant back to limit—is a recurring pattern in approximation theory.</p>
+<p>The same estimate gives an explicit interchange of two limits.</p>
+<div id="cor-I4-interchange-limits" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 12.1 (Interchange of a uniform limit and a point limit)</strong></span> Let <span class="math inline">\(x_0\)</span> be a limit point of <span class="math inline">\(D\)</span>, and suppose <span class="math inline">\(f_n\to f\)</span> uniformly on <span class="math inline">\(D\)</span>. If <span class="math display">\[
+\lim_{x\to x_0}f_n(x)=a_n
+\]</span> for every <span class="math inline">\(n\)</span>, then <span class="math inline">\((a_n)\)</span> converges, <span class="math inline">\(\lim_{x\to x_0}f(x)\)</span> exists, and <span class="math display">\[
+\lim_{x\to x_0}\lim_{n\to\infty}f_n(x)
+=\lim_{n\to\infty}\lim_{x\to x_0}f_n(x).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For fixed <span class="math inline">\(m,n\)</span>, let <span class="math inline">\(x\to x_0\)</span> in <span class="math inline">\(|f_n(x)-f_m(x)|\leq\lVert f_n-f_m\rVert_\infty\)</span>. The uniform Cauchy criterion makes <span class="math inline">\((a_n)\)</span> Cauchy; write <span class="math inline">\(a_n\to a\)</span>. Given <span class="math inline">\(\varepsilon&gt;0\)</span>, choose <span class="math inline">\(N\)</span> so that both <span class="math inline">\(\lVert f-f_N\rVert_\infty\)</span> and <span class="math inline">\(|a_N-a|\)</span> are below <span class="math inline">\(\varepsilon/3\)</span>, then take <span class="math inline">\(x\)</span> close enough to <span class="math inline">\(x_0\)</span> that <span class="math inline">\(|f_N(x)-a_N|&lt;\varepsilon/3\)</span>. The triangle inequality gives <span class="math inline">\(|f(x)-a|&lt;\varepsilon\)</span>.</p>
+</div>
+<p>Continuity preservation is the special case in which <span class="math inline">\(x_0\in D\)</span> and <span class="math inline">\(a_n=f_n(x_0)\)</span>. The corollary exposes the general mechanism: uniformity controls the error before the other limiting variable is allowed to move.</p>
+<p>On a finite interval, uniform convergence also preserves Riemann integrability and permits integration through the limit.</p>
+<div id="thm-I4-uniform-limit-integral" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 12.2 (Uniform limits and Riemann integration)</strong></span> If <span class="math inline">\(f_n\)</span> is Riemann integrable on <span class="math inline">\([a,b]\)</span> and <span class="math inline">\(f_n\to f\)</span> uniformly there, then <span class="math inline">\(f\)</span> is Riemann integrable and <span class="math display">\[
+\lim_{n\to\infty}\int_a^b f_n(x)\,dx
+=\int_a^b f(x)\,dx.
+\]</span> Moreover, <span class="math display">\[
+\left|\int_a^b f_n(x)\,dx-\int_a^b f(x)\,dx\right|
+\leq (b-a)\lVert f_n-f\rVert_\infty.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>To verify integrability, fix <span class="math inline">\(\varepsilon&gt;0\)</span> and choose <span class="math inline">\(N\)</span> so that <span class="math inline">\(\lVert f-f_N\rVert_\infty&lt;\varepsilon/[4(b-a)]\)</span>. Choose a partition <span class="math inline">\(P\)</span> for which the upper and lower sums of <span class="math inline">\(f_N\)</span> differ by less than <span class="math inline">\(\varepsilon/2\)</span>. On each subinterval, replacing <span class="math inline">\(f_N\)</span> by <span class="math inline">\(f\)</span> changes a supremum or infimum by at most <span class="math inline">\(\lVert f-f_N\rVert_\infty\)</span>. Hence <span class="math display">\[
+U(f,P)-L(f,P)
+\leq U(f_N,P)-L(f_N,P)+2(b-a)\lVert f-f_N\rVert_\infty
+&lt;\varepsilon.
+\]</span> Thus <span class="math inline">\(f\)</span> is Riemann integrable. Finally, <span class="math inline">\(|\int h|\leq\int|h|\)</span> gives the stated error bound, which tends to zero.</p>
+</div>
+<p>The finite length of <span class="math inline">\([a,b]\)</span> matters in the estimate. More fundamentally, pointwise convergence alone does not control the area under a moving peak.</p>
+<div id="exm-I4-escaping-mass" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.5 (A tall, thin bump)</strong></span> On <span class="math inline">\([0,1]\)</span>, define <span class="math display">\[
+f_n(x)=n\mathbf 1_{(0,1/n)}(x).
+\]</span> For every fixed <span class="math inline">\(x\)</span>, <span class="math inline">\(f_n(x)\to0\)</span>: this is immediate at <span class="math inline">\(x=0\)</span>, and for <span class="math inline">\(x&gt;0\)</span> the inequality <span class="math inline">\(1/n&lt;x\)</span> eventually holds. Nevertheless, <span class="math display">\[
+\int_0^1 f_n(x)\,dx=1
+\]</span> for every <span class="math inline">\(n\)</span>, whereas the integral of the pointwise limit is <span class="math inline">\(0\)</span>. The height <span class="math inline">\(n\)</span> and width <span class="math inline">\(1/n\)</span> compensate exactly. Uniform convergence excludes this behavior because its single worst-case bound controls the integral error. Part III replaces this strong hypothesis by measure-theoretic conditions suited to more general limits.</p>
+</div>
+<p>Uniform convergence also preserves boundedness on a common tail: if <span class="math inline">\(f_n\to f\)</span> uniformly and some <span class="math inline">\(f_N\)</span> is bounded, then <span class="math inline">\(f\)</span> is bounded because <span class="math inline">\(|f|\leq|f-f_N|+|f_N|\)</span>. On a compact interval this is automatic when the <span class="math inline">\(f_n\)</span> are continuous, but not on an arbitrary domain.</p>
+</section>
+<section id="sec-I-6-3" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-I-6-3"><span class="header-section-number">12.3</span> I.4.3 — The Weierstrass M-test</h2>
+<p>For a function series, direct estimation of every tail may be inconvenient. An <span class="math inline">\(x\)</span>-independent summable bound reduces the problem to convergence of a numerical series.</p>
+<div id="thm-weierstrass-m-test" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 12.3 (Weierstrass <span class="math inline">\(M\)</span>-test)</strong></span> Let <span class="math inline">\(u_n:D\to\mathbb R\)</span>. Suppose there are constants <span class="math inline">\(M_n\geq0\)</span> such that <span class="math display">\[
+|u_n(x)|\leq M_n
+\]</span> for every <span class="math inline">\(x\in D\)</span> and every <span class="math inline">\(n\)</span>, and suppose <span class="math inline">\(\sum_{n=1}^\infty M_n&lt;\infty\)</span>. Then <span class="math inline">\(\sum_{n=1}^\infty u_n(x)\)</span> converges absolutely for every <span class="math inline">\(x\in D\)</span> and uniformly on <span class="math inline">\(D\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(m&gt;n\)</span>, the partial sums satisfy <span class="math display">\[
+\sup_{x\in D}\left|\sum_{k=n+1}^{m}u_k(x)\right|
+\leq\sum_{k=n+1}^{m}M_k
+\leq\sum_{k=n+1}^{\infty}M_k.
+\]</span> The last tail tends to zero, so the uniform Cauchy criterion applies. The ordinary comparison test gives absolute convergence at each <span class="math inline">\(x\)</span>.</p>
+</div>
+<p>The hypothesis is sufficient, not necessary. Cancellation can produce uniform convergence even when the series of absolute majorants diverges. The strength of the test is its simplicity: after finding <span class="math inline">\(M_n\)</span>, no further analysis of the variable <span class="math inline">\(x\)</span> is required.</p>
+<p>⚠️ The majorants must be uniform in <span class="math inline">\(x\)</span>. A pointwise estimate <span class="math inline">\(|u_n(x)|\leq M_n(x)\)</span> with <span class="math inline">\(\sum_nM_n(x)&lt;\infty\)</span> for each fixed <span class="math inline">\(x\)</span> proves only pointwise absolute convergence unless the tails can be bounded independently of <span class="math inline">\(x\)</span>. This is precisely where an apparently harmless dependence on <span class="math inline">\(x\)</span> can reverse the quantifier order.</p>
+<div id="exm-I4-trigonometric-mtest" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.6 (A uniformly convergent trigonometric series)</strong></span> Consider <span class="math display">\[
+g(x)=\sum_{n=1}^{\infty}\frac{\sin(nx)}{n^2},
+\qquad x\in\mathbb R.
+\]</span> Since <span class="math display">\[
+\left|\frac{\sin(nx)}{n^2}\right|\leq\frac1{n^2}
+\]</span> for all <span class="math inline">\(x\)</span> and <span class="math inline">\(\sum_n n^{-2}\)</span> converges by Chapter I.3 (<a href="03-series-and-countability.html" class="quarto-xref"><span>Chapter 9</span></a>), the <span class="math inline">\(M\)</span>-test gives uniform convergence on all of <span class="math inline">\(\mathbb R\)</span>. Each partial sum is continuous, so <a href="#thm-uniform-limit-continuous" class="quarto-xref">Theorem&nbsp;<span>12.1</span></a> implies that <span class="math inline">\(g\)</span> is continuous even without a closed-form expression.</p>
+<p>The same estimate gives a quantitative remainder bound. If <span class="math inline">\(S_N\)</span> is the <span class="math inline">\(N\)</span>th partial sum, then <span class="math display">\[
+\lVert g-S_N\rVert_\infty
+\leq\sum_{n=N+1}^{\infty}\frac1{n^2}
+\leq\int_N^\infty\frac{dt}{t^2}
+=\frac1N.
+\]</span> Thus the test certifies both convergence and a uniform approximation error.</p>
+</div>
+<div id="exm-I4-geometric-series-mtest" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.7 (The <span class="math inline">\(M\)</span>-test on a restricted domain)</strong></span> The <span class="math inline">\(M\)</span>-test can work on a restricted domain when no global majorant is summable. For <span class="math display">\[
+\sum_{n=0}^{\infty}x^n,
+\]</span> the naive bound <span class="math inline">\(|x^n|\leq1\)</span> on <span class="math inline">\((-1,1)\)</span> is not summable. On <span class="math inline">\([-r,r]\)</span> with <span class="math inline">\(r&lt;1\)</span>, however, <span class="math inline">\(|x^n|\leq r^n\)</span>, and the geometric majorants sum. Thus the series converges uniformly on every <span class="math inline">\([-r,r]\)</span>. Failure to find a summable majorant on the larger domain does not itself prove failure of uniform convergence, but here the exact remainder later confirms that failure.</p>
+</div>
+<p>If every <span class="math inline">\(u_n\)</span> is continuous, the partial sums are continuous and <a href="#thm-uniform-limit-continuous" class="quarto-xref">Theorem&nbsp;<span>12.1</span></a> makes the sum continuous. If every <span class="math inline">\(u_n\)</span> is Riemann integrable on <span class="math inline">\([a,b]\)</span>, <a href="#thm-I4-uniform-limit-integral" class="quarto-xref">Theorem&nbsp;<span>12.2</span></a> permits integration of the series term by term. Differentiation requires a different hypothesis.</p>
+</section>
+<section id="sec-I-6-4" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-I-6-4"><span class="header-section-number">12.4</span> I.4.4 — Term-by-term differentiation and integration</h2>
+<p>Integration is stable under uniform convergence of the functions themselves. Differentiation is not: the supremum norm controls values, not slopes.</p>
+<div id="exm-I4-uniform-values-not-derivatives" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.8 (Uniform convergence need not control derivatives)</strong></span> Let <span class="math display">\[
+f_n(x)=\frac{\sin(nx)}{\sqrt n}
+\]</span> on <span class="math inline">\([0,1]\)</span>. Then <span class="math inline">\(f_n\)</span> converges uniformly to <span class="math inline">\(0\)</span>, since <span class="math inline">\(\lVert f_n\rVert_\infty\leq n^{-1/2}\)</span>, while <span class="math display">\[
+f_n'(x)=\sqrt n\cos(nx)
+\]</span> does not converge uniformly. A correct differentiation theorem therefore imposes uniform control on the derivatives.</p>
+</div>
+<div id="thm-term-by-term" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 12.4 (Term-by-term integration and differentiation)</strong></span> Let <span class="math inline">\(u_n:[a,b]\to\mathbb R\)</span>.</p>
+<ol type="1">
+<li>If every <span class="math inline">\(u_n\)</span> is continuous and <span class="math inline">\(\sum_{n=1}^\infty u_n\)</span> converges uniformly on <span class="math inline">\([a,b]\)</span> to <span class="math inline">\(S\)</span>, then <span class="math display">\[
+\int_a^x S(t)\,dt
+=\sum_{n=1}^\infty\int_a^x u_n(t)\,dt,
+\qquad a\leq x\leq b,
+\]</span> and the series on the right converges uniformly in <span class="math inline">\(x\)</span>.</li>
+<li>If every <span class="math inline">\(u_n\)</span> is continuously differentiable, <span class="math inline">\(\sum_{n=1}^\infty u_n(x_0)\)</span> converges at some <span class="math inline">\(x_0\in[a,b]\)</span>, and <span class="math inline">\(\sum_{n=1}^\infty u_n'\)</span> converges uniformly on <span class="math inline">\([a,b]\)</span> to <span class="math inline">\(G\)</span>, then <span class="math inline">\(\sum_{n=1}^\infty u_n\)</span> converges uniformly on <span class="math inline">\([a,b]\)</span> to a continuously differentiable function <span class="math inline">\(S\)</span>, and <span class="math display">\[
+S'(x)=G(x)=\sum_{n=1}^\infty u_n'(x).
+\]</span></li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For part 1, apply <a href="#thm-I4-uniform-limit-integral" class="quarto-xref">Theorem&nbsp;<span>12.2</span></a> to the partial sums. Uniformity in the upper endpoint follows from <span class="math display">\[
+\sup_{x\in[a,b]}\left|\int_a^x(S-S_N)(t)\,dt\right|
+\leq(b-a)\lVert S-S_N\rVert_\infty.
+\]</span> For part 2, let <span class="math inline">\(S_N=\sum_{n=1}^N u_n\)</span>. The fundamental theorem of calculus gives <span class="math display">\[
+S_N(x)=S_N(x_0)+\int_{x_0}^x S_N'(t)\,dt.
+\]</span> The first term converges by hypothesis and the integrals converge uniformly by part 1, so <span class="math inline">\(S_N\)</span> converges uniformly to <span class="math display">\[
+S(x)=S(x_0)+\int_{x_0}^xG(t)\,dt.
+\]</span> Since <span class="math inline">\(G\)</span> is continuous by <a href="#thm-uniform-limit-continuous" class="quarto-xref">Theorem&nbsp;<span>12.1</span></a>, the fundamental theorem gives <span class="math inline">\(S'=G\)</span>.</p>
+</div>
+<p>The single-point condition in part 2 fixes the additive constants, which derivatives cannot detect. It cannot simply be omitted: the constant functions <span class="math inline">\(u_n(x)=1\)</span> have derivative series identically zero, but <span class="math inline">\(\sum_n u_n(x)\)</span> diverges everywhere.</p>
+<p>The corresponding sequence formulation is often useful. If <span class="math inline">\(f_n(x_0)\)</span> converges at one point and <span class="math inline">\(f_n'\to g\)</span> uniformly on <span class="math inline">\([a,b]\)</span>, with each <span class="math inline">\(f_n'\)</span> continuous, then <span class="math inline">\(f_n\)</span> converges uniformly to a differentiable <span class="math inline">\(f\)</span> and <span class="math inline">\(f'=g\)</span>. Apply part 2 to the telescoping series <span class="math display">\[
+f_1+\sum_{n=1}^{\infty}(f_{n+1}-f_n).
+\]</span></p>
+<p>These statements answer two classical interchange questions: <span class="math display">\[
+\int\sum_n u_n=\sum_n\int u_n,
+\qquad
+\frac{d}{dx}\sum_n u_n=\sum_n u_n'.
+\]</span> They are not universal licenses to exchange limits. Each conclusion rests on a uniform convergence hypothesis placed on the objects relevant to the operation.</p>
+<p>For a practical series check, integration asks for uniform convergence of <span class="math inline">\(\sum_n u_n\)</span>, which the <span class="math inline">\(M\)</span>-test often supplies directly. Differentiation asks instead for uniform convergence of <span class="math inline">\(\sum_n u_n'\)</span> and convergence of the original series at one point. The derivative series may be harder to control because differentiation can introduce a growing factor. This explains why an equality obtained by formal differentiation must be justified separately even when the original function series converges uniformly.</p>
+<div id="exm-I4-differentiating-log-series" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.9 (Differentiating the logarithmic series)</strong></span> On <span class="math inline">\([-r,r]\)</span> with <span class="math inline">\(r&lt;1\)</span>, let <span class="math inline">\(u_n(x)=x^n/n\)</span> for <span class="math inline">\(n\geq1\)</span>. The original series is uniformly convergent by <span class="math inline">\(|u_n(x)|\leq r^n/n\)</span>. Its derivative series is <span class="math display">\[
+\sum_{n=1}^{\infty}x^{n-1},
+\]</span> which is uniformly convergent there by the geometric majorant <span class="math inline">\(r^{n-1}\)</span>. Since the original series converges at <span class="math inline">\(x_0=0\)</span>, <a href="#thm-term-by-term" class="quarto-xref">Theorem&nbsp;<span>12.4</span></a> gives <span class="math display">\[
+\frac{d}{dx}\sum_{n=1}^{\infty}\frac{x^n}{n}
+=\sum_{n=1}^{\infty}x^{n-1}
+=\frac1{1-x},
+\qquad |x|&lt;1.
+\]</span> Integrating and using the value at zero identifies the sum as <span class="math inline">\(-\log(1-x)\)</span>.</p>
+</div>
+</section>
+<section id="sec-I-6-5" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-I-6-5"><span class="header-section-number">12.5</span> I.4.5 — Power series in one section</h2>
+<p>A power series is a function series with enough algebraic structure that its convergence and termwise calculus are governed by a single number.</p>
+<div id="def-I4-power-series" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12.2 (Power series and radius of convergence)</strong></span> A <strong>power series centered at</strong> <span class="math inline">\(x_0\in\mathbb R\)</span> is <span class="math display">\[
+\sum_{n=0}^{\infty}a_n(x-x_0)^n.
+\]</span> Its <strong>radius of convergence</strong> is <span class="math display">\[
+R=\frac{1}{\limsup_{n\to\infty}|a_n|^{1/n}},
+\]</span> with <span class="math inline">\(1/0=+\infty\)</span> and <span class="math inline">\(1/(+\infty)=0\)</span>. The series converges absolutely when <span class="math inline">\(|x-x_0|&lt;R\)</span> and diverges when <span class="math inline">\(|x-x_0|&gt;R\)</span>. Its behavior at <span class="math inline">\(|x-x_0|=R\)</span> must be determined separately.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The root test applied to the <span class="math inline">\(n\)</span>th term gives <span class="math display">\[
+\limsup_{n\to\infty}|a_n(x-x_0)^n|^{1/n}
+=|x-x_0|\limsup_{n\to\infty}|a_n|^{1/n}
+=\frac{|x-x_0|}{R}.
+\]</span> This is less than <span class="math inline">\(1\)</span> inside the radius and greater than <span class="math inline">\(1\)</span> outside it. The boundary value is <span class="math inline">\(1\)</span>, for which the root test is inconclusive.</p>
+</div>
+<div id="exm-I4-geometric-series-endpoints" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.10 (The geometric series at its endpoints)</strong></span> The geometric series is the prototype: <span class="math display">\[
+\sum_{n=0}^{\infty}x^n=\frac1{1-x},
+\qquad |x|&lt;1.
+\]</span> Its radius is <span class="math inline">\(1\)</span>. At <span class="math inline">\(x=1\)</span> the terms do not tend to zero; at <span class="math inline">\(x=-1\)</span> the partial sums oscillate. Other power series can converge at one or both endpoints, so endpoint analysis cannot be inferred from the radius alone.</p>
+</div>
+<p>When the ordinary ratio limit exists, the radius can often be read more quickly. If <span class="math inline">\(a_n\neq0\)</span> eventually and <span class="math display">\[
+\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=L,
+\]</span> then <span class="math inline">\(R=1/L\)</span>, with the same conventions as above. This is the ratio test applied to consecutive terms. The limsup formula remains the general statement because coefficient ratios need not converge.</p>
+<div id="exm-I4-three-radii" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.11 (Three radii)</strong></span> For <span class="math inline">\(\sum_{n=0}^\infty x^n/n!\)</span>, the coefficient roots satisfy <span class="math inline">\((1/n!)^{1/n}\to0\)</span>, so <span class="math inline">\(R=+\infty\)</span>. For <span class="math inline">\(\sum_{n=0}^\infty n!x^n\)</span>, they tend to <span class="math inline">\(+\infty\)</span>, so <span class="math inline">\(R=0\)</span>. Finally, <span class="math inline">\(\sum_{n=1}^\infty x^n/n\)</span> has <span class="math inline">\(R=1\)</span> because <span class="math inline">\(n^{-1/n}\to1\)</span>. At <span class="math inline">\(x=1\)</span> it is the divergent harmonic series, while at <span class="math inline">\(x=-1\)</span> it is the convergent alternating harmonic series.</p>
+</div>
+<p>Inside the radius, convergence is uniform after retreating any fixed positive distance from the boundary.</p>
+<div id="prp-I4-power-series-local-uniform" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 12.2 (Local uniform convergence of power series)</strong></span> If <span class="math inline">\(0&lt;r&lt;R\)</span>, then <span class="math inline">\(\sum_{n=0}^\infty a_n(x-x_0)^n\)</span> converges uniformly and absolutely on <span class="math inline">\(|x-x_0|\leq r\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Choose <span class="math inline">\(s\)</span> with <span class="math inline">\(r&lt;s&lt;R\)</span>. Absolute convergence at <span class="math inline">\(x=x_0+s\)</span> gives a bounded sequence <span class="math inline">\(|a_n|s^n\leq C\)</span>. Hence, for <span class="math inline">\(|x-x_0|\leq r\)</span>, <span class="math display">\[
+|a_n(x-x_0)^n|
+\leq C\left(\frac rs\right)^n.
+\]</span> The geometric majorant is summable, so <a href="#thm-weierstrass-m-test" class="quarto-xref">Theorem&nbsp;<span>12.3</span></a> applies.</p>
+</div>
+<div id="exm-I4-geometric-series-not-uniform" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.12 (Failure of uniform convergence on the full radius)</strong></span> Uniform convergence need not hold on the full open interval <span class="math inline">\(|x-x_0|&lt;R\)</span>. For the geometric series on <span class="math inline">\((-1,1)\)</span>, the remainder is <span class="math display">\[
+\frac{x^{N+1}}{1-x}.
+\]</span> For every fixed <span class="math inline">\(N\)</span> its absolute value is unbounded as <span class="math inline">\(x\uparrow1\)</span>, although on <span class="math inline">\([-r,r]\)</span> it is at most <span class="math inline">\(r^{N+1}/(1-r)\to0\)</span>. This is the same boundary phenomenon seen for <span class="math inline">\(x^n\)</span> in <a href="#exm-I4-pointwise-not-uniform" class="quarto-xref">Example&nbsp;<span>12.2</span></a>.</p>
+</div>
+<p>The local uniform statement is exactly strong enough for calculus. Given an interior point <span class="math inline">\(x\)</span>, choose <span class="math inline">\(r\)</span> with <span class="math inline">\(|x-x_0|&lt;r&lt;R\)</span>. All convergence and interchange arguments may be carried out uniformly on the compact interval <span class="math inline">\(|t-x_0|\leq r\)</span>, which contains <span class="math inline">\(x\)</span>. No assertion at the boundary is required.</p>
+<p>Differentiating or integrating a power series does not change its radius of convergence: the factors <span class="math inline">\(n\)</span> and <span class="math inline">\(1/(n+1)\)</span> have <span class="math inline">\(n\)</span>th roots tending to <span class="math inline">\(1\)</span>. Combining this fact, local uniform convergence, and <a href="#thm-term-by-term" class="quarto-xref">Theorem&nbsp;<span>12.4</span></a> gives the polynomial-like rules <span class="math display">\[
+\frac{d}{dx}\sum_{n=0}^{\infty}a_n(x-x_0)^n
+=\sum_{n=1}^{\infty}na_n(x-x_0)^{n-1}
+\]</span> and <span class="math display">\[
+\int_{x_0}^{x}\sum_{n=0}^{\infty}a_n(t-x_0)^n\,dt
+=\sum_{n=0}^{\infty}\frac{a_n}{n+1}(x-x_0)^{n+1}
+\]</span> for every <span class="math inline">\(|x-x_0|&lt;R\)</span>. These identities hold on each closed subinterval strictly inside the radius and therefore at every interior point.</p>
+<p>Repeated differentiation shows that the coefficients are unique. If <span class="math display">\[
+f(x)=\sum_{n=0}^{\infty}a_n(x-x_0)^n
+\]</span> near <span class="math inline">\(x_0\)</span>, then <span class="math display">\[
+a_n=\frac{f^{(n)}(x_0)}{n!}.
+\]</span> Indeed, substituting <span class="math inline">\(x=x_0\)</span> gives <span class="math inline">\(f(x_0)=a_0\)</span>. Differentiating once and substituting gives <span class="math inline">\(f'(x_0)=a_1\)</span>; after <span class="math inline">\(k\)</span> differentiations, all terms except the <span class="math inline">\(n=k\)</span> term vanish at the center, yielding <span class="math inline">\(f^{(k)}(x_0)=k!a_k\)</span>. Thus a function represented by a power series is infinitely differentiable in the interior of its convergence interval, and its series is necessarily its Taylor series there.</p>
+<p>The converse is false: smoothness alone does not guarantee equality with a Taylor series. For example, define <span class="math inline">\(f(0)=0\)</span> and <span class="math inline">\(f(x)=e^{-1/x^2}\)</span> for <span class="math inline">\(x\neq0\)</span>. Every derivative of <span class="math inline">\(f\)</span> at <span class="math inline">\(0\)</span> is zero, so its Taylor series there is identically zero, although <span class="math inline">\(f(x)&gt;0\)</span> away from zero. Power-series representability is therefore stronger than infinite differentiability. The essential conclusion of this chapter is narrower and exact—uniform control licenses an interchange of limits, and power series possess that control on every closed interval lying strictly inside their radius of convergence.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="pagination-link" aria-label="Riemann and Riemann–Stieltjes Integration">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="pagination-link" aria-label="Taylor's Theorem, Multivariate Expansions, and o/O Bookkeeping">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

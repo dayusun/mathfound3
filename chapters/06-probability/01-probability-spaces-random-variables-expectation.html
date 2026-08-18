@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>33&nbsp; Probability Spaces, Random Variables, and Expectation – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/06-probability/02-independence-modes-of-convergence.html" rel="next">
+<link href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html">Part VI — Probability on Measure Spaces</a></li><li class="breadcrumb-item"><a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-VI-1-1" id="toc-sec-VI-1-1" class="nav-link active" data-scroll-target="#sec-VI-1-1"><span class="header-section-number">33.1</span> Probability spaces</a></li>
+  <li><a href="#sec-VI-1-2" id="toc-sec-VI-1-2" class="nav-link" data-scroll-target="#sec-VI-1-2"><span class="header-section-number">33.2</span> Random variables are functions</a></li>
+  <li><a href="#sec-VI-1-3" id="toc-sec-VI-1-3" class="nav-link" data-scroll-target="#sec-VI-1-3"><span class="header-section-number">33.3</span> The distribution function</a></li>
+  <li><a href="#sec-VI-1-4" id="toc-sec-VI-1-4" class="nav-link" data-scroll-target="#sec-VI-1-4"><span class="header-section-number">33.4</span> Expectation, variance, moments</a></li>
+  <li><a href="#sec-VI-1-5" id="toc-sec-VI-1-5" class="nav-link" data-scroll-target="#sec-VI-1-5"><span class="header-section-number">33.5</span> MGF and characteristic function</a></li>
+  <li><a href="#sec-VI-1-6" id="toc-sec-VI-1-6" class="nav-link" data-scroll-target="#sec-VI-1-6"><span class="header-section-number">33.6</span> A statistical primer on this Part’s machinery</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html">Part VI — Probability on Measure Spaces</a></li><li class="breadcrumb-item"><a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-VI-1" class="quarto-section-identifier"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-part" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="why-this-part">Why This Part</h4>
+<p>Probability theory is measure theory with total mass one. A probability space is a measure space, a random variable is a measurable function, its law is a push-forward measure, and expectation is a Lebesgue integral. This Part adds the specifically probabilistic structures built on that dictionary: independence, modes of stochastic convergence, laws of large numbers, central limit theory, conditional expectation, and information measures.</p>
+<p>This chapter establishes the common language. The same two-coin experiment will illustrate the sample space, a random variable, its law and distribution function, its moments, and its transforms. The example is finite, but every definition is stated in the form used on general probability spaces.</p>
+<p>The construction rests on the measure-theoretic material of Chapters <a href="../03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="quarto-xref"><span>Chapter 17</span></a> through <a href="../03-measure-theory/05-radon-nikodym-change-of-variables.html" class="quarto-xref"><span>Chapter 21</span></a>: sigma-algebras and measures, measurable functions, Lebesgue integration, product measures, push-forward measures, and the Radon–Nikodym theorem. Probability introduces new terminology for these objects but does not alter their mathematical content.</p>
+<p>The remaining chapters of Part VI use laws, expectations, and transforms to formulate independence and convergence, prove laws of large numbers, establish central limit theorems and the delta method, and construct conditional expectations. These tools supply the probabilistic foundation for the statistical arguments developed later in the book.</p>
+</section>
+<section id="sec-VI-1-1" class="level2" data-number="33.1">
+<h2 data-number="33.1" class="anchored" data-anchor-id="sec-VI-1-1"><span class="header-section-number">33.1</span> Probability spaces</h2>
+<p>The normalization <span class="math inline">\(P(\Omega)=1\)</span> turns a measure into a probability measure.</p>
+<div id="def-probability-space" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 33.1 (Probability space)</strong></span> A <strong>probability space</strong> is a triple <span class="math inline">\((\Omega,\mathcal F,P)\)</span> such that <span class="math inline">\(\Omega\)</span> is a set, <span class="math inline">\(\mathcal F\)</span> is a sigma-algebra on <span class="math inline">\(\Omega\)</span>, and <span class="math inline">\(P\)</span> is a measure on <span class="math inline">\((\Omega,\mathcal F)\)</span> satisfying <span class="math display">\[
+P(\Omega)=1.
+\]</span> The points <span class="math inline">\(\omega\in\Omega\)</span> are <strong>outcomes</strong>, the sets <span class="math inline">\(A\in\mathcal F\)</span> are <strong>events</strong>, and <span class="math inline">\(P(A)\)</span> is the probability of <span class="math inline">\(A\)</span>. A property holds <strong>almost surely</strong>, abbreviated a.s., if the set on which it holds has probability one.</p>
+</div>
+<p>Thus all general facts about finite measures apply. In particular, <span class="math inline">\(P(\varnothing)=0\)</span>; if <span class="math inline">\(A\subseteq B\)</span>, then <span class="math inline">\(P(A)\leq P(B)\)</span>; and <span class="math display">\[
+P(A^c)=1-P(A),\qquad
+P(A\cup B)=P(A)+P(B)-P(A\cap B).
+\]</span> For events <span class="math inline">\(A_n\uparrow A\)</span> or <span class="math inline">\(A_n\downarrow A\)</span>, continuity of measure gives <span class="math inline">\(P(A_n)\to P(A)\)</span>. Countable subadditivity gives <span class="math display">\[
+P\left(\bigcup_{n=1}^{\infty}A_n\right)
+\leq \sum_{n=1}^{\infty}P(A_n).
+\]</span> These are measure-theoretic consequences rather than additional probability axioms.</p>
+<p>For pairwise disjoint events <span class="math inline">\((A_n)\)</span>, countable additivity reads <span class="math display">\[
+P\left(\bigsqcup_{n=1}^{\infty}A_n\right)
+=\sum_{n=1}^{\infty}P(A_n).
+\]</span> This identity also explains why probabilities are necessarily bounded by one: every event <span class="math inline">\(A\)</span> is disjoint from <span class="math inline">\(A^c\)</span>, and their union is <span class="math inline">\(\Omega\)</span>.</p>
+<div id="def-VI1-null-event" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 33.2 (Null event)</strong></span> An event <span class="math inline">\(A\)</span> is <strong>null</strong> if <span class="math inline">\(P(A)=0\)</span>.</p>
+</div>
+<p>A statement may fail on a null event and still hold almost surely. Almost-sure equality therefore identifies random variables that differ only on a probabilistically negligible set, just as almost-everywhere equality does in integration theory.</p>
+<p>The correspondence between the two vocabularies is exact:</p>
+<table class="caption-top table">
+<caption>The measure-theory/probability dictionary.</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure theory</th>
+<th>Probability theory</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>measure space <span class="math inline">\((S,\mathcal A,\mu)\)</span></td>
+<td>probability space <span class="math inline">\((\Omega,\mathcal F,P)\)</span></td>
+</tr>
+<tr class="even">
+<td>measurable set</td>
+<td>event</td>
+</tr>
+<tr class="odd">
+<td>measurable function</td>
+<td>random variable</td>
+</tr>
+<tr class="even">
+<td>integral <span class="math inline">\(\int f\,d\mu\)</span></td>
+<td>expectation <span class="math inline">\(E[X]\)</span></td>
+</tr>
+<tr class="odd">
+<td>almost everywhere</td>
+<td>almost surely</td>
+</tr>
+<tr class="even">
+<td>push-forward measure</td>
+<td>distribution or law</td>
+</tr>
+<tr class="odd">
+<td>Radon–Nikodym derivative</td>
+<td>density or mass function</td>
+</tr>
+</tbody>
+</table>
+<div id="exm-VI1-two-coins-space" class="theorem example">
+<p><span class="theorem-title"><strong>Example 33.1 (Two fair coin tosses)</strong></span> Let <span class="math display">\[
+\Omega=\{HH,HT,TH,TT\},\qquad \mathcal F=2^\Omega,
+\]</span> and give every singleton probability <span class="math inline">\(1/4\)</span>. Additivity then gives <span class="math inline">\(P(A)=|A|/4\)</span> for every <span class="math inline">\(A\subseteq\Omega\)</span>. The event of at least one head is <span class="math inline">\(\{HH,HT,TH\}\)</span> and has probability <span class="math inline">\(3/4\)</span>; the event that the tosses agree is <span class="math inline">\(\{HH,TT\}\)</span> and has probability <span class="math inline">\(1/2\)</span>.</p>
+<p>The smaller sigma-algebra <span class="math display">\[
+\mathcal G=\{\varnothing,\{HH,HT\},\{TH,TT\},\Omega\}
+\]</span> records only the first toss. An observer restricted to <span class="math inline">\(\mathcal G\)</span> can distinguish a first-toss head from a first-toss tail but cannot distinguish <span class="math inline">\(HH\)</span> from <span class="math inline">\(HT\)</span>. Sigma-algebras therefore encode available information.</p>
+</div>
+<p>The sample space is often left implicit. A model may instead be specified through distributions, densities, or a stochastic construction. Nevertheless, a common space <span class="math inline">\(\Omega\)</span> is essential when several random variables must be compared pointwise or their joint behavior matters: marginal distributions alone do not determine dependence.</p>
+<p>Specification of <span class="math inline">\(P\)</span> on every event is rarely done one event at a time. On a finite or countable space, singleton masses suffice. On an uncountable space, one typically assigns probabilities on a smaller generating collection and extends the assignment to the generated sigma-algebra. The Carathéodory extension theorem (<a href="../03-measure-theory/01-sigma-algebras-measures-caratheodory.html#thm-caratheodory-extension" class="quarto-xref">Theorem&nbsp;<span>17.2</span></a>) is therefore part of the construction of probability measures, not merely a technical supplement.</p>
+</section>
+<section id="sec-VI-1-2" class="level2" data-number="33.2">
+<h2 data-number="33.2" class="anchored" data-anchor-id="sec-VI-1-2"><span class="header-section-number">33.2</span> Random variables are functions</h2>
+<p>Measurability ensures that inverse images of numerical questions are events to which <span class="math inline">\(P\)</span> can assign probabilities.</p>
+<div id="def-random-variable" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 33.3 (Random variable)</strong></span> A <strong>real-valued random variable</strong> on <span class="math inline">\((\Omega,\mathcal F,P)\)</span> is a measurable function <span class="math display">\[
+X:(\Omega,\mathcal F)\longrightarrow(\mathbb R,\mathcal B(\mathbb R)).
+\]</span> A <strong>random vector</strong> is a measurable map from <span class="math inline">\(\Omega\)</span> to <span class="math inline">\(\mathbb R^d\)</span> equipped with its Borel sigma-algebra. The sigma-algebra generated by <span class="math inline">\(X\)</span> is <span class="math display">\[
+\sigma(X)=\{X^{-1}(B):B\in\mathcal B(\mathbb R)\}\subseteq\mathcal F.
+\]</span> It consists precisely of the events whose occurrence can be determined from the value of <span class="math inline">\(X\)</span>.</p>
+</div>
+<p>The terminology can obscure the elementary point: <span class="math inline">\(X\)</span> is a fixed function. Randomness enters through the outcome supplied as its argument.</p>
+<div id="exm-VI1-head-count-information" class="theorem example">
+<p><span class="theorem-title"><strong>Example 33.2 (The information recorded by a head count)</strong></span> On the two-coin space, let <span class="math inline">\(X\)</span> count heads. Then <span class="math display">\[
+X(HH)=2,\qquad X(HT)=X(TH)=1,\qquad X(TT)=0.
+\]</span> The fibers <span class="math inline">\(\{TT\}\)</span>, <span class="math inline">\(\{HT,TH\}\)</span>, and <span class="math inline">\(\{HH\}\)</span> form the partition observed by <span class="math inline">\(X\)</span>. Hence <span class="math inline">\(\sigma(X)\)</span> contains the eight unions of these three fibers. It does not contain <span class="math inline">\(\{HH,HT\}\)</span>, because knowing the total number of heads does not always reveal the first toss.</p>
+</div>
+<div id="def-VI1-law" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 33.4 (Law of a random variable)</strong></span> The <strong>law</strong> or <strong>distribution</strong> of <span class="math inline">\(X\)</span> is the push-forward probability measure <span class="math display">\[
+P_X=X_*P,qquad P_X(B)=P(X^{-1}(B))=P(X\in B),quad B\in\mathcal B(\mathbb R).
+\]</span> For a random vector, the same definition gives a probability measure on <span class="math inline">\(\mathbb R^d\)</span>.</p>
+</div>
+<p>For the head count, <span class="math display">\[
+P_X(\{0\})=\frac14,qquad
+P_X(\{1\})=\frac12,qquad
+P_X(\{2\})=\frac14.
+\]</span> Thus <span class="math inline">\(P_X\)</span> is the <span class="math inline">\(\operatorname{Binomial}(2,1/2)\)</span> law. The push-forward integration formula gives, for every measurable <span class="math inline">\(g\)</span> for which either side is defined, <span id="eq-VI1-pushforward-integration"><span class="math display">\[
+\int_\Omega g(X(\omega))\,dP(\omega)
+=\int_{\mathbb R}g(x)\,dP_X(x).
+\tag{33.1}\]</span></span> Consequently, the law of <span class="math inline">\(X\)</span> determines every integral depending on <span class="math inline">\(X\)</span> alone.</p>
+<div id="rem-VI1-function-versus-law" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 33.1</em> (💡 Function versus law). </span>The assertion <span class="math inline">\(X=Y\)</span> a.s. compares two functions on a common probability space. The assertion <span class="math inline">\(X\stackrel d=Y\)</span> only says <span class="math inline">\(P_X=P_Y\)</span>; the variables may live on different spaces and need not agree pointwise anywhere.</p>
+</div>
+<p>The distinction between a variable and its law becomes important for joint statements. If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> share a probability space, the map <span class="math inline">\((X,Y)\)</span> has a joint law on <span class="math inline">\(\mathbb R^2\)</span>. Its two marginal laws do not, by themselves, specify how <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> vary together.</p>
+<p>Measurable transformations produce new random variables without changing the underlying experiment. If <span class="math inline">\(g:\mathbb R\to\mathbb R\)</span> is Borel measurable, then <span class="math inline">\(g(X)=g\circ X\)</span> is measurable because <span class="math display">\[
+(g\circ X)^{-1}(B)=X^{-1}(g^{-1}(B))\in\mathcal F
+\]</span> for every Borel set <span class="math inline">\(B\)</span>. Its law is the further push-forward <span class="math inline">\(P_{g(X)}=g_*P_X\)</span>. This observation is the formal basis for computing the distributions and expectations of functions of a random variable: one can work entirely on the value space once <span class="math inline">\(P_X\)</span> is known.</p>
+</section>
+<section id="sec-VI-1-3" class="level2" data-number="33.3">
+<h2 data-number="33.3" class="anchored" data-anchor-id="sec-VI-1-3"><span class="header-section-number">33.3</span> The distribution function</h2>
+<p>On the real line, probabilities of lower half-lines determine the entire law.</p>
+<div id="def-cdf" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 33.5 (Cumulative distribution function)</strong></span> The <strong>cumulative distribution function</strong> (CDF) of a real-valued random variable <span class="math inline">\(X\)</span> is <span class="math display">\[
+F_X(x)=P(X\leq x)=P_X(( -\infty,x]),\qquad x\in\mathbb R.
+\]</span> Every CDF is nondecreasing and right-continuous, with <span class="math display">\[
+\lim_{x\to-\infty}F_X(x)=0,
+\qquad
+\lim_{x\to\infty}F_X(x)=1.
+\]</span> Conversely, every function with these three properties is the CDF of a unique probability measure on <span class="math inline">\(\mathbb R\)</span>.</p>
+</div>
+<p>Monotonicity follows from inclusion of half-lines. If <span class="math inline">\(x_n\downarrow x\)</span>, then <span class="math inline">\(( -\infty,x_n]\downarrow( -\infty,x]\)</span>, so continuity from above proves right-continuity. The limits at infinity follow by applying continuity of measure to half-lines increasing to <span class="math inline">\(\mathbb R\)</span> or decreasing to <span class="math inline">\(\varnothing\)</span>.</p>
+<p>The left limit also has a direct interpretation: <span class="math display">\[
+F_X(x^-):=\lim_{y\uparrow x}F_X(y)=P(X&lt;x),qquad
+F_X(x)-F_X(x^-)=P(X=x).
+\]</span> Thus a jump is exactly an atom of the distribution. For the two-coin head count, <span class="math display">\[
+F_X(x)=
+\begin{cases}
+0,&amp;x&lt;0,\\
+1/4,&amp;0\leq x&lt;1,\\
+3/4,&amp;1\leq x&lt;2,\\
+1,&amp;x\geq2.
+\end{cases}
+\]</span> Its jumps at <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, and <span class="math inline">\(2\)</span> reproduce the three point masses (compare the step-function bookkeeping of <a href="../02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html#rem-II3-cdf-step" class="quarto-xref">Remark&nbsp;<span>16.1</span></a>; integrals against such an <span class="math inline">\(F_X\)</span> are Riemann–Stieltjes integrals in the sense of <a href="../01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html#def-riemann-stieltjes" class="quarto-xref">Definition&nbsp;<span>11.4</span></a>).</p>
+<p>More generally, interval probabilities can be recovered from the CDF by subtraction: <span class="math display">\[
+P(a&lt;X\leq b)=F_X(b)-F_X(a),
+\]</span> with endpoint variants obtained by replacing <span class="math inline">\(F_X(a)\)</span> or <span class="math inline">\(F_X(b)\)</span> by the appropriate left limit. Hence the CDF supplies not only half-line probabilities but all interval probabilities. Since intervals generate the Borel sigma-algebra, it is plausible even before the formal uniqueness argument that no information about the one-dimensional law has been lost.</p>
+<div id="prp-VI1-cdf-determines-law" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 33.1 (A CDF determines its law)</strong></span> If two probability measures on <span class="math inline">\(\mathbb R\)</span> have the same CDF, then they agree on every Borel set.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The half-lines <span class="math inline">\(( -\infty,x]\)</span> form a pi-system generating <span class="math inline">\(\mathcal B(\mathbb R)\)</span>. Equality of the CDFs is equality of the two finite measures on this generating class; the pi-lambda uniqueness argument extends the equality to all Borel sets.</p>
+</div>
+<p>A purely discrete law produces a step CDF whose jumps sum to one. An absolutely continuous law has <span class="math display">\[
+F_X(x)=\int_{-\infty}^x f_X(u)\,du
+\]</span> for some density <span class="math inline">\(f_X\)</span>, and <span class="math inline">\(F_X'=f_X\)</span> almost everywhere. A general law may mix atoms and an absolutely continuous component, and may also possess a singular continuous component. The Lebesgue decomposition of measures separates these pieces. The CDF represents them all, whereas a pmf alone or a Lebesgue density alone does not represent every probability law.</p>
+<p>Mass functions and densities are two forms of the same measure-theoretic object.</p>
+<div id="exm-pdf-pmf-as-rn" class="theorem example">
+<p><span class="theorem-title"><strong>Example 33.3 (Density and mass functions as Radon–Nikodym derivatives)</strong></span> For the head-count variable, let <span class="math inline">\(\nu\)</span> be counting measure on <span class="math inline">\(S=\{0,1,2\}\)</span>. Then <span class="math inline">\(P_X\ll\nu\)</span> and <span class="math display">\[
+p(x)=\frac{dP_X}{d\nu}(x),\qquad
+p(0)=\frac14,\quad p(1)=\frac12,\quad p(2)=\frac14.
+\]</span> Therefore, for <span class="math inline">\(B\in\mathcal B(\mathbb R)\)</span>, <span class="math display">\[
+P(X\in B)=\int_{B\cap S}p\,d\nu
+=\sum_{x\in B\cap S}p(x).
+\]</span> The function <span class="math inline">\(p\)</span> is the probability mass function.</p>
+<p>For a standard normal variable, <span class="math inline">\(P_X\)</span> is absolutely continuous with respect to Lebesgue measure <span class="math inline">\(\lambda\)</span>, and <span class="math display">\[
+f(x)=\frac{dP_X}{d\lambda}(x)
+=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}.
+\]</span> Hence <span class="math display">\[
+P(X\in B)=\int_B f(x)\,dx.
+\]</span> The function <span class="math inline">\(f\)</span> is the probability density function. Both cases have the single form <span class="math display">\[
+P_X(B)=\int_B\frac{dP_X}{d\mu}\,d\mu;
+\]</span> only the dominating measure <span class="math inline">\(\mu\)</span> changes. This common formulation is why discrete and continuous likelihoods can both be written using densities relative to a chosen dominating measure.</p>
+</div>
+<div id="rem-VI1-density-not-mass" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 33.2</em> (⚠️ Density is not point mass). </span>A mass value <span class="math inline">\(p(x)\)</span> equals <span class="math inline">\(P(X=x)\)</span>, but a Lebesgue density value <span class="math inline">\(f(x)\)</span> generally does not. A density may exceed one; only its integral over an event must lie in <span class="math inline">\([0,1]\)</span>.</p>
+</div>
+</section>
+<section id="sec-VI-1-4" class="level2" data-number="33.4">
+<h2 data-number="33.4" class="anchored" data-anchor-id="sec-VI-1-4"><span class="header-section-number">33.4</span> Expectation, variance, moments</h2>
+<p>Expectation is integration with respect to the underlying probability measure, equivalently with respect to the law.</p>
+<div id="def-expectation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 33.6 (Expectation, variance, and moments)</strong></span> For a nonnegative random variable <span class="math inline">\(X\)</span>, its <strong>expectation</strong> is the extended Lebesgue integral <span class="math display">\[
+E[X]=\int_\Omega X\,dP\in[0,\infty].
+\]</span> For a general real-valued <span class="math inline">\(X\)</span>, the expectation is defined by <span class="math display">\[
+E[X]=E[X^+]-E[X^-]
+\]</span> whenever at least one of <span class="math inline">\(E[X^+]\)</span> and <span class="math inline">\(E[X^-]\)</span> is finite. The variable is <strong>integrable</strong> if <span class="math inline">\(E[|X|]&lt;\infty\)</span>; in that case <span class="math inline">\(E[X]\)</span> is finite. By <a href="#eq-VI1-pushforward-integration" class="quarto-xref"><span>33.1</span></a>, <span class="math display">\[
+E[g(X)]=\int_{\mathbb R}g(x)\,dP_X(x)
+\]</span> whenever the integral is defined.</p>
+<p>If <span class="math inline">\(E[|X|^k]&lt;\infty\)</span>, the quantity <span class="math inline">\(E[X^k]\)</span> is the <strong><span class="math inline">\(k\)</span>th raw moment</strong>. If <span class="math inline">\(E[X^2]&lt;\infty\)</span>, then <span class="math display">\[
+\operatorname{Var}(X)=E[(X-E[X])^2]
+=E[X^2]-(E[X])^2,
+\]</span> and <span class="math inline">\(\sqrt{\operatorname{Var}(X)}\)</span> is the standard deviation.</p>
+</div>
+<p>The definition immediately imports the basic integral laws. For integrable <span class="math inline">\(X,Y\)</span> and constants <span class="math inline">\(a,b\)</span>, <span class="math display">\[
+E[aX+bY]=aE[X]+bE[Y].
+\]</span> If <span class="math inline">\(X\leq Y\)</span> a.s. and both expectations are defined, then <span class="math inline">\(E[X]\leq E[Y]\)</span>. Moreover, <span class="math display">\[
+|E[X]|\leq E[|X|].
+\]</span> The monotone convergence theorem (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a>), Fatou’s lemma (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#lem-fatou" class="quarto-xref">Lemma&nbsp;<span>19.1</span></a>), and the dominated convergence theorem (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a>) apply directly to expectations. Independence is not required for linearity of expectation.</p>
+<p>For example, if <span class="math inline">\(0\leq X_n\uparrow X\)</span> a.s., monotone convergence (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a>) gives <span class="math inline">\(E[X_n]\uparrow E[X]\)</span>, allowing an unbounded nonnegative variable to be approximated by bounded ones. If <span class="math inline">\(X_n\to X\)</span> a.s. and <span class="math inline">\(|X_n|\leq Y\)</span> for an integrable <span class="math inline">\(Y\)</span>, dominated convergence (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a>) gives <span class="math inline">\(E[X_n]\to E[X]\)</span>. These are the standard mechanisms for exchanging a limit with expectation; pointwise or almost-sure convergence by itself is not enough.</p>
+<div id="exm-VI1-head-count-moments" class="theorem example">
+<p><span class="theorem-title"><strong>Example 33.4 (Moments of the two-coin head count)</strong></span> For the two-coin head count, integration over the original space gives <span class="math display">\[
+E[X]=2\cdot\frac14+1\cdot\frac14+1\cdot\frac14+0\cdot\frac14=1.
+\]</span> Integration against its law gives the same result in collected form: <span class="math display">\[
+E[X]=0\cdot\frac14+1\cdot\frac12+2\cdot\frac14=1.
+\]</span> Similarly, <span class="math display">\[
+E[X^2]=0\cdot\frac14+1\cdot\frac12+4\cdot\frac14=\frac32,
+\qquad
+\operatorname{Var}(X)=\frac32-1=\frac12.
+\]</span></p>
+</div>
+<p>If <span class="math inline">\(P_X\)</span> has a density <span class="math inline">\(f_X\)</span> with respect to Lebesgue measure, then <span class="math display">\[
+E[g(X)]=\int_{\mathbb R}g(x)f_X(x)\,dx.
+\]</span> If it has mass function <span class="math inline">\(p\)</span> on a countable set <span class="math inline">\(S\)</span>, then <span class="math display">\[
+E[g(X)]=\sum_{x\in S}g(x)p(x).
+\]</span> Neither expression is a separate definition: both are instances of integration against <span class="math inline">\(P_X\)</span>.</p>
+<div id="prp-VI1-affine-variance" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 33.2 (Variance under affine transformation)</strong></span> If <span class="math inline">\(E[X^2]&lt;\infty\)</span>, then for <span class="math inline">\(a,b\in\mathbb R\)</span>, <span class="math display">\[
+\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(E[aX+b]=aE[X]+b\)</span>, centering gives <span class="math inline">\((aX+b)-E[aX+b]=a(X-E[X])\)</span>. Square and integrate.</p>
+</div>
+<p>Expectation generally does not commute with nonlinear functions. If <span class="math inline">\(g\)</span> is convex and the relevant expectations are finite, Jensen’s inequality (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-jensen" class="quarto-xref">Theorem&nbsp;<span>19.5</span></a>) gives <span class="math display">\[
+g(E[X])\leq E[g(X)].
+\]</span> For <span class="math inline">\(g(x)=x^2\)</span>, this says <span class="math inline">\((E[X])^2\leq E[X^2]\)</span>; the difference is precisely <span class="math inline">\(\operatorname{Var}(X)\)</span>.</p>
+<p>Moments need not exist merely because a distribution exists. A Cauchy random variable has no finite first absolute moment, so its expectation is not defined as a Lebesgue integral despite the symmetry of its density. Higher moments impose progressively stronger tail conditions: if <span class="math inline">\(E[|X|^q]&lt;\infty\)</span> and <span class="math inline">\(0&lt;p&lt;q\)</span>, then <span class="math inline">\(E[|X|^p]&lt;\infty\)</span> on a probability space. Thus moment assumptions are substantive restrictions on the law, not automatic algebraic conveniences.</p>
+</section>
+<section id="sec-VI-1-5" class="level2 page-columns page-full" data-number="33.5">
+<h2 data-number="33.5" class="anchored" data-anchor-id="sec-VI-1-5"><span class="header-section-number">33.5</span> MGF and characteristic function</h2>
+<p>Transforms encode a law in a function and turn sums of independent variables into products.</p>
+<div id="def-mgf-cf" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 33.7 (Moment generating and characteristic functions)</strong></span> The <strong>moment generating function</strong> (MGF) of a real-valued random variable <span class="math inline">\(X\)</span> is <span class="math display">\[
+M_X(t)=E[e^{tX}]
+\]</span> at those <span class="math inline">\(t\in\mathbb R\)</span> for which the expectation is finite. If <span class="math inline">\(M_X\)</span> is finite on an open interval containing zero, it determines the law of <span class="math inline">\(X\)</span> and is analytic there; whenever differentiation under the integral is justified, <span class="math display">\[
+M_X^{(k)}(0)=E[X^k].
+\]</span></p>
+<p>The <strong>characteristic function</strong> (CF) of <span class="math inline">\(X\)</span> is <span class="math display">\[
+\varphi_X(t)=E[e^{itX}]
+=\int_{\mathbb R}e^{itx}\,dP_X(x),\qquad t\in\mathbb R.
+\]</span> It is the Fourier transform of <span class="math inline">\(P_X\)</span>. Since <span class="math inline">\(|e^{itX}|=1\)</span>, the CF always exists, satisfies <span class="math inline">\(\varphi_X(0)=1\)</span> and <span class="math inline">\(|\varphi_X(t)|\leq1\)</span>, and is uniformly continuous. It uniquely determines the law.</p>
+</div>
+<div id="exm-VI1-head-count-transforms" class="theorem example">
+<p><span class="theorem-title"><strong>Example 33.5 (Transforms of the two-coin head count)</strong></span> For the head count, <span class="math display">\[
+M_X(t)=\frac14+\frac12e^t+\frac14e^{2t}
+=\left(\frac{1+e^t}{2}\right)^2.
+\]</span> Direct differentiation gives <span class="math inline">\(M_X'(0)=1=E[X]\)</span> and <span class="math inline">\(M_X''(0)=3/2=E[X^2]\)</span>. Its characteristic function is obtained by replacing <span class="math inline">\(t\)</span> with <span class="math inline">\(it\)</span>: <span class="math display">\[
+\varphi_X(t)=\left(\frac{1+e^{it}}{2}\right)^2.
+\]</span></p>
+</div>
+<p>The MGF need not exist away from zero. For example, a Cauchy variable has <span class="math inline">\(E[e^{tX}]=\infty\)</span> for every <span class="math inline">\(t\neq0\)</span>. The CF avoids this problem because its integrand is bounded. This universal existence is why characteristic functions, rather than MGFs, provide the standard transform method for convergence in distribution.</p>
+<p>Uniform continuity of <span class="math inline">\(\varphi_X\)</span> follows from dominated convergence. If <span class="math inline">\(h\to0\)</span>, then <span class="math inline">\(e^{i(t+h)X}-e^{itX}\to0\)</span> pointwise and its modulus is at most two, so <span class="math display">\[
+\varphi_X(t+h)-\varphi_X(t)
+=E\left[e^{itX}(e^{ihX}-1)\right]\longrightarrow0.
+\]</span> The bound does not depend on <span class="math inline">\(t\)</span>, which yields uniform rather than merely pointwise continuity.</p>
+<div id="prp-VI1-transform-rules" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 33.3 (Transform rules)</strong></span> For constants <span class="math inline">\(a,b\)</span>, <span class="math display">\[
+M_{aX+b}(t)=e^{bt}M_X(at),
+\qquad
+\varphi_{aX+b}(t)=e^{ibt}\varphi_X(at),
+\]</span> where the MGF expression is finite. If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math display">\[
+M_{X+Y}(t)=M_X(t)M_Y(t),
+\qquad
+\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The affine rules follow by factoring the constant exponential. Under independence, integration of <span class="math inline">\(e^{tX}e^{tY}\)</span> or <span class="math inline">\(e^{itX}e^{itY}\)</span> against the joint product law factors into the product of the two marginal integrals.</p>
+</div>
+<div id="prp-VI1-fourier-inversion" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 33.4 (Fourier inversion for an integrable characteristic function)</strong></span> If <span class="math inline">\(\varphi_X\in L^1(\mathbb R)\)</span>, then <span class="math inline">\(P_X\)</span> is absolutely continuous with a bounded continuous density <span class="math display">\[
+f_X(x)=\frac{1}{2\pi}\int_{\mathbb R}e^{-itx}\varphi_X(t)\,dt.
+\]</span></p>
+</div>
+<p>This sufficient condition is not necessary for the existence of a density, but it displays the analytic relation clearly: the CF transforms a probability measure into frequency space, and inversion reconstructs its density when integrability permits. Even without an integrable CF, the uniqueness theorem ensures that two variables with the same characteristic function have the same distribution.</p>
+<p>For <span class="math inline">\(X\sim N(\mu,\sigma^2)\)</span>, completing the square in the Gaussian integral yields <span class="math display">\[
+M_X(t)=\exp\left(\mu t+\frac12\sigma^2t^2\right),
+\qquad
+\varphi_X(t)=\exp\left(i\mu t-\frac12\sigma^2t^2\right).
+\]</span> For a Bernoulli variable with success probability <span class="math inline">\(p\)</span>, <span class="math display">\[
+\varphi_X(t)=1-p+pe^{it}.
+\]</span> The product rule therefore gives <span class="math inline">\(\varphi(t)=(1-p+pe^{it})^n\)</span> for a binomial sum of <span class="math inline">\(n\)</span> independent Bernoulli variables. Likewise, a Poisson variable with mean <span class="math inline">\(\lambda\)</span> has <span class="math display">\[
+\varphi_X(t)=\exp\{\lambda(e^{it}-1)\}.
+\]</span></p>
+<p>The MGF also converts exponential moments into tail bounds.</p>
+
+<div class="no-row-height column-margin column-container"><div id="exm-VI1-chernoff" class="theorem example">
+<p><span class="theorem-title"><strong>Example 33.6 (📊 A Chernoff bound from the MGF)</strong></span> Suppose <span class="math inline">\(M_X(t)&lt;\infty\)</span> for some <span class="math inline">\(t&gt;0\)</span>. Since the exponential is increasing, Markov’s inequality (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-markov" class="quarto-xref">Theorem&nbsp;<span>19.3</span></a>) applied to the nonnegative variable <span class="math inline">\(e^{tX}\)</span> gives <span class="math display">\[
+\begin{aligned}
+P(X\geq a)&amp;\leq e^{-ta}E[e^{tX}]=e^{-ta}M_X(t),\\
+P(X\geq a)&amp;\leq \inf_{t&gt;0}\exp\{\log M_X(t)-ta\}=e^{-I(a)},
+\qquad I(a)=\sup_{t&gt;0}[ta-\log M_X(t)].
+\end{aligned}
+\]</span> Thus the Legendre transform of the log-MGF controls the upper tail.</p>
+<p>For a sum <span class="math inline">\(S_n=X_1+\cdots+X_n\)</span> of independent variables with common MGF <span class="math inline">\(M_X\)</span>, the product rule gives <span class="math inline">\(M_{S_n}(t)=M_X(t)^n\)</span>. Hence <span class="math display">\[
+P(S_n\geq a)
+\leq\inf_{t&gt;0}\exp\{n\log M_X(t)-ta\},
+\]</span> reducing a probability bound to a one-dimensional optimization problem.</p>
+</div></div></section>
+<section id="sec-VI-1-6" class="level2" data-number="33.6">
+<h2 data-number="33.6" class="anchored" data-anchor-id="sec-VI-1-6"><span class="header-section-number">33.6</span> A statistical primer on this Part’s machinery</h2>
+<p>This chapter’s objects recur throughout statistical probability. A statistical model is a family of probability laws; observed quantities and estimators are random variables or random vectors; their finite-sample behavior is described by distributions, expectations, variances, and transforms. The abstract sample space is usually suppressed, but measurability and a common underlying probability space remain part of every rigorous statement.</p>
+<p>Chapter <a href="02-independence-modes-of-convergence.html" class="quarto-xref"><span>Chapter 34</span></a> adds independence and the principal modes of convergence: almost sure convergence, convergence in probability, convergence in <span class="math inline">\(L^p\)</span>, and convergence in distribution. It also develops the continuous mapping principle, Slutsky’s theorem, and stochastic order notation. These distinctions matter because different statistical arguments require different strengths of approximation.</p>
+<p>Chapter <a href="03-laws-of-large-numbers.html" class="quarto-xref"><span>Chapter 35</span></a> develops laws of large numbers. Sample averages are measurable functions on a common probability space, their means are expectations, and their limiting behavior is expressed through the convergence modes introduced in Chapter <a href="02-independence-modes-of-convergence.html" class="quarto-xref"><span>Chapter 34</span></a>. The weak and strong laws explain when averaging stabilizes repeated observations and also identify hypotheses under which that stabilization can fail.</p>
+<p>Chapter <a href="04-levy-continuity-and-clt.html" class="quarto-xref"><span>Chapter 36</span></a> uses characteristic functions to connect sums of random variables with Gaussian limits. The multiplication rule for independent sums changes convolution into ordinary multiplication, while continuity of Fourier transforms turns transform convergence into convergence in distribution. Chapter <a href="05-multivariate-normal-and-delta-method.html" class="quarto-xref"><span>Chapter 37</span></a> then extends these results to multivariate limits and the delta method, carrying the approximations through linear combinations and smooth maps.</p>
+<p>Chapter <a href="07-conditional-expectation-and-martingales.html" class="quarto-xref"><span>Chapter 39</span></a> constructs conditional expectation from the measure-theoretic machinery of Part III and interprets it through Hilbert-space projection. Conditioning replaces the original probability law by information-indexed averages and supplies the language for sequential dependence without changing the underlying definition of expectation.</p>
+<p>Chapter <a href="08-information-measures-and-distances.html" class="quarto-xref"><span>Chapter 40</span></a> develops information measures and related probability inequalities. Densities understood as Radon–Nikodym derivatives make comparisons between laws independent of whether the models are discrete or continuous, provided a suitable dominating measure is chosen.</p>
+<p>The chain of ideas is therefore short: <span class="math display">\[
+(\Omega,\mathcal F,P)
+\longrightarrow X
+\longrightarrow P_X
+\longrightarrow F_X,\ E[g(X)],\ M_X,\ \varphi_X.
+\]</span> The first arrow selects a measurable quantity from outcomes; the second pushes probability onto its value space; the final arrow gives complementary descriptions of that law. CDFs describe all one-dimensional event probabilities, expectations summarize integrable functions of the variable, MGFs encode moments and exponential tails when finite, and CFs provide an always-defined Fourier representation. The rest of Part VI builds on these same objects rather than replacing them.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="pagination-link" aria-label="Compact Operators, the Spectral Theorem, and Weak Topologies">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="pagination-link" aria-label="Independence and Modes of Convergence">
+        <span class="nav-page-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Numbers, Functions, and the Language of Formulas – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" rel="next">
+<link href="../../index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html">Part 0 — Undergraduate Calculus and Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-0-1-1" id="toc-sec-0-1-1" class="nav-link active" data-scroll-target="#sec-0-1-1"><span class="header-section-number">1.1</span> Numbers and inequalities</a></li>
+  <li><a href="#sec-0-1-2" id="toc-sec-0-1-2" class="nav-link" data-scroll-target="#sec-0-1-2"><span class="header-section-number">1.2</span> Sums, products, and binomial coefficients</a></li>
+  <li><a href="#sec-0-1-3" id="toc-sec-0-1-3" class="nav-link" data-scroll-target="#sec-0-1-3"><span class="header-section-number">1.3</span> Functions, graphs, and inverses</a></li>
+  <li><a href="#sec-0-1-4" id="toc-sec-0-1-4" class="nav-link" data-scroll-target="#sec-0-1-4"><span class="header-section-number">1.4</span> The standard functions: powers, exponentials, logarithms, and trigonometry</a></li>
+  <li><a href="#sec-0-1-5" id="toc-sec-0-1-5" class="nav-link" data-scroll-target="#sec-0-1-5"><span class="header-section-number">1.5</span> Complex numbers in brief</a></li>
+  <li><a href="#sec-0-1-6" id="toc-sec-0-1-6" class="nav-link" data-scroll-target="#sec-0-1-6"><span class="header-section-number">1.6</span> Practice</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html">Part 0 — Undergraduate Calculus and Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-0-1" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-part" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="why-this-part">Why This Part</h4>
+<section id="what-this-part-adds" class="level5" data-number="1.0.0.0.1">
+<h5 data-number="1.0.0.0.1" class="anchored" data-anchor-id="what-this-part-adds"><span class="header-section-number">1.0.0.0.1</span> What this Part adds</h5>
+<p>Part 0 teaches, from the ground up, the undergraduate calculus and linear algebra used throughout this book. No previous exposure is assumed. Results are stated without proof and then made concrete through worked examples in which every algebraic step is shown.</p>
+</section>
+<section id="what-it-builds-on" class="level5" data-number="1.0.0.0.2">
+<h5 data-number="1.0.0.0.2" class="anchored" data-anchor-id="what-it-builds-on"><span class="header-section-number">1.0.0.0.2</span> What it builds on</h5>
+<p>Only ordinary arithmetic is assumed: adding, subtracting, multiplying, and dividing familiar numbers. This first chapter supplies the language of numbers, formulas, functions, and standard notation needed for everything that follows. The book’s notation conventions are collected in the <a href="../../index.html#sec-notation">Preface</a>.</p>
+</section>
+<section id="what-later-parts-will-use-it-for" class="level5" data-number="1.0.0.0.3">
+<h5 data-number="1.0.0.0.3" class="anchored" data-anchor-id="what-later-parts-will-use-it-for"><span class="header-section-number">1.0.0.0.3</span> What later Parts will use it for</h5>
+<p>The remaining chapters of Part 0 use this language to introduce calculus and linear algebra. Part I re-develops the calculus rigorously with precise hypotheses, and Part IV does the same for linear algebra. Later Parts use these tools without pausing to reintroduce them.</p>
+</section>
+</section>
+<section id="sec-0-1-1" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-0-1-1"><span class="header-section-number">1.1</span> Numbers and inequalities</h2>
+<p>Mathematics uses several kinds of numbers because different questions require different answers. Counting asks for whole numbers, sharing asks for fractions, and measurement asks for numbers that may have no exact fractional description. Inequalities then compare two numbers without requiring them to be equal.</p>
+<p>The smallest number system used here is the natural numbers. Enlarging a number system never discards its earlier members; it adds new ones that make more arithmetic operations possible.</p>
+<p>The <strong>natural numbers</strong> are the counting numbers <span class="math display">\[
+\mathbb N=\{0,1,2,3,\ldots\}.
+\]</span> The <strong>integers</strong> add negative whole numbers: <span class="math display">\[
+\mathbb Z=\{\ldots,-3,-2,-1,0,1,2,3,\ldots\}.
+\]</span> The <strong>rational numbers</strong> are fractions of integers, <span class="math display">\[
+\mathbb Q=\left\{\frac{p}{q}:p,q\in\mathbb Z,\ q\ne0\right\}.
+\]</span> For example, <span class="math inline">\(3=3/1\)</span>, <span class="math inline">\(-7/4\)</span>, and <span class="math inline">\(0=0/5\)</span> are rational. A rational number has a decimal expansion that either terminates, as <span class="math inline">\(3/8=0.375\)</span>, or eventually repeats, as <span class="math inline">\(1/3=0.333\ldots\)</span> and <span class="math inline">\(7/6=1.1666\ldots\)</span>.</p>
+<p>The <strong>real numbers</strong> include every rational number and also irrational numbers, whose decimal expansions neither terminate nor eventually repeat. Examples include <span class="math inline">\(\sqrt2=1.4142\ldots\)</span> and the number <span class="math inline">\(\pi=3.1415\ldots\)</span>. Thus <span class="math display">\[
+\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R.
+\]</span> The statement <span class="math inline">\(A\subset B\)</span> means that every member of <span class="math inline">\(A\)</span> is also a member of <span class="math inline">\(B\)</span>. The fact that <span class="math inline">\(\sqrt2\)</span> is not rational is proved in Chapter I.1 (<a href="../01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="quarto-xref"><span>Chapter 7</span></a>); it is not proved here. We take <span class="math inline">\(\mathbb R\)</span> as given throughout the book rather than constructing it; Chapter I.2 discusses the properties of the real line that analysis needs.</p>
+<p>The symbols in the chain describe inclusion, not equality. For instance, every natural number is an integer, but not every integer is natural because <span class="math inline">\(-1\in\mathbb Z\)</span> while <span class="math inline">\(-1\notin\mathbb N\)</span>. Every integer is rational because an integer <span class="math inline">\(m\)</span> can be written as <span class="math inline">\(m/1\)</span>, but <span class="math inline">\(\sqrt2\)</span> shows that not every real number is rational. The symbols <span class="math inline">\(\in\)</span> and <span class="math inline">\(\notin\)</span> mean “is a member of” and “is not a member of.”</p>
+<div id="def-P01-intervals" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.1 (Intervals of real numbers)</strong></span> For real numbers <span class="math inline">\(a&lt;b\)</span>, interval notation describes all real numbers between two endpoints: <span class="math display">\[
+\begin{aligned}
+(a,b)&amp;=\{x\in\mathbb R:a&lt;x&lt;b\},\\
+[a,b]&amp;=\{x\in\mathbb R:a\leq x\leq b\},\\
+[a,\infty)&amp;=\{x\in\mathbb R:a\leq x\}.
+\end{aligned}
+\]</span> A round parenthesis excludes an endpoint, while a square bracket includes it. The symbols <span class="math inline">\(\infty\)</span> and <span class="math inline">\(-\infty\)</span> are notation for unbounded continuation, not real numbers; an infinite endpoint therefore always has a round parenthesis.</p>
+</div>
+<p>Intervals let us state domains and solution sets compactly. For example, <span class="math inline">\([-2,3]\)</span> contains both <span class="math inline">\(-2\)</span> and <span class="math inline">\(3\)</span>, whereas <span class="math inline">\((-2,3)\)</span> contains neither. The inequality <span class="math inline">\(x&gt;4\)</span> has solution set <span class="math inline">\((4,\infty)\)</span>, and <span class="math inline">\(x\leq -1\)</span> has solution set <span class="math inline">\((-\infty,-1]\)</span>.</p>
+<p>Intervals can be joined with the union symbol <span class="math inline">\(\cup\)</span>, meaning that a number may belong to either piece. For example, <span class="math display">\[
+(-\infty,-2)\cup(2,\infty)
+\]</span> contains the real numbers less than <span class="math inline">\(-2\)</span> together with those greater than <span class="math inline">\(2\)</span>. It does not contain either endpoint. By contrast, <span class="math display">\[
+(-\infty,-2]\cup[2,\infty)
+\]</span> also contains <span class="math inline">\(-2\)</span> and <span class="math inline">\(2\)</span>. This distinction matters whenever an endpoint makes a denominator zero or changes a strict inequality into an equality.</p>
+<div id="def-P01-absolute-value" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.2 (Absolute value)</strong></span> The <strong>absolute value</strong> of a real number is its distance from zero: <span class="math display">\[
+|x|=
+\begin{cases}
+x,&amp;x\geq0,\\
+-x,&amp;x&lt;0.
+\end{cases}
+\]</span> For <span class="math inline">\(c\geq0\)</span>, <span class="math display">\[
+|x|\leq c\quad\Longleftrightarrow\quad -c\leq x\leq c.
+\]</span></p>
+</div>
+<p>Absolute value is used whenever only size, not sign, matters. For instance, <span class="math display">\[
+|-7|=-(-7)=7,
+\qquad
+|5|=5.
+\]</span> Also, <span class="math inline">\(|x-3|\)</span> is the distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(3\)</span>. Thus <span class="math display">\[
+|x-3|\leq2
+\quad\Longleftrightarrow\quad
+-2\leq x-3\leq2
+\quad\Longleftrightarrow\quad
+1\leq x\leq5.
+\]</span></p>
+<div id="thm-P01-triangle-inequality" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1.1 (Triangle inequalities)</strong></span> For all real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, <span class="math display">\[
+|x+y|\leq |x|+|y|.
+\]</span> The reverse form is <span class="math display">\[
+\big||x|-|y|\big|\leq |x-y|.
+\]</span></p>
+</div>
+<p>This is the single most-used inequality in the entire book. It says that direct distance cannot exceed distance traveled in separate pieces. For <span class="math inline">\(x=-4\)</span> and <span class="math inline">\(y=7\)</span>, <span class="math display">\[
+|x+y|=|-4+7|=|3|=3
+\leq4+7
+=|-4|+|7|=11.
+\]</span> For the reverse form with <span class="math inline">\(x=-4\)</span> and <span class="math inline">\(y=7\)</span>, <span class="math display">\[
+\big||x|-|y|\big|
+=|4-7|
+=|-3|
+=3
+\leq|-4-7|
+=|-11|
+=11.
+\]</span></p>
+<p>Inequalities obey a few sign-sensitive rules. Adding the same number preserves the inequality. Multiplication by a positive number preserves it, while multiplication by a negative number reverses it. For example, <span class="math display">\[
+2&lt;5
+\quad\Longrightarrow\quad
+2+3&lt;5+3
+\quad\Longrightarrow\quad
+5&lt;8,
+\]</span> and <span class="math display">\[
+2&lt;5
+\quad\Longrightarrow\quad
+-2&gt;-5.
+\]</span> For a second negative-multiplier example, <span class="math display">\[
+-1&lt;4
+\quad\Longrightarrow\quad
+3&gt;-12,
+\]</span> because both sides were multiplied by <span class="math inline">\(-3\)</span>.</p>
+<p>If <span class="math inline">\(0&lt;a&lt;b\)</span>, reciprocals reverse the order: <span class="math display">\[
+0&lt;2&lt;5
+\quad\Longrightarrow\quad
+\frac12&gt;\frac15&gt;0.
+\]</span> Likewise, <span class="math display">\[
+0&lt;3&lt;12
+\quad\Longrightarrow\quad
+\frac13&gt;\frac1{12}&gt;0.
+\]</span> Squaring preserves order for nonnegative numbers, but not for arbitrary real numbers. Thus <span class="math display">\[
+0\leq3&lt;5
+\quad\Longrightarrow\quad
+3^2&lt;5^2
+\quad\Longrightarrow\quad
+9&lt;25.
+\]</span> In contrast, <span class="math inline">\(-4&lt;2\)</span> but <span class="math inline">\((-4)^2=16&gt;4=2^2\)</span>.</p>
+<p>The same rules solve ordinary linear inequalities. To solve <span class="math inline">\(3x-4\leq11\)</span>, add <span class="math inline">\(4\)</span> and then divide by the positive number <span class="math inline">\(3\)</span>: <span class="math display">\[
+\begin{aligned}
+3x-4\leq11
+&amp;\Longleftrightarrow 3x\leq15\\
+&amp;\Longleftrightarrow x\leq5.
+\end{aligned}
+\]</span> To solve <span class="math inline">\(-2x+1&gt;7\)</span>, subtract <span class="math inline">\(1\)</span> and then divide by the negative number <span class="math inline">\(-2\)</span>, reversing the inequality at the last step: <span class="math display">\[
+\begin{aligned}
+-2x+1&gt;7
+&amp;\Longleftrightarrow -2x&gt;6\\
+&amp;\Longleftrightarrow x&lt;-3.
+\end{aligned}
+\]</span></p>
+<div id="rem-P01-inequality-signs" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.1</em> (⚠️ Reversing an inequality). </span>Reverse an inequality sign when multiplying or dividing by a negative number. Do not reverse it when adding, subtracting, or multiplying by a positive number.</p>
+</div>
+<div id="exm-P01-absolute-value-inequality" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.1 (Solving an absolute-value inequality)</strong></span> Solve <span class="math inline">\(|2x-3|&lt;5\)</span>. The expression inside the absolute value must lie between <span class="math inline">\(-5\)</span> and <span class="math inline">\(5\)</span>: <span class="math display">\[
+|2x-3|&lt;5
+\quad\Longleftrightarrow\quad
+-5&lt;2x-3&lt;5.
+\]</span> Add <span class="math inline">\(3\)</span> to all three parts: <span class="math display">\[
+-5+3&lt;2x-3+3&lt;5+3,
+\]</span> so <span class="math display">\[
+-2&lt;2x&lt;8.
+\]</span> Divide all three parts by the positive number <span class="math inline">\(2\)</span>: <span class="math display">\[
+\frac{-2}{2}&lt;\frac{2x}{2}&lt;\frac82,
+\]</span> which gives <span class="math display">\[
+-1&lt;x&lt;4.
+\]</span> The solution set is <span class="math inline">\((-1,4)\)</span>.</p>
+<p>For comparison, solving <span class="math inline">\(|3x+1|\leq7\)</span> gives <span class="math display">\[
+\begin{aligned}
+|3x+1|\leq7
+&amp;\Longleftrightarrow -7\leq3x+1\leq7\\
+&amp;\Longleftrightarrow -8\leq3x\leq6\\
+&amp;\Longleftrightarrow -\frac83\leq x\leq2.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="exm-P01-rational-inequality" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.2 (Solving an inequality with a variable denominator)</strong></span> Solve <span class="math display">\[
+\frac1{x-1}&gt;2.
+\]</span> First bring both sides to one fraction: <span class="math display">\[
+\frac1{x-1}-2&gt;0,
+\]</span> <span class="math display">\[
+\frac1{x-1}-\frac{2(x-1)}{x-1}&gt;0,
+\]</span> <span class="math display">\[
+\frac{1-2(x-1)}{x-1}&gt;0,
+\]</span> <span class="math display">\[
+\frac{3-2x}{x-1}&gt;0.
+\]</span> The sign can change where the numerator is zero or the denominator is zero. These points are <span class="math display">\[
+3-2x=0
+\quad\Longleftrightarrow\quad
+x=\frac32,
+\]</span> and <span class="math display">\[
+x-1=0
+\quad\Longleftrightarrow\quad
+x=1.
+\]</span> They split the real line into three intervals. If <span class="math inline">\(x=0\)</span>, then <span class="math display">\[
+\frac{3-2x}{x-1}=\frac3{-1}=-3&lt;0.
+\]</span> If <span class="math inline">\(x=5/4\)</span>, then <span class="math display">\[
+\frac{3-2x}{x-1}
+=\frac{3-2(5/4)}{5/4-1}
+=\frac{1/2}{1/4}
+=2&gt;0.
+\]</span> If <span class="math inline">\(x=2\)</span>, then <span class="math display">\[
+\frac{3-2x}{x-1}=\frac{-1}{1}=-1&lt;0.
+\]</span> The fraction is therefore positive only when <span class="math inline">\(1&lt;x&lt;3/2\)</span>. The point <span class="math inline">\(x=1\)</span> is excluded because the original denominator is zero, and <span class="math inline">\(x=3/2\)</span> is excluded because the requested inequality is strict. The solution is <span class="math inline">\((1,3/2)\)</span>.</p>
+</div>
+<div id="rem-P01-variable-denominator" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.2</em> (⚠️ Do not multiply before knowing the sign). </span>Multiplying <span class="math inline">\(1/(x-1)&gt;2\)</span> by <span class="math inline">\(x-1\)</span> without knowing its sign may preserve or reverse the inequality. Moving everything to one fraction and making a sign table avoids that ambiguity.</p>
+</div>
+</section>
+<section id="sec-0-1-2" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-0-1-2"><span class="header-section-number">1.2</span> Sums, products, and binomial coefficients</h2>
+<p>Long additions and multiplications become unreadable when every term is written separately. Compact symbols record the repeated operation, its starting point, and its stopping point. They also make it possible to rearrange a calculation without losing track of its terms.</p>
+<p>The letter that counts through the terms is a temporary label. Changing that label does not change the sum or product, just as renaming the positions on a checklist does not change the items checked.</p>
+<div id="def-P01-sigma-notation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.3 (Sigma and product notation)</strong></span> For numbers <span class="math inline">\(a_1,\ldots,a_n\)</span>, <span class="math display">\[
+\sum_{i=1}^{n}a_i=a_1+a_2+\cdots+a_n,
+\qquad
+\prod_{i=1}^{n}a_i=a_1a_2\cdots a_n.
+\]</span> The letter <span class="math inline">\(i\)</span> is the <strong>index</strong>. An empty sum equals <span class="math inline">\(0\)</span>, and an empty product equals <span class="math inline">\(1\)</span>.</p>
+</div>
+<p>These conventions let formulas work at boundary cases without special repairs. For example, <span class="math display">\[
+\sum_{i=1}^{4}i=1+2+3+4=10
+\]</span> and <span class="math display">\[
+\prod_{i=1}^{4}i=1\cdot2\cdot3\cdot4=24.
+\]</span> Renaming the index gives the same value: <span class="math display">\[
+\sum_{i=1}^{4}i=1+2+3+4
+=\sum_{j=1}^{4}j.
+\]</span> If the lower endpoint exceeds the upper endpoint, no terms are present. Thus <span class="math display">\[
+\sum_{i=3}^{2}i=0
+\]</span> and <span class="math display">\[
+\prod_{i=3}^{2}i=1.
+\]</span> The values <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> are chosen because adding <span class="math inline">\(0\)</span> and multiplying by <span class="math inline">\(1\)</span> leave an existing calculation unchanged. For example, <span class="math display">\[
+7+\sum_{i=3}^{2}i=7+0=7,
+\qquad
+7\prod_{i=3}^{2}i=7\cdot1=7.
+\]</span> The index is local to its sum. In particular, <span class="math display">\[
+\sum_{i=1}^{2}\sum_{j=1}^{3}(i+j)
+\]</span> means that for each fixed <span class="math inline">\(i\)</span>, the inner index <span class="math inline">\(j\)</span> takes the values <span class="math inline">\(1,2,3\)</span>.</p>
+<div id="prp-P01-finite-sums" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.1 (Rules and closed forms for finite sums)</strong></span> Finite sums may be shifted, split, and reordered. In particular, <span class="math display">\[
+\sum_{i=1}^{n}a_i
+=\sum_{i=1}^{m}a_i+\sum_{i=m+1}^{n}a_i
+\]</span> when <span class="math inline">\(1\leq m&lt;n\)</span>, and a finite double sum satisfies <span class="math display">\[
+\sum_{i=1}^{m}\sum_{j=1}^{n}a_{ij}
+=\sum_{j=1}^{n}\sum_{i=1}^{m}a_{ij}.
+\]</span> Three frequently used closed forms are <span class="math display">\[
+\sum_{i=1}^{n}i=\frac{n(n+1)}2,
+\]</span> <span class="math display">\[
+\sum_{i=0}^{n-1}r^i=\frac{1-r^n}{1-r}
+\qquad(r\ne1),
+\]</span> and, informally, <span class="math display">\[
+\sum_{i=0}^{\infty}r^i=\frac1{1-r}
+\qquad(|r|&lt;1).
+\]</span></p>
+</div>
+<p>These rules shorten repeated calculations. Chapter I.3 (<a href="../01-language-and-basic-analysis/03-series-and-countability.html" class="quarto-xref"><span>Chapter 9</span></a>) gives infinite series a precise meaning and justifies the infinite geometric formula.</p>
+<p>The first closed form replaces a long addition by three operations. For <span class="math inline">\(n=10\)</span>, <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{10}i
+&amp;=\frac{10(10+1)}2\\
+&amp;=\frac{10\cdot11}{2}\\
+&amp;=5\cdot11\\
+&amp;=55.
+\end{aligned}
+\]</span> For <span class="math inline">\(n=100\)</span>, <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{100}i
+&amp;=\frac{100(100+1)}2\\
+&amp;=\frac{100\cdot101}{2}\\
+&amp;=50\cdot101\\
+&amp;=5050.
+\end{aligned}
+\]</span></p>
+<p>The infinite geometric formula is a statement about what finite partial sums approach. With <span class="math inline">\(r=1/2\)</span>, the successive partial sums begin <span class="math display">\[
+1,
+\qquad
+1+\frac12=\frac32,
+\qquad
+1+\frac12+\frac14=\frac74,
+\]</span> and approach <span class="math display">\[
+\frac1{1-1/2}=\frac1{1/2}=2.
+\]</span> The condition <span class="math inline">\(|r|&lt;1\)</span> ensures that the powers become smaller. If <span class="math inline">\(r=2\)</span>, the terms <span class="math inline">\(1,2,4,8,\ldots\)</span> instead grow, so there is no finite infinite-sum value.</p>
+<p>Splitting can be checked by expanding both pieces. For example, <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{5}i
+&amp;=1+2+3+4+5\\
+&amp;=(1+2+3)+(4+5)\\
+&amp;=\sum_{i=1}^{3}i+\sum_{i=4}^{5}i\\
+&amp;=6+9\\
+&amp;=15.
+\end{aligned}
+\]</span> A second example is <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{4}i^2
+&amp;=1^2+2^2+3^2+4^2\\
+&amp;=(1^2+2^2)+(3^2+4^2)\\
+&amp;=\sum_{i=1}^{2}i^2+\sum_{i=3}^{4}i^2\\
+&amp;=5+25\\
+&amp;=30.
+\end{aligned}
+\]</span></p>
+<p>For a finite double sum, both orders list the same rectangular collection of terms. With <span class="math inline">\(a_{ij}=i+j\)</span>, <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{2}\sum_{j=1}^{2}(i+j)
+&amp;=[(1+1)+(1+2)]+[(2+1)+(2+2)]\\
+&amp;=(2+3)+(3+4)\\
+&amp;=12,
+\end{aligned}
+\]</span> while <span class="math display">\[
+\begin{aligned}
+\sum_{j=1}^{2}\sum_{i=1}^{2}(i+j)
+&amp;=[(1+1)+(2+1)]+[(1+2)+(2+2)]\\
+&amp;=(2+3)+(3+4)\\
+&amp;=12.
+\end{aligned}
+\]</span> The corresponding interchange for infinite sums requires extra conditions and is treated in Chapter III.4.</p>
+<div id="exm-P01-geometric-sum" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.3 (Evaluating finite geometric sums)</strong></span> Evaluate <span class="math inline">\(\sum_{i=0}^{4}2^i\)</span>. Here <span class="math inline">\(r=2\)</span> and there are five terms, so <span class="math inline">\(n=5\)</span>: <span class="math display">\[
+\begin{aligned}
+\sum_{i=0}^{4}2^i
+&amp;=\frac{1-2^5}{1-2}\\
+&amp;=\frac{1-32}{-1}\\
+&amp;=\frac{-31}{-1}\\
+&amp;=31.
+\end{aligned}
+\]</span> Expanding checks the result: <span class="math display">\[
+2^0+2^1+2^2+2^3+2^4=1+2+4+8+16=31.
+\]</span></p>
+<p>For a second example, <span class="math display">\[
+\begin{aligned}
+\sum_{i=0}^{3}\left(\frac12\right)^i
+&amp;=\frac{1-(1/2)^4}{1-1/2}\\
+&amp;=\frac{1-1/16}{1/2}\\
+&amp;=\frac{15/16}{1/2}\\
+&amp;=\frac{15}{16}\cdot2\\
+&amp;=\frac{15}{8}.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="exm-P01-index-shift" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.4 (Shifting an index)</strong></span> Rewrite <span class="math inline">\(\sum_{i=1}^{4}(i+1)^2\)</span> so that the summand is <span class="math inline">\(j^2\)</span>. Set <span class="math inline">\(j=i+1\)</span>. When <span class="math inline">\(i=1\)</span>, <span class="math inline">\(j=2\)</span>; when <span class="math inline">\(i=4\)</span>, <span class="math inline">\(j=5\)</span>. Therefore <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{4}(i+1)^2
+&amp;=\sum_{j=2}^{5}j^2\\
+&amp;=2^2+3^2+4^2+5^2\\
+&amp;=4+9+16+25\\
+&amp;=54.
+\end{aligned}
+\]</span></p>
+<p>As a second shift, set <span class="math inline">\(k=i-2\)</span> in <span class="math inline">\(\sum_{i=2}^{5}3^{i-2}\)</span>. The lower endpoint <span class="math inline">\(i=2\)</span> becomes <span class="math inline">\(k=0\)</span>, and the upper endpoint <span class="math inline">\(i=5\)</span> becomes <span class="math inline">\(k=3\)</span>: <span class="math display">\[
+\begin{aligned}
+\sum_{i=2}^{5}3^{i-2}
+&amp;=\sum_{k=0}^{3}3^k\\
+&amp;=3^0+3^1+3^2+3^3\\
+&amp;=1+3+9+27\\
+&amp;=40.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="rem-P01-index-endpoints" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.3</em> (⚠️ Shift the endpoints too). </span>When the index changes, transform both summand and endpoints. Changing only the letter or only the summand produces a different sum.</p>
+</div>
+<p>For a nonnegative integer <span class="math inline">\(n\)</span>, the <strong>factorial</strong> is <span class="math display">\[
+n!=n(n-1)\cdots2\cdot1,
+\qquad 0!=1.
+\]</span> Thus <span class="math display">\[
+4!=4\cdot3\cdot2\cdot1=24
+\]</span> and <span class="math display">\[
+6!=6\cdot5\cdot4\cdot3\cdot2\cdot1=720.
+\]</span></p>
+<div id="def-P01-binomial-coefficient" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.4 (Binomial coefficient)</strong></span> For integers <span class="math inline">\(0\leq k\leq n\)</span>, the <strong>binomial coefficient</strong> is <span class="math display">\[
+\binom nk=\frac{n!}{k!(n-k)!}.
+\]</span></p>
+</div>
+<p>It counts selections of <span class="math inline">\(k\)</span> objects from <span class="math inline">\(n\)</span> objects when order does not matter. For example, <span class="math display">\[
+\binom52
+=\frac{5!}{2!3!}
+=\frac{5\cdot4\cdot3!}{(2\cdot1)3!}
+=\frac{5\cdot4}{2}
+=10,
+\]</span> and <span class="math display">\[
+\binom63
+=\frac{6!}{3!3!}
+=\frac{6\cdot5\cdot4\cdot3!}{(3\cdot2\cdot1)3!}
+=\frac{120}{6}
+=20.
+\]</span></p>
+<div id="thm-P01-binomial-theorem" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1.2 (Binomial theorem)</strong></span> For a nonnegative integer <span class="math inline">\(n\)</span>, <span class="math display">\[
+(x+y)^n=\sum_{k=0}^{n}\binom nk x^{n-k}y^k.
+\]</span></p>
+</div>
+<p>The binomial theorem expands a power of a two-term expression. For example, <span class="math display">\[
+\begin{aligned}
+(x+2)^3
+&amp;=\binom30x^3 2^0+\binom31x^2 2^1+\binom32x^1 2^2+\binom33x^0 2^3\\
+&amp;=1\cdot x^3\cdot1+3\cdot x^2\cdot2+3\cdot x\cdot4+1\cdot1\cdot8\\
+&amp;=x^3+6x^2+12x+8.
+\end{aligned}
+\]</span> A second expansion is <span class="math display">\[
+\begin{aligned}
+(1+t)^4
+&amp;=\binom40t^0+\binom41t^1+\binom42t^2+\binom43t^3+\binom44t^4\\
+&amp;=1+4t+6t^2+4t^3+t^4.
+\end{aligned}
+\]</span></p>
+</section>
+<section id="sec-0-1-3" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-0-1-3"><span class="header-section-number">1.3</span> Functions, graphs, and inverses</h2>
+<p>A formula becomes useful when it describes how one quantity depends on another. A function packages that dependence: give it an allowed input, and it returns one output. A graph makes all those input-output pairs visible at once.</p>
+<p>Some formulas can be run backward. An inverse function starts from an output and recovers the input, but this is possible only when distinct inputs do not lead to the same output.</p>
+<div id="def-P01-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.5 (Function, domain, codomain, range, and graph)</strong></span> A <strong>function</strong> <span class="math inline">\(f\)</span> assigns exactly one output <span class="math inline">\(f(x)\)</span> to each input <span class="math inline">\(x\)</span> in its <strong>domain</strong>. Its <strong>codomain</strong> is the declared set of possible outputs, and its <strong>range</strong> is the set of outputs actually produced. The <strong>graph</strong> of <span class="math inline">\(f\)</span> consists of all points <span class="math inline">\((x,f(x))\)</span> with <span class="math inline">\(x\)</span> in the domain.</p>
+</div>
+<p>This is the working definition used for calculations. Chapter I.1 (<a href="../01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="quarto-xref"><span>Chapter 7</span></a>) gives the formal set-theoretic definition.</p>
+<p>For example, if <span class="math inline">\(f(x)=x^2\)</span> has domain <span class="math inline">\(\mathbb R\)</span> and codomain <span class="math inline">\(\mathbb R\)</span>, its range is <span class="math inline">\([0,\infty)\)</span> because squares are never negative and every nonnegative real number has a real square root. Its graph is the collection of points <span class="math inline">\((x,x^2)\)</span>.</p>
+<p>Domain, codomain, and range answer different questions. For the same rule <span class="math inline">\(f(x)=x^2\)</span>, declaring the domain to be <span class="math inline">\([0,\infty)\)</span> changes which inputs are allowed, while declaring the codomain to be <span class="math inline">\([0,\infty)\)</span> changes the promised set of possible outputs. In either case, a short input-output table gives points on the graph: <span class="math display">\[
+\begin{array}{c|ccccc}
+x&amp;-2&amp;-1&amp;0&amp;1&amp;2\\ \hline
+f(x)&amp;4&amp;1&amp;0&amp;1&amp;4
+\end{array}
+\]</span> The repeated outputs at <span class="math inline">\(x=-2,2\)</span> and at <span class="math inline">\(x=-1,1\)</span> also show why squaring on all of <span class="math inline">\(\mathbb R\)</span> cannot be run backward as a function.</p>
+<p>A formula’s <strong>natural domain</strong> contains every real input for which its operations are defined. For <span class="math display">\[
+f(x)=\frac1{x-2},
+\]</span> division by zero excludes <span class="math inline">\(x=2\)</span>, so the natural domain is <span class="math display">\[
+(-\infty,2)\cup(2,\infty).
+\]</span> For <span class="math display">\[
+g(x)=\sqrt{x+3},
+\]</span> the expression under a real square root must be nonnegative: <span class="math display">\[
+x+3\geq0
+\quad\Longleftrightarrow\quad
+x\geq-3.
+\]</span> The natural domain is <span class="math inline">\([-3,\infty)\)</span>.</p>
+<p>A <strong>piecewise function</strong> uses different formulas on different parts of its domain. Absolute value is one example. Another is <span class="math display">\[
+h(x)=
+\begin{cases}
+x+1,&amp;x&lt;0,\\
+x^2,&amp;x\geq0.
+\end{cases}
+\]</span> The condition chooses the formula: <span class="math inline">\(h(-2)=-2+1=-1\)</span>, while <span class="math inline">\(h(3)=3^2=9\)</span>.</p>
+<div id="def-P01-composition" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.6 (Composition)</strong></span> If the output of <span class="math inline">\(f\)</span> is an allowed input of <span class="math inline">\(g\)</span>, their <strong>composition</strong> is <span class="math display">\[
+(g\circ f)(x)=g(f(x)).
+\]</span></p>
+</div>
+<p>Composition describes a sequence of operations: apply <span class="math inline">\(f\)</span> first, then apply <span class="math inline">\(g\)</span>.</p>
+<div id="exm-P01-composition" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.5 (Computing compositions in both orders)</strong></span> Let <span class="math display">\[
+f(x)=2x+1,
+\qquad
+g(x)=x^2.
+\]</span> Then <span class="math display">\[
+\begin{aligned}
+(g\circ f)(x)
+&amp;=g(f(x))\\
+&amp;=g(2x+1)\\
+&amp;=(2x+1)^2\\
+&amp;=(2x)^2+2(2x)(1)+1^2\\
+&amp;=4x^2+4x+1.
+\end{aligned}
+\]</span> In the other order, <span class="math display">\[
+\begin{aligned}
+(f\circ g)(x)
+&amp;=f(g(x))\\
+&amp;=f(x^2)\\
+&amp;=2x^2+1.
+\end{aligned}
+\]</span> The two results differ. At <span class="math inline">\(x=1\)</span>, <span class="math display">\[
+(g\circ f)(1)=4+4+1=9,
+\qquad
+(f\circ g)(1)=2+1=3.
+\]</span></p>
+</div>
+<div id="rem-P01-composition-order" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.4</em> (⚠️ Read composition from right to left). </span>In <span class="math inline">\(g\circ f\)</span>, apply <span class="math inline">\(f\)</span> first. In general, <span class="math inline">\(g\circ f\ne f\circ g\)</span>.</p>
+</div>
+<p>A function is <strong>one-to-one</strong> if different inputs always give different outputs. Equivalently, <span class="math inline">\(f(x_1)=f(x_2)\)</span> can happen only when <span class="math inline">\(x_1=x_2\)</span>. The function <span class="math inline">\(f(x)=2x+1\)</span> is one-to-one, but <span class="math inline">\(g(x)=x^2\)</span> on <span class="math inline">\(\mathbb R\)</span> is not because <span class="math inline">\(g(-2)=4=g(2)\)</span>.</p>
+<div id="def-P01-inverse-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.7 (Inverse function)</strong></span> If <span class="math inline">\(f\)</span> is one-to-one, its <strong>inverse</strong> <span class="math inline">\(f^{-1}\)</span> reverses its input-output pairs: <span class="math display">\[
+f^{-1}(f(x))=x,
+\qquad
+f(f^{-1}(y))=y.
+\]</span> The domain of <span class="math inline">\(f^{-1}\)</span> is the range of <span class="math inline">\(f\)</span>, and the range of <span class="math inline">\(f^{-1}\)</span> is the domain of <span class="math inline">\(f\)</span>.</p>
+</div>
+<p>The graph of <span class="math inline">\(f^{-1}\)</span> is the reflection of the graph of <span class="math inline">\(f\)</span> across the line <span class="math inline">\(y=x\)</span>, because each point <span class="math inline">\((x,y)\)</span> becomes <span class="math inline">\((y,x)\)</span>. To invert <span class="math inline">\(f(x)=3x-4\)</span>, write <span class="math display">\[
+y=3x-4,
+\]</span> exchange the roles of input and output, <span class="math display">\[
+x=3y-4,
+\]</span> and solve for <span class="math inline">\(y\)</span>: <span class="math display">\[
+x+4=3y,
+\]</span> <span class="math display">\[
+y=\frac{x+4}{3}.
+\]</span> Hence <span class="math inline">\(f^{-1}(x)=(x+4)/3\)</span>.</p>
+<p>Both compositions check this simple inverse. First, <span class="math display">\[
+\begin{aligned}
+f^{-1}(f(x))
+&amp;=\frac{(3x-4)+4}{3}\\
+&amp;=\frac{3x}{3}\\
+&amp;=x.
+\end{aligned}
+\]</span> Second, <span class="math display">\[
+\begin{aligned}
+f(f^{-1}(x))
+&amp;=3\left(\frac{x+4}{3}\right)-4\\
+&amp;=x+4-4\\
+&amp;=x.
+\end{aligned}
+\]</span></p>
+<div id="exm-P01-inverting-a-rational-function" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.6 (Inverting a rational function)</strong></span> Let <span class="math display">\[
+f(x)=\frac{2x+1}{x-3},
+\qquad x\ne3.
+\]</span> Start with <span class="math display">\[
+y=\frac{2x+1}{x-3}.
+\]</span> Multiply both sides by <span class="math inline">\(x-3\)</span>: <span class="math display">\[
+y(x-3)=2x+1.
+\]</span> Expand the left side: <span class="math display">\[
+yx-3y=2x+1.
+\]</span> Collect the terms containing <span class="math inline">\(x\)</span> on the left: <span class="math display">\[
+yx-2x=3y+1.
+\]</span> Factor out <span class="math inline">\(x\)</span>: <span class="math display">\[
+x(y-2)=3y+1.
+\]</span> Divide by <span class="math inline">\(y-2\)</span>: <span class="math display">\[
+x=\frac{3y+1}{y-2}.
+\]</span> Now rename the input variable <span class="math inline">\(y\)</span> as <span class="math inline">\(x\)</span>: <span class="math display">\[
+f^{-1}(x)=\frac{3x+1}{x-2}.
+\]</span> The inverse is undefined at <span class="math inline">\(x=2\)</span>, so its domain is <span class="math inline">\((-\infty,2)\cup(2,\infty)\)</span>. This matches the range of the original function: the equation <span class="math inline">\(f(x)=2\)</span> would give <span class="math display">\[
+\frac{2x+1}{x-3}=2,
+\]</span> <span class="math display">\[
+2x+1=2(x-3),
+\]</span> <span class="math display">\[
+2x+1=2x-6,
+\]</span> <span class="math display">\[
+1=-6,
+\]</span> which is impossible.</p>
+<p>Check the inverse by composition: <span class="math display">\[
+\begin{aligned}
+f^{-1}(f(x))
+&amp;=\frac{3\left(\dfrac{2x+1}{x-3}\right)+1}
+{\left(\dfrac{2x+1}{x-3}\right)-2}\\[6pt]
+&amp;=\frac{\dfrac{6x+3}{x-3}+\dfrac{x-3}{x-3}}
+{\dfrac{2x+1}{x-3}-\dfrac{2x-6}{x-3}}\\[6pt]
+&amp;=\frac{\dfrac{7x}{x-3}}{\dfrac7{x-3}}\\[6pt]
+&amp;=\frac{7x}{x-3}\cdot\frac{x-3}{7}\\[6pt]
+&amp;=x.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="rem-P01-inverse-reciprocal" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.5</em> (⚠️ Inverse is not reciprocal). </span>The symbol <span class="math inline">\(f^{-1}\)</span> means the function that undoes <span class="math inline">\(f\)</span>. It does not mean <span class="math inline">\(1/f\)</span>.</p>
+</div>
+<p>Several words describe the overall behavior of a function. A function is <strong>increasing</strong> if larger inputs give outputs that are at least as large; <span class="math inline">\(f(x)=x\)</span> is increasing. It is <strong>decreasing</strong> if larger inputs give outputs that are at most as large; <span class="math inline">\(f(x)=-x\)</span> is decreasing. It is <strong>even</strong> if <span class="math inline">\(f(-x)=f(x)\)</span>, as for <span class="math inline">\(f(x)=x^2\)</span>, and <strong>odd</strong> if <span class="math inline">\(f(-x)=-f(x)\)</span>, as for <span class="math inline">\(f(x)=x^3\)</span>. It is <strong>bounded</strong> if all its outputs remain between two fixed real numbers; the function <span class="math inline">\(f(x)=1/(1+x^2)\)</span> is bounded because <span class="math display">\[
+0&lt;\frac1{1+x^2}\leq1.
+\]</span></p>
+</section>
+<section id="sec-0-1-4" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-0-1-4"><span class="header-section-number">1.4</span> The standard functions: powers, exponentials, logarithms, and trigonometry</h2>
+<p>A small family of functions appears in nearly every later chapter. Powers model repeated multiplication, exponentials model repeated multiplication across a changing exponent, logarithms reverse exponentials, and trigonometric functions connect angles with coordinates on a circle.</p>
+<p>Their formulas come with domain restrictions and algebraic laws. Learning those restrictions is as important as learning the laws: most errors in manipulating standard functions come from using a valid identity outside its domain or inventing an identity that does not exist.</p>
+<p>A <strong>polynomial</strong> is a function of the form <span class="math display">\[
+p(x)=a_0+a_1x+\cdots+a_nx^n,
+\]</span> where the coefficients are real numbers and <span class="math inline">\(a_n\ne0\)</span>. Its <strong>degree</strong> is <span class="math inline">\(n\)</span>. A <strong>root</strong> is a number <span class="math inline">\(c\)</span> for which <span class="math inline">\(p(c)=0\)</span>. For example, <span class="math display">\[
+p(x)=x^2-5x+6=(x-2)(x-3)
+\]</span> has degree <span class="math inline">\(2\)</span> and roots <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, since <span class="math display">\[
+p(2)=(2-2)(2-3)=0
+\]</span> and <span class="math display">\[
+p(3)=(3-2)(3-3)=0.
+\]</span></p>
+<p>The graph of <span class="math inline">\(x^n\)</span> has two different basic shapes. When <span class="math inline">\(n\)</span> is even, <span class="math inline">\((-x)^n=x^n\)</span>, so the graph is even and both ends rise. When <span class="math inline">\(n\)</span> is odd, <span class="math inline">\((-x)^n=-x^n\)</span>, so the graph is odd and passes from negative values to positive values through the origin.</p>
+<p>Factoring exposes roots and their repeated occurrence. For example, <span class="math display">\[
+q(x)=x^3-2x^2+x=x(x^2-2x+1)=x(x-1)^2.
+\]</span> Its roots are <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>. The factor <span class="math inline">\((x-1)\)</span> occurs twice, so <span class="math inline">\(1\)</span> is called a root of multiplicity two. Evaluating verifies both roots: <span class="math display">\[
+q(0)=0(0-1)^2=0,
+\qquad
+q(1)=1(1-1)^2=0.
+\]</span></p>
+<p>A <strong>rational function</strong> is a quotient of polynomials, <span class="math display">\[
+r(x)=\frac{p(x)}{q(x)}.
+\]</span> It is undefined wherever <span class="math inline">\(q(x)=0\)</span>. Thus <span class="math inline">\((x+1)/(x^2-4)\)</span> is undefined at the solutions of <span class="math display">\[
+x^2-4=0,
+\]</span> <span class="math display">\[
+(x-2)(x+2)=0,
+\]</span> so <span class="math inline">\(x=2\)</span> and <span class="math inline">\(x=-2\)</span> are excluded.</p>
+<p>Canceling a common factor simplifies values but does not restore an excluded input. For example, <span class="math display">\[
+\frac{x^2-4}{x-2}
+=\frac{(x-2)(x+2)}{x-2}
+=x+2
+\qquad(x\ne2).
+\]</span> The original formula is still undefined at <span class="math inline">\(x=2\)</span>, even though the simplified formula <span class="math inline">\(x+2\)</span> has a value there. The two formulas agree only on the original domain.</p>
+<div id="rem-P01-cancelled-domain" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.6</em> (⚠️ Keep excluded inputs after canceling). </span>A canceled zero factor remains a domain restriction inherited from the original denominator.</p>
+</div>
+<p>Powers extend beyond positive integer exponents. For positive <span class="math inline">\(x\)</span> and integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n&gt;0\)</span>, <span class="math display">\[
+x^{m/n}=\left(\sqrt[n]{x}\right)^m,
+\qquad
+x^{-m}=\frac1{x^m}.
+\]</span> The exponent laws, wherever both sides are defined, are <span class="math display">\[
+x^a x^b=x^{a+b},
+\qquad
+\frac{x^a}{x^b}=x^{a-b},
+\qquad
+(x^a)^b=x^{ab}.
+\]</span> For example, <span class="math display">\[
+\begin{aligned}
+16^{3/4}
+&amp;=\left(\sqrt[4]{16}\right)^3\\
+&amp;=2^3\\
+&amp;=8,
+\end{aligned}
+\]</span> and <span class="math display">\[
+\begin{aligned}
+2^{-3}2^5
+&amp;=2^{-3+5}\\
+&amp;=2^2\\
+&amp;=4.
+\end{aligned}
+\]</span></p>
+<div id="rem-P01-even-roots" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.7</em> (⚠️ Real even roots need nonnegative inputs). </span>The real expression <span class="math inline">\(\sqrt{x}\)</span> is defined only for <span class="math inline">\(x\geq0\)</span>. Odd roots, such as <span class="math inline">\(\sqrt[3]{x}\)</span>, are defined for negative inputs as well.</p>
+</div>
+<div id="def-P01-exponential" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.8 (Exponential function)</strong></span> For a fixed base <span class="math inline">\(a&gt;0\)</span>, the <strong>exponential function</strong> is <span class="math inline">\(a^x\)</span>. The special number <span class="math display">\[
+e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2.71828
+\]</span> defines the natural exponential <span class="math inline">\(e^x\)</span>. The limit is used informally here and is developed in Chapter 0.2. The function <span class="math inline">\(e^x\)</span> is positive and strictly increasing for every real <span class="math inline">\(x\)</span>, and <span class="math inline">\(e^0=1\)</span>.</p>
+</div>
+<p>Exponential functions describe quantities whose multiplicative change is tied to additive changes in the input.</p>
+<div id="prp-P01-exponential-laws" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.2 (Exponential laws)</strong></span> For <span class="math inline">\(a&gt;0\)</span> and real <span class="math inline">\(x,y\)</span>, <span class="math display">\[
+a^{x+y}=a^x a^y,
+\qquad
+(a^x)^y=a^{xy}.
+\]</span> In particular, <span class="math inline">\(a^0=1\)</span> and <span class="math inline">\(a^{-x}=1/a^x\)</span>.</p>
+</div>
+<p>For example, <span class="math display">\[
+\begin{aligned}
+e^{x+2}e^{-x}
+&amp;=e^{x+2-x}\\
+&amp;=e^2,
+\end{aligned}
+\]</span> and <span class="math display">\[
+\begin{aligned}
+(3^{1/2})^4
+&amp;=3^{(1/2)4}\\
+&amp;=3^2\\
+&amp;=9.
+\end{aligned}
+\]</span></p>
+<p>The graph of <span class="math inline">\(a^x\)</span> depends on the base. If <span class="math inline">\(a&gt;1\)</span>, it increases as <span class="math inline">\(x\)</span> increases; if <span class="math inline">\(0&lt;a&lt;1\)</span>, it decreases. Both remain positive and pass through <span class="math inline">\((0,1)\)</span> because <span class="math inline">\(a^0=1\)</span>. For example, <span class="math display">\[
+2^{-1}=\frac12,
+\qquad
+2^0=1,
+\qquad
+2^1=2,
+\]</span> whereas <span class="math display">\[
+\left(\frac12\right)^{-1}=2,
+\qquad
+\left(\frac12\right)^0=1,
+\qquad
+\left(\frac12\right)^1=\frac12.
+\]</span></p>
+<div id="def-P01-logarithm" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.9 (Natural logarithm)</strong></span> The <strong>natural logarithm</strong> is the inverse of the natural exponential: <span class="math display">\[
+\log x=y
+\quad\Longleftrightarrow\quad
+e^y=x.
+\]</span> It is defined only for <span class="math inline">\(x&gt;0\)</span>. Throughout this book, <span class="math inline">\(\log\)</span> means the natural logarithm; this makes explicit the convention used alongside the <a href="../../index.html#sec-notation">Preface notation table</a>.</p>
+</div>
+<p>The logarithm turns products into sums and solves equations in which the unknown appears in an exponent. Since it reverses <span class="math inline">\(e^x\)</span>, <span class="math display">\[
+\log(e^x)=x
+\]</span> for every real <span class="math inline">\(x\)</span>, and <span class="math display">\[
+e^{\log x}=x
+\]</span> for every <span class="math inline">\(x&gt;0\)</span>.</p>
+<div id="prp-P01-logarithm-laws" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.3 (Logarithm laws)</strong></span> For <span class="math inline">\(x&gt;0\)</span>, <span class="math inline">\(y&gt;0\)</span>, and real <span class="math inline">\(r\)</span> for which the power is defined, <span class="math display">\[
+\log(xy)=\log x+\log y,
+\]</span> <span class="math display">\[
+\log\left(\frac{x}{y}\right)=\log x-\log y,
+\]</span> and <span class="math display">\[
+\log(x^r)=r\log x.
+\]</span> For <span class="math inline">\(a&gt;0\)</span> with <span class="math inline">\(a\ne1\)</span>, change of base gives <span class="math display">\[
+\log_a x=\frac{\log x}{\log a}.
+\]</span></p>
+</div>
+<p>For example, <span class="math display">\[
+\begin{aligned}
+\log(2e^3)
+&amp;=\log2+\log(e^3)\\
+&amp;=\log2+3,
+\end{aligned}
+\]</span> and <span class="math display">\[
+\begin{aligned}
+\log\left(\frac{x^2}{y}\right)
+&amp;=\log(x^2)-\log y\\
+&amp;=2\log x-\log y
+\end{aligned}
+\]</span> when <span class="math inline">\(x&gt;0\)</span> and <span class="math inline">\(y&gt;0\)</span>.</p>
+<p>Change of base converts a logarithm with any valid base into natural logarithms. For example, <span class="math display">\[
+\begin{aligned}
+\log_2 8
+&amp;=\frac{\log8}{\log2}\\
+&amp;=\frac{\log(2^3)}{\log2}\\
+&amp;=\frac{3\log2}{\log2}\\
+&amp;=3.
+\end{aligned}
+\]</span> Similarly, <span class="math display">\[
+\begin{aligned}
+\log_3\left(\frac19\right)
+&amp;=\frac{\log(1/9)}{\log3}\\
+&amp;=\frac{\log(3^{-2})}{\log3}\\
+&amp;=\frac{-2\log3}{\log3}\\
+&amp;=-2.
+\end{aligned}
+\]</span></p>
+<div id="exm-P01-solving-exponential-equation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.7 (Solving with exponentials and logarithms)</strong></span> Solve <span class="math inline">\(3e^{2x}=12\)</span>. Divide both sides by <span class="math inline">\(3\)</span>: <span class="math display">\[
+\frac{3e^{2x}}3=\frac{12}3,
+\]</span> so <span class="math display">\[
+e^{2x}=4.
+\]</span> Apply <span class="math inline">\(\log\)</span> to both positive sides: <span class="math display">\[
+\log(e^{2x})=\log4.
+\]</span> Because <span class="math inline">\(\log\)</span> reverses the exponential, <span class="math display">\[
+2x=\log4.
+\]</span> Divide by <span class="math inline">\(2\)</span>: <span class="math display">\[
+x=\frac{\log4}{2}.
+\]</span> The power law gives a second form: <span class="math display">\[
+\log4=\log(2^2)=2\log2,
+\]</span> so <span class="math display">\[
+x=\frac{2\log2}{2}=\log2.
+\]</span></p>
+<p>Any positive-base exponential can be rewritten using <span class="math inline">\(e\)</span>. For <span class="math inline">\(a&gt;0\)</span>, <span class="math display">\[
+a=e^{\log a}.
+\]</span> Raise both sides to the power <span class="math inline">\(x\)</span>: <span class="math display">\[
+a^x=(e^{\log a})^x.
+\]</span> Apply the exponential power law: <span class="math display">\[
+a^x=e^{x\log a}.
+\]</span> For example, <span class="math display">\[
+5^3=e^{3\log5}.
+\]</span> Taking logarithms verifies the equality: <span class="math display">\[
+\log(5^3)=3\log5
+\]</span> and <span class="math display">\[
+\log(e^{3\log5})=3\log5.
+\]</span></p>
+</div>
+<div id="rem-P01-log-domain" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.8</em> (⚠️ Logarithms have a restricted domain). </span>Over the real numbers, <span class="math inline">\(\log x\)</span> is undefined for <span class="math inline">\(x\leq0\)</span>. Also, <span class="math display">\[
+\log(x+y)\ne\log x+\log y
+\]</span> in general; the addition law applies to a product <span class="math inline">\(xy\)</span>, not a sum <span class="math inline">\(x+y\)</span>.</p>
+</div>
+<div id="prp-P01-growth-comparison" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.4 (Growth comparison)</strong></span> For every <span class="math inline">\(r&gt;0\)</span> and <span class="math inline">\(a&gt;1\)</span>, <span class="math display">\[
+\log x\ll x^r\ll a^x
+\qquad\text{as }x\to\infty.
+\]</span> Here <span class="math inline">\(f(x)\ll g(x)\)</span> informally means that <span class="math inline">\(f\)</span> grows much more slowly than <span class="math inline">\(g\)</span> for large <span class="math inline">\(x\)</span>.</p>
+</div>
+<p>This comparison lies behind almost every later asymptotic estimate: logarithms grow more slowly than positive powers, and positive powers grow more slowly than exponentials. A precise meaning for the comparison is given after limits are introduced.</p>
+<p>Angles can be measured in degrees or <strong>radians</strong>. One complete turn is <span class="math inline">\(2\pi\)</span> radians, so <span class="math inline">\(180\)</span> degrees equals <span class="math inline">\(\pi\)</span> radians. Calculus uses radians because they measure an angle by arc length on a unit circle; with this convention, its basic formulas have no extra conversion factor.</p>
+<p>To convert degrees to radians, multiply by <span class="math inline">\(\pi/180\)</span>. For example, <span class="math display">\[
+60\text{ degrees}
+=60\cdot\frac{\pi}{180}
+=\frac{60\pi}{180}
+=\frac\pi3.
+\]</span> To convert radians to degrees, multiply by <span class="math inline">\(180/\pi\)</span>. For example, <span class="math display">\[
+\frac{3\pi}{4}\text{ radians}
+=\frac{3\pi}{4}\cdot\frac{180}{\pi}
+=\frac{3\cdot180}{4}
+=135\text{ degrees}.
+\]</span></p>
+<div id="def-P01-trigonometric-functions" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.10 (Trigonometric functions)</strong></span> On the circle of radius <span class="math inline">\(1\)</span> centered at the origin, the point reached by turning through an angle <span class="math inline">\(\theta\)</span> from <span class="math inline">\((1,0)\)</span> has coordinates <span class="math display">\[
+(\cos\theta,\sin\theta).
+\]</span> Where <span class="math inline">\(\cos\theta\ne0\)</span>, <span class="math display">\[
+\tan\theta=\frac{\sin\theta}{\cos\theta}.
+\]</span></p>
+</div>
+<p>These functions translate between angles and coordinates. As <span class="math inline">\(\theta\)</span> increases, the point travels around the circle repeatedly. Consequently, sine and cosine have repeating, or <strong>periodic</strong>, graphs: <span class="math display">\[
+\sin(\theta+2\pi)=\sin\theta,
+\qquad
+\cos(\theta+2\pi)=\cos\theta.
+\]</span> Their values remain between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>. The tangent graph repeats every <span class="math inline">\(\pi\)</span> and is undefined where <span class="math inline">\(\cos\theta=0\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(\theta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\pi/6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\pi/4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\pi/3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\pi/2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\sin\theta\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sqrt2/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sqrt3/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\cos\theta\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sqrt3/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sqrt2/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<div id="prp-P01-trigonometric-identities" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.5 (Trigonometric identities used in this book)</strong></span> For all real angles <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span>, <span class="math display">\[
+\sin^2\alpha+\cos^2\alpha=1,
+\]</span> <span class="math display">\[
+\sin(\alpha+\beta)
+=\sin\alpha\cos\beta+\cos\alpha\sin\beta,
+\]</span> <span class="math display">\[
+\cos(\alpha+\beta)
+=\cos\alpha\cos\beta-\sin\alpha\sin\beta,
+\]</span> <span class="math display">\[
+\sin(2\alpha)=2\sin\alpha\cos\alpha,
+\qquad
+\cos(2\alpha)=\cos^2\alpha-\sin^2\alpha,
+\]</span> and <span class="math display">\[
+\sin(-\alpha)=-\sin\alpha,
+\qquad
+\cos(-\alpha)=\cos\alpha.
+\]</span></p>
+</div>
+<p>These identities reduce trigonometric expressions to known values and supply the parity facts used in later calculus.</p>
+<p>Two further pieces of standard trigonometric notation appear in the tables of later chapters. The <strong>secant</strong> is the reciprocal of the cosine, <span class="math display">\[
+\sec\theta=\frac{1}{\cos\theta}
+\qquad(\cos\theta\ne0),
+\]</span> so that dividing <span class="math inline">\(\sin^2\alpha+\cos^2\alpha=1\)</span> by <span class="math inline">\(\cos^2\alpha\)</span> gives <span class="math inline">\(\tan^2\alpha+1=\sec^2\alpha\)</span>.</p>
+<p>Sine, cosine, and tangent repeat their values and so are not one-to-one on all of <span class="math inline">\(\mathbb R\)</span>. Each is made invertible by restricting its domain to one stretch on which it is strictly monotone, and the inverse of that restriction is named as follows.</p>
+<div id="def-P01-inverse-trigonometric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.11 (Inverse trigonometric functions)</strong></span> The function <span class="math inline">\(\arcsin\)</span> inverts the sine restricted to <span class="math inline">\([-\pi/2,\pi/2]\)</span>: for <span class="math inline">\(-1\le x\le1\)</span>, <span class="math inline">\(\arcsin x\)</span> is the unique angle <span class="math inline">\(\theta\)</span> in <span class="math inline">\([-\pi/2,\pi/2]\)</span> with <span class="math inline">\(\sin\theta=x\)</span>.</p>
+<p>The function <span class="math inline">\(\arccos\)</span> inverts the cosine restricted to <span class="math inline">\([0,\pi]\)</span>: for <span class="math inline">\(-1\le x\le1\)</span>, <span class="math inline">\(\arccos x\)</span> is the unique angle <span class="math inline">\(\theta\)</span> in <span class="math inline">\([0,\pi]\)</span> with <span class="math inline">\(\cos\theta=x\)</span>.</p>
+<p>The function <span class="math inline">\(\arctan\)</span> inverts the tangent restricted to <span class="math inline">\((-\pi/2,\pi/2)\)</span>: for every real <span class="math inline">\(x\)</span>, <span class="math inline">\(\arctan x\)</span> is the unique angle <span class="math inline">\(\theta\)</span> in <span class="math inline">\((-\pi/2,\pi/2)\)</span> with <span class="math inline">\(\tan\theta=x\)</span>.</p>
+</div>
+<p>For example, <span class="math inline">\(\arcsin(1/2)=\pi/6\)</span> and <span class="math inline">\(\arctan 1=\pi/4\)</span>, since the table above gives <span class="math inline">\(\sin(\pi/6)=1/2\)</span>, and <span class="math inline">\(\sin(\pi/4)=\cos(\pi/4)\)</span> makes <span class="math inline">\(\tan(\pi/4)=1\)</span>. The restriction matters: <span class="math inline">\(\sin(5\pi/6)=1/2\)</span> as well, but <span class="math inline">\(5\pi/6\)</span> lies outside <span class="math inline">\([-\pi/2,\pi/2]\)</span>, so it is not the value of <span class="math inline">\(\arcsin(1/2)\)</span>.</p>
+<div id="exm-P01-unit-circle-values" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.8 (Evaluating trigonometric expressions)</strong></span> Evaluate <span class="math inline">\(\sin(\pi/3)+\cos(\pi/3)\)</span>. From the table, <span class="math display">\[
+\sin\left(\frac\pi3\right)=\frac{\sqrt3}{2}
+\]</span> and <span class="math display">\[
+\cos\left(\frac\pi3\right)=\frac12.
+\]</span> Therefore <span class="math display">\[
+\sin\left(\frac\pi3\right)+\cos\left(\frac\pi3\right)
+=\frac{\sqrt3}{2}+\frac12
+=\frac{\sqrt3+1}{2}.
+\]</span></p>
+<p>For a second example, use the angle-sum formula to find <span class="math inline">\(\sin(\pi/2)\)</span>. Since <span class="math inline">\(\pi/2=\pi/6+\pi/3\)</span>, <span class="math display">\[
+\begin{aligned}
+\sin\left(\frac\pi2\right)
+&amp;=\sin\left(\frac\pi6+\frac\pi3\right)\\
+&amp;=\sin\left(\frac\pi6\right)\cos\left(\frac\pi3\right)
++\cos\left(\frac\pi6\right)\sin\left(\frac\pi3\right)\\
+&amp;=\left(\frac12\right)\left(\frac12\right)
++\left(\frac{\sqrt3}{2}\right)\left(\frac{\sqrt3}{2}\right)\\
+&amp;=\frac14+\frac34\\
+&amp;=1.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="rem-P01-radians" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.9</em> (⚠️ Check the angle unit). </span>The formulas in this book use radians. A numerical angle written without a degree sign is interpreted in radians.</p>
+</div>
+</section>
+<section id="sec-0-1-5" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-0-1-5"><span class="header-section-number">1.5</span> Complex numbers in brief</h2>
+<p>Real numbers cannot solve every polynomial equation: no real number has square equal to a negative number. Complex numbers add one new number that makes such equations solvable, while retaining the familiar rules of arithmetic.</p>
+<p>Only a small amount of complex arithmetic is needed here. The later uses are matrix eigenvalues in Part IV and characteristic functions in Part VI; neither topic is developed in this chapter.</p>
+<div id="def-P01-complex-number" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.12 (Complex number)</strong></span> The number <span class="math inline">\(i\)</span> is defined by <span class="math inline">\(i^2=-1\)</span>. A <strong>complex number</strong> has the form <span class="math display">\[
+z=a+bi,
+\]</span> where <span class="math inline">\(a,b\in\mathbb R\)</span>. Its real part is <span class="math inline">\(a\)</span>, its imaginary part is <span class="math inline">\(b\)</span>, its conjugate is <span class="math inline">\(\bar z=a-bi\)</span>, and its modulus is <span class="math display">\[
+|z|=\sqrt{a^2+b^2}.
+\]</span> Moreover, <span class="math display">\[
+z\bar z=|z|^2.
+\]</span></p>
+</div>
+<p>Addition combines real and imaginary parts separately. Multiplication uses the usual distributive law and then replaces <span class="math inline">\(i^2\)</span> by <span class="math inline">\(-1\)</span>. Division is reduced to real-number division by multiplying numerator and denominator by the denominator’s conjugate.</p>
+<p>Every polynomial of degree <span class="math inline">\(n\)</span> has <span class="math inline">\(n\)</span> complex roots when roots are counted with multiplicity. This statement, called the fundamental theorem of algebra, is the main reason the larger number system <span class="math inline">\(\mathbb C\)</span> is needed.</p>
+<p>Euler’s formula connects complex exponentials with trigonometry: <span class="math display">\[
+e^{i\theta}=\cos\theta+i\sin\theta.
+\]</span> Its modulus is <span class="math display">\[
+|e^{i\theta}|
+=\sqrt{\cos^2\theta+\sin^2\theta}
+=\sqrt1
+=1.
+\]</span></p>
+<div id="exm-P01-complex-arithmetic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.9 (Multiplication and division of complex numbers)</strong></span> First compute <span class="math inline">\((2+3i)(1-i)\)</span>: <span class="math display">\[
+\begin{aligned}
+(2+3i)(1-i)
+&amp;=2(1)+2(-i)+3i(1)+3i(-i)\\
+&amp;=2-2i+3i-3i^2\\
+&amp;=2+i-3(-1)\\
+&amp;=2+i+3\\
+&amp;=5+i.
+\end{aligned}
+\]</span></p>
+<p>To compute <span class="math inline">\(1/(2+3i)\)</span>, multiply by the conjugate <span class="math inline">\(2-3i\)</span>: <span class="math display">\[
+\begin{aligned}
+\frac1{2+3i}
+&amp;=\frac1{2+3i}\cdot\frac{2-3i}{2-3i}\\
+&amp;=\frac{2-3i}{(2+3i)(2-3i)}\\
+&amp;=\frac{2-3i}{2^2-(3i)^2}\\
+&amp;=\frac{2-3i}{4-9i^2}\\
+&amp;=\frac{2-3i}{4+9}\\
+&amp;=\frac{2-3i}{13}\\
+&amp;=\frac2{13}-\frac3{13}i.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="rem-P01-complex-modulus" class="proof remark">
+<p><span class="proof-title"><em>Remark 1.10</em> (⚠️ Conjugate before dividing). </span>Multiplying by the conjugate makes the denominator real because <span class="math inline">\((a+bi)(a-bi)=a^2+b^2\)</span>.</p>
+</div>
+</section>
+<section id="sec-0-1-6" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-0-1-6"><span class="header-section-number">1.6</span> Practice</h2>
+<p>These five problems give one repetition of each main computational skill. Write the intermediate lines before checking the worked answers.</p>
+<ol type="1">
+<li>Solve <span class="math inline">\(|3x-2|\leq10\)</span>.</li>
+<li>Evaluate <span class="math inline">\(\sum_{i=0}^{5}3^i\)</span>.</li>
+<li>Let <span class="math inline">\(f(x)=x-2\)</span> and <span class="math inline">\(g(x)=x^2+1\)</span>. Find <span class="math inline">\((g\circ f)(x)\)</span>.</li>
+<li>Solve <span class="math inline">\(2e^{3x}=10\)</span>.</li>
+<li>Compute <span class="math inline">\((1+2i)(3-i)\)</span>.</li>
+</ol>
+<p><strong>Answers.</strong></p>
+<ol type="1">
+<li><p>Convert the absolute-value inequality to a double inequality, then isolate <span class="math inline">\(x\)</span>: <span class="math display">\[
+\begin{aligned}
+|3x-2|\leq10
+&amp;\Longleftrightarrow -10\leq3x-2\leq10\\
+&amp;\Longleftrightarrow -8\leq3x\leq12\\
+&amp;\Longleftrightarrow -\frac83\leq x\leq4.
+\end{aligned}
+\]</span></p></li>
+<li><p>Use the finite geometric formula with <span class="math inline">\(r=3\)</span> and <span class="math inline">\(n=6\)</span>: <span class="math display">\[
+\begin{aligned}
+\sum_{i=0}^{5}3^i
+&amp;=\frac{1-3^6}{1-3}\\
+&amp;=\frac{1-729}{-2}\\
+&amp;=\frac{-728}{-2}\\
+&amp;=364.
+\end{aligned}
+\]</span></p></li>
+<li><p>Apply <span class="math inline">\(f\)</span> first and then <span class="math inline">\(g\)</span>: <span class="math display">\[
+\begin{aligned}
+(g\circ f)(x)
+&amp;=g(f(x))\\
+&amp;=g(x-2)\\
+&amp;=(x-2)^2+1\\
+&amp;=x^2-4x+4+1\\
+&amp;=x^2-4x+5.
+\end{aligned}
+\]</span></p></li>
+<li><p>Isolate the exponential, take logarithms, and solve: <span class="math display">\[
+\begin{aligned}
+2e^{3x}=10
+&amp;\Longleftrightarrow e^{3x}=5\\
+&amp;\Longleftrightarrow \log(e^{3x})=\log5\\
+&amp;\Longleftrightarrow 3x=\log5\\
+&amp;\Longleftrightarrow x=\frac{\log5}{3}.
+\end{aligned}
+\]</span></p></li>
+<li><p>Distribute and use <span class="math inline">\(i^2=-1\)</span>: <span class="math display">\[
+\begin{aligned}
+(1+2i)(3-i)
+&amp;=3-i+6i-2i^2\\
+&amp;=3+5i-2(-1)\\
+&amp;=3+5i+2\\
+&amp;=5+5i.
+\end{aligned}
+\]</span></p></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../index.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="pagination-link" aria-label="Limits, Continuity, and Derivatives">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

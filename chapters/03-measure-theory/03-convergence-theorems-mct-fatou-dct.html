@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>19&nbsp; Convergence Theorems: MCT, Fatou, and Dominated Convergence – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" rel="next">
+<link href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html">Part III — Measure, Integration, and Convergence Theorems</a></li><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-III-3-1" id="toc-sec-III-3-1" class="nav-link active" data-scroll-target="#sec-III-3-1"><span class="header-section-number">19.1</span> Monotone Convergence Theorem</a></li>
+  <li><a href="#sec-III-3-2" id="toc-sec-III-3-2" class="nav-link" data-scroll-target="#sec-III-3-2"><span class="header-section-number">19.2</span> Fatou’s lemma</a></li>
+  <li><a href="#sec-III-3-3" id="toc-sec-III-3-3" class="nav-link" data-scroll-target="#sec-III-3-3"><span class="header-section-number">19.3</span> Dominated Convergence Theorem</a></li>
+  <li><a href="#sec-III-3-4" id="toc-sec-III-3-4" class="nav-link" data-scroll-target="#sec-III-3-4"><span class="header-section-number">19.4</span> Markov, Chebyshev, and Jensen</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html">Part III — Measure, Integration, and Convergence Theorems</a></li><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-III-3" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The Lebesgue integral is designed to interact well with limits, but pointwise convergence alone does not permit an interchange of limit and integral. The three principal results of this chapter identify increasingly flexible conditions under which one can nevertheless control <span class="math display">\[
+\lim_{n\to\infty}\int_X f_n\,d\mu
+\quad\text{and}\quad
+\int_X \lim_{n\to\infty}f_n\,d\mu.
+\]</span> Throughout, <span class="math inline">\((X,\mathcal F,\mu)\)</span> is a measure space, and measurability is understood with respect to the relevant sigma-algebras. The construction and elementary properties of the Lebesgue integral used below are those of <a href="02-measurable-functions-lebesgue-integral.html" class="quarto-xref"><span>Chapter 18</span></a>.</p>
+<section id="sec-III-3-1" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="sec-III-3-1"><span class="header-section-number">19.1</span> Monotone Convergence Theorem</h2>
+<p>Pointwise convergence does not by itself control integrals.</p>
+<p><a href="#fig-mct-staircase" class="quarto-xref">Figure&nbsp;<span>19.1</span></a> shows the monotone regime in which the integral passes to the limit.</p>
+<div id="fig-mct-staircase" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mct-staircase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/mct-staircase.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mct-staircase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.1: Monotone convergence: an increasing sequence of functions rising to its pointwise limit.
+</figcaption>
+</figure>
+</div>
+<div id="exm-III3-shrinking-spike" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19.1 (A shrinking spike)</strong></span> On <span class="math inline">\(([0,1],\mathcal B,\lambda)\)</span>, let <span class="math display">\[
+f_n(x)=n\mathbf 1_{(0,1/n)}(x).
+\]</span> For every <span class="math inline">\(x\in[0,1]\)</span>, <span class="math inline">\(f_n(x)\to0\)</span>, but <span class="math display">\[
+\int_0^1 f_n\,d\lambda=1
+\]</span> for every <span class="math inline">\(n\)</span>. Thus <span class="math display">\[
+\int_0^1\lim_{n\to\infty}f_n\,d\lambda=0
+\ne 1=
+\lim_{n\to\infty}\int_0^1 f_n\,d\lambda.
+\]</span> The unit mass is concentrated on intervals shrinking toward a null set and disappears from the pointwise limit. Each convergence theorem below imposes a condition that prevents or controls this loss of mass.</p>
+</div>
+<p>For extended-real-valued functions, <span class="math inline">\(f_n\uparrow f\)</span> means that <span class="math inline">\(f_n(x)\le f_{n+1}(x)\)</span> for every <span class="math inline">\(n\)</span> and <span class="math inline">\(f_n(x)\to f(x)\)</span> pointwise. The same notation used almost everywhere allows both conditions to fail on a common null set.</p>
+<div id="thm-mct" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 19.1 (Monotone Convergence Theorem (Beppo Levi))</strong></span> Let <span class="math inline">\((f_n)\)</span> be a sequence of non-negative measurable functions such that <span class="math inline">\(f_n\uparrow f\)</span> pointwise almost everywhere. Then <span class="math inline">\(f\)</span> is measurable and <span class="math display">\[
+\int_X f_n\,d\mu\uparrow\int_X f\,d\mu.
+\]</span> Both sides may equal <span class="math inline">\(+\infty\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>After changing the functions on a null set, suppose <span class="math inline">\(f_n\uparrow f\)</span> everywhere. Monotonicity of the integral gives <span class="math display">\[
+\lim_n\int f_n\,d\mu\le\int f\,d\mu.
+\]</span> For the reverse inequality, let <span class="math inline">\(s=\sum_{j=1}^m a_j\mathbf 1_{A_j}\)</span> be a non-negative simple function with <span class="math inline">\(s\le f\)</span>, where the <span class="math inline">\(A_j\)</span> are disjoint and <span class="math inline">\(a_j&gt;0\)</span>. Fix <span class="math inline">\(c\in(0,1)\)</span> and put <span class="math display">\[
+A_{j,n}=A_j\cap\{f_n\ge ca_j\}.
+\]</span> Then <span class="math inline">\(A_{j,n}\uparrow A_j\)</span>, so continuity from below of measure yields <span class="math inline">\(\mu(A_{j,n})\uparrow\mu(A_j)\)</span>. Hence <span class="math display">\[
+\lim_n\int f_n\,d\mu
+\ge c\sum_{j=1}^m a_j\mu(A_j)
+=c\int s\,d\mu.
+\]</span> Letting <span class="math inline">\(c\uparrow1\)</span> and then taking the supremum over all such <span class="math inline">\(s\)</span> gives the reverse inequality by the definition of the non-negative Lebesgue integral.</p>
+</div>
+<p>The almost-everywhere form follows because changing a non-negative measurable function on a null set does not change its integral. No integrability assumption is needed: the conclusion remains meaningful when the limiting integral is infinite.</p>
+<p>A basic use of <a href="#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a> is truncation. If <span class="math inline">\(f:X\to[0,\infty]\)</span> is measurable, define <span class="math display">\[
+f_n=f\wedge n=\min(f,n).
+\]</span> Then <span class="math inline">\(f_n\uparrow f\)</span>, and therefore <span class="math display">\[
+\int_X f\,d\mu=\lim_{n\to\infty}\int_X(f\wedge n)\,d\mu.
+\]</span></p>
+<div id="exm-III3-truncated-singularity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19.2 (Truncating an integrable singularity)</strong></span> On <span class="math inline">\((0,1]\)</span> take <span class="math inline">\(f(x)=x^{-1/2}\)</span>. Since <span class="math inline">\(f_n=n\)</span> on <span class="math inline">\((0,n^{-2})\)</span> and <span class="math inline">\(f_n=x^{-1/2}\)</span> on <span class="math inline">\([n^{-2},1]\)</span>, <span class="math display">\[
+\begin{aligned}
+\int_0^1 f_n(x)\,dx
+&amp;=\int_0^{n^{-2}}n\,dx+
+  \int_{n^{-2}}^1x^{-1/2}\,dx\\
+&amp;=\frac1n+2\left(1-\frac1n\right)
+=2-\frac1n\uparrow2.
+\end{aligned}
+\]</span> Thus <span class="math inline">\(\int_0^1x^{-1/2}\,dx=2\)</span>, obtained entirely within the Lebesgue integral rather than through a separate improper-integral convention.</p>
+</div>
+<p>Monotone convergence also permits integration of non-negative series term by term. If each <span class="math inline">\(g_k:X\to[0,\infty]\)</span> is measurable and <span class="math inline">\(S_n=\sum_{k=1}^n g_k\)</span>, then <span class="math inline">\(S_n\uparrow\sum_{k=1}^\infty g_k\)</span>. Consequently, <span class="math display">\[
+\int_X\sum_{k=1}^\infty g_k\,d\mu
+=\sum_{k=1}^\infty\int_X g_k\,d\mu,
+\]</span> with <span class="math inline">\(+\infty\)</span> allowed. The non-negativity is essential: without it, cancellation may make the order of limiting operations matter.</p>
+<p>This identity can be read in both directions. If <span class="math inline">\(\sum_k\int g_k\,d\mu&lt;\infty\)</span>, then the sum <span class="math inline">\(\sum_k g_k\)</span> is finite almost everywhere: its integral is finite, and a non-negative function with finite integral can equal <span class="math inline">\(+\infty\)</span> only on a null set. Conversely, if the sum is infinite on a set of positive measure, its integral, and hence the series of the individual integrals, is infinite. No separate interchange theorem for a non-negative series is needed; partial sums and <a href="#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a> contain the whole argument.</p>
+<p>Indicator functions recover continuity from below for measures. If <span class="math inline">\(A_n\uparrow A\)</span>, then <span class="math inline">\(\mathbf1_{A_n}\uparrow\mathbf1_A\)</span>, and <a href="#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a> gives <span class="math display">\[
+\mu(A_n)=\int\mathbf1_{A_n}\,d\mu
+\uparrow
+\int\mathbf1_A\,d\mu=
+\mu(A).
+\]</span> Thus monotone convergence for functions extends the corresponding set operation. Simple functions give a less literal version: whenever coefficients or supporting sets increase so that the resulting non-negative functions increase pointwise, their weighted measures converge to the integral of the limit.</p>
+<p>The direction of monotonicity matters. For instance, <span class="math inline">\(f_n(x)=x^n\)</span> on <span class="math inline">\([0,1]\)</span> decreases almost everywhere to <span class="math inline">\(0\)</span>, but it is not an increasing sequence. One may still obtain convergence of its integrals through the decreasing counterpart below because the first function is integrable; later, <a href="#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a> supplies a more flexible argument. In contrast, an arbitrary non-monotone sequence cannot be replaced by its pointwise supremum without changing its limit. The theorem is a result about the actual order of the sequence, not merely about boundedness.</p>
+<p>There is a useful decreasing counterpart. If <span class="math inline">\(0\le f_n\downarrow f\)</span> almost everywhere and <span class="math inline">\(\int f_1\,d\mu&lt;\infty\)</span>, then <span class="math display">\[
+\int f_n\,d\mu\downarrow\int f\,d\mu.
+\]</span> Indeed, <span class="math inline">\(f_1-f_n\uparrow f_1-f\)</span>, so <a href="#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a> applies and the finite quantity <span class="math inline">\(\int f_1\)</span> may be subtracted. The finiteness assumption cannot simply be omitted: with counting measure on <span class="math inline">\(\mathbb N\)</span>, the functions <span class="math inline">\(f_n=\mathbf 1_{\{n,n+1,\ldots\}}\)</span> decrease pointwise to <span class="math inline">\(0\)</span>, whereas <span class="math inline">\(\int f_n=\infty\)</span> for every <span class="math inline">\(n\)</span>.</p>
+</section>
+<section id="sec-III-3-2" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="sec-III-3-2"><span class="header-section-number">19.2</span> Fatou’s lemma</h2>
+<p>When a non-negative sequence is not monotone, equality may fail, as the shrinking-spike example shows. A one-sided inequality remains available because the tail infima form a monotone sequence.</p>
+<p>The escaping bump of <a href="#fig-fatou-escaping-bump" class="quarto-xref">Figure&nbsp;<span>19.2</span></a> is the canonical picture of strict inequality in Fatou’s lemma.</p>
+<div id="fig-fatou-escaping-bump" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fatou-escaping-bump-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/fatou-escaping-bump.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fatou-escaping-bump-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.2: A traveling bump: each f_n has the same integral, but the pointwise limit is zero — mass escapes to infinity.
+</figcaption>
+</figure>
+</div>
+<div id="lem-fatou" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 19.1 (Fatou’s lemma)</strong></span> For any sequence <span class="math inline">\((f_n)\)</span> of non-negative measurable functions, <span class="math display">\[
+\int_X\liminf_{n\to\infty}f_n\,d\mu
+\le
+\liminf_{n\to\infty}\int_X f_n\,d\mu.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Define <span class="math inline">\(g_n=\inf_{k\ge n}f_k\)</span>. Then <span class="math inline">\(g_n\)</span> is measurable, <span class="math inline">\(0\le g_n\uparrow\liminf_k f_k\)</span>, and <a href="#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a> gives <span class="math display">\[
+\int\liminf_k f_k\,d\mu=\lim_n\int g_n\,d\mu.
+\]</span> For every <span class="math inline">\(k\ge n\)</span>, <span class="math inline">\(g_n\le f_k\)</span>, hence <span class="math display">\[
+\int g_n\,d\mu\le\inf_{k\ge n}\int f_k\,d\mu.
+\]</span> Let <span class="math inline">\(n\to\infty\)</span>.</p>
+</div>
+<p>The inequality may be strict. For <span class="math inline">\(f_n=n\mathbf1_{(0,1/n)}\)</span>, the left side is <span class="math inline">\(0\)</span> and the right side is <span class="math inline">\(1\)</span>. Fatou’s lemma therefore controls the direction in which mass may be lost, but it does not assert convergence of the integrals.</p>
+<p>The non-negativity condition can be replaced by a common integrable lower bound. If <span class="math inline">\(f_n\ge h\)</span> for all <span class="math inline">\(n\)</span>, where <span class="math inline">\(h\in L^1(\mu)\)</span>, then applying <a href="#lem-fatou" class="quarto-xref">Lemma&nbsp;<span>19.1</span></a> to <span class="math inline">\(f_n-h\)</span> gives <span class="math display">\[
+\int_X\liminf_n f_n\,d\mu
+\le\liminf_n\int_X f_n\,d\mu.
+\]</span> The subtraction is legitimate because <span class="math inline">\(h\)</span> has a finite integral. This form is often called the extended Fatou lemma.</p>
+<p>The integrable lower bound must be common to all <span class="math inline">\(n\)</span>. A separate lower bound <span class="math inline">\(h_n\)</span> for each function conveys no control unless the sequence <span class="math inline">\((h_n)\)</span> itself has suitable limiting behavior. This is the same uniformity issue that appears in dominated convergence: a hypothesis imposed one function at a time cannot prevent mass from shifting with <span class="math inline">\(n\)</span>.</p>
+<p>Applying Fatou to the negatives yields a corresponding upper bound. If <span class="math inline">\(f_n\le h\)</span> for some <span class="math inline">\(h\in L^1(\mu)\)</span>, then <span class="math display">\[
+\limsup_{n\to\infty}\int_X f_n\,d\mu
+\le
+\int_X\limsup_{n\to\infty}f_n\,d\mu.
+\]</span> Indeed, <span class="math inline">\(h-f_n\ge0\)</span>, so <a href="#lem-fatou" class="quarto-xref">Lemma&nbsp;<span>19.1</span></a> applies to <span class="math inline">\((h-f_n)\)</span>. Together these lower and upper estimates supply the squeeze used in dominated convergence.</p>
+<p>Fatou’s lemma also gives an integrability criterion. Suppose <span class="math inline">\(f_n\to f\)</span> almost everywhere and <span class="math display">\[
+\sup_n\int_X|f_n|\,d\mu&lt;\infty.
+\]</span> Since <span class="math inline">\(|f|=\liminf_n|f_n|\)</span> almost everywhere, <a href="#lem-fatou" class="quarto-xref">Lemma&nbsp;<span>19.1</span></a> implies <span class="math display">\[
+\int_X|f|\,d\mu
+\le\liminf_n\int_X|f_n|\,d\mu&lt;\infty.
+\]</span> Thus the pointwise limit is integrable. This conclusion alone does not imply that <span class="math inline">\(f_n\to f\)</span> in <span class="math inline">\(L^1\)</span> or that their integrals converge; the shrinking spikes again provide the counterexample.</p>
+<p>A useful way to remember the lemma is through tail floors. At each <span class="math inline">\(x\)</span>, the quantity <span class="math inline">\(\inf_{k\ge n}f_k(x)\)</span> records the lowest value that the sequence can attain from time <span class="math inline">\(n\)</span> onward. These floors rise with <span class="math inline">\(n\)</span>, even when the original sequence oscillates. Their limit is the pointwise liminf, and monotone convergence integrates that limit. The inequality enters only because integrating a pointwise infimum need not equal taking the infimum of the integrals.</p>
+<p>There is no symmetric conclusion for non-negative functions involving limsup. On <span class="math inline">\([0,1]\)</span>, enumerate a sequence of intervals so that every point lies in infinitely many intervals while their lengths tend to zero, and let <span class="math inline">\(f_n\)</span> be their indicators. Then <span class="math inline">\(\limsup f_n=1\)</span> pointwise but <span class="math inline">\(\limsup\int f_n=0\)</span>. Additional upper control is required; an integrable upper bound supplies exactly that control in the next section.</p>
+</section>
+<section id="sec-III-3-3" class="level2 page-columns page-full" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="sec-III-3-3"><span class="header-section-number">19.3</span> Dominated Convergence Theorem</h2>
+<p>Monotonicity prevents mass from moving away after it has appeared. Dominated convergence instead confines every function beneath one integrable envelope.</p>
+<div id="thm-dct" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 19.2 (Dominated Convergence Theorem)</strong></span> Let <span class="math inline">\((f_n)\)</span> be a sequence of measurable real- or complex-valued functions such that <span class="math inline">\(f_n\to f\)</span> almost everywhere. Suppose there exists <span class="math inline">\(g\in L^1(\mu)\)</span> satisfying <span class="math display">\[
+|f_n|\le g
+\]</span> almost everywhere for every <span class="math inline">\(n\)</span>. Then <span class="math inline">\(f\in L^1(\mu)\)</span>, <span class="math display">\[
+\lim_{n\to\infty}\int_X f_n\,d\mu=\int_X f\,d\mu,
+\]</span> and <span class="math display">\[
+\lim_{n\to\infty}\int_X|f_n-f|\,d\mu=0.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>On a common set of full measure, the limit gives <span class="math inline">\(|f|\le g\)</span>, so <span class="math inline">\(f\in L^1\)</span>. Moreover, <span class="math inline">\(|f_n-f|\to0\)</span> and <span class="math inline">\(|f_n-f|\le2g\)</span>. Apply <a href="#lem-fatou" class="quarto-xref">Lemma&nbsp;<span>19.1</span></a> to the non-negative functions <span class="math inline">\(2g-|f_n-f|\)</span>: <span class="math display">\[
+\int2g\,d\mu
+\le\liminf_n\int(2g-|f_n-f|)\,d\mu
+=\int2g\,d\mu-limsup_n\int|f_n-f|\,d\mu.
+\]</span> Thus <span class="math inline">\(\int|f_n-f|\,d\mu\to0\)</span>. Finally, <span class="math display">\[
+\left|\int f_n\,d\mu-\int f\,d\mu\right|
+\le\int|f_n-f|\,d\mu\to0.
+\]</span></p>
+</div>
+<p>⚠️ The envelope must be a single integrable function valid for the entire sequence. Individual integrability of every <span class="math inline">\(f_n\)</span> is insufficient. For the shrinking spikes, any common envelope <span class="math inline">\(g\)</span> would satisfy <span class="math inline">\(g(x)\ge n\)</span> whenever <span class="math inline">\(0&lt;x&lt;1/n\)</span>. Given <span class="math inline">\(x\in(0,1)\)</span> and any integer <span class="math inline">\(n&lt;1/x\)</span>, this gives <span class="math inline">\(g(x)\ge n\)</span>; hence <span class="math inline">\(g(x)\ge 1/(2x)\)</span> for sufficiently small <span class="math inline">\(x\)</span>. Such a <span class="math inline">\(g\)</span> cannot be integrable near <span class="math inline">\(0\)</span>, consistently with the failure of the conclusion.</p>
+<div id="exm-III3-domination-versus-uniformity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19.3 (Domination versus uniform convergence)</strong></span> On <span class="math inline">\([0,1]\)</span>, let <span class="math inline">\(f_n(x)=x^n\)</span>. Then <span class="math inline">\(f_n\to0\)</span> almost everywhere and <span class="math inline">\(|f_n|\le1\)</span>, with <span class="math inline">\(1\in L^1([0,1])\)</span>. By <a href="#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a>, <span class="math display">\[
+\int_0^1x^n\,dx\to0,
+\]</span> as the direct calculation <span class="math inline">\(\int_0^1x^n\,dx=(n+1)^{-1}\)</span> confirms. Convergence is not uniform on <span class="math inline">\([0,1]\)</span>, so uniform convergence is not needed. Conversely, uniform convergence alone does not suffice on a space of infinite measure: on <span class="math inline">\(\mathbb R\)</span>, <span class="math display">\[
+f_n(x)=\frac1n\mathbf1_{(0,n)}(x)
+\]</span> converges uniformly to <span class="math inline">\(0\)</span> while <span class="math inline">\(\int_{\mathbb R}f_n\,dx=1\)</span> for every <span class="math inline">\(n\)</span>.</p>
+</div>
+<p>On a finite measure space, uniform boundedness provides an immediate envelope. If <span class="math inline">\(\mu(X)&lt;\infty\)</span>, <span class="math inline">\(f_n\to f\)</span> almost everywhere, and <span class="math inline">\(|f_n|\le M\)</span> for a fixed finite constant <span class="math inline">\(M\)</span>, then <span class="math inline">\(g=M\mathbf1_X\)</span> is integrable. Therefore <a href="#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a> gives both convergence of integrals and <span class="math inline">\(L^1\)</span> convergence. This consequence is often called the bounded convergence theorem. The requirement <span class="math inline">\(\mu(X)&lt;\infty\)</span> is essential: the preceding functions <span class="math inline">\(n^{-1}\mathbf1_{(0,n)}\)</span> are uniformly bounded, but the constant envelope is not integrable over <span class="math inline">\(\mathbb R\)</span>.</p>
+<p>Domination also permits limits through absolutely controlled series. Suppose <span class="math inline">\(u_k\)</span> are measurable and <span class="math display">\[
+\sum_{k=1}^\infty |u_k(x)|\le g(x)
+\]</span> almost everywhere for some <span class="math inline">\(g\in L^1(\mu)\)</span>. The partial sums <span class="math inline">\(S_n=\sum_{k=1}^n u_k\)</span> converge pointwise almost everywhere to a function <span class="math inline">\(S\)</span>, and <span class="math inline">\(|S_n|\le g\)</span>. Hence <span class="math display">\[
+\int_X S\,d\mu
+=\lim_{n\to\infty}\int_XS_n\,d\mu
+=\sum_{k=1}^\infty\int_Xu_k\,d\mu.
+\]</span> This signed or complex-valued statement differs from the non-negative series consequence of <a href="#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a>. Here absolute domination controls cancellation and guarantees that the limiting sum is integrable.</p>
+<p>The <span class="math inline">\(L^1\)</span> conclusion is stronger than convergence of the scalar integrals. It implies, for every measurable <span class="math inline">\(A\)</span>, <span class="math display">\[
+\left|\int_Af_n\,d\mu-\int_Af\,d\mu\right|
+\le\int_A|f_n-f|\,d\mu
+\le\int_X|f_n-f|\,d\mu\to0.
+\]</span> Thus convergence is simultaneous over all measurable integration regions. Scalar integral convergence alone cannot provide this: positive and negative discrepancies may cancel over <span class="math inline">\(X\)</span> while remaining large on subsets.</p>
+<p>Another standard consequence is continuity of parameter-dependent integrals. Let <span class="math inline">\(t_n\to t_0\)</span> and suppose <span class="math inline">\(F(t_n,x)\to F(t_0,x)\)</span> almost everywhere, while <span class="math inline">\(|F(t,x)|\le g(x)\)</span> for all <span class="math inline">\(t\)</span> near <span class="math inline">\(t_0\)</span> and some <span class="math inline">\(g\in L^1(\mu)\)</span>. Applying <a href="#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a> to the sequence <span class="math inline">\(F(t_n,\cdot)\)</span> gives <span class="math display">\[
+\int_XF(t_n,x)\,d\mu(x)
+\to
+\int_XF(t_0,x)\,d\mu(x).
+\]</span> Because this holds for every sequence <span class="math inline">\(t_n\to t_0\)</span>, the integral is continuous at <span class="math inline">\(t_0\)</span>. Differentiation under the integral sign uses the same principle on difference quotients, as the following required bridge makes explicit.</p>
+
+<div class="no-row-height column-margin column-container"><div id="exm-dct-score" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19.4 (📊 Differentiation under the integral sign and the score function)</strong></span> Let <span class="math inline">\(F(t,\cdot)\)</span> be integrable near <span class="math inline">\(t_0\)</span>, with <span class="math inline">\(t\mapsto F(t,x)\)</span> differentiable almost everywhere and <span class="math inline">\(|\partial_tF(t,x)|\le g(x)\)</span> for some <span class="math inline">\(g\in L^1(\mu)\)</span>. The mean value theorem and <a href="#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a> give <span class="math display">\[
+\left|\frac{F(t_0+h,x)-F(t_0,x)}h\right|\le g(x),
+\qquad
+\left.\frac d{dt}\int_XF(t,x)\,d\mu\right|_{t=t_0}
+=\int_X\partial_tF(t_0,x)\,d\mu.
+\]</span> For a positive density <span class="math inline">\(p_\theta\)</span>, differentiating its normalization yields <span class="math display">\[
+0=\partial_\theta\int_Xp_\theta\,d\mu
+=\int_X\partial_\theta\log p_\theta(x)\,p_\theta(x)\,d\mu(x).
+\]</span> Thus the score has expectation zero; the integrable derivative bound validates the calculation.</p>
+</div></div><p>For a practical choice among the three theorems, the hypotheses determine the route. A non-negative increasing sequence calls directly for <a href="#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a>. A pointwise convergent sequence bounded in absolute value by one integrable function calls for <a href="#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a>. With only non-negativity, <a href="#lem-fatou" class="quarto-xref">Lemma&nbsp;<span>19.1</span></a> supplies a lower bound rather than equality. If none of these hypotheses holds, pointwise convergence alone gives no general conclusion about the integrals.</p>
+<p>It is also useful to distinguish the modes of convergence involved. Pointwise almost-everywhere convergence describes each <span class="math inline">\(x\)</span> separately and ignores null sets; it contains no quantitative control over the aggregate error. By contrast, <span class="math inline">\(L^1\)</span> convergence is the numerical statement <span class="math display">\[
+\|f_n-f\|_1=\int_X|f_n-f|\,d\mu\to0.
+\]</span> It immediately implies convergence of the integrals by the triangle inequality. Dominated convergence is therefore a theorem for upgrading almost-everywhere convergence to <span class="math inline">\(L^1\)</span> convergence. The shrinking spikes show why some upgrade hypothesis is indispensable: they converge everywhere to zero, but their <span class="math inline">\(L^1\)</span> norms remain equal to one. Monotone convergence reaches integral equality by order rather than by an <span class="math inline">\(L^1\)</span> conclusion; if the limiting integral is infinite, <span class="math inline">\(L^1\)</span> convergence is not even defined.</p>
+<p>Null sets in the hypotheses may depend on <span class="math inline">\(n\)</span> without causing difficulty. Because the sequence is countable, the union of the exceptional null sets is still null. Outside that union, every domination inequality holds simultaneously and pointwise convergence holds. This common full-measure set is what permits the pointwise bounds in the proof of <a href="#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a>. The countability of the sequence is doing quiet but essential work here.</p>
+</section>
+<section id="sec-III-3-4" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="sec-III-3-4"><span class="header-section-number">19.4</span> Markov, Chebyshev, and Jensen</h2>
+<p>The Lebesgue integral also gives three fundamental inequalities. Markov’s inequality converts control of a non-negative integral into control of a level set; Chebyshev’s inequality applies this principle to squared deviation; Jensen’s inequality compares a convex function of an average with the average of that convex function.</p>
+<div id="thm-markov" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 19.3 (Markov’s inequality)</strong></span> If <span class="math inline">\(f:X\to[0,\infty]\)</span> is measurable and <span class="math inline">\(t&gt;0\)</span>, then <span class="math display">\[
+\mu(\{x:f(x)\ge t\})
+\le\frac1t\int_Xf\,d\mu.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(f\ge t\mathbf1_{\{f\ge t\}}\)</span>, monotonicity of the integral gives <span class="math inline">\(\int f\,d\mu\ge t\mu(\{f\ge t\})\)</span>.</p>
+</div>
+<p>On a probability space, <a href="#thm-markov" class="quarto-xref">Theorem&nbsp;<span>19.3</span></a> says that for a non-negative random variable <span class="math inline">\(Y\)</span>, <span class="math display">\[
+P(Y\ge t)\le\frac{E[Y]}{t}.
+\]</span> More generally, if <span class="math inline">\(\psi:[0,\infty)\to[0,\infty)\)</span> is non-decreasing, then applying <a href="#thm-markov" class="quarto-xref">Theorem&nbsp;<span>19.3</span></a> to <span class="math inline">\(\psi(|Y|)\)</span> gives <span class="math display">\[
+P(|Y|\ge t)
+\le\frac{E[\psi(|Y|)]}{\psi(t)}
+\]</span> whenever <span class="math inline">\(\psi(t)&gt;0\)</span>. Choosing <span class="math inline">\(\psi(u)=u^p\)</span> yields the moment bound <span class="math inline">\(P(|Y|\ge t)\le E|Y|^p/t^p\)</span>.</p>
+<p>Markov’s constant cannot be improved without further assumptions.</p>
+<div id="exm-III3-markov-sharpness" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19.5 (Equality in Markov’s inequality)</strong></span> Fix <span class="math inline">\(t&gt;0\)</span> and <span class="math inline">\(a\in[0,1]\)</span>, and let <span class="math inline">\(Y\)</span> equal <span class="math inline">\(t\)</span> with probability <span class="math inline">\(a\)</span> and <span class="math inline">\(0\)</span> otherwise. Then <span class="math inline">\(E[Y]=at\)</span> and <span class="math display">\[
+P(Y\ge t)=a=\frac{E[Y]}{t}.
+\]</span> Thus equality is possible. The inequality is coarse not because its proof is wasteful, but because a mean alone permits extremal distributions concentrated at the threshold and at zero.</p>
+</div>
+<div id="thm-chebyshev" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 19.4 (Chebyshev’s inequality)</strong></span> Let <span class="math inline">\(Y\)</span> be a random variable with finite mean <span class="math inline">\(m=E[Y]\)</span> and finite variance <span class="math inline">\(\sigma^2=E[(Y-m)^2]\)</span>. Then, for every <span class="math inline">\(t&gt;0\)</span>, <span class="math display">\[
+P(|Y-m|\ge t)\le\frac{\sigma^2}{t^2}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Apply <a href="#thm-markov" class="quarto-xref">Theorem&nbsp;<span>19.3</span></a> to the non-negative random variable <span class="math inline">\((Y-m)^2\)</span> at threshold <span class="math inline">\(t^2\)</span>: <span class="math display">\[
+P(|Y-m|\ge t)
+=P((Y-m)^2\ge t^2)
+\le\frac{E[(Y-m)^2]}{t^2}.
+\]</span></p>
+</div>
+<p>Chebyshev’s inequality uses no distributional shape assumption. Setting <span class="math inline">\(t=k\sigma\)</span> shows that, when <span class="math inline">\(\sigma&gt;0\)</span>, <span class="math display">\[
+P(|Y-m|&lt;k\sigma)\ge1-\frac1{k^2}.
+\]</span> Its strength is precisely its generality: only the first two moments enter.</p>
+<p>The centering at the mean is what converts the second moment into variance. Applying Markov directly to <span class="math inline">\(Y^2\)</span> would give <span class="math inline">\(P(|Y|\ge t)\le E[Y^2]/t^2\)</span>; replacing <span class="math inline">\(Y\)</span> by <span class="math inline">\(Y-m\)</span> measures deviation from the natural center and usually produces a smaller numerator. The same argument works around any fixed <span class="math inline">\(a\)</span>: <span class="math display">\[
+P(|Y-a|\ge t)\le\frac{E[(Y-a)^2]}{t^2},
+\]</span> but <span class="math inline">\(E[(Y-a)^2]=\sigma^2+(m-a)^2\)</span> is minimized at <span class="math inline">\(a=m\)</span>.</p>
+<p>The exponent in the denominator reflects the moment supplied to Markov. If only <span class="math inline">\(E|Y-m|\)</span> is finite, Markov gives a <span class="math inline">\(t^{-1}\)</span> bound; finite variance gives Chebyshev’s <span class="math inline">\(t^{-2}\)</span> bound; and a finite <span class="math inline">\(p\)</span>th absolute centered moment gives <span class="math display">\[
+P(|Y-m|\ge t)\le\frac{E|Y-m|^p}{t^p}.
+\]</span> These are universal bounds: they require no smoothness, density, or tail model. They can be weak when substantially more is known, but they remain valid at exactly the stated level of information. This distinction motivates the later study of concentration inequalities without changing the elementary measure-theoretic argument here.</p>
+<p>A function <span class="math inline">\(\varphi\)</span> on an interval <span class="math inline">\(J\subseteq\mathbb R\)</span> is convex if <span class="math display">\[
+\varphi(\lambda x+(1-\lambda)y)
+\le\lambda\varphi(x)+(1-\lambda)\varphi(y)
+\]</span> for all <span class="math inline">\(x,y\in J\)</span> and <span class="math inline">\(\lambda\in[0,1]\)</span>. Convexity says that chords lie above the graph; convex functions are studied systematically in <a href="../07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="quarto-xref"><span>Chapter 41</span></a>. Jensen’s inequality extends this finite weighted-average property to integration.</p>
+<p>For finitely many points, the extension follows by induction. If <span class="math inline">\(a_j\ge0\)</span> and <span class="math inline">\(\sum_{j=1}^na_j=1\)</span>, repeated application of the two-point definition gives <span class="math display">\[
+\varphi\left(\sum_{j=1}^na_jy_j\right)
+\le\sum_{j=1}^na_j\varphi(y_j).
+\]</span> Jensen’s inequality is the measure-theoretic form in which the weights are distributed continuously by a probability measure. The normalization to total mass one is important. If <span class="math inline">\(0&lt;\mu(X)&lt;\infty\)</span>, applying the probability form to the normalized measure <span class="math inline">\(\mu/\mu(X)\)</span> yields <span class="math display">\[
+\varphi\left(\frac1{\mu(X)}\int_X f\,d\mu\right)
+\le
+\frac1{\mu(X)}\int_X\varphi(f)\,d\mu.
+\]</span></p>
+<div id="thm-jensen" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 19.5 (Jensen’s inequality)</strong></span> Let <span class="math inline">\(Y\)</span> be an integrable random variable taking values almost surely in an interval <span class="math inline">\(J\)</span>, and let <span class="math inline">\(\varphi:J\to\mathbb R\)</span> be convex. If <span class="math inline">\(\varphi(Y)\)</span> is integrable, then <span class="math display">\[
+\varphi(E[Y])\le E[\varphi(Y)].
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(m=E[Y]\)</span>. A real-valued convex function on an interval has a supporting affine function at every interior point: for some <span class="math inline">\(a\in\mathbb R\)</span>, <span class="math display">\[
+\varphi(y)\ge\varphi(m)+a(y-m),\qquad y\in J.
+\]</span> Substitute <span class="math inline">\(y=Y\)</span> and integrate. Since <span class="math inline">\(E[Y-m]=0\)</span>, the affine term vanishes and <span class="math inline">\(E[\varphi(Y)]\ge\varphi(m)\)</span>. Endpoint cases follow directly or by restriction to the essential range of <span class="math inline">\(Y\)</span>.</p>
+</div>
+<p>If <span class="math inline">\(\varphi\)</span> is strictly convex, equality in <a href="#thm-jensen" class="quarto-xref">Theorem&nbsp;<span>19.5</span></a> holds only when <span class="math inline">\(Y\)</span> is almost surely constant. Indeed, a non-degenerate distribution assigns positive mass away from its mean, where the graph lies strictly above an appropriate supporting line. For merely convex <span class="math inline">\(\varphi\)</span>, equality may also occur when the range of <span class="math inline">\(Y\)</span> lies in an interval on which <span class="math inline">\(\varphi\)</span> is affine.</p>
+<p>Concave functions reverse Jensen’s inequality. If <span class="math inline">\(\varphi\)</span> is concave, then <span class="math inline">\(-\varphi\)</span> is convex, and applying <a href="#thm-jensen" class="quarto-xref">Theorem&nbsp;<span>19.5</span></a> to <span class="math inline">\(-\varphi\)</span> gives <span class="math display">\[
+\varphi(E[Y])\ge E[\varphi(Y)].
+\]</span> Thus a concave transformation rewards averaging rather than dispersion. In particular, since <span class="math inline">\(\log\)</span> is concave on <span class="math inline">\((0,\infty)\)</span>, <span class="math display">\[
+E[\log Y]\le\log E[Y]
+\]</span> whenever both sides are well defined. This is the logarithmic form of the arithmetic–geometric mean comparison below.</p>
+<p>Taking <span class="math inline">\(\varphi(y)=y^2\)</span> gives <span class="math display">\[
+(E[Y])^2\le E[Y^2],
+\]</span> equivalently <span class="math inline">\(\operatorname{Var}(Y)\ge0\)</span>. Taking <span class="math inline">\(\varphi(y)=-\log y\)</span> for a positive random variable with the required integrability gives <span class="math display">\[
+\exp(E[\log Y])\le E[Y].
+\]</span> For the uniform distribution on positive numbers <span class="math inline">\(y_1,\ldots,y_n\)</span>, this becomes the arithmetic–geometric mean inequality <span class="math display">\[
+\left(\prod_{j=1}^ny_j\right)^{1/n}
+\le\frac1n\sum_{j=1}^ny_j.
+\]</span></p>
+<div id="rem-concentration-forward" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 19.1</em> (From moments to concentration). </span>Markov and Chebyshev use only coarse moment information. Chapter <a href="../06-probability/06-concentration-inequalities.html" class="quarto-xref"><span>Chapter 38</span></a> develops sharper concentration inequalities, such as Hoeffding’s inequality (<a href="../06-probability/06-concentration-inequalities.html#thm-hoeffding" class="quarto-xref">Theorem&nbsp;<span>38.3</span></a>) and sub-Gaussian bounds (<a href="../06-probability/06-concentration-inequalities.html#def-subgaussian" class="quarto-xref">Definition&nbsp;<span>38.1</span></a>), when additional structure is available.</p>
+</div>
+<p>The three convergence results form a short hierarchy. Monotone convergence gives equality for increasing non-negative functions; Fatou’s lemma retains a lower bound for arbitrary non-negative sequences; dominated convergence restores equality, and even <span class="math inline">\(L^1\)</span> convergence, under a common integrable envelope. Markov, Chebyshev, and Jensen then show how the same order and convexity properties of the integral yield broadly useful inequalities.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="pagination-link" aria-label="Measurable Functions and the Lebesgue Integral">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="pagination-link" aria-label="Product Measures, Fubini, and Push-Forward">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

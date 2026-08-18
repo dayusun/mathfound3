@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>35&nbsp; Laws of Large Numbers – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/06-probability/04-levy-continuity-and-clt.html" rel="next">
+<link href="../../chapters/06-probability/02-independence-modes-of-convergence.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html">Part VI — Probability on Measure Spaces</a></li><li class="breadcrumb-item"><a href="../../chapters/06-probability/03-laws-of-large-numbers.html"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-VI-3-1" id="toc-sec-VI-3-1" class="nav-link active" data-scroll-target="#sec-VI-3-1"><span class="header-section-number">35.1</span> The first and second Borel–Cantelli lemmas</a></li>
+  <li><a href="#sec-VI-3-2" id="toc-sec-VI-3-2" class="nav-link" data-scroll-target="#sec-VI-3-2"><span class="header-section-number">35.2</span> The truncation / equivalence lemma</a></li>
+  <li><a href="#sec-VI-3-3" id="toc-sec-VI-3-3" class="nav-link" data-scroll-target="#sec-VI-3-3"><span class="header-section-number">35.3</span> The Weak Law of Large Numbers</a></li>
+  <li><a href="#sec-VI-3-4" id="toc-sec-VI-3-4" class="nav-link" data-scroll-target="#sec-VI-3-4"><span class="header-section-number">35.4</span> The Strong Law of Large Numbers</a></li>
+  <li><a href="#sec-VI-3-5" id="toc-sec-VI-3-5" class="nav-link" data-scroll-target="#sec-VI-3-5"><span class="header-section-number">35.5</span> Counterexamples: when the LLN fails</a></li>
+  <li><a href="#sec-VI-3-6" id="toc-sec-VI-3-6" class="nav-link" data-scroll-target="#sec-VI-3-6"><span class="header-section-number">35.6</span> Kolmogorov’s 0–1 law</a></li>
+  <li><a href="#sources-and-further-reading" id="toc-sources-and-further-reading" class="nav-link" data-scroll-target="#sources-and-further-reading">Sources and further reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html">Part VI — Probability on Measure Spaces</a></li><li class="breadcrumb-item"><a href="../../chapters/06-probability/03-laws-of-large-numbers.html"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-VI-3" class="quarto-section-identifier"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Let <span class="math inline">\(X_1,X_2,\ldots\)</span> be random variables on a common probability space, and write <span class="math display">\[
+S_n=\sum_{k=1}^n X_k,
+\qquad
+\overline X_n=\frac{S_n}{n}.
+\]</span> This chapter proves that, for an i.i.d. integrable sequence, <span class="math inline">\(\overline X_n\)</span> converges to <span class="math inline">\(E[X_1]\)</span> both in probability and almost surely. The proofs expose the complete measure-theoretic mechanism: summable exceptional events, truncation, moment bounds, and passage from a geometric subsequence to the full sequence.</p>
+<p>The two conclusions differ in their quantifiers. Convergence in probability means that, for each <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math display">\[
+P(|\overline X_n-\mu|&gt;\varepsilon)\longrightarrow0.
+\]</span> Almost-sure convergence means <span class="math display">\[
+P\left(\left\{\omega:
+\overline X_n(\omega)\longrightarrow\mu\right\}\right)=1.
+\]</span> Equivalently, outside one null set, for every <span class="math inline">\(\varepsilon&gt;0\)</span> there is a possibly outcome-dependent index <span class="math inline">\(N(\omega,\varepsilon)\)</span> such that <span class="math inline">\(|\overline X_n(\omega)-\mu|\leq\varepsilon\)</span> for all <span class="math inline">\(n\geq N(\omega,\varepsilon)\)</span>. The weak law controls the probability of error at a fixed large <span class="math inline">\(n\)</span>; the strong law controls the eventual behavior of almost every infinite trajectory.</p>
+<section id="sec-VI-3-1" class="level2 page-columns page-full" data-number="35.1">
+<h2 data-number="35.1" class="anchored" data-anchor-id="sec-VI-3-1"><span class="header-section-number">35.1</span> The first and second Borel–Cantelli lemmas</h2>
+<p>For events <span class="math inline">\(A_1,A_2,\ldots\)</span>, define <span class="math display">\[
+\limsup_{n\to\infty}A_n
+=\bigcap_{N=1}^{\infty}\bigcup_{n\geq N}A_n.
+\]</span> This is the event that infinitely many <span class="math inline">\(A_n\)</span> occur, abbreviated <span class="math inline">\(\{A_n\ \mathrm{i.o.}\}\)</span>. Its complement is <span class="math display">\[
+\{A_n\ \mathrm{i.o.}\}^c
+=\bigcup_{N=1}^{\infty}\bigcap_{n\geq N}A_n^c,
+\]</span> the event that only finitely many <span class="math inline">\(A_n\)</span> occur.</p>
+<div id="lem-borel-cantelli-1" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 35.1 (First Borel–Cantelli lemma)</strong></span> For arbitrary events <span class="math inline">\(A_1,A_2,\ldots\)</span>, if <span class="math display">\[
+\sum_{n=1}^{\infty}P(A_n)&lt;\infty,
+\]</span> then <span class="math inline">\(P(A_n\ \mathrm{i.o.})=0\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Put <span class="math inline">\(B_N=\bigcup_{n\geq N}A_n\)</span>. The events <span class="math inline">\(B_N\)</span> decrease with <span class="math inline">\(N\)</span>, and <span class="math inline">\(B_1\)</span> has finite probability. Continuity of probability from above therefore gives <span class="math display">\[
+P(A_n\ \mathrm{i.o.})
+=P\left(\bigcap_{N=1}^{\infty}B_N\right)
+=\lim_{N\to\infty}P(B_N).
+\]</span> For every <span class="math inline">\(N\)</span>, countable subadditivity yields <span class="math display">\[
+P(B_N)
+=P\left(\bigcup_{n\geq N}A_n\right)
+\leq \sum_{n\geq N}P(A_n).
+\]</span> The right-hand side is a tail of a convergent nonnegative series and hence tends to zero. Thus <span class="math inline">\(P(A_n\ \mathrm{i.o.})=0\)</span>.</p>
+</div>
+<p>No independence is needed in the first lemma. Independence supplies the converse when the series of probabilities diverges.</p>
+<div id="lem-borel-cantelli-2" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 35.2 (Second Borel–Cantelli lemma)</strong></span> If <span class="math inline">\(A_1,A_2,\ldots\)</span> are independent and <span class="math display">\[
+\sum_{n=1}^{\infty}P(A_n)=\infty,
+\]</span> then <span class="math inline">\(P(A_n\ \mathrm{i.o.})=1\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Fix <span class="math inline">\(N\)</span>. For <span class="math inline">\(M\geq N\)</span>, independence and <span class="math inline">\(1-x\leq e^{-x}\)</span> for <span class="math inline">\(0\leq x\leq1\)</span> give <span class="math display">\[
+P\left(\bigcap_{n=N}^{M}A_n^c\right)
+=\prod_{n=N}^{M}\{1-P(A_n)\}
+\leq \exp\left\{-\sum_{n=N}^{M}P(A_n)\right\}.
+\]</span> Because the original series diverges, every tail diverges; the last expression tends to zero as <span class="math inline">\(M\to\infty\)</span>. The finite intersections decrease to <span class="math inline">\(\bigcap_{n\geq N}A_n^c\)</span>, so continuity from above implies <span class="math display">\[
+P\left(\bigcap_{n\geq N}A_n^c\right)=0.
+\]</span> Now <span class="math display">\[
+\{A_n\ \mathrm{i.o.}\}^c
+=\bigcup_{N=1}^{\infty}\bigcap_{n\geq N}A_n^c.
+\]</span> This countable union has probability zero. Taking complements proves <span class="math inline">\(P(A_n\ \mathrm{i.o.})=1\)</span>.</p>
+</div>
+<p>Independence cannot be omitted: if every <span class="math inline">\(A_n\)</span> equals a single event <span class="math inline">\(A\)</span> with <span class="math inline">\(P(A)=1/2\)</span>, then <span class="math inline">\(\sum_nP(A_n)=\infty\)</span> but <span class="math inline">\(P(A_n\ \mathrm{i.o.})=1/2\)</span>.</p>
+<p>The lemmas concern different logical directions. The first says that summability is sufficient for only finitely many occurrences, with no dependence assumptions. Its contrapositive says that if <span class="math inline">\(P(A_n\ \mathrm{i.o.})&gt;0\)</span>, then <span class="math inline">\(\sum_nP(A_n)=\infty\)</span>. The second says that divergence is sufficient for infinitely many occurrences only when the events are independent. For independent events they combine into the dichotomy <span class="math display">\[
+P(A_n\ \mathrm{i.o.})=
+\begin{cases}
+0,&amp;\sum_nP(A_n)&lt;\infty,\\
+1,&amp;\sum_nP(A_n)=\infty.
+\end{cases}
+\]</span></p>
+<p>A useful sequential consequence of the first lemma is the following. If, for every rational <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math display">\[
+\sum_{n=1}^{\infty}P(|Z_n|&gt;\varepsilon)&lt;\infty,
+\]</span> then <span class="math inline">\(Z_n\to0\)</span> almost surely. Indeed, for each rational <span class="math inline">\(\varepsilon&gt;0\)</span>, <a href="#lem-borel-cantelli-1" class="quarto-xref">Lemma&nbsp;<span>35.1</span></a> makes <span class="math inline">\(|Z_n|&gt;\varepsilon\)</span> occur only finitely often. The positive rationals are countable, so these assertions hold simultaneously on one probability-one event. Given any real tolerance <span class="math inline">\(\eta&gt;0\)</span>, choose a rational <span class="math inline">\(0&lt;\varepsilon&lt;\eta\)</span>; eventual satisfaction of <span class="math inline">\(|Z_n|\leq\varepsilon\)</span> then gives eventual satisfaction of <span class="math inline">\(|Z_n|&lt;\eta\)</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div id="exm-bc-consistency" class="theorem example">
+<p><span class="theorem-title"><strong>Example 35.1 (📊 Borel–Cantelli and almost-sure consistency)</strong></span> Suppose estimators <span class="math inline">\(T_n\)</span> of a target <span class="math inline">\(\theta\)</span> satisfy, for every fixed rational <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math display">\[
+P(|T_n-\theta|&gt;\varepsilon)\leq \frac{C_\varepsilon}{n^2}.
+\]</span> For such an <span class="math inline">\(\varepsilon\)</span>, the error probabilities are summable. By <a href="#lem-borel-cantelli-1" class="quarto-xref">Lemma&nbsp;<span>35.1</span></a>, with probability one the event <span class="math inline">\(|T_n-\theta|&gt;\varepsilon\)</span> occurs only finitely often. Intersecting these probability-one events over the countable set of positive rational <span class="math inline">\(\varepsilon\)</span> shows that, almost surely, every rational tolerance is eventually respected. Hence <span class="math inline">\(T_n\to\theta\)</span> almost surely. This is the standard Borel–Cantelli conversion from summable finite-sample error bounds to almost-sure consistency.</p>
+</div></div></section>
+<section id="sec-VI-3-2" class="level2" data-number="35.2">
+<h2 data-number="35.2" class="anchored" data-anchor-id="sec-VI-3-2"><span class="header-section-number">35.2</span> The truncation / equivalence lemma</h2>
+<p>Truncation replaces rare, large observations by zero while changing almost every sample path only finitely many times.</p>
+<div id="lem-truncation-equivalence" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 35.3 (Truncation and eventual equivalence)</strong></span> Let <span class="math inline">\(X,X_1,X_2,\ldots\)</span> be identically distributed and suppose <span class="math inline">\(E|X|&lt;\infty\)</span>. Define <span class="math display">\[
+Y_n=X_n\mathbf 1_{\{|X_n|\leq n\}}.
+\]</span> Then <span class="math display">\[
+\sum_{n=1}^{\infty}P(X_n\neq Y_n)&lt;\infty,
+\]</span> and consequently <span class="math inline">\(P(X_n=Y_n\text{ eventually})=1\)</span>. Independence is not required.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(X_n\)</span> has the distribution of <span class="math inline">\(X\)</span>, <span class="math display">\[
+P(X_n\neq Y_n)=P(|X_n|&gt;n)=P(|X|&gt;n).
+\]</span> Partition the range of <span class="math inline">\(|X|\)</span> into the sets <span class="math inline">\(\{m&lt;|X|\leq m+1\}\)</span>, <span class="math inline">\(m\geq0\)</span>. Tonelli’s theorem (<a href="../03-measure-theory/04-product-measures-fubini-pushforward.html#thm-fubini-tonelli" class="quarto-xref">Theorem&nbsp;<span>20.1</span></a>) for nonnegative series gives <span class="math display">\[
+\begin{aligned}
+\sum_{n=1}^{\infty}P(|X|&gt;n)
+&amp;=\sum_{n=1}^{\infty}\sum_{m=n}^{\infty}P(m&lt;|X|\leq m+1)\\
+&amp;=\sum_{m=1}^{\infty}mP(m&lt;|X|\leq m+1).
+\end{aligned}
+\]</span> On <span class="math inline">\(\{m&lt;|X|\leq m+1\}\)</span> one has <span class="math inline">\(m&lt;|X|\)</span>, and therefore <span class="math display">\[
+\sum_{m=1}^{\infty}mP(m&lt;|X|\leq m+1)
+\leq \sum_{m=1}^{\infty}E\left[|X|\mathbf 1_{\{m&lt;|X|\leq m+1\}}\right]
+\leq E|X|&lt;\infty.
+\]</span> Thus <span class="math inline">\(\sum_nP(X_n\neq Y_n)&lt;\infty\)</span>. Apply <a href="#lem-borel-cantelli-1" class="quarto-xref">Lemma&nbsp;<span>35.1</span></a> to <span class="math inline">\(A_n=\{X_n\neq Y_n\}\)</span>. Almost surely, only finitely many <span class="math inline">\(A_n\)</span> occur, which is precisely eventual equality of <span class="math inline">\(X_n\)</span> and <span class="math inline">\(Y_n\)</span>.</p>
+</div>
+<p>On the probability-one event of eventual equality, <span class="math display">\[
+\frac1n\sum_{k=1}^n(X_k-Y_k)\longrightarrow0,
+\]</span> because its numerator eventually becomes a fixed finite sum. Thus any limit of the truncated averages transfers to the original averages.</p>
+<p>The proof also identifies exactly why integrability is the appropriate tail condition. For a nonnegative random variable <span class="math inline">\(W\)</span>, the tail-sum comparison <span class="math display">\[
+\sum_{n=1}^{\infty}P(W&gt;n)\leq E[W]
+\leq 1+\sum_{n=1}^{\infty}P(W&gt;n)
+\]</span> follows by comparing <span class="math inline">\(W\)</span> with its integer part. Hence <span class="math inline">\(E|X|&lt;\infty\)</span> is equivalent to summability of the integer tail probabilities, up to an inessential first interval. The thresholds in <span class="math inline">\(Y_n=X_n\mathbf1_{\{|X_n|\leq n\}}\)</span> are therefore matched to the first moment: observations exceeding their index occur only finitely often almost surely.</p>
+<p>Eventual equality is stronger than equality of limits in probability. It says that for almost every <span class="math inline">\(\omega\)</span> there is a finite random <span class="math inline">\(K(\omega)\)</span> such that every coordinate after <span class="math inline">\(K(\omega)\)</span> is unchanged. The partial sums may retain a finite discrepancy, <span class="math display">\[
+\sum_{k=1}^{K(\omega)}\{X_k(\omega)-Y_k(\omega)\},
+\]</span> but division by <span class="math inline">\(n\)</span> removes it. This finite-prefix invariance will also explain why convergence of averages is a tail event in <a href="#sec-VI-3-6" class="quarto-xref"><span>Section 35.6</span></a>.</p>
+</section>
+<section id="sec-VI-3-3" class="level2" data-number="35.3">
+<h2 data-number="35.3" class="anchored" data-anchor-id="sec-VI-3-3"><span class="header-section-number">35.3</span> The Weak Law of Large Numbers</h2>
+<p>The weak law requires only integrability; finite variance is not necessary.</p>
+<div id="thm-wlln" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 35.1 (Weak Law of Large Numbers)</strong></span> Let <span class="math inline">\(X_1,X_2,\ldots\)</span> be i.i.d. with <span class="math inline">\(E|X_1|&lt;\infty\)</span>, and put <span class="math inline">\(\mu=E[X_1]\)</span>. Then <span class="math display">\[
+\overline X_n\xrightarrow{P}\mu.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Define <span class="math inline">\(Y_k=X_k\mathbf 1_{\{|X_k|\leq k\}}\)</span> and <span class="math display">\[
+\overline Y_n=\frac1n\sum_{k=1}^nY_k,
+\qquad
+a_n=\frac1n\sum_{k=1}^nE[Y_k].
+\]</span> The <span class="math inline">\(Y_k\)</span> are independent, though not identically distributed.</p>
+<p>First, <span class="math inline">\(E[Y_k]\to E[X_1]=\mu\)</span> by dominated convergence (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a>), since <span class="math inline">\(Y_k\)</span> has the same distribution as <span class="math inline">\(X_1\mathbf1_{\{|X_1|\leq k\}}\)</span> and its absolute value is bounded by <span class="math inline">\(|X_1|\)</span>. Cesàro convergence then gives <span class="math inline">\(a_n\to\mu\)</span>.</p>
+<p>Next, independence and <span class="math inline">\(\operatorname{Var}(Y_k)\leq E[Y_k^2]\)</span> imply <span class="math display">\[
+\begin{aligned}
+\operatorname{Var}(\overline Y_n)
+&amp;=\frac1{n^2}\sum_{k=1}^n\operatorname{Var}(Y_k)\\
+&amp;\leq\frac1{n^2}\sum_{k=1}^nE\left[X_1^2\mathbf1_{\{|X_1|\leq k\}}\right]\\
+&amp;\leq\frac1nE\left[X_1^2\mathbf1_{\{|X_1|\leq n\}}\right].
+\end{aligned}
+\]</span> The last expression tends to zero. Indeed, <span class="math display">\[
+0\leq \frac{X_1^2}{n}\mathbf1_{\{|X_1|\leq n\}}
+\leq |X_1|,
+\]</span> and the left-hand random variable converges pointwise to zero, so dominated convergence applies.</p>
+<p>Chebyshev’s inequality (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-chebyshev" class="quarto-xref">Theorem&nbsp;<span>19.4</span></a>) now yields, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math display">\[
+P(|\overline Y_n-a_n|&gt;\varepsilon)
+\leq\frac{\operatorname{Var}(\overline Y_n)}{\varepsilon^2}
+\longrightarrow0.
+\]</span> Since <span class="math inline">\(a_n\to\mu\)</span>, it follows that <span class="math inline">\(\overline Y_n\to\mu\)</span> in probability.</p>
+<p>It remains to remove the truncation. By <a href="#lem-truncation-equivalence" class="quarto-xref">Lemma&nbsp;<span>35.3</span></a>, <span class="math display">\[
+D_n=\frac1n\sum_{k=1}^n(X_k-Y_k)\longrightarrow0
+\quad\text{almost surely},
+\]</span> and hence also in probability. Since <span class="math inline">\(\overline X_n=\overline Y_n+D_n\)</span>, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math display">\[
+P(|\overline X_n-\mu|&gt;\varepsilon)
+\leq P(|\overline Y_n-\mu|&gt;\varepsilon/2)
++P(|D_n|&gt;\varepsilon/2)
+\longrightarrow0.
+\]</span> Therefore <span class="math inline">\(\overline X_n\xrightarrow{P}\mu\)</span>.</p>
+</div>
+<p>Every limiting step in the proof uses only <span class="math inline">\(E|X_1|&lt;\infty\)</span>. The expectations of the truncated variables converge by domination; the truncated second moments vanish after normalization because <span class="math display">\[
+\frac{X_1^2}{n}\mathbf1_{\{|X_1|\leq n\}}
+\]</span> is dominated by <span class="math inline">\(|X_1|\)</span>; and the truncation errors are almost surely finite by <a href="#lem-truncation-equivalence" class="quarto-xref">Lemma&nbsp;<span>35.3</span></a>. Thus no hidden second-moment assumption enters through Chebyshev’s inequality: Chebyshev is applied to bounded variables, separately at each index.</p>
+<p>When <span class="math inline">\(\operatorname{Var}(X_1)=\sigma^2&lt;\infty\)</span>, the familiar shorter estimate <span class="math display">\[
+P(|\overline X_n-\mu|\geq\varepsilon)
+\leq\frac{\sigma^2}{n\varepsilon^2}
+\]</span> follows immediately from Chebyshev’s inequality. The proof above identifies the truncation needed when <span class="math inline">\(E[X_1^2]=\infty\)</span>.</p>
+<div id="exm-VI3-fair-coin" class="theorem example">
+<p><span class="theorem-title"><strong>Example 35.2 (A fair-coin average)</strong></span> If <span class="math inline">\(X_k\)</span> records heads on the <span class="math inline">\(k\)</span>th fair-coin toss, then <span class="math inline">\(\mu=1/2\)</span> and <span class="math inline">\(\sigma^2=1/4\)</span>. At <span class="math inline">\(n=10{,}000\)</span>, Chebyshev gives <span class="math display">\[
+P(|\overline X_n-1/2|\geq0.01)
+\leq\frac{1/4}{10{,}000(0.01)^2}=\frac14.
+\]</span> The numerical bound is conservative, but its role is structural: for any prescribed tolerance <span class="math inline">\(\varepsilon&gt;0\)</span> and error probability <span class="math inline">\(\delta&gt;0\)</span>, taking <span class="math inline">\(n\geq\sigma^2/(\delta\varepsilon^2)\)</span> guarantees the desired probability bound.</p>
+</div>
+<div id="exm-monte-carlo-lln" class="theorem example">
+<p><span class="theorem-title"><strong>Example 35.3 (Monte Carlo integration)</strong></span> Let <span class="math inline">\(U_1,U_2,\ldots\)</span> be i.i.d. uniform random variables on <span class="math inline">\([0,1]\)</span>. For integrable <span class="math inline">\(g\)</span>, set <span class="math display">\[
+\widehat I_n=\frac1n\sum_{k=1}^ng(U_k).
+\]</span> Since <span class="math inline">\(E[g(U_1)]=\int_0^1g(u)\,du\)</span>, <a href="#thm-wlln" class="quarto-xref">Theorem&nbsp;<span>35.1</span></a> gives <span class="math inline">\(\widehat I_n\to\int_0^1g(u)\,du\)</span> in probability, and <a href="#thm-slln" class="quarto-xref">Theorem&nbsp;<span>35.2</span></a> below strengthens this to almost-sure convergence.</p>
+<p>For <span class="math inline">\(g(u)=u^2\)</span>, the target is <span class="math inline">\(1/3\)</span>, while <span class="math display">\[
+\operatorname{Var}(U_1^2)=E[U_1^4]-E[U_1^2]^2
+=\frac15-\frac19=\frac4{45}.
+\]</span> Thus <span class="math inline">\(\operatorname{Var}(\widehat I_n)=4/(45n)\)</span> and the standard deviation at <span class="math inline">\(n=10{,}000\)</span> is <span class="math display">\[
+\sqrt{\frac4{450{,}000}}\approx0.003.
+\]</span> The root-<span class="math inline">\(n\)</span> decrease means that reducing this standard deviation by a factor of ten requires one hundred times as many draws.</p>
+<p>The same construction applies whenever sampling from a probability measure is easier than evaluating an integral analytically. If <span class="math inline">\(Z_k\)</span> have distribution <span class="math inline">\(Q\)</span> and <span class="math inline">\(g\in L^1(Q)\)</span>, then <span class="math display">\[
+\frac1n\sum_{k=1}^ng(Z_k)\longrightarrow\int g\,dQ.
+\]</span> Only integrability is needed for consistency. A finite second moment supplies the diagnostic variance <span class="math inline">\(\operatorname{Var}_Q(g)/n\)</span>; without it the average still converges under the LLN, but the variance-based error calculation is unavailable.</p>
+</div>
+</section>
+<section id="sec-VI-3-4" class="level2" data-number="35.4">
+<h2 data-number="35.4" class="anchored" data-anchor-id="sec-VI-3-4"><span class="header-section-number">35.4</span> The Strong Law of Large Numbers</h2>
+<p>The strong law controls an entire realized path, rather than the probability of error at one index.</p>
+<p>Almost-sure convergence implies convergence in probability, so <a href="#thm-slln" class="quarto-xref">Theorem&nbsp;<span>35.2</span></a> contains <a href="#thm-wlln" class="quarto-xref">Theorem&nbsp;<span>35.1</span></a> at the level of conclusions. It does not make the weak-law proof redundant: the weak proof isolates the truncation-plus-Chebyshev mechanism without the additional subsequence argument needed for pathwise control. Moreover, a bound of order <span class="math inline">\(1/n\)</span> is enough for convergence in probability but not directly enough for Borel–Cantelli, because <span class="math inline">\(\sum_n1/n\)</span> diverges. The strong proof makes those bounds summable by evaluating them along geometrically growing indices.</p>
+<p>This obstruction already appears under a finite variance assumption. Chebyshev gives <span class="math display">\[
+P(|\overline X_n-\mu|&gt;\varepsilon)
+\leq\frac{\sigma^2}{n\varepsilon^2},
+\]</span> but summing the right-hand side over all <span class="math inline">\(n\)</span> produces the divergent harmonic series. Therefore the first Borel–Cantelli lemma cannot be applied directly to conclude that the deviations occur only finitely often. On the dyadic indices <span class="math inline">\(n=2^j\)</span>, however, <span class="math display">\[
+\sum_{j=1}^{\infty}P(|\overline X_{2^j}-\mu|&gt;\varepsilon)
+\leq\frac{\sigma^2}{\varepsilon^2}
+\sum_{j=1}^{\infty}2^{-j}&lt;\infty.
+\]</span> This proves convergence along the dyadic subsequence, but it still leaves the indices between <span class="math inline">\(2^j\)</span> and <span class="math inline">\(2^{j+1}\)</span>. For nonnegative summands, monotonicity of the partial sums controls those gaps, though the fixed ratio two leaves bounds differing by a factor two. Replacing two by an arbitrary <span class="math inline">\(\alpha&gt;1\)</span> and finally taking <span class="math inline">\(\alpha\downarrow1\)</span> removes that factor. With only a first moment, truncation supplies the variance estimates needed to run exactly this scheme.</p>
+<p>The distinction is also visible in the order of quantifiers. The weak law allows the exceptional set to depend on <span class="math inline">\(n\)</span>: at each late index it merely has small probability. The strong law constructs one null set outside which all sufficiently late indices are simultaneously good. Summability and Borel–Cantelli are the device that turns a sequence of finite-index probability bounds into that single pathwise assertion.</p>
+<div id="thm-slln" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 35.2 (Strong Law of Large Numbers)</strong></span> Let <span class="math inline">\(X_1,X_2,\ldots\)</span> be i.i.d. with <span class="math inline">\(E|X_1|&lt;\infty\)</span>, and put <span class="math inline">\(\mu=E[X_1]\)</span>. Then <span class="math display">\[
+\overline X_n\xrightarrow{\mathrm{a.s.}}\mu.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>We first prove the result when <span class="math inline">\(X_k\geq0\)</span> almost surely. Define <span class="math display">\[
+Y_k=X_k\mathbf1_{\{X_k\leq k\}},
+\qquad
+T_n=\sum_{k=1}^nY_k,
+\qquad
+m_n=\frac1n\sum_{k=1}^nE[Y_k].
+\]</span> By dominated convergence, <span class="math inline">\(E[Y_k]\to E[X_1]=\mu\)</span>, so <span class="math inline">\(m_n\to\mu\)</span> by Cesàro convergence. It therefore suffices first to control the centered sums <span class="math display">\[
+R_n=T_n-E[T_n]=\sum_{k=1}^n\{Y_k-E[Y_k]\}.
+\]</span></p>
+<p>Fix <span class="math inline">\(\alpha&gt;1\)</span> and let <span class="math inline">\(u_j=\lfloor\alpha^j\rfloor\)</span>, omitting any initial repeated values. Then <span class="math inline">\(u_j\uparrow\infty\)</span> and <span class="math inline">\(u_{j+1}/u_j\to\alpha\)</span>. Independence gives <span class="math display">\[
+\operatorname{Var}(R_{u_j})
+=\sum_{k=1}^{u_j}\operatorname{Var}(Y_k)
+\leq\sum_{k=1}^{u_j}E[Y_k^2].
+\]</span> For <span class="math inline">\(k\leq u_j\)</span>, <span class="math display">\[
+E[Y_k^2]
+=E[X_1^2\mathbf1_{\{X_1\leq k\}}]
+\leq E[X_1^2\mathbf1_{\{X_1\leq u_j\}}],
+\]</span> and hence <span class="math display">\[
+\operatorname{Var}(R_{u_j})
+\leq u_jE[X_1^2\mathbf1_{\{X_1\leq u_j\}}].
+\]</span> Chebyshev’s inequality and Tonelli’s theorem now give <span class="math display">\[
+\begin{aligned}
+\sum_jP(|R_{u_j}|&gt;\varepsilon u_j)
+&amp;\leq\frac1{\varepsilon^2}\sum_j
+\frac{E[X_1^2\mathbf1_{\{X_1\leq u_j\}}]}{u_j}\\
+&amp;=\frac1{\varepsilon^2}E\left[X_1^2
+\sum_{j:u_j\geq X_1}\frac1{u_j}\right].
+\end{aligned}
+\]</span> There is a finite constant <span class="math inline">\(C_\alpha\)</span> such that <span class="math display">\[
+\sum_{j:u_j\geq x}\frac1{u_j}\leq\frac{C_\alpha}{x},
+\qquad x\geq1.
+\]</span> To verify this, choose the first <span class="math inline">\(r\)</span> with <span class="math inline">\(u_r\geq x\)</span>. For all sufficiently large <span class="math inline">\(j\)</span>, <span class="math inline">\(u_j\geq\alpha^j/2\)</span>, so the tail is bounded by a constant multiple of <span class="math inline">\(\sum_{j\geq r}\alpha^{-j}\)</span>, itself bounded by a constant multiple of <span class="math inline">\(1/u_r\leq1/x\)</span>; enlarging the constant handles the finitely many initial indices. For <span class="math inline">\(0&lt;x&lt;1\)</span>, the same inequality follows after another enlargement. Consequently, <span class="math display">\[
+\sum_jP(|R_{u_j}|&gt;\varepsilon u_j)
+\leq\frac{C_\alpha}{\varepsilon^2}E[X_1]&lt;\infty.
+\]</span> By <a href="#lem-borel-cantelli-1" class="quarto-xref">Lemma&nbsp;<span>35.1</span></a>, <span class="math inline">\(|R_{u_j}|&gt;\varepsilon u_j\)</span> occurs only finitely often almost surely. Apply this conclusion to every positive rational <span class="math inline">\(\varepsilon\)</span> and intersect the resulting countably many probability-one events. It follows that <span class="math display">\[
+\frac{R_{u_j}}{u_j}\longrightarrow0
+\quad\text{almost surely}.
+\]</span> Because <span class="math inline">\(E[T_{u_j}]/u_j=m_{u_j}\to\mu\)</span>, we have <span class="math display">\[
+\frac{T_{u_j}}{u_j}\longrightarrow\mu
+\quad\text{almost surely}.
+\]</span></p>
+<p>We pass from the geometric subsequence to every integer. If <span class="math inline">\(u_j&lt;n\leq u_{j+1}\)</span>, nonnegativity of the <span class="math inline">\(Y_k\)</span> makes <span class="math inline">\(T_n\)</span> nondecreasing, and therefore <span class="math display">\[
+\frac{T_{u_j}}{u_j}\frac{u_j}{u_{j+1}}
+\leq\frac{T_n}{n}
+\leq\frac{T_{u_{j+1}}}{u_{j+1}}\frac{u_{j+1}}{u_j}.
+\]</span> Taking lower and upper limits gives, almost surely, <span class="math display">\[
+\frac{\mu}{\alpha}
+\leq\liminf_{n\to\infty}\frac{T_n}{n}
+\leq\limsup_{n\to\infty}\frac{T_n}{n}
+\leq\alpha\mu.
+\]</span> Run the preceding argument for the countable sequence <span class="math inline">\(\alpha_r=1+1/r\)</span>, <span class="math inline">\(r\geq1\)</span>, and intersect its probability-one events. Letting <span class="math inline">\(r\to\infty\)</span> forces <span class="math display">\[
+\frac{T_n}{n}\longrightarrow\mu
+\quad\text{almost surely}.
+\]</span></p>
+<p>By <a href="#lem-truncation-equivalence" class="quarto-xref">Lemma&nbsp;<span>35.3</span></a>, <span class="math inline">\(X_k=Y_k\)</span> eventually almost surely. On that event, <span class="math display">\[
+\frac1n\sum_{k=1}^n(X_k-Y_k)\longrightarrow0,
+\]</span> so <span class="math inline">\(n^{-1}\sum_{k=1}^nX_k\to\mu\)</span> almost surely. This proves the theorem for nonnegative variables.</p>
+<p>For a general integrable <span class="math inline">\(X_k\)</span>, write <span class="math display">\[
+X_k=X_k^+-X_k^-,
+\qquad
+X_k^+=\max(X_k,0),
+\qquad
+X_k^-=\max(-X_k,0).
+\]</span> Both sequences are i.i.d. and nonnegative, and <span class="math display">\[
+E[X_1^+]+E[X_1^-]=E|X_1|&lt;\infty.
+\]</span> Applying the nonnegative case to each sequence on the intersection of their probability-one convergence events yields <span class="math display">\[
+\frac1n\sum_{k=1}^nX_k
+=\frac1n\sum_{k=1}^nX_k^+
+-\frac1n\sum_{k=1}^nX_k^-
+\longrightarrow E[X_1^+]-E[X_1^-]=E[X_1]=\mu
+\]</span> almost surely.</p>
+</div>
+<p>The geometric subsequence is essential to this proof arc: Chebyshev bounds need not be summable over every <span class="math inline">\(n\)</span>, but they become summable at geometrically spaced indices. Nonnegativity then fills the gaps, and decomposition into positive and negative parts restores the general case.</p>
+<p>The proof has four logically separate transfers. Truncation replaces <span class="math inline">\(X_k\)</span> with integrable bounded coordinates <span class="math inline">\(Y_k\)</span> and is later removed by eventual equivalence. Centering separates <span class="math inline">\(T_n/n\)</span> into the random fluctuation <span class="math inline">\(R_n/n\)</span> and the deterministic mean <span class="math inline">\(E[T_n]/n\)</span>. Borel–Cantelli controls the fluctuations on <span class="math inline">\(u_j\asymp\alpha^j\)</span>. Monotonicity of nonnegative partial sums fills every index between <span class="math inline">\(u_j\)</span> and <span class="math inline">\(u_{j+1}\)</span>. Finally, letting <span class="math inline">\(\alpha\)</span> decrease to one closes the multiplicative gap. Each probability-one assertion is intersected only over a countable family—rational <span class="math inline">\(\varepsilon\)</span> and the sequence <span class="math inline">\(\alpha_r=1+1/r\)</span>—so the resulting event still has probability one.</p>
+<p>The finite-mean condition appears twice and in complementary ways. It makes the truncations eventually exact through <span class="math display">\[
+\sum_kP(X_k\neq Y_k)&lt;\infty,
+\]</span> and it makes the subsequence deviation bounds summable through <span class="math display">\[
+E\left[X_1^2\sum_{j:u_j\geq X_1}u_j^{-1}\right]
+\leq C_\alpha E[X_1].
+\]</span> The geometric tail contributes one reciprocal power of <span class="math inline">\(X_1\)</span>, converting the truncated square into the first moment required by the theorem.</p>
+</section>
+<section id="sec-VI-3-5" class="level2" data-number="35.5">
+<h2 data-number="35.5" class="anchored" data-anchor-id="sec-VI-3-5"><span class="header-section-number">35.5</span> Counterexamples: when the LLN fails</h2>
+<p>Integrability is the boundary in <a href="#thm-slln" class="quarto-xref">Theorem&nbsp;<span>35.2</span></a>. Without it, averaging need not stabilize at any finite constant.</p>
+<div id="exm-cauchy-lln-failure" class="theorem example">
+<p><span class="theorem-title"><strong>Example 35.4 (Cauchy averages do not stabilize)</strong></span> Let <span class="math inline">\(X_1,X_2,\ldots\)</span> be i.i.d. standard Cauchy random variables, with density <span class="math display">\[
+f(x)=\frac1{\pi(1+x^2)}.
+\]</span> Here <span class="math inline">\(E|X_1|=\infty\)</span>, and neither the positive nor negative part has finite expectation. The characteristic function is <span class="math inline">\(\varphi(t)=e^{-|t|}\)</span>. Independence gives <span class="math display">\[
+\varphi_{\overline X_n}(t)
+=\left\{\varphi(t/n)\right\}^n
+=\left(e^{-|t|/n}\right)^n
+=e^{-|t|}.
+\]</span> Thus <span class="math inline">\(\overline X_n\)</span> has the same standard Cauchy distribution for every <span class="math inline">\(n\)</span>. In particular, it cannot converge in probability to a constant: its probability of lying outside any fixed neighborhood of that constant does not tend to zero. Averaging has produced no concentration.</p>
+<p>The sample path can nevertheless look deceptively stable over long finite stretches. A later observation of sufficiently large magnitude moves the average by an order-one amount, and Cauchy tails keep such observations relevant at every scale. Stability of the Cauchy family makes this failure exact rather than merely qualitative: the distribution of the average at time <span class="math inline">\(n\)</span> is neither narrowing nor changing.</p>
+</div>
+<div id="exm-pareto-lln-failure" class="theorem example">
+<p><span class="theorem-title"><strong>Example 35.5 (A nonnegative infinite mean)</strong></span> Let <span class="math inline">\(X_1,X_2,\ldots\)</span> be i.i.d. Pareto random variables with <span class="math display">\[
+P(X_1&gt;x)=x^{-\alpha},
+\qquad x\geq1,
+\qquad 0&lt;\alpha\leq1.
+\]</span> Then <span class="math display">\[
+E[X_1]=\int_0^\infty P(X_1&gt;x)\,dx=\infty.
+\]</span> For each <span class="math inline">\(M&gt;0\)</span>, the bounded variables <span class="math inline">\(X_k\wedge M\)</span> are i.i.d., so <a href="#thm-slln" class="quarto-xref">Theorem&nbsp;<span>35.2</span></a> gives <span class="math display">\[
+\liminf_{n\to\infty}\overline X_n
+\geq\lim_{n\to\infty}\frac1n\sum_{k=1}^n(X_k\wedge M)
+=E[X_1\wedge M]
+\quad\text{almost surely}.
+\]</span> Choose integer <span class="math inline">\(M\)</span> and intersect the resulting countably many probability-one events. Since <span class="math inline">\(E[X_1\wedge M]\uparrow E[X_1]=\infty\)</span> by monotone convergence, <span class="math inline">\(\overline X_n\to\infty\)</span> almost surely. Unlike the two-sided Cauchy case, the averages have a direction of escape, but no finite population mean exists for them to estimate.</p>
+<p>For <span class="math inline">\(0&lt;\alpha&lt;1\)</span>, even the scale of an individual extreme observation explains the instability: <span class="math inline">\(P(X_1&gt;n^{1/\alpha})=1/n\)</span>, so <a href="#lem-borel-cantelli-2" class="quarto-xref">Lemma&nbsp;<span>35.2</span></a> implies <span class="math inline">\(X_n&gt;n^{1/\alpha}\)</span> infinitely often. At those indices, <span class="math display">\[
+\overline X_n\geq\frac{X_n}{n}&gt;n^{1/\alpha-1},
+\]</span> which diverges along that subsequence. The truncation proof above gives the stronger conclusion that the full sequence of averages tends to infinity.</p>
+</div>
+<p>These examples distinguish two failures. Cauchy averages retain a nondegenerate distribution at every sample size; nonnegative Pareto averages with <span class="math inline">\(\alpha\leq1\)</span> diverge to <span class="math inline">\(+\infty\)</span>. Neither contradicts the LLN, because both violate <span class="math inline">\(E|X_1|&lt;\infty\)</span>.</p>
+</section>
+<section id="sec-VI-3-6" class="level2" data-number="35.6">
+<h2 data-number="35.6" class="anchored" data-anchor-id="sec-VI-3-6"><span class="header-section-number">35.6</span> Kolmogorov’s 0–1 law</h2>
+<p>For independent random variables <span class="math inline">\(X_1,X_2,\ldots\)</span>, their tail <span class="math inline">\(\sigma\)</span>-algebra is <span class="math display">\[
+\mathcal T=\bigcap_{n=1}^{\infty}\sigma(X_n,X_{n+1},\ldots).
+\]</span> A tail event is unaffected by changing any finite initial segment. Examples include convergence of <span class="math inline">\(\overline X_n\)</span> and occurrence of <span class="math inline">\(\{X_n&gt;0\}\)</span> infinitely often.</p>
+<p>Membership in <span class="math inline">\(\mathcal T\)</span> is a measurability statement, not merely an informal invariance claim. For every <span class="math inline">\(m\)</span>, a tail event must be measurable with respect to <span class="math inline">\(X_{m+1},X_{m+2},\ldots\)</span> alone. Thus it can be decided without observing the first <span class="math inline">\(m\)</span> coordinates, no matter how large the finite value of <span class="math inline">\(m\)</span> is. Events specifying a limiting behavior generally have this property because deleting finitely many terms does not affect a limit; events specifying a value at a fixed time generally do not.</p>
+<div id="exm-VI3-averaging-tail-event" class="theorem example">
+<p><span class="theorem-title"><strong>Example 35.6 (Averaging is unchanged by a finite prefix)</strong></span> Replace <span class="math inline">\(X_1,\ldots,X_m\)</span> by arbitrary finite values <span class="math inline">\(X_1',\ldots,X_m'\)</span>. For <span class="math inline">\(n\geq m\)</span> the two averages differ by <span class="math display">\[
+\frac1n\sum_{k=1}^m(X_k-X_k'),
+\]</span> which tends to zero for every outcome where the finite summands are real. Hence changing a finite prefix cannot alter whether the averages converge or what their limit is. By contrast, <span class="math inline">\(\{X_1&gt;0\}\)</span> is not a tail event and may have any probability between zero and one.</p>
+</div>
+<div id="thm-kolmogorov-01" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 35.3 (Kolmogorov’s 0–1 law)</strong></span> If <span class="math inline">\(X_1,X_2,\ldots\)</span> are independent and <span class="math inline">\(A\in\mathcal T\)</span>, then <span class="math display">\[
+P(A)\in\{0,1\}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For every <span class="math inline">\(n\)</span>, a tail event <span class="math inline">\(A\)</span> belongs to <span class="math inline">\(\sigma(X_{n+1},X_{n+2},\ldots)\)</span> and is therefore independent of <span class="math inline">\(\sigma(X_1,\ldots,X_n)\)</span>. A monotone-class argument extends this independence from all finite-prefix <span class="math inline">\(\sigma\)</span>-algebras to <span class="math display">\[
+\sigma(X_1,X_2,\ldots).
+\]</span> But <span class="math inline">\(A\)</span> itself belongs to this <span class="math inline">\(\sigma\)</span>-algebra, so <span class="math inline">\(A\)</span> is independent of itself. Hence <span class="math display">\[
+P(A)=P(A\cap A)=P(A)^2,
+\]</span> which forces <span class="math inline">\(P(A)=0\)</span> or <span class="math inline">\(P(A)=1\)</span>.</p>
+</div>
+<p>The 0–1 law does not decide which value occurs. For the event <span class="math inline">\(\{\overline X_n\to\mu\}\)</span>, <a href="#thm-slln" class="quarto-xref">Theorem&nbsp;<span>35.2</span></a> supplies the analytic work needed to show that its probability is one. Likewise, <a href="#lem-borel-cantelli-2" class="quarto-xref">Lemma&nbsp;<span>35.2</span></a> is consistent with the 0–1 principle: occurrence infinitely often is a tail event for an independent sequence of events, while divergence of the probability sum identifies its probability as one.</p>
+<p>The independence hypothesis is indispensable. If all <span class="math inline">\(X_n\)</span> equal one Bernoulli random variable <span class="math inline">\(B\)</span>, then the tail <span class="math inline">\(\sigma\)</span>-algebra equals <span class="math inline">\(\sigma(B)\)</span> and contains <span class="math inline">\(\{B=1\}\)</span>, an event of probability strictly between zero and one. Independence is what makes a tail event independent of every finite block and ultimately independent of itself.</p>
+<p>The next chapter studies the scaled fluctuations <span class="math inline">\(\sqrt n(\overline X_n-\mu)\)</span> rather than the convergence of <span class="math inline">\(\overline X_n\)</span> itself.</p>
+</section>
+<section id="sources-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sources-and-further-reading">Sources and further reading</h2>
+<p>Standard references for Borel–Cantelli lemmas, truncation arguments, and laws of large numbers include <span class="citation" data-cites="durrett">Durrett (<a href="#ref-durrett" role="doc-biblioref">2019</a>)</span>, <span class="citation" data-cites="williams">Williams (<a href="#ref-williams" role="doc-biblioref">1991</a>)</span>, and <span class="citation" data-cites="schilling">Schilling (<a href="#ref-schilling" role="doc-biblioref">2017</a>)</span>.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-durrett" class="csl-entry" role="listitem">
+Durrett, Rick. 2019. <em>Probability: Theory and Examples</em>. 5th ed. Cambridge University Press.
+</div>
+<div id="ref-schilling" class="csl-entry" role="listitem">
+Schilling, René L. 2017. <em>Measures, Integrals and Martingales</em>. 2nd ed. Cambridge University Press.
+</div>
+<div id="ref-williams" class="csl-entry" role="listitem">
+Williams, David. 1991. <em>Probability with Martingales</em>. Cambridge University Press.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="pagination-link" aria-label="Independence and Modes of Convergence">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="pagination-link" aria-label="Lévy Continuity and the Central Limit Theorem">
+        <span class="nav-page-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

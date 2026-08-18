@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Integration in One Variable – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" rel="next">
+<link href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html">Part 0 — Undergraduate Calculus and Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/03-integration-one-variable.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-0-3-1" id="toc-sec-0-3-1" class="nav-link active" data-scroll-target="#sec-0-3-1"><span class="header-section-number">3.1</span> Area under a curve and the Riemann integral</a></li>
+  <li><a href="#sec-0-3-2" id="toc-sec-0-3-2" class="nav-link" data-scroll-target="#sec-0-3-2"><span class="header-section-number">3.2</span> Antiderivatives and the fundamental theorem</a></li>
+  <li><a href="#sec-0-3-3" id="toc-sec-0-3-3" class="nav-link" data-scroll-target="#sec-0-3-3"><span class="header-section-number">3.3</span> Substitution and integration by parts</a></li>
+  <li><a href="#sec-0-3-4" id="toc-sec-0-3-4" class="nav-link" data-scroll-target="#sec-0-3-4"><span class="header-section-number">3.4</span> Improper integrals</a></li>
+  <li><a href="#sec-0-3-5" id="toc-sec-0-3-5" class="nav-link" data-scroll-target="#sec-0-3-5"><span class="header-section-number">3.5</span> Differentiating under the integral sign</a></li>
+  <li><a href="#sec-0-3-6" id="toc-sec-0-3-6" class="nav-link" data-scroll-target="#sec-0-3-6"><span class="header-section-number">3.6</span> Practice</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html">Part 0 — Undergraduate Calculus and Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/03-integration-one-variable.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-0-3" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Integration is the mathematics of accumulation. It answers questions such as how much area is swept out under a changing height, how much distance is traveled when speed changes, and how a small contribution repeated across an interval builds a total. The central idea is to cut an interval into short pieces, approximate the contribution on each piece by a rectangle, and add.</p>
+<p>That rectangle procedure explains what an integral means, but it is usually a poor way to obtain an exact answer. The Fundamental Theorem of Calculus connects accumulation to derivatives and turns many area problems into algebra. This chapter develops that connection, the main techniques for finding integrals, and the limits needed when an interval or an integrand is unbounded.</p>
+<section id="sec-0-3-1" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-0-3-1"><span class="header-section-number">3.1</span> Area under a curve and the Riemann integral</h2>
+<p>Imagine estimating the area of a curved region using only rectangles. A wide rectangle is a rough approximation because the curve changes across its base. Cutting the base into more pieces produces thinner rectangles, and their total area usually follows the curve more closely. The integral is the number approached by these rectangle totals as the widest piece becomes arbitrarily thin.</p>
+<div id="exm-P03-rectangle-estimate" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.1 (Four rectangles under a parabola)</strong></span> Estimate the area represented by <span class="math display">\[
+\int_0^1 x^2\,dx
+\]</span> using four equal subintervals and the right endpoint of each subinterval as the rectangle height.</p>
+<p>The interval has length <span class="math display">\[
+1-0=1,
+\]</span> so each of the four rectangles has width <span class="math display">\[
+\Delta x=\frac{1-0}{4}=\frac14.
+\]</span> The subintervals are <span class="math display">\[
+\left[0,\frac14\right],\quad
+\left[\frac14,\frac12\right],\quad
+\left[\frac12,\frac34\right],\quad
+\left[\frac34,1\right].
+\]</span> Their right endpoints are <span class="math display">\[
+x_1^*=\frac14,\qquad
+x_2^*=\frac12,\qquad
+x_3^*=\frac34,\qquad
+x_4^*=1.
+\]</span> The corresponding heights are <span class="math display">\[
+f\!\left(\frac14\right)=\left(\frac14\right)^2=\frac1{16},
+\]</span> <span class="math display">\[
+f\!\left(\frac12\right)=\left(\frac12\right)^2=\frac14,
+\]</span> <span class="math display">\[
+f\!\left(\frac34\right)=\left(\frac34\right)^2=\frac9{16},
+\]</span> and <span class="math display">\[
+f(1)=1^2=1.
+\]</span> Therefore the rectangle estimate is <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^4 f(x_i^*)\,\Delta x_i
+&amp;=\frac1{16}\cdot\frac14
++\frac14\cdot\frac14
++\frac9{16}\cdot\frac14
++1\cdot\frac14\\
+&amp;=\frac1{64}+\frac4{64}+\frac9{64}+\frac{16}{64}\\
+&amp;=\frac{30}{64}\\
+&amp;=\frac{15}{32}\\
+&amp;=0.46875.
+\end{aligned}
+\]</span> Because the function increases across the interval, each right-endpoint rectangle lies above the graph except at its right edge. The estimate is therefore larger than the exact area, which will be computed in <a href="#exm-P03-ftc-recomputes-area" class="quarto-xref">Example&nbsp;<span>3.3</span></a>.</p>
+</div>
+<p>To describe arbitrary rectangles, first choose points that cut the interval into pieces.</p>
+<div id="def-P03-riemann-integral" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3.1 (Riemann integral)</strong></span> A <strong>partition</strong> of <span class="math inline">\([a,b]\)</span> is a finite ordered collection <span class="math display">\[
+a=x_0&lt;x_1&lt;\cdots&lt;x_n=b.
+\]</span> The width of the <span class="math inline">\(i\)</span>th subinterval is <span class="math display">\[
+\Delta x_i=x_i-x_{i-1},
+\]</span> and a sample point <span class="math inline">\(x_i^*\)</span> is chosen in <span class="math inline">\([x_{i-1},x_i]\)</span>. The resulting <strong>Riemann sum</strong> is <span class="math display">\[
+\sum_{i=1}^n f(x_i^*)\,\Delta x_i.
+\]</span> The <strong>mesh</strong> of the partition is the width of its widest subinterval, <span class="math display">\[
+\max_{1\le i\le n}\Delta x_i.
+\]</span> If every Riemann sum approaches the same finite number as the mesh approaches zero, independently of the partitions and sample points, that number is the <strong>Riemann integral</strong> of <span class="math inline">\(f\)</span> on <span class="math inline">\([a,b]\)</span> and is written <span class="math display">\[
+\int_a^b f(x)\,dx.
+\]</span> The function is then called <strong>Riemann integrable</strong> on <span class="math inline">\([a,b]\)</span>.</p>
+</div>
+<p>This definition is used to turn increasingly fine local rectangle approximations into one exact accumulated total.</p>
+<div id="fig-riemann-rectangles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-riemann-rectangles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/riemann-rectangles.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-riemann-rectangles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Rectangles over a partition of <span class="math inline">\([a,b]\)</span>; refining the partition drives the total rectangle area to the area under the graph.
+</figcaption>
+</figure>
+</div>
+<p>The sample point determines the rectangle height, while the subinterval determines its width. The product <span class="math inline">\(f(x_i^*)\Delta x_i\)</span> is its signed area. Positive heights contribute positively and negative heights contribute negatively. When the widths are equal, each width is <span class="math inline">\((b-a)/n\)</span>, but unequal widths are allowed and are often useful.</p>
+<p>The notation records every part of the construction. In <span class="math display">\[
+\int_a^b f(x)\,dx,
+\]</span> the stretched letter <span class="math inline">\(\int\)</span> signals accumulation, <span class="math inline">\(a\)</span> is the lower limit, <span class="math inline">\(b\)</span> is the upper limit, <span class="math inline">\(f(x)\)</span> is the integrand, and <span class="math inline">\(dx\)</span> names the variable whose interval is being divided. The letter used for that variable has no effect on the value. For example, <span class="math display">\[
+\int_0^1 x^2\,dx=\int_0^1 t^2\,dt
+\]</span> because both expressions describe the same heights over the same interval. The variable must, however, be used consistently inside one integral. The notation <span class="math inline">\(dx\)</span> also recalls the small widths <span class="math inline">\(\Delta x_i\)</span> in a Riemann sum: each contribution is a height multiplied by a width, and the integral accumulates all such contributions in the limiting process.</p>
+<div id="exm-P03-unequal-rectangle-estimate" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.2 (Rectangles with unequal widths)</strong></span> Estimate <span class="math display">\[
+\int_0^2(x+1)\,dx
+\]</span> using the partition <span class="math display">\[
+0&lt;\frac12&lt;\frac32&lt;2
+\]</span> and the right endpoint of each subinterval as its sample point. The three subintervals are <span class="math display">\[
+\left[0,\frac12\right],
+\qquad
+\left[\frac12,\frac32\right],
+\qquad
+\left[\frac32,2\right].
+\]</span> Their widths must be computed separately: <span class="math display">\[
+\Delta x_1=\frac12-0=\frac12,
+\]</span> <span class="math display">\[
+\Delta x_2=\frac32-\frac12=1,
+\]</span> and <span class="math display">\[
+\Delta x_3=2-\frac32=\frac12.
+\]</span> The right-endpoint sample points are <span class="math display">\[
+x_1^*=\frac12,
+\qquad
+x_2^*=\frac32,
+\qquad
+x_3^*=2.
+\]</span> For <span class="math inline">\(f(x)=x+1\)</span>, the rectangle heights are <span class="math display">\[
+f\!\left(\frac12\right)=\frac12+1=\frac32,
+\]</span> <span class="math display">\[
+f\!\left(\frac32\right)=\frac32+1=\frac52,
+\]</span> and <span class="math display">\[
+f(2)=2+1=3.
+\]</span> Now multiply each height by its own width before adding: <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^3 f(x_i^*)\,\Delta x_i
+&amp;=\frac32\cdot\frac12
++\frac52\cdot1
++3\cdot\frac12\\
+&amp;=\frac34+\frac52+\frac32\\
+&amp;=\frac34+\frac{10}{4}+\frac64\\
+&amp;=\frac{19}{4}\\
+&amp;=4.75.
+\end{aligned}
+\]</span> This example uses the same Riemann-sum rule as <a href="#exm-P03-rectangle-estimate" class="quarto-xref">Example&nbsp;<span>3.1</span></a>, but it shows why unequal subinterval widths cannot be replaced by one common value.</p>
+</div>
+<p>In this unequal partition, the three widths are <span class="math inline">\(1/2\)</span>, <span class="math inline">\(1\)</span>, and <span class="math inline">\(1/2\)</span>, so the mesh is <span class="math display">\[
+\max\left\{\frac12,1,\frac12\right\}=1.
+\]</span> Refining a partition means making its mesh smaller, not merely adding more partition points. A partition could contain many very short subintervals and still contain one wide subinterval. The rectangles over that wide piece would remain crude. Requiring the mesh to approach zero guarantees that every subinterval becomes short. The Riemann-integral definition also requires the same limiting value for every permitted choice of sample points. A limit obtained only from right endpoints, for example, would not yet establish the full definition.</p>
+<p>Continuous curves have no jumps or breaks on the interval, and they always admit this kind of rectangle limit.</p>
+<div id="prp-P03-integral-properties" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.1 (Basic properties of the integral)</strong></span> Every continuous function on a closed interval <span class="math inline">\([a,b]\)</span> is Riemann integrable. For integrable functions <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, constants <span class="math inline">\(c\)</span> and <span class="math inline">\(d\)</span>, and a point <span class="math inline">\(r\)</span> in <span class="math inline">\([a,b]\)</span>, the following properties hold.</p>
+<ol type="1">
+<li><strong>Linearity:</strong> <span class="math display">\[
+\int_a^b\bigl(cf(x)+dg(x)\bigr)\,dx
+=c\int_a^b f(x)\,dx+d\int_a^b g(x)\,dx.
+\]</span></li>
+<li><strong>Additivity over adjacent intervals:</strong> <span class="math display">\[
+\int_a^b f(x)\,dx
+=\int_a^r f(x)\,dx+\int_r^b f(x)\,dx.
+\]</span></li>
+<li><strong>Monotonicity:</strong> if <span class="math inline">\(f(x)\le g(x)\)</span> for every <span class="math inline">\(x\)</span> in <span class="math inline">\([a,b]\)</span>, then <span class="math display">\[
+\int_a^b f(x)\,dx\le\int_a^b g(x)\,dx.
+\]</span></li>
+<li><strong>Absolute-value bound:</strong> <span class="math display">\[
+\left|\int_a^b f(x)\,dx\right|
+\le\int_a^b |f(x)|\,dx.
+\]</span></li>
+</ol>
+<p>Reversing the limits changes the sign: <span class="math display">\[
+\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx,
+\]</span> and integrating over an interval of zero length gives <span class="math display">\[
+\int_a^a f(x)\,dx=0.
+\]</span></p>
+</div>
+<p>These properties are used to split, combine, compare, and bound integrals without returning to rectangle sums.</p>
+<p>For example, suppose two integrals are already known: <span class="math display">\[
+\int_0^2 f(x)\,dx=3
+\qquad\text{and}\qquad
+\int_0^2 g(x)\,dx=-1.
+\]</span> Linearity evaluates a new combination without any antiderivatives: <span class="math display">\[
+\begin{aligned}
+\int_0^2\bigl(4f(x)-2g(x)\bigr)\,dx
+&amp;=4\int_0^2f(x)\,dx-2\int_0^2g(x)\,dx\\
+&amp;=4(3)-2(-1)\\
+&amp;=12+2\\
+&amp;=14.
+\end{aligned}
+\]</span> In symbolic form, the same rule separates a sum and moves constants outside: <span class="math display">\[
+\begin{aligned}
+\int_0^1\bigl(3x^2+2x\bigr)\,dx
+&amp;=\int_0^1 3x^2\,dx+\int_0^1 2x\,dx\\
+&amp;=3\int_0^1 x^2\,dx+2\int_0^1 x\,dx.
+\end{aligned}
+\]</span> Additivity can split an interval at a convenient point: <span class="math display">\[
+\int_0^3 f(x)\,dx
+=\int_0^1 f(x)\,dx+\int_1^3 f(x)\,dx.
+\]</span> For instance, if the two integrals on the right are <span class="math inline">\(2\)</span> and <span class="math inline">\(5\)</span>, respectively, then <span class="math display">\[
+\int_0^3f(x)\,dx=2+5=7,
+\]</span> and reversing the endpoints gives <span class="math display">\[
+\int_3^0f(x)\,dx=-\int_0^3f(x)\,dx=-7.
+\]</span></p>
+<p>Monotonicity also produces numerical bounds. If <span class="math display">\[
+2\le h(x)\le5
+\]</span> throughout <span class="math inline">\([1,4]\)</span>, then integrating all three parts gives <span class="math display">\[
+\int_1^4 2\,dx\le\int_1^4h(x)\,dx\le\int_1^4 5\,dx.
+\]</span> The two constant integrals are rectangle areas: <span class="math display">\[
+\int_1^4 2\,dx=2(4-1)=6
+\]</span> and <span class="math display">\[
+\int_1^4 5\,dx=5(4-1)=15.
+\]</span> Thus <span class="math display">\[
+6\le\int_1^4h(x)\,dx\le15.
+\]</span> This conclusion does not require knowing a formula for <span class="math inline">\(h\)</span>.</p>
+<div id="rem-P03-signed-area" class="proof remark">
+<p><span class="proof-title"><em>Remark 3.1</em> (⚠️ Area below the axis is signed). </span>The ordinary geometric area of a region is nonnegative, but an integral records signed area. If <span class="math inline">\(f(x)=-2\)</span> on <span class="math inline">\([0,3]\)</span>, then each rectangle has height <span class="math inline">\(-2\)</span>, and <span class="math display">\[
+\int_0^3 -2\,dx=(-2)(3-0)=-6.
+\]</span> The geometric area of the rectangle is <span class="math inline">\(6\)</span>, whereas its integral is <span class="math inline">\(-6\)</span>.</p>
+</div>
+<p>The construction above is made fully rigorous in <a href="../01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="quarto-xref"><span>Chapter 11</span></a>. It is replaced by a stronger construction in <a href="../03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="quarto-xref"><span>Chapter 18</span></a>, which opens by explaining exactly which limitations of Riemann integration require that replacement.</p>
+</section>
+<section id="sec-0-3-2" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-0-3-2"><span class="header-section-number">3.2</span> Antiderivatives and the fundamental theorem</h2>
+<p>Rectangle sums explain an integral, but computing a limit of sums for every new curve would be slow. Derivatives provide a shortcut. If differentiating a function produces the integrand, then the original function can be used to calculate the accumulated total directly.</p>
+<div id="def-P03-antiderivative" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3.2 (Antiderivative)</strong></span> An <strong>antiderivative</strong> of <span class="math inline">\(f\)</span> on an interval is a function <span class="math inline">\(F\)</span> satisfying <span class="math display">\[
+F'(x)=f(x)
+\]</span> throughout that interval. All antiderivatives of the same function differ by a constant, recorded as <span class="math display">\[
+\int f(x)\,dx=F(x)+C.
+\]</span> The expression on the left is called an <strong>indefinite integral</strong>, and <span class="math inline">\(C\)</span> is the <strong>constant of integration</strong>.</p>
+</div>
+<p>Antiderivatives are used to reverse differentiation and, through the Fundamental Theorem, evaluate definite integrals.</p>
+<p>The constant is necessary because differentiating any constant gives zero. For example, <span class="math display">\[
+\frac{d}{dx}(x^2)=2x,
+\]</span> <span class="math display">\[
+\frac{d}{dx}(x^2+5)=2x+0=2x,
+\]</span> and <span class="math display">\[
+\frac{d}{dx}(x^2-11)=2x-0=2x.
+\]</span> Thus <span class="math display">\[
+\int 2x\,dx=x^2+C.
+\]</span></p>
+<p>The Fundamental Theorem is remarkable because it says that the two central operations of calculus undo each other. Accumulating a function and then differentiating returns the function, while finding an antiderivative and subtracting its endpoint values gives the accumulated area. Exact areas can therefore be computed without explicitly taking a limit of rectangle sums.</p>
+<div id="thm-P03-ftc" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3.1 (Fundamental Theorem of Calculus)</strong></span> Let <span class="math inline">\(f\)</span> be continuous on <span class="math inline">\([a,b]\)</span>.</p>
+<ol type="1">
+<li><p><strong>Differentiating an accumulation:</strong> if <span class="math display">\[
+A(x)=\int_a^x f(t)\,dt,
+\]</span> then <span class="math display">\[
+A'(x)=\frac{d}{dx}\int_a^x f(t)\,dt=f(x).
+\]</span> In words, the derivative of the amount accumulated up to the moving endpoint is the current value of the function.</p></li>
+<li><p><strong>Evaluating by an antiderivative:</strong> if <span class="math inline">\(F'(x)=f(x)\)</span> on <span class="math inline">\([a,b]\)</span>, then <span class="math display">\[
+\int_a^b f(x)\,dx=F(b)-F(a).
+\]</span> The notation <span class="math display">\[
+[F(x)]_a^b=F(b)-F(a)
+\]</span> abbreviates this endpoint subtraction. In words, a definite integral equals the change in any antiderivative from the lower endpoint to the upper endpoint.</p></li>
+</ol>
+</div>
+<p>The first direction is used to differentiate functions defined by accumulation; the second is used to compute exact definite integrals.</p>
+<div id="exm-P03-ftc-recomputes-area" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.3 (Recomputing the area under the parabola)</strong></span> Compute the integral estimated by four rectangles in <a href="#exm-P03-rectangle-estimate" class="quarto-xref">Example&nbsp;<span>3.1</span></a>: <span class="math display">\[
+\int_0^1 x^2\,dx.
+\]</span> The power rule for derivatives gives <span class="math display">\[
+\frac{d}{dx}\left(\frac{x^3}{3}\right)
+=\frac13\cdot 3x^2
+=x^2,
+\]</span> so an antiderivative is <span class="math display">\[
+F(x)=\frac{x^3}{3}.
+\]</span> The second direction of <a href="#thm-P03-ftc" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a> gives <span class="math display">\[
+\begin{aligned}
+\int_0^1 x^2\,dx
+&amp;=\left[\frac{x^3}{3}\right]_0^1\\
+&amp;=\frac{1^3}{3}-\frac{0^3}{3}\\
+&amp;=\frac13-0\\
+&amp;=\frac13.
+\end{aligned}
+\]</span> The four-rectangle estimate was <span class="math inline">\(15/32\)</span>. Its excess over the exact value is <span class="math display">\[
+\begin{aligned}
+\frac{15}{32}-\frac13
+&amp;=\frac{45}{96}-\frac{32}{96}\\
+&amp;=\frac{13}{96}.
+\end{aligned}
+\]</span> The estimate is larger, as expected for right-endpoint rectangles under an increasing curve.</p>
+</div>
+<div id="exm-P03-ftc-accumulation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.4 (Differentiating an accumulation function)</strong></span> Define <span class="math display">\[
+F(x)=\int_1^{x^2}\log t\,dt
+\]</span> for <span class="math inline">\(x\ne0\)</span>. The upper endpoint is itself a function of <span class="math inline">\(x\)</span>, so introduce <span class="math display">\[
+G(u)=\int_1^u\log t\,dt.
+\]</span> Then <span class="math display">\[
+F(x)=G(x^2).
+\]</span> The first direction of <a href="#thm-P03-ftc" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a> gives <span class="math display">\[
+G'(u)=\log u.
+\]</span> Apply the chain rule one factor at a time: <span class="math display">\[
+\begin{aligned}
+F'(x)
+&amp;=G'(x^2)\frac{d}{dx}(x^2)\\
+&amp;=G'(x^2)(2x)\\
+&amp;=\log(x^2)(2x)\\
+&amp;=2x\log(x^2).
+\end{aligned}
+\]</span> To check the calculation, use the antiderivative <span class="math display">\[
+\int\log t\,dt=t\log t-t+C.
+\]</span> Then <span class="math display">\[
+\begin{aligned}
+F(x)
+&amp;=\left[t\log t-t\right]_1^{x^2}\\
+&amp;=\bigl(x^2\log(x^2)-x^2\bigr)-\bigl(1\log 1-1\bigr)\\
+&amp;=x^2\log(x^2)-x^2-(0-1)\\
+&amp;=x^2\log(x^2)-x^2+1.
+\end{aligned}
+\]</span> Differentiating this expression gives <span class="math display">\[
+\begin{aligned}
+F'(x)
+&amp;=\frac{d}{dx}\bigl(x^2\log(x^2)\bigr)-\frac{d}{dx}(x^2)+\frac{d}{dx}(1)\\
+&amp;=\left(2x\log(x^2)+x^2\frac{2x}{x^2}\right)-2x+0\\
+&amp;=2x\log(x^2)+2x-2x\\
+&amp;=2x\log(x^2).
+\end{aligned}
+\]</span></p>
+</div>
+<p>The derivative rules from <a href="02-limits-continuity-derivatives.html" class="quarto-xref"><span>Chapter 2</span></a> produce a table of antiderivatives that serves as the starting point for most calculations.</p>
+<div id="prp-P03-standard-antiderivatives" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.2 (Standard antiderivatives)</strong></span> &nbsp;</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Integrand <span class="math inline">\(f(x)\)</span></th>
+<th>Antiderivative <span class="math inline">\(F(x)+C\)</span></th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x^r\)</span></td>
+<td><span class="math inline">\(x^{r+1}/(r+1)+C\)</span></td>
+<td><span class="math inline">\(r\ne-1\)</span>, on an interval where defined</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(1/x\)</span></td>
+<td><span class="math inline">\(\log|x|+C\)</span></td>
+<td><span class="math inline">\(x\ne0\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(e^x\)</span></td>
+<td><span class="math inline">\(e^x+C\)</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(a^x\)</span></td>
+<td><span class="math inline">\(a^x/\log a+C\)</span></td>
+<td><span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\ne1\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\cos x\)</span></td>
+<td><span class="math inline">\(\sin x+C\)</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\sin x\)</span></td>
+<td><span class="math inline">\(-\cos x+C\)</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sec^2x\)</span></td>
+<td><span class="math inline">\(\tan x+C\)</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(1/(1+x^2)\)</span></td>
+<td><span class="math inline">\(\arctan x+C\)</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(1/\sqrt{1-x^2}\)</span></td>
+<td><span class="math inline">\(\arcsin x+C\)</span></td>
+<td><span class="math inline">\(|x|&lt;1\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This table is used by matching an integrand to a known derivative, sometimes after algebra or one of the transformations in the next section.</p>
+<div id="exm-P03-antiderivative-sum" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.5 (An antiderivative of a sum)</strong></span> Find an antiderivative of <span class="math display">\[
+3x^2+4e^x.
+\]</span> Integrate the two terms separately and keep their constant factors: <span class="math display">\[
+\begin{aligned}
+\int(3x^2+4e^x)\,dx
+&amp;=3\int x^2\,dx+4\int e^x\,dx\\
+&amp;=3\left(\frac{x^3}{3}\right)+4e^x+C\\
+&amp;=x^3+4e^x+C.
+\end{aligned}
+\]</span> Differentiate the result to check both terms: <span class="math display">\[
+\begin{aligned}
+\frac{d}{dx}(x^3+4e^x+C)
+&amp;=3x^2+4e^x+0\\
+&amp;=3x^2+4e^x.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="exm-P03-antiderivative-log-trig" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.6 (Combining logarithmic and trigonometric entries)</strong></span> On an interval that does not contain zero, find <span class="math display">\[
+\int\left(\frac2x-\sin x\right)\,dx.
+\]</span> Separate the terms: <span class="math display">\[
+\begin{aligned}
+\int\left(\frac2x-\sin x\right)\,dx
+&amp;=2\int\frac1x\,dx-\int\sin x\,dx\\
+&amp;=2\log|x|-(-\cos x)+C\\
+&amp;=2\log|x|+\cos x+C.
+\end{aligned}
+\]</span> The derivative check is <span class="math display">\[
+\begin{aligned}
+\frac{d}{dx}\bigl(2\log|x|+\cos x+C\bigr)
+&amp;=\frac2x-\sin x+0\\
+&amp;=\frac2x-\sin x.
+\end{aligned}
+\]</span></p>
+</div>
+<p>For a definite integral, the constant of integration cancels: <span class="math display">\[
+\begin{aligned}
+[(F(x)+C)]_a^b
+&amp;=(F(b)+C)-(F(a)+C)\\
+&amp;=F(b)+C-F(a)-C\\
+&amp;=F(b)-F(a).
+\end{aligned}
+\]</span> There is therefore no need to write <span class="math inline">\(C\)</span> when evaluating a definite integral.</p>
+<p>An indefinite integral and a definite integral answer different questions. The indefinite expression <span class="math display">\[
+\int(2x+1)\,dx
+\]</span> asks for every function whose derivative is <span class="math inline">\(2x+1\)</span>. Term-by-term antidifferentiation gives <span class="math display">\[
+\begin{aligned}
+\int(2x+1)\,dx
+&amp;=2\int x\,dx+\int1\,dx\\
+&amp;=2\left(\frac{x^2}{2}\right)+x+C\\
+&amp;=x^2+x+C.
+\end{aligned}
+\]</span> This answer is a family of functions. In contrast, the definite integral <span class="math display">\[
+\int_1^3(2x+1)\,dx
+\]</span> asks for one accumulated number. Using <span class="math inline">\(F(x)=x^2+x\)</span> gives <span class="math display">\[
+\begin{aligned}
+\int_1^3(2x+1)\,dx
+&amp;=[x^2+x]_1^3\\
+&amp;=(3^2+3)-(1^2+1)\\
+&amp;=(9+3)-(1+1)\\
+&amp;=12-2\\
+&amp;=10.
+\end{aligned}
+\]</span> Reversing the direction reverses the endpoint subtraction: <span class="math display">\[
+\begin{aligned}
+\int_3^1(2x+1)\,dx
+&amp;=[x^2+x]_3^1\\
+&amp;=(1^2+1)-(3^2+3)\\
+&amp;=2-12\\
+&amp;=-10.
+\end{aligned}
+\]</span> Splitting at an intermediate point gives the same original total. The first piece is <span class="math display">\[
+\begin{aligned}
+\int_1^2(2x+1)\,dx
+&amp;=[x^2+x]_1^2\\
+&amp;=(4+2)-(1+1)\\
+&amp;=6-2\\
+&amp;=4,
+\end{aligned}
+\]</span> and the second piece is <span class="math display">\[
+\begin{aligned}
+\int_2^3(2x+1)\,dx
+&amp;=[x^2+x]_2^3\\
+&amp;=(9+3)-(4+2)\\
+&amp;=12-6\\
+&amp;=6.
+\end{aligned}
+\]</span> Adding them produces <span class="math display">\[
+4+6=10,
+\]</span> which agrees with the direct calculation over the whole interval.</p>
+<p>For example, the table gives <span class="math display">\[
+\begin{aligned}
+\int_0^{\pi/2}\cos x\,dx
+&amp;=[\sin x]_0^{\pi/2}\\
+&amp;=\sin(\pi/2)-\sin 0\\
+&amp;=1-0\\
+&amp;=1,
+\end{aligned}
+\]</span> and <span class="math display">\[
+\begin{aligned}
+\int_0^1\frac{1}{1+x^2}\,dx
+&amp;=[\arctan x]_0^1\\
+&amp;=\arctan 1-\arctan 0\\
+&amp;=\frac{\pi}{4}-0\\
+&amp;=\frac{\pi}{4}.
+\end{aligned}
+\]</span></p>
+<div id="rem-P03-log-absolute-value" class="proof remark">
+<p><span class="proof-title"><em>Remark 3.2</em> (⚠️ Keep the absolute value). </span>On any interval that does not cross zero, <span class="math display">\[
+\int\frac1x\,dx=\log|x|+C,
+\]</span> not merely <span class="math inline">\(\log x+C\)</span>. For negative <span class="math inline">\(x\)</span>, <span class="math display">\[
+\frac{d}{dx}\log|x|=\frac1{|x|}\frac{d}{dx}|x|
+=\frac1{-x}(-1)
+=\frac1x.
+\]</span></p>
+</div>
+<p>Symmetry often removes half the work. If <span class="math inline">\(f\)</span> is even and integrable on <span class="math inline">\([-a,a]\)</span>, then <span class="math display">\[
+\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx.
+\]</span> For example, <span class="math display">\[
+\begin{aligned}
+\int_{-2}^2 x^2\,dx
+&amp;=2\int_0^2 x^2\,dx\\
+&amp;=2\left[\frac{x^3}{3}\right]_0^2\\
+&amp;=2\left(\frac{2^3}{3}-\frac{0^3}{3}\right)\\
+&amp;=2\left(\frac83-0\right)\\
+&amp;=\frac{16}{3}.
+\end{aligned}
+\]</span> If <span class="math inline">\(f\)</span> is odd, its integral over <span class="math inline">\([-a,a]\)</span> is zero. Thus <span class="math display">\[
+\begin{aligned}
+\int_{-3}^3 (x^3+x)\,dx
+&amp;=\left[\frac{x^4}{4}+\frac{x^2}{2}\right]_{-3}^3\\
+&amp;=\left(\frac{3^4}{4}+\frac{3^2}{2}\right)
+-\left(\frac{(-3)^4}{4}+\frac{(-3)^2}{2}\right)\\
+&amp;=\left(\frac{81}{4}+\frac92\right)
+-\left(\frac{81}{4}+\frac92\right)\\
+&amp;=0,
+\end{aligned}
+\]</span> because replacing <span class="math inline">\(x\)</span> by <span class="math inline">\(-x\)</span> gives <span class="math display">\[
+(-x)^3+(-x)=-x^3-x=-(x^3+x).
+\]</span></p>
+</section>
+<section id="sec-0-3-3" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-0-3-3"><span class="header-section-number">3.3</span> Substitution and integration by parts</h2>
+<p>The standard table does not directly match every integrand. Two reversal rules enlarge its reach. Substitution is designed for a composition in which an inner function and its derivative both appear. Integration by parts is designed for a product in which differentiating one factor makes that factor simpler.</p>
+<p>These techniques are not new definitions of integration. Each rewrites an integral into another one with the same value but a more recognizable form.</p>
+<div id="prp-P03-substitution" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.3 (Substitution rule)</strong></span> Substitution reverses the chain rule. If <span class="math inline">\(u=g(x)\)</span>, then <span class="math display">\[
+du=g'(x)\,dx
+\]</span> and <span class="math display">\[
+\int f(g(x))g'(x)\,dx=\int f(u)\,du.
+\]</span> For definite integrals, change the bounds with the variable: <span class="math display">\[
+\int_a^b f(g(x))g'(x)\,dx
+=\int_{g(a)}^{g(b)}f(u)\,du.
+\]</span> This formula already accounts for orientation; no separate sign adjustment is needed when <span class="math inline">\(g(a)&gt;g(b)\)</span>.</p>
+</div>
+<p>This rule is used when naming the inner expression turns a composite integrand into a standard one.</p>
+<div id="exm-P03-substitution-bounds" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.7 (Substitution with transformed bounds)</strong></span> Evaluate <span class="math display">\[
+\int_0^1 2x e^{x^2}\,dx.
+\]</span> The exponential contains the inner expression <span class="math inline">\(x^2\)</span>, whose derivative <span class="math inline">\(2x\)</span> also appears. Set <span class="math display">\[
+u=x^2.
+\]</span> Then <span class="math display">\[
+du=2x\,dx.
+\]</span> Transform each endpoint using the same equation: <span class="math display">\[
+x=0\quad\Longrightarrow\quad u=0^2=0,
+\]</span> and <span class="math display">\[
+x=1\quad\Longrightarrow\quad u=1^2=1.
+\]</span> Therefore <span class="math display">\[
+\begin{aligned}
+\int_0^1 2x e^{x^2}\,dx
+&amp;=\int_0^1 e^u\,du\\
+&amp;=[e^u]_0^1\\
+&amp;=e^1-e^0\\
+&amp;=e-1.
+\end{aligned}
+\]</span> Changing the bounds removes any need to return to the variable <span class="math inline">\(x\)</span>.</p>
+</div>
+<div id="exm-P03-substitution-square-root" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.8 (A square-root substitution with new bounds)</strong></span> Evaluate <span class="math display">\[
+\int_0^2\frac{x}{\sqrt{x^2+1}}\,dx.
+\]</span> The expression inside the square root is <span class="math inline">\(x^2+1\)</span>, and its derivative contributes the factor <span class="math inline">\(x\)</span>. Set <span class="math display">\[
+u=x^2+1.
+\]</span> Differentiate both sides: <span class="math display">\[
+du=2x\,dx.
+\]</span> Solve for the factor that occurs in the integral: <span class="math display">\[
+x\,dx=\frac12\,du.
+\]</span> Transform the bounds: <span class="math display">\[
+x=0\quad\Longrightarrow\quad u=0^2+1=1,
+\]</span> and <span class="math display">\[
+x=2\quad\Longrightarrow\quad u=2^2+1=5.
+\]</span> Now every occurrence of <span class="math inline">\(x\)</span> has been replaced: <span class="math display">\[
+\begin{aligned}
+\int_0^2\frac{x}{\sqrt{x^2+1}}\,dx
+&amp;=\frac12\int_1^5 u^{-1/2}\,du\\
+&amp;=\frac12\left[\frac{u^{1/2}}{1/2}\right]_1^5\\
+&amp;=\frac12[2\sqrt{u}]_1^5\\
+&amp;=[\sqrt{u}]_1^5\\
+&amp;=\sqrt5-\sqrt1\\
+&amp;=\sqrt5-1.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="rem-P03-substitution-bounds" class="proof remark">
+<p><span class="proof-title"><em>Remark 3.3</em> (⚠️ Do not mix old variables with new bounds). </span>For a definite integral, either change the bounds to values of <span class="math inline">\(u\)</span> and finish entirely in <span class="math inline">\(u\)</span>, or find an antiderivative in <span class="math inline">\(u\)</span>, substitute back to <span class="math inline">\(x\)</span>, and then use the original bounds. Using <span class="math inline">\(u\)</span> in the integrand with bounds that are still values of <span class="math inline">\(x\)</span> mixes two different coordinate systems.</p>
+</div>
+<div id="prp-P03-integration-by-parts" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.4 (Integration by parts)</strong></span> Integration by parts reverses the product rule: <span class="math display">\[
+\int u\,dv=uv-\int v\,du.
+\]</span> In function notation, <span class="math display">\[
+\int u(x)v'(x)\,dx
+=u(x)v(x)-\int u'(x)v(x)\,dx.
+\]</span> On a finite interval, <span class="math display">\[
+\int_a^b u(x)v'(x)\,dx
+=[u(x)v(x)]_a^b-
+\int_a^b u'(x)v(x)\,dx.
+\]</span> For improper integrals, apply the identity on finite intervals and then take the relevant limits; boundary terms must be checked rather than discarded automatically.</p>
+</div>
+<p>This rule is used for a product when one factor becomes simpler after differentiation and the other can be integrated.</p>
+<div id="exm-P03-integration-by-parts" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.9 (Integrating <span class="math inline">\(xe^{-x}\)</span>)</strong></span> Compute <span class="math display">\[
+\int xe^{-x}\,dx.
+\]</span> Choose the factor that simplifies when differentiated as <span class="math display">\[
+u=x,
+\]</span> and put the remaining factor into <span class="math display">\[
+dv=e^{-x}\,dx.
+\]</span> Then <span class="math display">\[
+du=dx
+\]</span> and <span class="math display">\[
+v=\int e^{-x}\,dx=-e^{-x}.
+\]</span> Applying <a href="#prp-P03-integration-by-parts" class="quarto-xref">Proposition&nbsp;<span>3.4</span></a> gives <span class="math display">\[
+\begin{aligned}
+\int xe^{-x}\,dx
+&amp;=x(-e^{-x})-\int(-e^{-x})\,dx\\
+&amp;=-xe^{-x}+\int e^{-x}\,dx\\
+&amp;=-xe^{-x}-e^{-x}+C\\
+&amp;=-(x+1)e^{-x}+C.
+\end{aligned}
+\]</span> A differentiation check gives <span class="math display">\[
+\begin{aligned}
+\frac{d}{dx}\left[-(x+1)e^{-x}\right]
+&amp;=-\left(1\cdot e^{-x}+(x+1)(-e^{-x})\right)\\
+&amp;=-e^{-x}+(x+1)e^{-x}\\
+&amp;=(-1+x+1)e^{-x}\\
+&amp;=xe^{-x}.
+\end{aligned}
+\]</span> For example, the corresponding improper integral is <span class="math display">\[
+\begin{aligned}
+\int_0^\infty xe^{-x}\,dx
+&amp;=\lim_{b\to\infty}\int_0^b xe^{-x}\,dx\\
+&amp;=\lim_{b\to\infty}\left[-(x+1)e^{-x}\right]_0^b\\
+&amp;=\lim_{b\to\infty}\left(-(b+1)e^{-b}-(-(0+1)e^0)\right)\\
+&amp;=\lim_{b\to\infty}\left(-(b+1)e^{-b}+1\right)\\
+&amp;=0+1\\
+&amp;=1,
+\end{aligned}
+\]</span> because <span class="math inline">\((b+1)e^{-b}\to0\)</span>.</p>
+</div>
+<div id="exm-P03-integration-by-parts-twice" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.10 (Applying integration by parts twice)</strong></span> Compute <span class="math display">\[
+\int x^2e^{-x}\,dx.
+\]</span> For the first application, choose <span class="math display">\[
+u=x^2,
+\qquad
+dv=e^{-x}\,dx.
+\]</span> Then <span class="math display">\[
+du=2x\,dx,
+\qquad
+v=-e^{-x}.
+\]</span> Substitute into the rule: <span class="math display">\[
+\begin{aligned}
+\int x^2e^{-x}\,dx
+&amp;=x^2(-e^{-x})-\int(-e^{-x})(2x\,dx)\\
+&amp;=-x^2e^{-x}+2\int xe^{-x}\,dx.
+\end{aligned}
+\]</span> The remaining integral still contains a product. Apply the rule again with <span class="math display">\[
+u=x,
+\qquad
+dv=e^{-x}\,dx,
+\]</span> so that <span class="math display">\[
+du=dx,
+\qquad
+v=-e^{-x}.
+\]</span> Thus <span class="math display">\[
+\begin{aligned}
+\int xe^{-x}\,dx
+&amp;=x(-e^{-x})-\int(-e^{-x})\,dx\\
+&amp;=-xe^{-x}+\int e^{-x}\,dx\\
+&amp;=-xe^{-x}-e^{-x}+C.
+\end{aligned}
+\]</span> Insert this result into the first calculation: <span class="math display">\[
+\begin{aligned}
+\int x^2e^{-x}\,dx
+&amp;=-x^2e^{-x}+2(-xe^{-x}-e^{-x})+C\\
+&amp;=-x^2e^{-x}-2xe^{-x}-2e^{-x}+C\\
+&amp;=-(x^2+2x+2)e^{-x}+C.
+\end{aligned}
+\]</span> Differentiate the result to check every term: <span class="math display">\[
+\begin{aligned}
+\frac{d}{dx}\left[-(x^2+2x+2)e^{-x}\right]
+&amp;=-(2x+2)e^{-x}+(x^2+2x+2)e^{-x}\\
+&amp;=(-2x-2+x^2+2x+2)e^{-x}\\
+&amp;=x^2e^{-x}.
+\end{aligned}
+\]</span></p>
+</div>
+</section>
+<section id="sec-0-3-4" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-0-3-4"><span class="header-section-number">3.4</span> Improper integrals</h2>
+<p>So far, every interval has had two finite endpoints and every integrand has stayed finite throughout it. Many useful integrals fail one of those conditions. An interval may continue forever, or a function may grow without bound near an endpoint or inside the interval.</p>
+<p>An improper integral handles such a case by first stopping short of the problematic location. This creates an ordinary definite integral. The stopping point is then moved toward the infinite endpoint or vertical asymptote, and convergence means that the resulting values approach a finite number.</p>
+<div id="def-P03-improper-integral" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3.3 (Improper integral)</strong></span> For an unbounded interval to the right, define <span class="math display">\[
+\int_a^\infty f(x)\,dx
+=\lim_{b\to\infty}\int_a^b f(x)\,dx
+\]</span> when the limit exists and is finite. For an unbounded interval to the left, define <span class="math display">\[
+\int_{-\infty}^b f(x)\,dx
+=\lim_{a\to-\infty}\int_a^b f(x)\,dx.
+\]</span></p>
+<p>If <span class="math inline">\(f\)</span> has a vertical asymptote at the right endpoint <span class="math inline">\(b\)</span>, define <span class="math display">\[
+\int_a^b f(x)\,dx
+=\lim_{c\to b^-}\int_a^c f(x)\,dx.
+\]</span> If the asymptote is at the left endpoint <span class="math inline">\(a\)</span>, define <span class="math display">\[
+\int_a^b f(x)\,dx
+=\lim_{c\to a^+}\int_c^b f(x)\,dx.
+\]</span> If an integrand is singular at an interior point <span class="math inline">\(r\)</span>, split the interval there: <span class="math display">\[
+\int_a^b f(x)\,dx
+=\int_a^r f(x)\,dx+\int_r^b f(x)\,dx,
+\]</span> and require both one-sided improper integrals to converge.</p>
+<p>For the whole real line, choose any finite splitting point <span class="math inline">\(c\)</span> and define <span class="math display">\[
+\int_{-\infty}^{\infty}f(x)\,dx
+=\int_{-\infty}^c f(x)\,dx
++\int_c^{\infty}f(x)\,dx,
+\]</span> provided both limits converge independently. An improper integral is <strong>convergent</strong> if all required limits exist and are finite; otherwise it is <strong>divergent</strong>.</p>
+</div>
+<p>This definition is used to replace every infinite endpoint or unbounded value by a one-sided limit that can be checked separately. Independent limits matter because cancellation between two divergent pieces does not create a convergent improper integral.</p>
+<p>The powers <span class="math inline">\(x^{-p}\)</span> provide the two benchmark tests for behavior far from zero and near zero.</p>
+<div id="prp-P03-power-integrals" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.5 (Power improper integrals)</strong></span> For a real number <span class="math inline">\(p\)</span>, <span class="math display">\[
+\int_1^\infty x^{-p}\,dx
+\]</span> converges exactly when <span class="math inline">\(p&gt;1\)</span>. When it converges, <span class="math display">\[
+\int_1^\infty x^{-p}\,dx=\frac1{p-1}.
+\]</span> At the other endpoint, <span class="math display">\[
+\int_0^1 x^{-p}\,dx
+\]</span> converges exactly when <span class="math inline">\(p&lt;1\)</span>. When it converges, <span class="math display">\[
+\int_0^1 x^{-p}\,dx=\frac1{1-p}.
+\]</span></p>
+</div>
+<p>These formulas are used as benchmarks for deciding whether other nonnegative integrands are small enough near an improper endpoint.</p>
+<p>For the integral extending to infinity, first suppose <span class="math inline">\(p\ne1\)</span>. Stop at a finite number <span class="math inline">\(b&gt;1\)</span>: <span class="math display">\[
+\begin{aligned}
+\int_1^b x^{-p}\,dx
+&amp;=\left[\frac{x^{1-p}}{1-p}\right]_1^b\\
+&amp;=\frac{b^{1-p}}{1-p}-\frac{1^{1-p}}{1-p}\\
+&amp;=\frac{b^{1-p}-1}{1-p}.
+\end{aligned}
+\]</span> If <span class="math inline">\(p&gt;1\)</span>, then <span class="math inline">\(p-1&gt;0\)</span> and <span class="math display">\[
+b^{1-p}=\frac1{b^{p-1}}\longrightarrow0.
+\]</span> Consequently, <span class="math display">\[
+\begin{aligned}
+\int_1^\infty x^{-p}\,dx
+&amp;=\lim_{b\to\infty}\frac{b^{1-p}-1}{1-p}\\
+&amp;=\frac{0-1}{1-p}\\
+&amp;=\frac{-1}{1-p}\\
+&amp;=\frac1{p-1}.
+\end{aligned}
+\]</span> If <span class="math inline">\(p&lt;1\)</span>, then <span class="math inline">\(1-p&gt;0\)</span> and <span class="math display">\[
+b^{1-p}\longrightarrow\infty,
+\]</span> so <span class="math display">\[
+\frac{b^{1-p}-1}{1-p}\longrightarrow\infty.
+\]</span> The integral diverges. The remaining case is <span class="math inline">\(p=1\)</span>: <span class="math display">\[
+\begin{aligned}
+\int_1^b x^{-1}\,dx
+&amp;=[\log x]_1^b\\
+&amp;=\log b-\log1\\
+&amp;=\log b\\
+&amp;\longrightarrow\infty.
+\end{aligned}
+\]</span> This case also diverges, so convergence occurs exactly when <span class="math inline">\(p&gt;1\)</span>.</p>
+<p>For the integral near zero, first suppose <span class="math inline">\(p\ne1\)</span> and stop at a positive number <span class="math inline">\(\varepsilon&lt;1\)</span>: <span class="math display">\[
+\begin{aligned}
+\int_\varepsilon^1 x^{-p}\,dx
+&amp;=\left[\frac{x^{1-p}}{1-p}\right]_\varepsilon^1\\
+&amp;=\frac{1^{1-p}}{1-p}-\frac{\varepsilon^{1-p}}{1-p}\\
+&amp;=\frac{1-\varepsilon^{1-p}}{1-p}.
+\end{aligned}
+\]</span> If <span class="math inline">\(p&lt;1\)</span>, then <span class="math inline">\(1-p&gt;0\)</span> and <span class="math display">\[
+\varepsilon^{1-p}\longrightarrow0
+\qquad\text{as }\varepsilon\to0^+.
+\]</span> Therefore <span class="math display">\[
+\begin{aligned}
+\int_0^1 x^{-p}\,dx
+&amp;=\lim_{\varepsilon\to0^+}\frac{1-\varepsilon^{1-p}}{1-p}\\
+&amp;=\frac{1-0}{1-p}\\
+&amp;=\frac1{1-p}.
+\end{aligned}
+\]</span> If <span class="math inline">\(p&gt;1\)</span>, then <span class="math inline">\(p-1&gt;0\)</span> and <span class="math display">\[
+\varepsilon^{1-p}=\frac1{\varepsilon^{p-1}}\longrightarrow\infty.
+\]</span> Both the numerator and denominator are then negative for sufficiently small <span class="math inline">\(\varepsilon\)</span>, and <span class="math display">\[
+\frac{1-\varepsilon^{1-p}}{1-p}\longrightarrow\infty.
+\]</span> The integral diverges. If <span class="math inline">\(p=1\)</span>, then <span class="math display">\[
+\begin{aligned}
+\int_\varepsilon^1 x^{-1}\,dx
+&amp;=[\log x]_\varepsilon^1\\
+&amp;=\log1-\log\varepsilon\\
+&amp;=-\log\varepsilon\\
+&amp;\longrightarrow\infty.
+\end{aligned}
+\]</span> Thus the integral near zero converges exactly when <span class="math inline">\(p&lt;1\)</span>.</p>
+<div id="exm-P03-exponential-integrals" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.11 (Two exponential improper integrals)</strong></span> First compute <span class="math display">\[
+\int_0^\infty e^{-x}\,dx.
+\]</span> Stop at a finite upper endpoint <span class="math inline">\(b\)</span> and use the antiderivative <span class="math inline">\(-e^{-x}\)</span>: <span class="math display">\[
+\begin{aligned}
+\int_0^\infty e^{-x}\,dx
+&amp;=\lim_{b\to\infty}\int_0^b e^{-x}\,dx\\
+&amp;=\lim_{b\to\infty}[-e^{-x}]_0^b\\
+&amp;=\lim_{b\to\infty}\left(-e^{-b}-(-e^0)\right)\\
+&amp;=\lim_{b\to\infty}\left(-e^{-b}+1\right)\\
+&amp;=-0+1\\
+&amp;=1.
+\end{aligned}
+\]</span></p>
+<p>Next compute <span class="math display">\[
+\int_0^\infty xe^{-x}\,dx.
+\]</span> The antiderivative found in <a href="#exm-P03-integration-by-parts" class="quarto-xref">Example&nbsp;<span>3.9</span></a> is <span class="math inline">\(-(x+1)e^{-x}\)</span>. Hence <span class="math display">\[
+\begin{aligned}
+\int_0^\infty xe^{-x}\,dx
+&amp;=\lim_{b\to\infty}\int_0^b xe^{-x}\,dx\\
+&amp;=\lim_{b\to\infty}[-(x+1)e^{-x}]_0^b\\
+&amp;=\lim_{b\to\infty}\left(-(b+1)e^{-b}-(-(0+1)e^0)\right)\\
+&amp;=\lim_{b\to\infty}\left(-(b+1)e^{-b}+1\right)\\
+&amp;=-0+1\\
+&amp;=1.
+\end{aligned}
+\]</span> In each calculation, convergence is decided only after the finite-interval integral has been evaluated and its limit has been taken.</p>
+</div>
+<p>Comparison can avoid finding an antiderivative for a complicated integrand.</p>
+<div id="prp-P03-comparison-test" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.6 (Comparison test)</strong></span> Suppose <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are nonnegative on <span class="math inline">\([a,\infty)\)</span>.</p>
+<ul>
+<li>If <span class="math inline">\(0\le f(x)\le g(x)\)</span> and <span class="math inline">\(\int_a^\infty g(x)\,dx\)</span> converges, then <span class="math inline">\(\int_a^\infty f(x)\,dx\)</span> converges.</li>
+<li>If <span class="math inline">\(0\le g(x)\le f(x)\)</span> and <span class="math inline">\(\int_a^\infty g(x)\,dx\)</span> diverges, then <span class="math inline">\(\int_a^\infty f(x)\,dx\)</span> diverges.</li>
+</ul>
+<p>The same statements hold near a finite improper endpoint when all inequalities are restricted to a sufficiently small one-sided interval near that endpoint.</p>
+</div>
+<p>This test is used to transfer a convergence verdict from a benchmark integrand to one that can be bounded above or below by it.</p>
+<p>For a convergence comparison, when <span class="math inline">\(x\ge1\)</span>, <span class="math display">\[
+0\le\frac1{x^2+1}\le\frac1{x^2}.
+\]</span> The benchmark integral satisfies <span class="math display">\[
+\begin{aligned}
+\int_1^\infty\frac1{x^2}\,dx
+&amp;=\lim_{b\to\infty}\left[-\frac1x\right]_1^b\\
+&amp;=\lim_{b\to\infty}\left(-\frac1b+1\right)\\
+&amp;=1.
+\end{aligned}
+\]</span> Therefore <span class="math display">\[
+\int_1^\infty\frac1{x^2+1}\,dx
+\]</span> converges by the first part of the comparison test.</p>
+<p>For a divergence comparison, when <span class="math inline">\(x\ge1\)</span>, the inequality <span class="math inline">\(\sqrt{x}\ge1\)</span> gives <span class="math display">\[
+\sqrt{x}+1\le2\sqrt{x}.
+\]</span> All quantities are positive, so taking reciprocals reverses the inequality: <span class="math display">\[
+\frac1{\sqrt{x}+1}\ge\frac1{2\sqrt{x}}.
+\]</span> The benchmark integral diverges because <span class="math display">\[
+\begin{aligned}
+\int_1^b\frac1{2\sqrt{x}}\,dx
+&amp;=\frac12\int_1^b x^{-1/2}\,dx\\
+&amp;=\frac12[2x^{1/2}]_1^b\\
+&amp;=[\sqrt{x}]_1^b\\
+&amp;=\sqrt{b}-1\\
+&amp;\longrightarrow\infty.
+\end{aligned}
+\]</span> Therefore <span class="math display">\[
+\int_1^\infty\frac1{\sqrt{x}+1}\,dx
+\]</span> diverges by the second part of the comparison test.</p>
+<div id="rem-P03-symmetric-limits" class="proof remark">
+<p><span class="proof-title"><em>Remark 3.4</em> (⚠️ Symmetric cancellation is not convergence). </span>The integral <span class="math display">\[
+\int_{-\infty}^{\infty}x\,dx
+\]</span> does not converge. Its right-hand part is <span class="math display">\[
+\begin{aligned}
+\int_0^\infty x\,dx
+&amp;=\lim_{b\to\infty}\left[\frac{x^2}{2}\right]_0^b\\
+&amp;=\lim_{b\to\infty}\frac{b^2}{2}\\
+&amp;=\infty,
+\end{aligned}
+\]</span> and its left-hand part also fails to have a finite limit. Symmetric truncations do vanish, <span class="math display">\[
+\int_{-b}^b x\,dx
+=\left[\frac{x^2}{2}\right]_{-b}^b
+=\frac{b^2}{2}-\frac{(-b)^2}{2}
+=0,
+\]</span> but cancellation across two divergent pieces is not the definition of an improper integral.</p>
+</div>
+</section>
+<section id="sec-0-3-5" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-0-3-5"><span class="header-section-number">3.5</span> Differentiating under the integral sign</h2>
+<p>Sometimes an integral depends on a parameter, and the goal is to learn how the accumulated value changes when that parameter changes. Differentiating the integrand first can be much easier than evaluating the integral first. The issue is that differentiation itself involves a limit, so exchanging the order of the two operations requires conditions.</p>
+<p>Informally, the interchange is safe when the parameter derivative varies regularly and is bounded in absolute value by one integrable function that does not depend on the parameter. The precise calculus and later measure-theoretic conditions prevent a moving spike or singularity from escaping the integral.</p>
+<p>An integrand such as <span class="math inline">\(f(x,t)\)</span> depends on two variables at once, and the notation <span class="math inline">\(\frac{\partial}{\partial t}f(x,t)\)</span> means: treat <span class="math inline">\(x\)</span> as a fixed constant and differentiate in <span class="math inline">\(t\)</span> by the ordinary rules of <a href="02-limits-continuity-derivatives.html" class="quarto-xref"><span>Chapter 2</span></a>. That is the only thing the symbol <span class="math inline">\(\partial\)</span> does here, and it is all this section needs; functions of several variables and their partial derivatives are developed properly in <a href="06-taylor-and-multivariable-calculus.html" class="quarto-xref"><span>Chapter 6</span></a>.</p>
+<div id="prp-P03-leibniz-rule" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.7 (Differentiation under the integral sign)</strong></span> For fixed finite endpoints, <span class="math display">\[
+\frac{d}{dt}\int_a^b f(x,t)\,dx
+=\int_a^b\frac{\partial}{\partial t}f(x,t)\,dx,
+\]</span> provided hypotheses justify interchanging differentiation and integration. When the endpoints also depend on <span class="math inline">\(t\)</span>, the Leibniz rule is <span class="math display">\[
+\begin{aligned}
+\frac{d}{dt}\int_{a(t)}^{b(t)}f(x,t)\,dx
+&amp;=f(b(t),t)b'(t)-f(a(t),t)a'(t)\\
+&amp;\quad+\int_{a(t)}^{b(t)}\frac{\partial f}{\partial t}(x,t)\,dx.
+\end{aligned}
+\]</span> These identities require conditions that permit the limiting operation defining the derivative to pass through the integral.</p>
+</div>
+<p>This rule is used to differentiate parameter-dependent accumulated quantities without first finding a closed form for the integral.</p>
+<div id="exm-P03-fixed-endpoint-leibniz" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.12 (Differentiating with fixed endpoints)</strong></span> Let <span class="math display">\[
+I(t)=\int_0^1(x+t)^2\,dx.
+\]</span> The endpoints do not depend on <span class="math inline">\(t\)</span>. Differentiate the integrand with respect to <span class="math inline">\(t\)</span> while treating <span class="math inline">\(x\)</span> as fixed: <span class="math display">\[
+\begin{aligned}
+\frac{\partial}{\partial t}(x+t)^2
+&amp;=2(x+t)\frac{\partial}{\partial t}(x+t)\\
+&amp;=2(x+t)(1)\\
+&amp;=2(x+t).
+\end{aligned}
+\]</span> The fixed-endpoint rule gives <span class="math display">\[
+\begin{aligned}
+I'(t)
+&amp;=\int_0^1 2(x+t)\,dx\\
+&amp;=\int_0^1(2x+2t)\,dx\\
+&amp;=[x^2+2tx]_0^1\\
+&amp;=(1^2+2t\cdot1)-(0^2+2t\cdot0)\\
+&amp;=1+2t.
+\end{aligned}
+\]</span> The calculation can be checked by evaluating the integral first: <span class="math display">\[
+\begin{aligned}
+I(t)
+&amp;=\left[\frac{(x+t)^3}{3}\right]_0^1\\
+&amp;=\frac{(1+t)^3}{3}-\frac{t^3}{3}\\
+&amp;=\frac{1+3t+3t^2+t^3-t^3}{3}\\
+&amp;=\frac13+t+t^2.
+\end{aligned}
+\]</span> Differentiating the resulting polynomial gives <span class="math display">\[
+I'(t)=0+1+2t=1+2t,
+\]</span> which matches the calculation under the integral sign.</p>
+</div>
+<div id="exm-P03-moving-endpoint-leibniz" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.13 (Differentiating with two moving endpoints)</strong></span> For <span class="math inline">\(t&gt;1\)</span>, let <span class="math display">\[
+H(t)=\int_t^{t^2}(x+t)\,dx.
+\]</span> Write <span class="math display">\[
+f(x,t)=x+t,
+\qquad
+a(t)=t,
+\qquad
+b(t)=t^2.
+\]</span> The ingredients in the Leibniz rule are <span class="math display">\[
+a'(t)=1,
+\]</span> <span class="math display">\[
+b'(t)=2t,
+\]</span> and <span class="math display">\[
+\frac{\partial f}{\partial t}(x,t)=1.
+\]</span> Evaluate the integrand at the moving endpoints: <span class="math display">\[
+f(b(t),t)=f(t^2,t)=t^2+t,
+\]</span> and <span class="math display">\[
+f(a(t),t)=f(t,t)=t+t=2t.
+\]</span> Insert these pieces into the rule in the order in which they appear: <span class="math display">\[
+\begin{aligned}
+H'(t)
+&amp;=f(b(t),t)b'(t)-f(a(t),t)a'(t)
++\int_{a(t)}^{b(t)}\frac{\partial f}{\partial t}(x,t)\,dx\\
+&amp;=(t^2+t)(2t)-(2t)(1)+\int_t^{t^2}1\,dx\\
+&amp;=2t^3+2t^2-2t+[x]_t^{t^2}\\
+&amp;=2t^3+2t^2-2t+(t^2-t)\\
+&amp;=2t^3+3t^2-3t.
+\end{aligned}
+\]</span> For a direct check, evaluate <span class="math inline">\(H(t)\)</span> before differentiating: <span class="math display">\[
+\begin{aligned}
+H(t)
+&amp;=\left[\frac{x^2}{2}+tx\right]_t^{t^2}\\
+&amp;=\left(\frac{(t^2)^2}{2}+t(t^2)\right)
+-\left(\frac{t^2}{2}+t(t)\right)\\
+&amp;=\left(\frac{t^4}{2}+t^3\right)
+-\left(\frac{t^2}{2}+t^2\right)\\
+&amp;=\frac{t^4}{2}+t^3-\frac{3t^2}{2}.
+\end{aligned}
+\]</span> Term-by-term differentiation gives <span class="math display">\[
+\begin{aligned}
+H'(t)
+&amp;=\frac12(4t^3)+3t^2-\frac32(2t)\\
+&amp;=2t^3+3t^2-3t,
+\end{aligned}
+\]</span> the same result as the moving-endpoint rule.</p>
+</div>
+<div id="exm-P03-gaussian-rescaling" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.14 (Rescaling the Gaussian integral)</strong></span> The Gaussian integral in the normalization used throughout the book is <span class="math display">\[
+\int_{-\infty}^{\infty}e^{-x^2/2}\,dx=\sqrt{2\pi}.
+\]</span> This value is quoted here and derived in <a href="06-taylor-and-multivariable-calculus.html" class="quarto-xref"><span>Chapter 6</span></a>, where a change to polar coordinates makes the computation possible. Use the substitution <span class="math display">\[
+x=\sigma u+\mu,
+\qquad \sigma&gt;0,
+\]</span> to evaluate <span class="math display">\[
+\int_{-\infty}^{\infty}
+\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\,dx.
+\]</span> Solve the substitution for the new variable and differentiate: <span class="math display">\[
+u=\frac{x-\mu}{\sigma},
+\]</span> <span class="math display">\[
+dx=\sigma\,du.
+\]</span> Because <span class="math inline">\(\sigma&gt;0\)</span>, the endpoints transform as <span class="math display">\[
+x\to-\infty\quad\Longrightarrow\quad
+u=\frac{x-\mu}{\sigma}\to-\infty,
+\]</span> and <span class="math display">\[
+x\to\infty\quad\Longrightarrow\quad
+u=\frac{x-\mu}{\sigma}\to\infty.
+\]</span> The exponent becomes <span class="math display">\[
+\begin{aligned}
+-\frac{(x-\mu)^2}{2\sigma^2}
+&amp;=-\frac{(\sigma u+\mu-\mu)^2}{2\sigma^2}\\
+&amp;=-\frac{(\sigma u)^2}{2\sigma^2}\\
+&amp;=-\frac{\sigma^2u^2}{2\sigma^2}\\
+&amp;=-\frac{u^2}{2}.
+\end{aligned}
+\]</span> Therefore <span class="math display">\[
+\begin{aligned}
+\int_{-\infty}^{\infty}
+\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\,dx
+&amp;=\int_{-\infty}^{\infty}e^{-u^2/2}\sigma\,du\\
+&amp;=\sigma\int_{-\infty}^{\infty}e^{-u^2/2}\,du\\
+&amp;=\sigma\sqrt{2\pi}.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="rem-P03-integral-rigor" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 3.5</em> (⚠️ Where this gets rigorous). </span>Chapter I.6 supplies calculus-level conditions for differentiation under the integral sign. The convergence theorems of <a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="quarto-xref"><span>Chapter 19</span></a> give the measure-theoretic version that justifies exchanging integration with limiting operations. Until then, treat the displayed identities as rules whose hypotheses must be checked.</p>
+</div>
+</section>
+<section id="sec-0-3-6" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="sec-0-3-6"><span class="header-section-number">3.6</span> Practice</h2>
+<ol type="1">
+<li>Use four equal subintervals and right endpoints to estimate <span class="math inline">\(\int_0^2(x+1)\,dx\)</span>.</li>
+<li>Evaluate <span class="math inline">\(\int_0^2(3x^2-2x+1)\,dx\)</span> using the Fundamental Theorem of Calculus.</li>
+<li>Evaluate <span class="math inline">\(\int_0^1 6x(1+3x^2)^2\,dx\)</span> by substitution, transforming the bounds.</li>
+<li>Evaluate <span class="math inline">\(\int_0^1 xe^x\,dx\)</span> by integration by parts.</li>
+<li>Decide whether <span class="math inline">\(\int_1^\infty x^{-3}\,dx\)</span> converges, and find its value if it does.</li>
+</ol>
+<p><strong>Answers.</strong></p>
+<ol type="1">
+<li>Here <span class="math inline">\(\Delta x=(2-0)/4=1/2\)</span> and the right endpoints are <span class="math inline">\(1/2,1,3/2,2\)</span>. Thus <span class="math display">\[
+\frac12\left[\left(\frac12+1\right)+(1+1)+\left(\frac32+1\right)+(2+1)\right]
+=\frac12\left(\frac32+2+\frac52+3\right)
+=\frac12(9)
+=\frac92.
+\]</span></li>
+<li>An antiderivative is <span class="math inline">\(x^3-x^2+x\)</span>, so <span class="math display">\[
+\int_0^2(3x^2-2x+1)\,dx
+=[x^3-x^2+x]_0^2
+=(8-4+2)-(0-0+0)
+=6.
+\]</span></li>
+<li>Set <span class="math inline">\(u=1+3x^2\)</span>, so <span class="math inline">\(du=6x\,dx\)</span>; the bounds become <span class="math inline">\(u=1\)</span> and <span class="math inline">\(u=4\)</span>. Therefore <span class="math display">\[
+\int_0^1 6x(1+3x^2)^2\,dx
+=\int_1^4u^2\,du
+=\left[\frac{u^3}{3}\right]_1^4
+=\frac{64-1}{3}
+=21.
+\]</span></li>
+<li>Take <span class="math inline">\(u=x\)</span> and <span class="math inline">\(dv=e^x\,dx\)</span>, so <span class="math inline">\(du=dx\)</span> and <span class="math inline">\(v=e^x\)</span>. Then <span class="math display">\[
+\int_0^1xe^x\,dx
+=[xe^x]_0^1-\int_0^1e^x\,dx
+=e-[e^x]_0^1
+=e-(e-1)
+=1.
+\]</span></li>
+<li>Since <span class="math inline">\(p=3&gt;1\)</span>, the integral converges. Directly, <span class="math display">\[
+\int_1^\infty x^{-3}\,dx
+=\lim_{b\to\infty}\left[-\frac1{2x^2}\right]_1^b
+=\lim_{b\to\infty}\left(-\frac1{2b^2}+\frac12\right)
+=\frac12.
+\]</span></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="pagination-link" aria-label="Limits, Continuity, and Derivatives">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="pagination-link" aria-label="Vectors, Matrices, and Linear Systems">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

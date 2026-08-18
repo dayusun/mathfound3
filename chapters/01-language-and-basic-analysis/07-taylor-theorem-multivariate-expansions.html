@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" rel="next">
+<link href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html">Part I — Mathematical Language and Basic Analysis</a></li><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-I-7-1" id="toc-sec-I-7-1" class="nav-link active" data-scroll-target="#sec-I-7-1"><span class="header-section-number">13.1</span> Taylor’s theorem with Lagrange and integral remainders</a></li>
+  <li><a href="#sec-I-7-2" id="toc-sec-I-7-2" class="nav-link" data-scroll-target="#sec-I-7-2"><span class="header-section-number">13.2</span> Deterministic o(·) and O(·) bookkeeping</a></li>
+  <li><a href="#sec-I-7-3" id="toc-sec-I-7-3" class="nav-link" data-scroll-target="#sec-I-7-3"><span class="header-section-number">13.3</span> Gradient, Jacobian, Hessian, and the multivariable chain rule</a></li>
+  <li><a href="#sec-I-7-4" id="toc-sec-I-7-4" class="nav-link" data-scroll-target="#sec-I-7-4"><span class="header-section-number">13.4</span> Second-order multivariate Taylor expansion</a></li>
+  <li><a href="#sec-I-7-5" id="toc-sec-I-7-5" class="nav-link" data-scroll-target="#sec-I-7-5"><span class="header-section-number">13.5</span> Inverse and Implicit Function Theorems (statements)</a></li>
+  <li><a href="#sec-I-7-6" id="toc-sec-I-7-6" class="nav-link" data-scroll-target="#sec-I-7-6"><span class="header-section-number">13.6</span> Multiple integrals and the Jacobian change of variables</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html">Part I — Mathematical Language and Basic Analysis</a></li><li class="breadcrumb-item"><a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-I-7" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-I-7-1" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sec-I-7-1"><span class="header-section-number">13.1</span> Taylor’s theorem with Lagrange and integral remainders</h2>
+<p>For a function with sufficiently many derivatives, the Taylor polynomial records the local polynomial part and the remainder records exactly what has been discarded. For <span class="math inline">\(f\)</span> defined near <span class="math inline">\(a\)</span>, write <span class="math display">\[
+T_n(x;a)=\sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x-a)^k.
+\]</span></p>
+<div id="thm-taylor-lagrange" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13.1 (Taylor’s theorem with Lagrange remainder)</strong></span> Let <span class="math inline">\(I\subseteq\mathbb R\)</span> be an interval, let <span class="math inline">\(a,x\in I\)</span>, and suppose <span class="math inline">\(f\in C^{n+1}(I)\)</span>. There exists a point <span class="math inline">\(\xi\)</span> strictly between <span class="math inline">\(a\)</span> and <span class="math inline">\(x\)</span> when <span class="math inline">\(x\ne a\)</span> such that <span class="math display">\[
+f(x)=T_n(x;a)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.
+\]</span> Equivalently, the remainder <span class="math inline">\(R_n(x;a)=f(x)-T_n(x;a)\)</span> has the displayed final term.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Fix <span class="math inline">\(x\ne a\)</span> and choose <span class="math inline">\(K\)</span> so that <span class="math display">\[
+F(t)=f(t)-T_n(t;a)-K(t-a)^{n+1}
+\]</span> vanishes at both <span class="math inline">\(a\)</span> and <span class="math inline">\(x\)</span>. Repeated application of Rolle’s theorem gives a point <span class="math inline">\(\xi\)</span> between them with <span class="math inline">\(F^{(n+1)}(\xi)=0\)</span>. Since <span class="math inline">\(T_n^{(n+1)}=0\)</span>, this identity determines <span class="math inline">\(K=f^{(n+1)}(\xi)/(n+1)!\)</span>.</p>
+</div>
+<p>The unknown point <span class="math inline">\(\xi\)</span> is usually less important than the bound it supplies. If <span class="math display">\[
+|f^{(n+1)}(t)|\le M
+\]</span> throughout the interval joining <span class="math inline">\(a\)</span> and <span class="math inline">\(x\)</span>, then <span class="math display">\[
+|R_n(x;a)|\le \frac{M}{(n+1)!}|x-a|^{n+1}. \tag{1}
+\]</span> This is a finite-order statement: it neither assumes nor implies that the infinite Taylor series converges to <span class="math inline">\(f\)</span>. For example, a smooth function may have every derivative equal to zero at one point without being identically zero near that point.</p>
+<p><a href="#fig-taylor-approx" class="quarto-xref">Figure&nbsp;<span>13.1</span></a> compares two finite-order approximations with the function they approximate near the expansion point.</p>
+<div id="fig-taylor-approx" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-taylor-approx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/taylor-approx.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-taylor-approx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.1: The first- and second-order Taylor polynomials for <span class="math inline">\(e^x\)</span> approximate the function near the expansion point <span class="math inline">\(0\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>The regularity assumptions can be weakened slightly, but the stated <span class="math inline">\(C^{n+1}\)</span> form is stable and easy to apply. What matters for the Lagrange conclusion is continuity through order <span class="math inline">\(n\)</span> on the closed interval between <span class="math inline">\(a\)</span> and <span class="math inline">\(x\)</span> and existence of the <span class="math inline">\((n+1)\)</span>st derivative in its interior. The conclusion identifies one value of the highest derivative, not a point that can generally be computed or chosen independently of <span class="math inline">\(x\)</span>. Consequently, the formula should normally be used through a bound on <span class="math inline">\(f^{(n+1)}\)</span>, not by treating <span class="math inline">\(\xi\)</span> as fixed.</p>
+<p>The remainder bound is uniform on a neighborhood when the derivative bound is uniform there. If <span class="math inline">\(|f^{(n+1)}(t)|\le M\)</span> for <span class="math inline">\(|t-a|\le r\)</span>, then for every <span class="math inline">\(|h|\le r\)</span>, <span class="math display">\[
+\sup_{|u|\le |h|}|R_n(a+u;a)|
+\le \frac{M}{(n+1)!}|h|^{n+1}.
+\]</span> This uniform form is stronger than a separate assertion for each <span class="math inline">\(h\)</span> and is useful whenever the expansion is inserted into another limit.</p>
+<p>The integral form keeps the variation of the highest derivative visible rather than replacing it by its value at an unspecified point.</p>
+<div id="thm-taylor-integral-remainder" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13.2 (Taylor’s theorem with integral remainder)</strong></span> Under the hypotheses of <a href="#thm-taylor-lagrange" class="quarto-xref">Theorem&nbsp;<span>13.1</span></a>, <span class="math display">\[
+f(x)=T_n(x;a)+\frac{1}{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt.
+\]</span> The integral is oriented in the usual way when <span class="math inline">\(x&lt;a\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(n=0\)</span>, this is the Fundamental Theorem of Calculus. Integrating by parts gives <span class="math display">\[
+\frac1{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt
+=-\frac{f^{(n)}(a)}{n!}(x-a)^n
++\frac1{(n-1)!}\int_a^x f^{(n)}(t)(x-t)^{n-1}\,dt.
+\]</span> Iterating terminates with <span class="math inline">\(f(x)\)</span> and yields the stated identity.</p>
+</div>
+<p>The two forms support different estimates. From the integral form, <span class="math display">\[
+|R_n(x;a)|
+\le \frac1{n!}\int_{\min(a,x)}^{\max(a,x)}
+|f^{(n+1)}(t)|\,|x-t|^n\,dt,
+\]</span> which yields (1) under a uniform bound. It also allows nonuniform control: if <span class="math inline">\(1\le p,q\le\infty\)</span> are conjugate exponents, Hölder’s inequality bounds the remainder by the <span class="math inline">\(L^p\)</span> norm of <span class="math inline">\(f^{(n+1)}\)</span> times the <span class="math inline">\(L^q\)</span> norm of <span class="math inline">\(t\mapsto |x-t|^n\)</span> on the intervening interval.</p>
+<p>More explicitly, for <span class="math inline">\(x&gt;a\)</span>, <span class="math display">\[
+|R_n(x;a)|
+\le \frac{1}{n!}
+\left(\int_a^x|f^{(n+1)}(t)|^p\,dt\right)^{1/p}
+\left(\int_a^x(x-t)^{nq}\,dt\right)^{1/q},
+\]</span> with the usual changes when <span class="math inline">\(p\)</span> or <span class="math inline">\(q\)</span> is infinity. Since the second factor equals <span class="math display">\[
+\frac{(x-a)^{n+1/q}}{(nq+1)^{1/q}}
+\]</span> when <span class="math inline">\(q&lt;\infty\)</span>, the integral form records precisely how integrability of the derivative translates into decay of the error.</p>
+<p>Three low-order cases recur constantly. With <span class="math inline">\(h=x-a\)</span>, <span class="math display">\[
+f(a+h)=f(a)+f'(a)h+\frac12f''(\xi)h^2,
+\]</span> provided <span class="math inline">\(f\in C^2\)</span>, and <span class="math display">\[
+f(a+h)=f(a)+f'(a)h+\frac12f''(a)h^2+\frac16f^{(3)}(\xi)h^3,
+\]</span> provided <span class="math inline">\(f\in C^3\)</span>. The integral counterpart of the first formula is <span class="math display">\[
+f(a+h)=f(a)+f'(a)h+\int_0^1(1-t)f''(a+th)h^2\,dt.
+\]</span> The substitution <span class="math inline">\(t=a+sh\)</span> gives this normalized form for either sign of <span class="math inline">\(h\)</span>.</p>
+<div id="exm-I5-exponential-remainder" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13.1 (Bounding the exponential remainder)</strong></span> For <span class="math inline">\(f(x)=e^x\)</span> at <span class="math inline">\(a=0\)</span>, every Taylor coefficient is <span class="math inline">\(1/k!\)</span>, and for <span class="math inline">\(|x|\le r\)</span>, <span class="math display">\[
+\left|e^x-\sum_{k=0}^n\frac{x^k}{k!}\right|
+\le \frac{e^r}{(n+1)!}|x|^{n+1}.
+\]</span> Here the estimate proves convergence of the Taylor polynomials on each bounded interval because the right-hand side tends to zero. Taylor’s theorem itself, however, remains useful even when <span class="math inline">\(n\)</span> is fixed and no infinite series is considered.</p>
+</div>
+<div id="exm-I5-log-remainder" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13.2 (A fixed-order logarithmic remainder)</strong></span> Take <span class="math inline">\(f(x)=\log(1+x)\)</span> on <span class="math inline">\(|x|&lt;1\)</span>. Expanding at zero through degree two gives <span class="math display">\[
+\log(1+x)=x-\frac{x^2}{2}+R_2(x;0),
+\qquad
+R_2(x;0)=\frac{f^{(3)}(\xi)}{6}x^3
+=\frac{x^3}{3(1+\xi)^3}.
+\]</span> If <span class="math inline">\(|x|\le1/2\)</span>, then <span class="math inline">\(|1+\xi|\ge1/2\)</span>, and hence <span class="math display">\[
+|R_2(x;0)|\le\frac83|x|^3.
+\]</span> The numerical constant is not sharp, but the cubic order is. This is the standard pattern: choose a neighborhood on which the required derivative is bounded, then keep the power of the increment explicit.</p>
+</div>
+</section>
+<section id="sec-I-7-2" class="level2 page-columns page-full" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-I-7-2"><span class="header-section-number">13.2</span> Deterministic o(·) and O(·) bookkeeping</h2>
+<p>Remainder notation suppresses an inessential constant or a vanishing factor while retaining the scale against which an error is measured.</p>
+<div id="def-little-o-big-O" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13.1 (Little-o and big-O)</strong></span> Let <span class="math inline">\(r\)</span> be a real- or finite-dimensional vector-valued function and let <span class="math inline">\(s\)</span> be a real-valued function, both defined near a limit point <span class="math inline">\(a\)</span>, with <span class="math inline">\(s(x)&gt;0\)</span> for <span class="math inline">\(x\ne a\)</span> sufficiently near <span class="math inline">\(a\)</span>.</p>
+<ul>
+<li>The relation <span class="math inline">\(r(x)=o(s(x))\)</span> as <span class="math inline">\(x\to a\)</span> means <span class="math display">\[
+\frac{\|r(x)\|}{s(x)}\longrightarrow 0.
+\]</span></li>
+<li>The relation <span class="math inline">\(r(x)=O(s(x))\)</span> as <span class="math inline">\(x\to a\)</span> means that there exist <span class="math inline">\(C&lt;\infty\)</span> and <span class="math inline">\(\delta&gt;0\)</span> such that <span class="math display">\[
+\|r(x)\|\le C s(x)
+\]</span> whenever <span class="math inline">\(0&lt;\|x-a\|&lt;\delta\)</span>.</li>
+</ul>
+<p>For sequences, <span class="math inline">\(r_n=o(s_n)\)</span> and <span class="math inline">\(r_n=O(s_n)\)</span> have the analogous meanings as <span class="math inline">\(n\to\infty\)</span>, with <span class="math inline">\(s_n&gt;0\)</span> eventually.</p>
+</div>
+<p>Thus <span class="math inline">\(o(s)\)</span> is a quantity negligible relative to <span class="math inline">\(s\)</span>, whereas <span class="math inline">\(O(s)\)</span> is only bounded at that scale. In particular, <span class="math display">\[
+o(s)\subseteq O(s),
+\]</span> but the reverse inclusion fails: <span class="math inline">\(2s=O(s)\)</span> and is not <span class="math inline">\(o(s)\)</span>. The symbols denote classes of remainders, not numerical quantities; an identity such as <span class="math inline">\(r=o(s)\)</span> is shorthand for a limit statement.</p>
+<p>The quantifiers are worth making explicit. The assertion <span class="math inline">\(r(x)=o(s(x))\)</span> says that for every <span class="math inline">\(\varepsilon&gt;0\)</span> there is a <span class="math inline">\(\delta&gt;0\)</span> such that <span class="math display">\[
+\|r(x)\|\le\varepsilon s(x)
+\]</span> whenever <span class="math inline">\(0&lt;\|x-a\|&lt;\delta\)</span>. By contrast, <span class="math inline">\(r(x)=O(s(x))\)</span> requires only one finite constant <span class="math inline">\(C\)</span> that works eventually. For sequences, replace the punctured neighborhood by all <span class="math inline">\(n\ge N\)</span>. These formulations make clear why little-o estimates survive multiplication by a fixed constant and why big-O estimates do not imply convergence unless the reference scale itself converges to zero.</p>
+<p>For a fixed limit regime, the following rules follow directly from the definition. Scalar or compatible vector quantities may be used wherever the displayed products make sense: <span class="math display">\[
+\begin{aligned}
+O(s)+O(s)&amp;=O(s), &amp; o(s)+o(s)&amp;=o(s),\\
+O(s)\,O(t)&amp;=O(st), &amp; o(s)\,O(t)&amp;=o(st),\\
+c\,O(s)&amp;=O(s), &amp; c\,o(s)&amp;=o(s).
+\end{aligned}
+\]</span> If <span class="math inline">\(s=O(t)\)</span>, then <span class="math inline">\(O(s)\subseteq O(t)\)</span> and <span class="math inline">\(o(s)\subseteq o(t)\)</span>. If <span class="math inline">\(s=o(t)\)</span>, then <span class="math inline">\(O(s)\subseteq o(t)\)</span>. These inclusions are often the cleanest way to combine estimates.</p>
+<p>⚠️ Cancellation must be handled before assigning an order. From <span class="math inline">\(u=O(s)\)</span> and <span class="math inline">\(v=O(s)\)</span> one may infer <span class="math inline">\(u-v=O(s)\)</span>, but not a matching lower bound; the leading terms could cancel exactly. Nor may one divide an <span class="math inline">\(O\)</span> relation by a function that can vanish without first establishing a lower bound for the denominator.</p>
+<p>Several frequently used consequences are immediate. If <span class="math inline">\(r=o(1)\)</span>, then <span class="math inline">\(r\to0\)</span>. If <span class="math inline">\(r=c+o(1)\)</span>, then <span class="math inline">\(r\to c\)</span>. If <span class="math inline">\(r=O(s)\)</span> and <span class="math inline">\(s\to0\)</span>, then <span class="math inline">\(r\to0\)</span>. If <span class="math inline">\(u=u_0+o(1)\)</span> with <span class="math inline">\(u_0\ne0\)</span>, then <span class="math inline">\(u\)</span> is bounded away from zero eventually and <span class="math display">\[
+\frac1u=\frac1{u_0}+o(1).
+\]</span> Indeed, <span class="math display">\[
+\frac1u-\frac1{u_0}=\frac{u_0-u}{uu_0},
+\]</span> whose numerator is <span class="math inline">\(o(1)\)</span> and whose denominator is bounded away from zero. This small argument is the safe way to manipulate reciprocals; formal cancellation of remainder symbols is not.</p>
+<p>Orders must always name or make clear their limiting variable. For example, <span class="math inline">\(x^2=O(x)\)</span> as <span class="math inline">\(x\to0\)</span>, but not as <span class="math inline">\(x\to\infty\)</span>; at infinity the reverse relation <span class="math inline">\(x=O(x^2)\)</span> holds. Likewise, constants are <span class="math inline">\(O(1)\)</span> in either regime, while <span class="math inline">\(o(1)\)</span> always denotes a quantity that tends to zero in the stated regime.</p>
+<p>The notation also behaves naturally under substitution. If <span class="math inline">\(r(h)=o(\|h\|^k)\)</span> as <span class="math inline">\(h\to0\)</span> and <span class="math inline">\(h(t)=O(t^\alpha)\)</span> as <span class="math inline">\(t\to0\)</span>, then <span class="math display">\[
+r(h(t))=o(t^{\alpha k}),
+\]</span> provided <span class="math inline">\(h(t)\to0\)</span>. Indeed, write <span class="math inline">\(r(h)=\varepsilon(h)\|h\|^k\)</span> with <span class="math inline">\(\varepsilon(h)\to0\)</span> and combine the factors. More generally, matrices and vectors may be estimated in any fixed compatible norm because all norms on a finite-dimensional space are equivalent by <a href="../05-functional-analysis/01-from-rn-to-function-spaces.html#thm-norm-equivalence-finite" class="quarto-xref">Theorem&nbsp;<span>28.2</span></a>.</p>
+<p>Taylor’s remainder forms translate into deterministic order statements. If <span class="math inline">\(f^{(n+1)}\)</span> is bounded near <span class="math inline">\(a\)</span>, then <span class="math display">\[
+f(a+h)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}h^k+O(|h|^{n+1}).
+\]</span> If <span class="math inline">\(f\)</span> is <span class="math inline">\(n\)</span> times continuously differentiable near <span class="math inline">\(a\)</span>, the Peano form is <span class="math display">\[
+f(a+h)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}h^k+o(|h|^n).
+\]</span> The latter requires no <span class="math inline">\((n+1)\)</span>st derivative. For <span class="math inline">\(n=1\)</span>, it is precisely differentiability: <span class="math display">\[
+f(a+h)=f(a)+f'(a)h+o(|h|).
+\]</span></p>
+<p>The Peano form follows inductively from the Fundamental Theorem of Calculus when the relevant derivatives are continuous. At second order, write <span class="math display">\[
+f(a+h)-f(a)-f'(a)h
+=\int_0^h\{f'(a+t)-f'(a)\}\,dt.
+\]</span> If <span class="math inline">\(f''\)</span> is continuous at <span class="math inline">\(a\)</span>, then <span class="math display">\[
+f'(a+t)-f'(a)=f''(a)t+o(|t|)
+\]</span> uniformly for <span class="math inline">\(t\)</span> between <span class="math inline">\(0\)</span> and <span class="math inline">\(h\)</span>. Integration yields <span class="math display">\[
+f(a+h)=f(a)+f'(a)h+\frac12f''(a)h^2+o(h^2).
+\]</span> This derivation also explains why continuity of the final retained derivative is enough for a little-o remainder of the same order.</p>
+<p>To see the distinction, suppose <span class="math display">\[
+f(a+h)=f(a)+Ah+Bh^2+o(h^2).
+\]</span> Then <span class="math inline">\(f(a+h)-f(a)-Ah=O(h^2)=o(|h|)\)</span>, but the sharper statement after subtracting both displayed terms is <span class="math inline">\(o(h^2)\)</span>. Keeping the polynomial terms and the remainder scale together prevents the common error of discarding a term before checking it against the scale of the eventual expression.</p>
+
+<div class="no-row-height column-margin column-container"><div id="exm-taylor-delta-method" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13.3 (📊 Taylor’s theorem as the foundation of the delta method)</strong></span> Let <span class="math inline">\(T_n\to\theta\)</span>, and let <span class="math inline">\(g\)</span> be twice continuously differentiable near <span class="math inline">\(\theta\)</span>. Taylor’s theorem gives <span class="math display">\[
+g(T_n)-g(\theta)
+=g'(\theta)(T_n-\theta)
++\frac12g''(\xi_n)(T_n-\theta)^2,
+\]</span> where <span class="math inline">\(\xi_n\)</span> lies between <span class="math inline">\(T_n\)</span> and <span class="math inline">\(\theta\)</span>. If <span class="math inline">\(T_n-\theta=O(n^{-1/2})\)</span> and <span class="math inline">\(g''\)</span> is bounded near <span class="math inline">\(\theta\)</span>, multiplication by <span class="math inline">\(\sqrt n\)</span> gives <span class="math display">\[
+\sqrt n\{g(T_n)-g(\theta)\}
+=g'(\theta)\sqrt n(T_n-\theta)+O(n^{-1/2}).
+\]</span> Thus the transformed error has the same first-order behavior as the linearized error. The probabilistic step appears in <a href="../06-probability/05-multivariate-normal-and-delta-method.html#thm-delta-method" class="quarto-xref">Theorem&nbsp;<span>37.4</span></a>.</p>
+</div></div></section>
+<section id="sec-I-7-3" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-I-7-3"><span class="header-section-number">13.3</span> Gradient, Jacobian, Hessian, and the multivariable chain rule</h2>
+<p>In several variables, differentiability means approximation by one linear map in all directions simultaneously.</p>
+<div id="def-multivariable-differentiability" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13.2 (Total differentiability)</strong></span> Let <span class="math inline">\(U\subseteq\mathbb R^n\)</span> be open and <span class="math inline">\(f:U\to\mathbb R^m\)</span>. The function <span class="math inline">\(f\)</span> is <strong>differentiable at <span class="math inline">\(x\in U\)</span></strong> if there is a linear map <span class="math inline">\(Df(x):\mathbb R^n\to\mathbb R^m\)</span> such that <span class="math display">\[
+f(x+h)=f(x)+Df(x)h+o(\|h\|)
+\]</span> as <span class="math inline">\(h\to0\)</span>. The linear map <span class="math inline">\(Df(x)\)</span> is the <strong>total derivative</strong>.</p>
+</div>
+<p>Uniqueness follows by evaluating the difference of two proposed derivatives along <span class="math inline">\(h=tv\)</span> and letting <span class="math inline">\(t\to0\)</span>. Total differentiability implies continuity.</p>
+<div id="exm-I5-partials-without-continuity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13.4 (Partial derivatives without continuity)</strong></span> The existence of every coordinate partial derivative alone does not imply total differentiability or continuity. For <span class="math display">\[
+f(x,y)=
+\begin{cases}
+xy/(x^2+y^2),&amp;(x,y)\ne(0,0),\\
+0,&amp;(x,y)=(0,0),
+\end{cases}
+\]</span> both partial derivatives at the origin are zero, yet <span class="math inline">\(f(t,t)=1/2\)</span>, so <span class="math inline">\(f\)</span> is not continuous there. Continuous partial derivatives on a neighborhood are a standard sufficient condition for total differentiability.</p>
+</div>
+<p>To see that sufficient condition, change the coordinates one at a time between <span class="math inline">\(x\)</span> and <span class="math inline">\(x+h\)</span>. The one-dimensional Mean Value Theorem expresses the total increment as a sum of partial derivatives, each evaluated at a nearby intermediate point, times the corresponding <span class="math inline">\(h_j\)</span>. Continuity replaces those nearby derivatives by their values at <span class="math inline">\(x\)</span> with an error <span class="math inline">\(o(1)\)</span>; summing finitely many terms gives <span class="math display">\[
+f(x+h)-f(x)=J_f(x)h+o(\|h\|).
+\]</span> For vector-valued <span class="math inline">\(f\)</span>, apply the same argument componentwise.</p>
+<div id="def-jacobian-hessian" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13.3 (Gradient, Jacobian, and Hessian)</strong></span> For <span class="math inline">\(f=(f_1,\ldots,f_m):U\subseteq\mathbb R^n\to\mathbb R^m\)</span> differentiable at <span class="math inline">\(x\)</span>, the <strong>Jacobian matrix</strong> is the matrix of <span class="math inline">\(Df(x)\)</span> in the standard bases, <span class="math display">\[
+J_f(x)=\bigl(\partial_j f_i(x)\bigr)_{1\le i\le m,\,1\le j\le n}.
+\]</span> When <span class="math inline">\(m=1\)</span>, the <strong>gradient</strong> is the column vector <span class="math display">\[
+\nabla f(x)=\bigl(\partial_1f(x),\ldots,\partial_nf(x)\bigr)^T,
+\]</span> so <span class="math inline">\(Df(x)h=\nabla f(x)^T h\)</span>. If <span class="math inline">\(f:U\to\mathbb R\)</span> is twice differentiable, its <strong>Hessian</strong> is <span class="math display">\[
+H_f(x)=\bigl(\partial_i\partial_j f(x)\bigr)_{1\le i,j\le n}.
+\]</span> For <span class="math inline">\(f\in C^2(U)\)</span>, equality of mixed partial derivatives makes <span class="math inline">\(H_f(x)\)</span> symmetric.</p>
+</div>
+<p>If <span class="math inline">\(f\)</span> is differentiable at <span class="math inline">\(x\)</span>, its directional derivative along <span class="math inline">\(v\)</span> exists and equals <span class="math display">\[
+D_vf(x)=\lim_{t\to0}\frac{f(x+tv)-f(x)}t=Df(x)v.
+\]</span> For scalar <span class="math inline">\(f\)</span>, this is <span class="math inline">\(\nabla f(x)^Tv\)</span>. Hence the gradient points in a direction of steepest increase when nonzero, by Cauchy–Schwarz. The converse is false: existence of all directional derivatives need not give a single linear approximation.</p>
+<p>Under the column-gradient convention, a scalar-valued derivative is represented by the row <span class="math inline">\(\nabla f(x)^T\)</span>. This distinction prevents silent transposition errors. For <span class="math inline">\(f:\mathbb R^n\to\mathbb R^m\)</span>, the <span class="math inline">\(i\)</span>th row of <span class="math inline">\(J_f\)</span> is <span class="math inline">\(\nabla f_i(x)^T\)</span>, and the <span class="math inline">\(j\)</span>th column records the response of every output coordinate to the input direction <span class="math inline">\(e_j\)</span>.</p>
+<div id="thm-multivariable-chain-rule-I5" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13.3 (Multivariable chain rule)</strong></span> Let <span class="math inline">\(g:U\subseteq\mathbb R^n\to V\subseteq\mathbb R^m\)</span> be differentiable at <span class="math inline">\(x\)</span>, and let <span class="math inline">\(f:V\to\mathbb R^k\)</span> be differentiable at <span class="math inline">\(g(x)\)</span>. Then <span class="math inline">\(f\circ g\)</span> is differentiable at <span class="math inline">\(x\)</span>, and <span class="math display">\[
+D(f\circ g)(x)=Df(g(x))\circ Dg(x).
+\]</span> In coordinates, <span class="math display">\[
+J_{f\circ g}(x)=J_f(g(x))J_g(x).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(g(x+h)=g(x)+Ah+r(h)\)</span> with <span class="math inline">\(r(h)=o(\|h\|)\)</span> and <span class="math inline">\(f(g(x)+u)=f(g(x))+Bu+s(u)\)</span> with <span class="math inline">\(s(u)=o(\|u\|)\)</span>. Since <span class="math inline">\(u=Ah+r(h)=O(\|h\|)\)</span>, substitution gives <span class="math inline">\(s(u)=o(\|h\|)\)</span>. Therefore <span class="math display">\[
+f(g(x+h))=f(g(x))+BAh+Br(h)+s(u),
+\]</span> and the last two terms are <span class="math inline">\(o(\|h\|)\)</span>.</p>
+</div>
+<div id="exm-I5-chain-rule" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13.5 (A chain-rule matrix product)</strong></span> Let <span class="math inline">\(g(t)=(\cos t,\sin t)\)</span> and <span class="math inline">\(f(x,y)=x^2+xy\)</span>. Then <span class="math display">\[
+J_g(t)=\begin{pmatrix}-\sin t\\ \cos t\end{pmatrix},
+\qquad
+J_f(x,y)=\begin{pmatrix}2x+y&amp;x\end{pmatrix},
+\]</span> and the derivative of <span class="math inline">\(f(g(t))\)</span> is their matrix product. Dimensions are part of the bookkeeping: <span class="math inline">\(J_fJ_g\)</span> is <span class="math inline">\(1\times1\)</span>, whereas the reversed product is a different object.</p>
+</div>
+</section>
+<section id="sec-I-7-4" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sec-I-7-4"><span class="header-section-number">13.4</span> Second-order multivariate Taylor expansion</h2>
+<p>The second derivative of a scalar-valued function is the quadratic form represented by its Hessian.</p>
+<div id="thm-multivariate-taylor" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13.4 (Second-order multivariate Taylor theorem)</strong></span> Let <span class="math inline">\(U\subseteq\mathbb R^n\)</span> be open, let <span class="math inline">\(f\in C^2(U)\)</span>, and let the line segment <span class="math inline">\(\{x+th:0\le t\le1\}\)</span> lie in <span class="math inline">\(U\)</span>. Then <span class="math display">\[
+f(x+h)=f(x)+\nabla f(x)^Th+\frac12h^TH_f(x)h+o(\|h\|^2)
+\]</span> as <span class="math inline">\(h\to0\)</span>. More precisely, <span class="math display">\[
+f(x+h)=f(x)+\nabla f(x)^Th
++\int_0^1(1-t)h^TH_f(x+th)h\,dt.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Apply the single-variable integral formula to <span class="math inline">\(\phi(t)=f(x+th)\)</span> on <span class="math inline">\([0,1]\)</span>. The chain rule gives <span class="math inline">\(\phi'(t)=\nabla f(x+th)^Th\)</span> and <span class="math inline">\(\phi''(t)=h^TH_f(x+th)h\)</span>. Subtracting <span class="math inline">\(\tfrac12h^TH_f(x)h\)</span> from the integral remainder leaves <span class="math display">\[
+\int_0^1(1-t)h^T\{H_f(x+th)-H_f(x)\}h\,dt=o(\|h\|^2)
+\]</span> by continuity of the Hessian.</p>
+</div>
+<p>The theorem separates three scales: a constant term, a linear term of order <span class="math inline">\(O(\|h\|)\)</span>, and a quadratic term of order <span class="math inline">\(O(\|h\|^2)\)</span>, followed by a smaller remainder. If the third derivatives are continuous and bounded along the segment, applying the one-dimensional Lagrange theorem to <span class="math inline">\(\phi\)</span> gives the stronger bound <span class="math display">\[
+f(x+h)=f(x)+\nabla f(x)^Th+\frac12h^TH_f(x)h+O(\|h\|^3).
+\]</span> The hidden constant depends on a bound for the third derivative tensor in a neighborhood of <span class="math inline">\(x\)</span>.</p>
+<p>There is also a first-order vector-valued version. If <span class="math inline">\(F:U\to\mathbb R^m\)</span> is differentiable at <span class="math inline">\(x\)</span>, then by definition <span class="math display">\[
+F(x+h)=F(x)+J_F(x)h+o(\|h\|).
+\]</span> If <span class="math inline">\(F\in C^2\)</span> and its second derivatives are bounded near <span class="math inline">\(x\)</span>, applying the scalar first-order remainder bound to each component gives <span class="math display">\[
+F(x+h)=F(x)+J_F(x)h+O(\|h\|^2).
+\]</span> For scalar <span class="math inline">\(f\)</span>, the second-order term is naturally coordinate-free: <span class="math inline">\(h^TH_f(x)h\)</span> is the second directional derivative along <span class="math inline">\(h\)</span>. Under an orthogonal change of coordinates <span class="math inline">\(h=Qz\)</span>, it becomes <span class="math inline">\(z^T(Q^TH_f(x)Q)z\)</span>, so its value does not depend on the chosen orthonormal basis.</p>
+<p>At a critical point <span class="math inline">\(x\)</span>, where <span class="math inline">\(\nabla f(x)=0\)</span>, the Hessian supplies the leading nonconstant term. If <span class="math inline">\(H_f(x)\)</span> is positive definite, then continuity and the quadratic lower bound imply that <span class="math inline">\(x\)</span> is a strict local minimum. A negative-definite Hessian gives a strict local maximum, and an indefinite Hessian gives directions of both increase and decrease. A semidefinite Hessian is inconclusive because the quadratic term may vanish in some directions.</p>
+<div id="exm-I5-quadratic-hessian" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13.6 (An exact quadratic expansion)</strong></span> For <span class="math inline">\(f(x,y)=x^2+xy+y^2\)</span> at the origin, <span class="math display">\[
+\nabla f(0,0)=0,
+\qquad
+H_f(0,0)=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}.
+\]</span> Since the function is itself quadratic, the Taylor formula is exact: for <span class="math inline">\(h=(h_1,h_2)^T\)</span>, <span class="math display">\[
+f(h)=\frac12h^TH_f(0,0)h=h_1^2+h_1h_2+h_2^2.
+\]</span></p>
+</div>
+<div id="rem-lagrange-multipliers-forward" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 13.1</em> (Constrained expansions). </span>Lagrange multipliers use gradients to impose smooth equality constraints. Their rigorous optimization role, together with second-order conditions, is developed in <a href="../07-convex-optimization/03-lagrangian-duality-kkt.html#thm-lagrange-multipliers" class="quarto-xref">Theorem&nbsp;<span>43.5</span></a>.</p>
+</div>
+</section>
+<section id="sec-I-7-5" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sec-I-7-5"><span class="header-section-number">13.5</span> Inverse and Implicit Function Theorems (statements)</h2>
+<p>An invertible derivative permits a nonlinear map to be inverted locally; an invertible partial derivative permits an equation to be solved locally for a selected block of variables.</p>
+<div id="thm-inverse-function" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13.5 (Inverse Function Theorem)</strong></span> Let <span class="math inline">\(U\subseteq\mathbb R^n\)</span> be open and let <span class="math inline">\(f:U\to\mathbb R^n\)</span> be <span class="math inline">\(C^1\)</span>. If <span class="math inline">\(x_0\in U\)</span> and <span class="math inline">\(J_f(x_0)\)</span> is invertible, then there are open neighborhoods <span class="math inline">\(V\subseteq U\)</span> of <span class="math inline">\(x_0\)</span> and <span class="math inline">\(W\)</span> of <span class="math inline">\(f(x_0)\)</span> such that <span class="math inline">\(f|_V:V\to W\)</span> is bijective and has a <span class="math inline">\(C^1\)</span> inverse. For every <span class="math inline">\(x\in V\)</span>, <span class="math display">\[
+J_{f^{-1}}(f(x))=J_f(x)^{-1}.
+\]</span></p>
+</div>
+<p>⚠️ The conclusion is local. A nonzero Jacobian determinant everywhere need not make a map globally one-to-one; global invertibility requires additional hypotheses.</p>
+<p>The derivative formula is forced by the chain rule. On <span class="math inline">\(W\)</span>, the identity <span class="math inline">\(f^{-1}(f(x))=x\)</span> gives <span class="math display">\[
+J_{f^{-1}}(f(x))J_f(x)=I_n,
+\]</span> and invertibility of <span class="math inline">\(J_f(x)\)</span> on a sufficiently small neighborhood yields the stated inverse matrix. The substantive content of the theorem is the existence and regularity of the local inverse, not this algebraic consequence.</p>
+<div id="thm-implicit-function" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13.6 (Implicit Function Theorem)</strong></span> Let <span class="math inline">\(U\subseteq\mathbb R^n\times\mathbb R^m\)</span> be open and let <span class="math inline">\(F:U\to\mathbb R^m\)</span> be <span class="math inline">\(C^1\)</span>. Suppose <span class="math display">\[
+F(x_0,y_0)=0
+\]</span> and the partial Jacobian <span class="math inline">\(D_yF(x_0,y_0)\in\mathbb R^{m\times m}\)</span> is invertible. Then there are open neighborhoods <span class="math inline">\(V\)</span> of <span class="math inline">\(x_0\)</span> and <span class="math inline">\(W\)</span> of <span class="math inline">\(y_0\)</span>, and a unique <span class="math inline">\(C^1\)</span> map <span class="math inline">\(\varphi:V\to W\)</span>, such that, after possibly shrinking <span class="math inline">\(V\)</span> and <span class="math inline">\(W\)</span>, <span class="math display">\[
+F(x,y)=0\quad\Longleftrightarrow\quad y=\varphi(x)
+\]</span> for <span class="math inline">\((x,y)\in V\times W\)</span>. Moreover, <span class="math display">\[
+D\varphi(x)=-\{D_yF(x,\varphi(x))\}^{-1}D_xF(x,\varphi(x)).
+\]</span></p>
+</div>
+<p>The derivative formula follows by differentiating <span class="math inline">\(F(x,\varphi(x))=0\)</span> and applying the chain rule.</p>
+<div id="exm-I5-implicit-circle" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13.7 (Solving the circle locally)</strong></span> Take <span class="math display">\[
+F(x,y)=x^2+y^2-1.
+\]</span> At <span class="math inline">\((0,1)\)</span>, <span class="math inline">\(D_yF=2\)</span> is invertible, so the zero set is locally the graph <span class="math inline">\(y=\varphi(x)=\sqrt{1-x^2}\)</span>, and <span class="math display">\[
+\varphi'(x)=-(2\varphi(x))^{-1}(2x)=-\frac{x}{\varphi(x)}.
+\]</span> At <span class="math inline">\((1,0)\)</span> the corresponding derivative <span class="math inline">\(D_yF\)</span> vanishes, and the circle is not locally the graph of a single-valued function of <span class="math inline">\(x\)</span>. Interchanging the variables restores the hypothesis there.</p>
+</div>
+</section>
+<section id="sec-I-7-6" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="sec-I-7-6"><span class="header-section-number">13.6</span> Multiple integrals and the Jacobian change of variables</h2>
+<p>For a rectangle <span class="math inline">\(R=\prod_{j=1}^n[a_j,b_j]\)</span>, a partition into subrectangles defines upper and lower Darboux sums exactly as in one dimension, using subrectangle volumes. A bounded function is Riemann integrable when the upper and lower integrals agree. In particular, every continuous <span class="math inline">\(f:R\to\mathbb R\)</span> is Riemann integrable.</p>
+<p>For continuous <span class="math inline">\(f\)</span> on <span class="math inline">\(R\)</span>, repeated one-dimensional integration computes the multiple integral, and the order may be permuted: <span class="math display">\[
+\int_R f(x)\,dx
+=\int_{a_1}^{b_1}\cdots\int_{a_n}^{b_n}
+f(x_1,\ldots,x_n)\,dx_n\cdots dx_1.
+\]</span> This is the Riemann form of Fubini’s theorem. Its measure-theoretic extension is <a href="../03-measure-theory/04-product-measures-fubini-pushforward.html#thm-fubini-tonelli" class="quarto-xref">Theorem&nbsp;<span>20.1</span></a>.</p>
+<div id="thm-change-of-variables-jacobian" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13.7 (Jacobian change-of-variables theorem)</strong></span> Let <span class="math inline">\(U,V\subseteq\mathbb R^n\)</span> be open and let <span class="math inline">\(\Phi:U\to V\)</span> be a <span class="math inline">\(C^1\)</span> diffeomorphism. If <span class="math inline">\(f:V\to\mathbb R\)</span> is continuous with compact support, then <span class="math display">\[
+\int_V f(y)\,dy
+=\int_U f(\Phi(x))\,|\det J_\Phi(x)|\,dx.
+\]</span> The same identity holds for continuous integrands on bounded Jordan-measurable regions under the corresponding boundary regularity assumptions.</p>
+</div>
+<p>The determinant is the signed local volume factor of the linear approximation <span class="math display">\[
+\Phi(x+h)=\Phi(x)+J_\Phi(x)h+o(\|h\|).
+\]</span> Taking its absolute value removes orientation. The one-dimensional substitution rule is the case <span class="math inline">\(n=1\)</span>.</p>
+<p>The compact-support assumption keeps boundary and convergence issues separate from the geometric formula. Cover the support by small boxes on which <span class="math inline">\(J_\Phi\)</span> varies little. The differentiability expansion makes <span class="math inline">\(\Phi\)</span> nearly affine on each box, and an affine map scales box volume by <span class="math inline">\(|\det J_\Phi|\)</span>. Summing over boxes and passing to the Riemann limit gives the formula; injectivity prevents different boxes from contributing repeatedly to the same part of <span class="math inline">\(V\)</span>.</p>
+<div id="exm-I5-polar-affine-jacobians" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13.8 (Jacobians in polar and affine coordinates)</strong></span> For polar coordinates, <span class="math display">\[
+\Phi(r,\theta)=(r\cos\theta,r\sin\theta),
+\qquad
+J_\Phi(r,\theta)=
+\begin{pmatrix}
+\cos\theta&amp;-r\sin\theta\\
+\sin\theta&amp;r\cos\theta
+\end{pmatrix},
+\]</span> so <span class="math inline">\(|\det J_\Phi|=r\)</span>. Apart from the usual boundary identifications, the formula becomes <span class="math display">\[
+\int_{\mathbb R^2} f(x,y)\,dx\,dy
+=\int_0^\infty\int_0^{2\pi}
+f(r\cos\theta,r\sin\theta)r\,d\theta\,dr.
+\]</span> For a linear change of variables <span class="math inline">\(\Phi(x)=Ax+b\)</span> with invertible <span class="math inline">\(A\)</span>, the volume factor is the constant <span class="math inline">\(|\det A|\)</span>: <span class="math display">\[
+\int_{A(U)+b}f(y)\,dy
+=\int_U f(Ax+b)|\det A|\,dx.
+\]</span></p>
+</div>
+<p>These formulas connect the local linear approximation of <a href="#def-multivariable-differentiability" class="quarto-xref">Definition&nbsp;<span>13.2</span></a> to global integration: each sufficiently small region is scaled, to first order, by the determinant of its Jacobian. Together, differentiation supplies the local scale factor and integration accumulates those local contributions over the entire transformed region.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="pagination-link" aria-label="Uniform Convergence and the Interchange of Limits">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="pagination-link" aria-label="Topological and Metric Spaces">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

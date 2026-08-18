@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>26&nbsp; SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" rel="next">
+<link href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</a></li><li class="breadcrumb-item"><a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-IV-5-1" id="toc-sec-IV-5-1" class="nav-link active" data-scroll-target="#sec-IV-5-1"><span class="header-section-number">26.1</span> The singular value decomposition</a>
+  <ul class="collapse">
+  <li><a href="#reduced-forms-and-variational-characterizations" id="toc-reduced-forms-and-variational-characterizations" class="nav-link" data-scroll-target="#reduced-forms-and-variational-characterizations"><span class="header-section-number">26.1.1</span> Reduced forms and variational characterizations</a></li>
+  </ul></li>
+  <li><a href="#sec-IV-5-2" id="toc-sec-IV-5-2" class="nav-link" data-scroll-target="#sec-IV-5-2"><span class="header-section-number">26.2</span> SVD and the symmetric eigendecomposition</a></li>
+  <li><a href="#sec-IV-5-3" id="toc-sec-IV-5-3" class="nav-link" data-scroll-target="#sec-IV-5-3"><span class="header-section-number">26.3</span> Eckart–Young low-rank approximation</a></li>
+  <li><a href="#sec-IV-5-4" id="toc-sec-IV-5-4" class="nav-link" data-scroll-target="#sec-IV-5-4"><span class="header-section-number">26.4</span> The Moore–Penrose pseudoinverse (the canonical generalized inverse)</a></li>
+  <li><a href="#sec-IV-5-5" id="toc-sec-IV-5-5" class="nav-link" data-scroll-target="#sec-IV-5-5"><span class="header-section-number">26.5</span> Orthogonal projection matrices</a></li>
+  <li><a href="#sources-and-further-reading" id="toc-sources-and-further-reading" class="nav-link" data-scroll-target="#sources-and-further-reading">Sources and further reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</a></li><li class="breadcrumb-item"><a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-IV-5" class="quarto-section-identifier"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-IV-5-1" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="sec-IV-5-1"><span class="header-section-number">26.1</span> The singular value decomposition</h2>
+<p>For a general linear map, one orthonormal basis is chosen in the domain and another in the codomain. Relative to these bases, the map is diagonal and its diagonal entries are nonnegative.</p>
+<div id="def-singular-values" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 26.1 (Singular values and singular vectors)</strong></span> Let <span class="math inline">\(A\in\mathbb R^{m\times n}\)</span>. The <strong>singular values</strong> of <span class="math inline">\(A\)</span> are the nonnegative square roots of the eigenvalues of <span class="math inline">\(A^TA\)</span>, listed as <span class="math display">\[
+\sigma_1\geq\sigma_2\geq\cdots\geq\sigma_q\geq 0,
+\qquad q=\min(m,n).
+\]</span> If <span class="math inline">\(v_i\)</span> is a unit eigenvector of <span class="math inline">\(A^TA\)</span> with eigenvalue <span class="math inline">\(\sigma_i^2\)</span> and <span class="math inline">\(\sigma_i&gt;0\)</span>, then <span class="math inline">\(v_i\)</span> is a <strong>right singular vector</strong>, and <span class="math display">\[
+u_i=\frac{Av_i}{\sigma_i}
+\]</span> is the corresponding <strong>left singular vector</strong>. The number of positive singular values is <span class="math inline">\(\operatorname{rank}(A)\)</span>.</p>
+</div>
+<div id="thm-svd" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 26.1 (Singular value decomposition)</strong></span> Every matrix <span class="math inline">\(A\in\mathbb R^{m\times n}\)</span> has a factorization <span class="math display">\[
+A=U\Sigma V^T,
+\]</span> where <span class="math inline">\(U\in\mathbb R^{m\times m}\)</span> and <span class="math inline">\(V\in\mathbb R^{n\times n}\)</span> are orthogonal and <span class="math inline">\(\Sigma\in\mathbb R^{m\times n}\)</span> has the form <span class="math display">\[
+\Sigma=
+\begin{pmatrix}
+D&amp;0\\
+0&amp;0
+\end{pmatrix},
+\qquad
+D=\operatorname{diag}(\sigma_1,\ldots,\sigma_r),
+\]</span> with <span class="math inline">\(r=\operatorname{rank}(A)\)</span> and <span class="math inline">\(\sigma_1\geq\cdots\geq\sigma_r&gt;0\)</span>. The first <span class="math inline">\(r\)</span> columns <span class="math inline">\(v_i\)</span> of <span class="math inline">\(V\)</span> and <span class="math inline">\(u_i\)</span> of <span class="math inline">\(U\)</span> satisfy <span class="math display">\[
+Av_i=\sigma_i u_i,
+\qquad
+A^Tu_i=\sigma_i v_i.
+\]</span> Equivalently, <span class="math display">\[
+A=\sum_{i=1}^r\sigma_i u_i v_i^T.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The matrix <span class="math inline">\(A^TA\)</span> is symmetric positive semidefinite, so the spectral theorem (<a href="04-eigenvalues-spectral-theorem-psd.html#thm-spectral-symmetric" class="quarto-xref">Theorem&nbsp;<span>25.1</span></a>) gives an orthonormal eigenbasis <span class="math inline">\(v_1,\ldots,v_n\)</span> and nonnegative eigenvalues <span class="math inline">\(\sigma_i^2\)</span>. For every positive <span class="math inline">\(\sigma_i\)</span>, set <span class="math inline">\(u_i=Av_i/\sigma_i\)</span>. Then <span class="math display">\[
+u_i^Tu_j=\frac{v_i^TA^TAv_j}{\sigma_i\sigma_j}=\delta_{ij}.
+\]</span> Extend <span class="math inline">\(u_1,\ldots,u_r\)</span> to an orthonormal basis of <span class="math inline">\(\mathbb R^m\)</span>. The identities <span class="math inline">\(Av_i=\sigma_i u_i\)</span> for <span class="math inline">\(i\leq r\)</span> and <span class="math inline">\(Av_i=0\)</span> for <span class="math inline">\(i&gt;r\)</span> give <span class="math inline">\(AV=U\Sigma\)</span>, hence <span class="math inline">\(A=U\Sigma V^T\)</span>.</p>
+</div>
+<p>The full decomposition uses square orthogonal matrices. Its compact form discards bases for the two null directions: <span class="math display">\[
+A=U_rD V_r^T,
+\]</span> where <span class="math inline">\(U_r\in\mathbb R^{m\times r}\)</span> and <span class="math inline">\(V_r\in\mathbb R^{n\times r}\)</span> have orthonormal columns. This form makes both the rank and the rank-one expansion immediate.</p>
+<p>The factorization has a direct geometric reading. The map <span class="math inline">\(V^T\)</span> expresses an input in orthonormal right-singular coordinates, <span class="math inline">\(\Sigma\)</span> scales those coordinates, and <span class="math inline">\(U\)</span> expresses the result in orthonormal left-singular coordinates. Thus every matrix acts as orthogonal change of coordinates, coordinatewise scaling, and another orthogonal change of coordinates. Zero singular values identify directions annihilated by <span class="math inline">\(A\)</span>.</p>
+<p><a href="#fig-svd-geometry" class="quarto-xref">Figure&nbsp;<span>26.1</span></a> shows this rotate–scale–rotate geometry.</p>
+<div id="fig-svd-geometry" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-svd-geometry-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/svd-geometry.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-svd-geometry-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.1: The SVD expresses a linear map as an orthogonal change of coordinates, coordinatewise scaling, and a second orthogonal change of coordinates.
+</figcaption>
+</figure>
+</div>
+<p>The singular values also control familiar matrix norms: <span class="math display">\[
+\|A\|_{\mathrm{op}}
+=\max_{\|x\|_2=1}\|Ax\|_2
+=\sigma_1,
+\qquad
+\|A\|_F^2
+=\sum_{i,j}A_{ij}^2
+=\sum_{i=1}^r\sigma_i^2.
+\]</span> Indeed, writing <span class="math inline">\(x=Vz\)</span> gives <span class="math inline">\(\|Ax\|_2^2=\|\Sigma z\|_2^2\leq\sigma_1^2\|z\|_2^2\)</span>, with equality at <span class="math inline">\(x=v_1\)</span>. Orthogonal invariance of the Frobenius norm gives the second identity. If <span class="math inline">\(A\)</span> is square and invertible, its Euclidean condition number is <span class="math display">\[
+\kappa_2(A)=\|A\|_{\mathrm{op}}\|A^{-1}\|_{\mathrm{op}}
+=\frac{\sigma_1}{\sigma_n}.
+\]</span> Small singular values therefore mark directions in which inversion greatly amplifies perturbations.</p>
+<div id="exm-svd-worked" class="theorem example">
+<p><span class="theorem-title"><strong>Example 26.1 (A complete two-dimensional SVD)</strong></span> Let <span class="math display">\[
+A=\begin{pmatrix}3&amp;0\\4&amp;5\end{pmatrix}.
+\]</span> Since <span class="math display">\[
+A^TA=\begin{pmatrix}25&amp;20\\20&amp;25\end{pmatrix},
+\]</span> its eigenvalues are <span class="math inline">\(45\)</span> and <span class="math inline">\(5\)</span>, with respective unit eigenvectors <span class="math display">\[
+v_1=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+v_2=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+\]</span> Consequently <span class="math inline">\(\sigma_1=3\sqrt5\)</span> and <span class="math inline">\(\sigma_2=\sqrt5\)</span>. Normalizing <span class="math inline">\(Av_i\)</span> gives <span class="math display">\[
+u_1=\frac1{\sqrt{10}}\begin{pmatrix}1\\3\end{pmatrix},
+\qquad
+u_2=\frac1{\sqrt{10}}\begin{pmatrix}3\\-1\end{pmatrix}.
+\]</span> Thus <span class="math display">\[
+A=
+\frac1{\sqrt{10}}
+\begin{pmatrix}1&amp;3\\3&amp;-1\end{pmatrix}
+\begin{pmatrix}3\sqrt5&amp;0\\0&amp;\sqrt5\end{pmatrix}
+\frac1{\sqrt2}
+\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}.
+\]</span> The two orthogonal input directions are stretched by <span class="math inline">\(3\sqrt5\)</span> and <span class="math inline">\(\sqrt5\)</span> and sent to two orthogonal output directions.</p>
+</div>
+<p>The singular values are determined uniquely, including multiplicity. Singular vectors are not generally unique: each pair may be changed simultaneously in sign, and an orthonormal basis may be changed within a repeated-singular-value subspace. These choices do not alter <span class="math inline">\(A\)</span>.</p>
+<section id="reduced-forms-and-variational-characterizations" class="level3" data-number="26.1.1">
+<h3 data-number="26.1.1" class="anchored" data-anchor-id="reduced-forms-and-variational-characterizations"><span class="header-section-number">26.1.1</span> Reduced forms and variational characterizations</h3>
+<p>Two reduced versions of the SVD are useful.</p>
+<div id="def-IV4-thin-svd" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 26.2 (Thin SVD)</strong></span> When <span class="math inline">\(m\geq n\)</span>, a thin SVD has the form <span class="math display">\[
+A=U_n\Sigma_nV^T,
+\]</span> where <span class="math inline">\(U_n\in\mathbb R^{m\times n}\)</span> has orthonormal columns and <span class="math inline">\(\Sigma_n\in\mathbb R^{n\times n}\)</span> includes zero singular values if <span class="math inline">\(A\)</span> is rank-deficient.</p>
+</div>
+<p>The compact SVD <span class="math inline">\(A=U_rDV_r^T\)</span> removes those zero directions as well. The full, thin, and compact forms represent the same map; they retain different amounts of orthonormal-basis information. The compact form is usually best for algebra involving rank, whereas the full form explicitly records the null spaces.</p>
+<p>The leading singular vectors solve extremal problems. From the definition of the operator norm, <span class="math display">\[
+\sigma_1=\max_{\|x\|_2=1}\|Ax\|_2,
+\]</span> and every maximizer lies in the top right-singular subspace. Subsequent singular values are obtained after excluding earlier maximizing directions: <span class="math display">\[
+\sigma_k
+=\max_{\substack{\|x\|_2=1\\x\perp v_1,\ldots,v_{k-1}}}\|Ax\|_2.
+\]</span> This follows by expanding <span class="math inline">\(x=\sum_i c_iv_i\)</span>. Under the stated orthogonality constraints, <span class="math display">\[
+\|Ax\|_2^2=\sum_{i\geq k}\sigma_i^2c_i^2
+\leq\sigma_k^2\sum_{i\geq k}c_i^2
+=\sigma_k^2,
+\]</span> with equality at <span class="math inline">\(x=v_k\)</span>. Equivalently, singular values admit the min–max form <span class="math display">\[
+\sigma_k
+=\min_{\dim(L)=n-k+1}\ \max_{\substack{x\in L\\\|x\|_2=1}}\|Ax\|_2.
+\]</span> This characterization is independent of any particular choice of singular vectors and explains why singular values are intrinsic measures of the action of <span class="math inline">\(A\)</span>.</p>
+<p>Orthogonal changes of coordinates do not change singular values. If <span class="math inline">\(Q\)</span> and <span class="math inline">\(R\)</span> are orthogonal matrices of compatible sizes, then <span class="math display">\[
+(QAR)^T(QAR)=R^TA^TAR,
+\]</span> which is orthogonally similar to <span class="math inline">\(A^TA\)</span>. Consequently <span class="math inline">\(A\)</span> and <span class="math inline">\(QAR\)</span> have the same singular values. This invariance is the algebraic reason the SVD can separate coordinate choices from the essential scale factors of a linear map.</p>
+</section>
+</section>
+<section id="sec-IV-5-2" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="sec-IV-5-2"><span class="header-section-number">26.2</span> SVD and the symmetric eigendecomposition</h2>
+<p>The SVD is constructed from two symmetric eigendecompositions: <span class="math display">\[
+A^TA=V\Sigma^T\Sigma V^T,
+\qquad
+AA^T=U\Sigma\Sigma^T U^T.
+\]</span> Their nonzero eigenvalues coincide and equal <span class="math inline">\(\sigma_1^2,\ldots,\sigma_r^2\)</span>. Their null spaces can have different dimensions because <span class="math inline">\(A^TA\)</span> is <span class="math inline">\(n\times n\)</span> whereas <span class="math inline">\(AA^T\)</span> is <span class="math inline">\(m\times m\)</span>.</p>
+<p>The coincidence of the positive spectra can also be seen without first invoking the SVD. If <span class="math inline">\(A^TAv=\lambda v\)</span> with <span class="math inline">\(\lambda&gt;0\)</span>, then <span class="math inline">\(Av\neq0\)</span> and <span class="math display">\[
+AA^T(Av)=A(A^TAv)=\lambda(Av).
+\]</span> Thus <span class="math inline">\(Av\)</span> is an eigenvector of <span class="math inline">\(AA^T\)</span> with the same eigenvalue. Conversely, <span class="math inline">\(A^T\)</span> transfers every positive-eigenvalue eigenvector of <span class="math inline">\(AA^T\)</span> to one of <span class="math inline">\(A^TA\)</span>. After normalization these transfers are exactly <span class="math inline">\(Av_i=\sigma_i u_i\)</span> and <span class="math inline">\(A^Tu_i=\sigma_i v_i\)</span>.</p>
+<p>These relations also identify the four fundamental subspaces discussed in <a href="02-determinants-rank-four-subspaces.html" class="quarto-xref"><span>Chapter 23</span></a>: <span class="math display">\[
+\begin{aligned}
+\operatorname{Col}(A)&amp;=\operatorname{span}(u_1,\ldots,u_r),
+&amp;\operatorname{Null}(A^T)&amp;=\operatorname{span}(u_{r+1},\ldots,u_m),\\
+\operatorname{Row}(A)&amp;=\operatorname{span}(v_1,\ldots,v_r),
+&amp;\operatorname{Null}(A)&amp;=\operatorname{span}(v_{r+1},\ldots,v_n).
+\end{aligned}
+\]</span> Thus the SVD supplies orthonormal bases adapted simultaneously to the action of <span class="math inline">\(A\)</span> and to its null spaces.</p>
+<p>For a real symmetric matrix, the relation with the spectral theorem is particularly direct. Suppose <span class="math display">\[
+A=Q\Lambda Q^T,
+\qquad
+\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\]</span> After reordering by decreasing <span class="math inline">\(|\lambda_i|\)</span>, put <span class="math display">\[
+\Sigma=|\Lambda|,
+\qquad
+S=\operatorname{diag}(s_1,\ldots,s_n),
+\]</span> where <span class="math inline">\(s_i=\operatorname{sgn}(\lambda_i)\)</span> when <span class="math inline">\(\lambda_i\neq0\)</span> and <span class="math inline">\(s_i=1\)</span> otherwise. Then <span class="math display">\[
+A=(QS)\Sigma Q^T
+\]</span> is an SVD. Hence the singular values of a symmetric matrix are the absolute values of its eigenvalues. For a symmetric positive semidefinite matrix, no sign correction is needed: singular values and eigenvalues agree.</p>
+<div id="rem-singular-versus-eigen" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 26.1</em> (⚠️ Singular values versus eigenvalues). </span>Singular values are always real and nonnegative and exist for rectangular matrices. Eigenvalues belong to square matrices and may be negative or complex. For example, <span class="math inline">\(\begin{pmatrix}0&amp;10\\0&amp;0\end{pmatrix}\)</span> has only the eigenvalue <span class="math inline">\(0\)</span> but has singular values <span class="math inline">\(10\)</span> and <span class="math inline">\(0\)</span>.</p>
+</div>
+<p>The SVD is not a diagonalization of <span class="math inline">\(A\)</span> unless the input and output bases happen to match. A defective square matrix may have no eigenbasis, yet it still has an SVD. This universality comes from allowing distinct orthonormal bases <span class="math inline">\(V\)</span> and <span class="math inline">\(U\)</span>.</p>
+<p>For a square matrix, the product and sum of squared singular values give two useful checks: <span class="math display">\[
+|\det(A)|=\prod_{i=1}^n\sigma_i,
+\qquad
+\operatorname{tr}(A^TA)=\sum_{i=1}^n\sigma_i^2.
+\]</span> The first follows by taking absolute determinants in <span class="math inline">\(A=U\Sigma V^T\)</span>; the second follows from the eigendecomposition of <span class="math inline">\(A^TA\)</span>. Neither identity identifies the signs or arguments of eigenvalues of <span class="math inline">\(A\)</span>, because the singular values record magnitudes of action rather than invariant directions of the same domain and codomain basis.</p>
+</section>
+<section id="sec-IV-5-3" class="level2 page-columns page-full" data-number="26.3">
+<h2 data-number="26.3" class="anchored" data-anchor-id="sec-IV-5-3"><span class="header-section-number">26.3</span> Eckart–Young low-rank approximation</h2>
+<p>The rank-one expansion in <a href="#thm-svd" class="quarto-xref">Theorem&nbsp;<span>26.1</span></a> orders the components of <span class="math inline">\(A\)</span> by singular value. Truncating that expansion is optimal among all matrices of the prescribed rank.</p>
+<div id="thm-eckart-young" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 26.2 (Eckart–Young theorem)</strong></span> Let <span class="math display">\[
+A=\sum_{i=1}^r\sigma_i u_i v_i^T,
+\qquad
+\sigma_1\geq\cdots\geq\sigma_r&gt;0,
+\]</span> and, for <span class="math inline">\(0\leq k&lt;r\)</span>, define <span class="math display">\[
+A_k=\sum_{i=1}^k\sigma_i u_i v_i^T.
+\]</span> Then <span class="math inline">\(\operatorname{rank}(A_k)\leq k\)</span> and <span class="math display">\[
+\min_{\operatorname{rank}(B)\leq k}\|A-B\|_{\mathrm{op}}
+=\|A-A_k\|_{\mathrm{op}}
+=\sigma_{k+1},
+\]</span> and <span class="math display">\[
+\min_{\operatorname{rank}(B)\leq k}\|A-B\|_F
+=\|A-A_k\|_F
+=\left(\sum_{i=k+1}^r\sigma_i^2\right)^{1/2}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For the operator norm, <span class="math inline">\(A-A_k\)</span> has largest singular value <span class="math inline">\(\sigma_{k+1}\)</span>, so the displayed upper bound is attained. If <span class="math inline">\(\operatorname{rank}(B)\leq k\)</span>, the null space of <span class="math inline">\(B\)</span> intersects <span class="math inline">\(\operatorname{span}(v_1,\ldots,v_{k+1})\)</span> in a nonzero vector. For a unit vector <span class="math inline">\(x\)</span> in that intersection, <span class="math display">\[
+\|(A-B)x\|_2=\|Ax\|_2\geq\sigma_{k+1},
+\]</span> which proves the lower bound.</p>
+<p>For the Frobenius norm, orthogonal invariance reduces the problem to approximating <span class="math inline">\(\Sigma\)</span> by a rank-<span class="math inline">\(k\)</span> matrix. A rank-<span class="math inline">\(k\)</span> competitor can capture at most <span class="math inline">\(k\)</span> orthogonal singular directions; the squared residual is therefore at least <span class="math inline">\(\sum_{i&gt;k}\sigma_i^2\)</span>. The diagonal truncation attains this bound.</p>
+</div>
+<p>If <span class="math inline">\(\sigma_k&gt;\sigma_{k+1}\)</span>, the leading left and right singular subspaces are determined, and <span class="math inline">\(A_k\)</span> is the unique Frobenius-norm minimizer. At a tie <span class="math inline">\(\sigma_k=\sigma_{k+1}\)</span>, different choices of a <span class="math inline">\(k\)</span>-dimensional subspace inside the tied singular subspace can give different optimal approximations.</p>
+<p>The error formulas separate the retained and discarded energy exactly: <span class="math display">\[
+\|A\|_F^2=\|A_k\|_F^2+\|A-A_k\|_F^2
+=\sum_{i\leq k}\sigma_i^2+\sum_{i&gt;k}\sigma_i^2.
+\]</span> This is a Pythagorean identity in the inner-product space of matrices with Frobenius inner product <span class="math inline">\(\langle B,C\rangle_F=\operatorname{tr}(B^TC)\)</span>. Indeed, the rank-one matrices <span class="math inline">\(u_iv_i^T\)</span> are orthonormal because <span class="math display">\[
+\langle u_iv_i^T,u_jv_j^T\rangle_F
+=(u_i^Tu_j)(v_i^Tv_j)=\delta_{ij}.
+\]</span> Truncation is therefore an orthogonal projection onto the span of the selected singular layers, although the full set of rank-at-most-<span class="math inline">\(k\)</span> matrices is not itself a linear subspace.</p>
+<p>The theorem answers an approximation problem for a fixed rank constraint, not the problem of choosing <span class="math inline">\(k\)</span>. Its exact residuals nevertheless expose the tradeoff: increasing <span class="math inline">\(k\)</span> by one decreases squared Frobenius error by <span class="math inline">\(\sigma_{k+1}^2\)</span> and decreases operator-norm error from <span class="math inline">\(\sigma_{k+1}\)</span> to <span class="math inline">\(\sigma_{k+2}\)</span>. A rapid singular-value decay means that a low-rank matrix captures most of the Frobenius norm; slow decay means no small <span class="math inline">\(k\)</span> can do so.</p>
+
+<div class="no-row-height column-margin column-container"><div id="exm-svd-ridge-low-rank" class="theorem example">
+<p><span class="theorem-title"><strong>Example 26.2 (📊 Spectral filtering in ridge and low-rank approximation)</strong></span> Let a matrix <span class="math inline">\(X\in\mathbb R^{n\times p}\)</span> have compact SVD <span class="math inline">\(X=U_rDV_r^T\)</span>. The rank-<span class="math inline">\(k\)</span> approximation <span class="math display">\[
+X_k=U_r\operatorname{diag}(\sigma_i\mathbf 1\{i\leq k\})V_r^T
+\]</span> is a hard spectral filter: it deletes singular components after the first <span class="math inline">\(k\)</span>.</p>
+<p>Ridge uses a smooth filter on the same coordinates. For a response <span class="math inline">\(y\)</span> and <span class="math inline">\(\lambda&gt;0\)</span>, <span class="math display">\[
+\widehat\beta_\lambda
+=(X^TX+\lambda I)^{-1}X^Ty
+=V_r\operatorname{diag}\left(\frac{\sigma_i}{\sigma_i^2+\lambda}\right)U_r^Ty.
+\]</span> Thus truncation deletes weak directions, whereas ridge continuously shrinks them.</p>
+</div></div><p>Truncation also separates approximation from representation. The matrix <span class="math inline">\(A_k\)</span> can be stored through <span class="math inline">\(U_k\)</span>, <span class="math inline">\(\Sigma_k\)</span>, and <span class="math inline">\(V_k\)</span> using <span class="math inline">\(k(m+n+1)\)</span> scalar entries rather than <span class="math inline">\(mn\)</span>, before accounting for orthogonality. Matrix–vector multiplication then uses <span class="math display">\[
+A_kx=U_k\Sigma_k(V_k^Tx),
+\]</span> so only the retained singular coordinates are formed. These savings are consequences of rank, not additional approximation claims: Eckart–Young supplies the error guarantee, while the factorized form supplies the compact computation. If <span class="math inline">\(k\geq r\)</span>, no approximation remains and <span class="math inline">\(A_k=A\)</span>.</p>
+<div id="exm-rank-one-approximation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 26.3 (A best rank-one approximation)</strong></span> For the matrix in <a href="#exm-svd-worked" class="quarto-xref">Example&nbsp;<span>26.1</span></a>, <span class="math display">\[
+A_1=\sigma_1u_1v_1^T
+=\frac32\begin{pmatrix}1&amp;1\\3&amp;3\end{pmatrix}
+=\begin{pmatrix}1.5&amp;1.5\\4.5&amp;4.5\end{pmatrix}.
+\]</span> The residual is <span class="math display">\[
+A-A_1=\begin{pmatrix}1.5&amp;-1.5\\-0.5&amp;0.5\end{pmatrix},
+\]</span> so <span class="math display">\[
+\|A-A_1\|_F=\sqrt5=\sigma_2,
+\qquad
+\|A-A_1\|_{\mathrm{op}}=\sqrt5=\sigma_2.
+\]</span> No other rank-one matrix has smaller error in either norm.</p>
+</div>
+</section>
+<section id="sec-IV-5-4" class="level2" data-number="26.4">
+<h2 data-number="26.4" class="anchored" data-anchor-id="sec-IV-5-4"><span class="header-section-number">26.4</span> The Moore–Penrose pseudoinverse (the canonical generalized inverse)</h2>
+<p>The generalized inverse from <a href="03-invertibility-and-generalized-inverses.html#def-generalized-inverse" class="quarto-xref">Definition&nbsp;<span>24.1</span></a> is any matrix <span class="math inline">\(G\)</span> satisfying <span class="math inline">\(AGA=A\)</span>. Such a matrix need not be unique. The SVD selects one distinguished g-inverse by reciprocating every nonzero singular value and leaving every zero singular value at zero.</p>
+<div id="def-moore-penrose" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 26.3 (Moore–Penrose pseudoinverse)</strong></span> Let <span class="math inline">\(A=U\Sigma V^T\)</span> have rank <span class="math inline">\(r\)</span>. Define <span class="math display">\[
+A^+=V\Sigma^+U^T,
+\]</span> where <span class="math inline">\(\Sigma^+\in\mathbb R^{n\times m}\)</span> is obtained by transposing the shape of <span class="math inline">\(\Sigma\)</span>, replacing each positive diagonal entry <span class="math inline">\(\sigma_i\)</span> by <span class="math inline">\(\sigma_i^{-1}\)</span>, and leaving all remaining entries zero. Equivalently, from the compact SVD, <span class="math display">\[
+A^+=V_rD^{-1}U_r^T.
+\]</span> The matrix <span class="math inline">\(A^+\)</span> is the unique matrix satisfying the four Penrose equations <span class="math display">\[
+AA^+A=A,
+\qquad
+A^+AA^+=A^+,
+\qquad
+(AA^+)^T=AA^+,
+\qquad
+(A^+A)^T=A^+A.
+\]</span> It is called the <strong>Moore–Penrose pseudoinverse</strong> of <span class="math inline">\(A\)</span>.</p>
+</div>
+<p>The first Penrose equation says precisely that <span class="math inline">\(A^+\)</span> is a g-inverse in the sense of <a href="03-invertibility-and-generalized-inverses.html#def-generalized-inverse" class="quarto-xref">Definition&nbsp;<span>24.1</span></a>. The remaining three conditions remove the nonuniqueness: the second makes the inverse action reflexive, and the symmetry conditions require the two induced projectors to be orthogonal. The Moore–Penrose pseudoinverse is therefore the canonical generalized inverse, not merely one convenient choice among g-inverses.</p>
+<p>To see what the extra conditions rule out, let <span class="math inline">\(G\)</span> be any g-inverse of <span class="math inline">\(A\)</span>. The identity <span class="math inline">\(AGA=A\)</span> ensures that <span class="math inline">\(AG\)</span> acts as the identity on <span class="math inline">\(\operatorname{Col}(A)\)</span>, but it does not determine how <span class="math inline">\(AG\)</span> acts away from that subspace; nor does it require the complementary direction to be orthogonal. Similarly, <span class="math inline">\(GA\)</span> fixes vectors only modulo <span class="math inline">\(\operatorname{Null}(A)\)</span>. For <span class="math inline">\(A^+\)</span>, by contrast, <span class="math display">\[
+AA^+=U_rU_r^T,
+\qquad
+A^+A=V_rV_r^T,
+\]</span> so the unspecified choices are resolved by orthogonal projection. The SVD imposes zero action on <span class="math inline">\(\operatorname{Null}(A^T)\)</span> and returns solutions in <span class="math inline">\(\operatorname{Row}(A)\)</span>, the orthogonal complement of <span class="math inline">\(\operatorname{Null}(A)\)</span>.</p>
+<p>The construction is independent of the nonunique singular-vector bases. If a repeated positive singular value permits an orthogonal change of basis <span class="math inline">\(R\)</span> within its singular subspace, the corresponding factors become <span class="math inline">\(U_rR\)</span> and <span class="math inline">\(V_rR\)</span>, while <span class="math display">\[
+(V_rR)D^{-1}(U_rR)^T=V_rR D^{-1}R^TU_r^T=V_rD^{-1}U_r^T
+\]</span> because <span class="math inline">\(D^{-1}\)</span> is scalar on that repeated block. Hence <span class="math inline">\(A^+\)</span> is well-defined even though a displayed SVD need not be unique.</p>
+<div id="prp-pseudoinverse-properties" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 26.1 (Basic properties of the pseudoinverse)</strong></span> For every real matrix <span class="math inline">\(A\)</span>, <span class="math display">\[
+(A^+)^+=A,
+\qquad
+(A^T)^+=(A^+)^T.
+\]</span> If <span class="math inline">\(A\)</span> is square and invertible, then <span class="math inline">\(A^+=A^{-1}\)</span>. If <span class="math inline">\(A\)</span> has full column rank, <span class="math display">\[
+A^+=(A^TA)^{-1}A^T,
+\]</span> whereas if <span class="math inline">\(A\)</span> has full row rank, <span class="math display">\[
+A^+=A^T(AA^T)^{-1}.
+\]</span> Moreover, <span class="math inline">\(AA^+\)</span> and <span class="math inline">\(A^+A\)</span> are the orthogonal projectors onto <span class="math inline">\(\operatorname{Col}(A)\)</span> and <span class="math inline">\(\operatorname{Row}(A)\)</span>, respectively.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>All assertions follow by substituting <span class="math inline">\(A=U_rDV_r^T\)</span> and <span class="math inline">\(A^+=V_rD^{-1}U_r^T\)</span>. In particular, <span class="math display">\[
+AA^+=U_rU_r^T,
+\qquad
+A^+A=V_rV_r^T.
+\]</span> These matrices are symmetric and idempotent. The full-rank formulas are the same identities rewritten using the invertibility of <span class="math inline">\(A^TA\)</span> or <span class="math inline">\(AA^T\)</span>.</p>
+</div>
+<p>The pseudoinverse also gives a canonical solution to every linear system, whether or not the system is consistent and whether or not its solutions are unique.</p>
+<div id="prp-minimum-norm-solution" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 26.2 (Minimum-norm least-squares solution)</strong></span> For <span class="math inline">\(A\in\mathbb R^{m\times n}\)</span> and <span class="math inline">\(b\in\mathbb R^m\)</span>, the vector <span class="math display">\[
+x_*=A^+b
+\]</span> minimizes <span class="math inline">\(\|Ax-b\|_2\)</span> over all <span class="math inline">\(x\in\mathbb R^n\)</span>. Among all such minimizers, <span class="math inline">\(x_*\)</span> is the unique one of minimum Euclidean norm. If <span class="math inline">\(Ax=b\)</span> is consistent, <span class="math inline">\(x_*\)</span> is therefore its minimum-norm exact solution.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(b=U_rU_r^Tb+(I-U_rU_r^T)b\)</span>. For every <span class="math inline">\(x\)</span>, the two terms in <span class="math display">\[
+Ax-b=(Ax-U_rU_r^Tb)-(I-U_rU_r^T)b
+\]</span> are orthogonal. The second is fixed, and choosing <span class="math inline">\(x_*=V_rD^{-1}U_r^Tb\)</span> makes the first zero. Every other minimizer has the form <span class="math inline">\(x_*+z\)</span> with <span class="math inline">\(z\in\operatorname{Null}(A)\)</span>. Since <span class="math inline">\(x_*\in\operatorname{Row}(A)=\operatorname{Null}(A)^\perp\)</span>, one has <span class="math inline">\(\|x_*+z\|_2^2=\|x_*\|_2^2+\|z\|_2^2\)</span>.</p>
+</div>
+<p>For example, if <span class="math inline">\(A=\operatorname{diag}(2,0)\)</span>, then <span class="math inline">\(A^+=\operatorname{diag}(1/2,0)\)</span>. The nonzero stretch is inverted and the annihilated direction remains zero. More generally, the norm <span class="math inline">\(\|A^+\|_{\mathrm{op}}=1/\sigma_r\)</span> quantifies the amplification caused by inversion on the effective row space.</p>
+<p>The same geometry separates consistency from nonuniqueness. The equation <span class="math inline">\(Ax=b\)</span> is consistent exactly when <span class="math inline">\(b\in\operatorname{Col}(A)\)</span>, equivalently when <span class="math inline">\(AA^+b=b\)</span>. If it is consistent, all solutions are <span class="math display">\[
+x=A^+b+(I-A^+A)z,
+\qquad z\in\mathbb R^n,
+\]</span> because <span class="math inline">\(I-A^+A\)</span> projects onto <span class="math inline">\(\operatorname{Null}(A)\)</span>. If it is inconsistent, <span class="math inline">\(AA^+b\)</span> is the closest vector in <span class="math inline">\(\operatorname{Col}(A)\)</span> to <span class="math inline">\(b\)</span>, and every least-squares solution satisfies <span class="math display">\[
+Ax=AA^+b.
+\]</span> Thus one formula handles both defects: <span class="math inline">\(AA^+\)</span> removes the unattainable component of the right-hand side, and <span class="math inline">\(A^+\)</span> chooses the shortest preimage of the attainable component.</p>
+</section>
+<section id="sec-IV-5-5" class="level2 page-columns page-full" data-number="26.5">
+<h2 data-number="26.5" class="anchored" data-anchor-id="sec-IV-5-5"><span class="header-section-number">26.5</span> Orthogonal projection matrices</h2>
+<p>An orthogonal projector sends each vector to its closest point in a fixed subspace. Symmetry and idempotence characterize such matrices completely.</p>
+<p><a href="#fig-projection-svd" class="quarto-xref">Figure&nbsp;<span>26.2</span></a> depicts the orthogonal decomposition into projected and residual components.</p>
+<div id="fig-projection-svd" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-projection-svd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/projection.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-projection-svd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.2: Orthogonal projection decomposes a vector into a component in the subspace and a perpendicular residual.
+</figcaption>
+</figure>
+</div>
+<div id="prp-projection-matrices" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 26.3 (Orthogonal projection matrices)</strong></span> For <span class="math inline">\(P\in\mathbb R^{n\times n}\)</span>, the following are equivalent:</p>
+<ol type="1">
+<li><span class="math inline">\(P\)</span> is the orthogonal projector onto some subspace <span class="math inline">\(S\subseteq\mathbb R^n\)</span>.</li>
+<li><span class="math inline">\(P^2=P\)</span> and <span class="math inline">\(P^T=P\)</span>.</li>
+</ol>
+<p>In this case, <span class="math display">\[
+S=\operatorname{Col}(P),
+\qquad
+S^\perp=\operatorname{Null}(P),
+\]</span> and every <span class="math inline">\(x\in\mathbb R^n\)</span> has the orthogonal decomposition <span class="math display">\[
+x=Px+(I-P)x,
+\qquad
+Px\in S,
+\qquad
+(I-P)x\in S^\perp.
+\]</span> The vector <span class="math inline">\(Px\)</span> is the unique minimizer of <span class="math inline">\(\|x-s\|_2\)</span> over <span class="math inline">\(s\in S\)</span>.</p>
+<p>If the columns of <span class="math inline">\(Q\in\mathbb R^{n\times k}\)</span> are an orthonormal basis of <span class="math inline">\(S\)</span>, then <span class="math display">\[
+P=QQ^T.
+\]</span> If the columns of a full-column-rank matrix <span class="math inline">\(B\in\mathbb R^{n\times k}\)</span> are any basis of <span class="math inline">\(S\)</span>, then <span class="math display">\[
+P=B(B^TB)^{-1}B^T.
+\]</span> For an arbitrary matrix <span class="math inline">\(B\)</span>, including a rank-deficient one, the same projector is <span class="math display">\[
+P=BB^+.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(P\)</span> is an orthogonal projector, applying it twice changes nothing, so <span class="math inline">\(P^2=P\)</span>, and orthogonality gives <span class="math inline">\(P^T=P\)</span>. Conversely, suppose these identities hold. Then <span class="math inline">\(Px\in\operatorname{Col}(P)\)</span>, while for <span class="math inline">\(s=Py\in\operatorname{Col}(P)\)</span>, <span class="math display">\[
+s^T(x-Px)=y^TP^T(I-P)x=y^T(P-P^2)x=0.
+\]</span> Thus <span class="math inline">\(x-Px\)</span> is orthogonal to the range and <span class="math inline">\(Px\)</span> is the orthogonal projection. The basis formulas follow from <span class="math inline">\(Q^TQ=I\)</span> and, for general <span class="math inline">\(B\)</span>, from the compact SVD or the normal equations.</p>
+</div>
+<p>The complementary matrix <span class="math inline">\(I-P\)</span> is the orthogonal projector onto <span class="math inline">\(S^\perp\)</span>. Its symmetry and idempotence follow immediately. The eigenvalues of any projector are <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>: if <span class="math inline">\(Pv=\lambda v\)</span>, then <span class="math inline">\(P^2v=Pv\)</span> gives <span class="math inline">\(\lambda^2=\lambda\)</span>. Hence <span class="math display">\[
+\operatorname{tr}(P)=\operatorname{rank}(P)=\dim(S).
+\]</span></p>
+<p>For nested subspaces <span class="math inline">\(S\subseteq T\)</span> with orthogonal projectors <span class="math inline">\(P_S\)</span> and <span class="math inline">\(P_T\)</span>, projection onto the smaller space is unchanged by first projecting onto the larger one: <span class="math display">\[
+P_SP_T=P_TP_S=P_S.
+\]</span> Conversely, this identity characterizes containment of their ranges. For two arbitrary subspaces, the product <span class="math inline">\(P_SP_T\)</span> need not be symmetric and therefore need not be an orthogonal projector. It is an orthogonal projector precisely when <span class="math inline">\(P_S\)</span> and <span class="math inline">\(P_T\)</span> commute; in that case it projects onto <span class="math inline">\(S\cap T\)</span>. These identities are often simpler than manipulating bases directly.</p>
+<p>Projection also gives the distance to a subspace without solving a new optimization problem. For any <span class="math inline">\(x\)</span>, <span class="math display">\[
+\operatorname{dist}(x,S)=\|(I-P_S)x\|_2,
+\]</span> and for every <span class="math inline">\(s\in S\)</span>, <span class="math display">\[
+\|x-s\|_2^2
+=\|(I-P_S)x\|_2^2+\|P_Sx-s\|_2^2.
+\]</span> The second term is nonnegative and vanishes only at <span class="math inline">\(s=P_Sx\)</span>, proving both optimality and uniqueness of the closest point.</p>
+<p>For the SVD <span class="math inline">\(A=U_rDV_r^T\)</span>, the two canonical projectors are <span class="math display">\[
+AA^+=U_rU_r^T=P_{\operatorname{Col}(A)},
+\qquad
+A^+A=V_rV_r^T=P_{\operatorname{Row}(A)}.
+\]</span> Their complements project onto <span class="math inline">\(\operatorname{Null}(A^T)\)</span> and <span class="math inline">\(\operatorname{Null}(A)\)</span>, respectively. This explains geometrically why the symmetry clauses in <a href="#def-moore-penrose" class="quarto-xref">Definition&nbsp;<span>26.3</span></a> distinguish <span class="math inline">\(A^+\)</span> from a general g-inverse.</p>
+
+<div class="no-row-height column-margin column-container"><div id="exm-projection-least-squares-hat" class="theorem example">
+<p><span class="theorem-title"><strong>Example 26.4 (📊 Least squares and the hat matrix)</strong></span> Let <span class="math inline">\(X\in\mathbb R^{n\times p}\)</span> be a design matrix and <span class="math inline">\(y\in\mathbb R^n\)</span>. By the minimum-norm result, <span class="math inline">\(\widehat\beta=X^+y\)</span> is the canonical least-squares coefficient vector. The fitted vector is <span class="math display">\[
+\widehat y=X\widehat\beta=XX^+y=Hy,
+\qquad
+H=XX^+.
+\]</span> Thus the hat matrix <span class="math inline">\(H\)</span> projects orthogonally onto <span class="math inline">\(\operatorname{Col}(X)\)</span>, even when <span class="math inline">\(X\)</span> is rank-deficient. The residual satisfies <span class="math display">\[
+e=y-\widehat y=(I-H)y
+\in\operatorname{Col}(X)^\perp=\operatorname{Null}(X^T),
+\qquad X^Te=0.
+\]</span></p>
+</div></div><p>The constructions of this chapter are therefore different views of the same orthogonal geometry. The SVD identifies the active input and output directions; truncation retains the strongest of them; the Moore–Penrose pseudoinverse reverses every nonzero action canonically; and multiplication by <span class="math inline">\(A^+\)</span> produces the orthogonal projectors onto the spaces where that action occurs.</p>
+</section>
+<section id="sources-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sources-and-further-reading">Sources and further reading</h2>
+<p>Standard references for the singular value decomposition, pseudoinverse, and low-rank approximation are <span class="citation" data-cites="strang-llad">Strang (<a href="#ref-strang-llad" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="axler-lador">Axler (<a href="#ref-axler-lador" role="doc-biblioref">2024</a>)</span>.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-axler-lador" class="csl-entry" role="listitem">
+Axler, Sheldon. 2024. <em>Linear Algebra Done Right</em>. 4th ed. Springer.
+</div>
+<div id="ref-strang-llad" class="csl-entry" role="listitem">
+Strang, Gilbert. 2019. <em>Linear Algebra and Learning from Data</em>. Wellesley-Cambridge Press.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="pagination-link" aria-label="Eigenvalues, the Spectral Theorem, and PSD Matrices">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="pagination-link" aria-label="Matrix Decompositions and Matrix Calculus">
+        <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

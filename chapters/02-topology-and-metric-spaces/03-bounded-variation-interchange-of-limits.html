@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; Bounded Variation and the Interchange-of-Limits Question – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" rel="next">
+<link href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html">Part II — Topology and Metric Spaces</a></li><li class="breadcrumb-item"><a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-II-3-1" id="toc-sec-II-3-1" class="nav-link active" data-scroll-target="#sec-II-3-1"><span class="header-section-number">16.1</span> Total variation and BV functions</a></li>
+  <li><a href="#sec-II-3-2" id="toc-sec-II-3-2" class="nav-link" data-scroll-target="#sec-II-3-2"><span class="header-section-number">16.2</span> Jordan decomposition</a></li>
+  <li><a href="#sec-II-3-3" id="toc-sec-II-3-3" class="nav-link" data-scroll-target="#sec-II-3-3"><span class="header-section-number">16.3</span> Uniform convergence in metric-space form</a></li>
+  <li><a href="#sec-II-3-4" id="toc-sec-II-3-4" class="nav-link" data-scroll-target="#sec-II-3-4"><span class="header-section-number">16.4</span> The interchange-of-limits question (the cliffhanger for Part III)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html">Part II — Topology and Metric Spaces</a></li><li class="breadcrumb-item"><a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-II-3" class="quarto-section-identifier"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-II-3-1" class="level2 page-columns page-full" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="sec-II-3-1"><span class="header-section-number">16.1</span> Total variation and BV functions</h2>
+<p>For a function that can move both upward and downward, endpoint displacement does not measure the motion accumulated between the endpoints. Total variation does.</p>
+<div id="def-total-variation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16.1 (Total variation and bounded variation)</strong></span> Let <span class="math inline">\(f:[a,b]\to\mathbb R\)</span>. For a partition</p>
+<p><span class="math display">\[
+P=\{a=x_0&lt;x_1&lt;\cdots&lt;x_n=b\},
+\]</span></p>
+<p>write</p>
+<p><span class="math display">\[
+V(f;P)=\sum_{i=1}^n |f(x_i)-f(x_{i-1})|.
+\]</span></p>
+<p>The <strong>total variation</strong> of <span class="math inline">\(f\)</span> on <span class="math inline">\([a,b]\)</span> is</p>
+<p><span class="math display">\[
+V_a^b(f)=\sup_P V(f;P),
+\]</span></p>
+<p>where the supremum is over all finite partitions of <span class="math inline">\([a,b]\)</span>. The function <span class="math inline">\(f\)</span> has <strong>bounded variation</strong> on <span class="math inline">\([a,b]\)</span>, written <span class="math inline">\(f\in BV[a,b]\)</span>, if <span class="math inline">\(V_a^b(f)&lt;\infty\)</span>.</p>
+<p>For <span class="math inline">\(x\in[a,b]\)</span>, the function</p>
+<p><span class="math display">\[
+v_f(x)=V_a^x(f), \qquad v_f(a)=0,
+\]</span></p>
+<p>is the <strong>variation function</strong> of <span class="math inline">\(f\)</span>.</p>
+</div>
+<p>Refining a partition cannot decrease its variation sum. Indeed, if <span class="math inline">\(x_{i-1}&lt;y&lt;x_i\)</span>, the triangle inequality gives</p>
+<p><span class="math display">\[
+|f(x_i)-f(x_{i-1})|
+\le |f(y)-f(x_{i-1})|+|f(x_i)-f(y)|.
+\]</span></p>
+<p>It follows that the supremum in <a href="#def-total-variation" class="quarto-xref">Definition&nbsp;<span>16.1</span></a> may equivalently be taken over partitions refining any fixed finite partition. Variation is also additive across adjacent intervals: for <span class="math inline">\(a&lt;c&lt;b\)</span>,</p>
+<p><span class="math display">\[
+V_a^b(f)=V_a^c(f)+V_c^b(f).
+\]</span></p>
+<p>The inequality ``<span class="math inline">\(\ge\)</span>’’ follows by joining partitions of <span class="math inline">\([a,c]\)</span> and <span class="math inline">\([c,b]\)</span>; the reverse inequality follows by inserting <span class="math inline">\(c\)</span> into any partition of <span class="math inline">\([a,b]\)</span>. Consequently,</p>
+<p><span id="eq-variation-dominates-increment"><span class="math display">\[
+v_f(y)-v_f(x)=V_x^y(f)\ge |f(y)-f(x)|,
+\qquad a\le x&lt;y\le b.
+\tag{16.1}\]</span></span></p>
+<p>Thus <span class="math inline">\(v_f\)</span> is non-decreasing, and its increments dominate those of <span class="math inline">\(f\)</span> in absolute value.</p>
+<p>The map <span class="math inline">\(f\mapsto V_a^b(f)\)</span> is a seminorm on <span class="math inline">\(BV[a,b]\)</span>:</p>
+<p><span class="math display">\[
+V_a^b(cf)=|c|V_a^b(f),
+\qquad
+V_a^b(f+g)\le V_a^b(f)+V_a^b(g).
+\]</span></p>
+<p>It is not a norm because every constant function has variation zero. A standard norm is</p>
+<p><span class="math display">\[
+\|f\|_{BV}=|f(a)|+V_a^b(f).
+\]</span></p>
+<p>The following elementary classes provide the main examples.</p>
+<ul>
+<li>If <span class="math inline">\(f\)</span> is non-decreasing, then every partition sum telescopes: <span class="math display">\[
+V(f;P)=\sum_{i=1}^n(f(x_i)-f(x_{i-1}))=f(b)-f(a).
+\]</span> Hence <span class="math inline">\(V_a^b(f)=f(b)-f(a)\)</span>. For non-increasing <span class="math inline">\(f\)</span>, the variation is <span class="math inline">\(f(a)-f(b)\)</span>.</li>
+<li>If <span class="math inline">\(f\)</span> is Lipschitz with constant <span class="math inline">\(L\)</span>, then <span class="math display">\[
+V(f;P)\le \sum_{i=1}^n L(x_i-x_{i-1})=L(b-a),
+\]</span> so <span class="math inline">\(f\in BV[a,b]\)</span>. In particular, a continuously differentiable function with bounded derivative is of bounded variation.</li>
+<li>If <span class="math inline">\(f\)</span> is piecewise monotone on a finite partition, its total variation is the sum of the absolute changes over the monotonicity intervals.</li>
+</ul>
+<p>For continuously differentiable functions, the derivative gives the variation exactly:</p>
+<p><span id="eq-II3-C1-variation"><span class="math display">\[
+V_a^b(f)=\int_a^b |f'(x)|\,dx.
+\tag{16.2}\]</span></span></p>
+<p>For the upper bound, apply the fundamental theorem of calculus on every partition interval:</p>
+<p><span class="math display">\[
+\sum_i|f(x_i)-f(x_{i-1})|
+=\sum_i\left|\int_{x_{i-1}}^{x_i}f'(t)\,dt\right|
+\le\int_a^b|f'(t)|\,dt.
+\]</span></p>
+<p>For the reverse bound, uniform continuity of <span class="math inline">\(f'\)</span> permits a partition fine enough that <span class="math inline">\(f'\)</span> varies little on each subinterval. On an interval where <span class="math inline">\(f'\)</span> stays away from zero it has constant sign, so the absolute increment of <span class="math inline">\(f\)</span> equals the integral of <span class="math inline">\(|f'|\)</span>. Intervals on which <span class="math inline">\(f'\)</span> is close to zero contribute arbitrarily little. Letting the mesh tend to zero gives the opposite inequality. Thus total variation extends the integral of absolute speed to nonsmooth paths.</p>
+<p>Variation is stable under Lipschitz transformations. If <span class="math inline">\(\phi:\mathbb R\to\mathbb R\)</span> is Lipschitz with constant <span class="math inline">\(L\)</span> and <span class="math inline">\(f\in BV[a,b]\)</span>, then</p>
+<p><span class="math display">\[
+V_a^b(\phi\circ f)\le L V_a^b(f),
+\]</span></p>
+<p>because the same inequality holds term by term in every partition sum. In particular, <span class="math inline">\(|f|\)</span>, the positive part <span class="math inline">\(f^+=\max(f,0)\)</span>, and the negative part <span class="math inline">\(f^-=\max(-f,0)\)</span> are BV whenever <span class="math inline">\(f\)</span> is BV.</p>
+<div id="exm-II3-zigzag" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16.1 (Variation of a piecewise-linear zigzag)</strong></span> Let <span class="math inline">\(f:[0,4]\to\mathbb R\)</span> be linear between consecutive integer points and satisfy</p>
+<p><span class="math display">\[
+f(0)=0,\quad f(1)=3,\quad f(2)=1,\quad f(3)=2,\quad f(4)=0.
+\]</span></p>
+<p>On the partition <span class="math inline">\(P_*=(0,1,2,3,4)\)</span>,</p>
+<p><span class="math display">\[
+V(f;P_*)=|3-0|+|1-3|+|2-1|+|0-2|=8.
+\]</span></p>
+<p>Inserting a point inside any of the four monotone linear pieces leaves the contribution of that piece unchanged. Conversely, refining an arbitrary partition by the four integer points cannot reduce its sum, and the refined sum is <span class="math inline">\(8\)</span>. Therefore</p>
+<p><span class="math display">\[
+V_0^4(f)=8.
+\]</span></p>
+<p>The endpoint displacement is <span class="math inline">\(|f(4)-f(0)|=0\)</span>; total variation records the rises and falls that endpoint displacement loses.</p>
+</div>
+<p>⚠️ Boundedness and continuity should not be confused with bounded variation. Every BV function is bounded, since <a href="#eq-variation-dominates-increment" class="quarto-xref"><span>16.1</span></a> gives</p>
+<p><span class="math display">\[
+|f(x)|\le |f(a)|+V_a^b(f).
+\]</span></p>
+<div id="exm-II3-continuous-not-bv" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16.2 (Bounded and continuous functions outside BV)</strong></span> A bounded function need not be BV. For example, extend <span class="math inline">\(f(x)=\sin(1/x)\)</span> to <span class="math inline">\([0,1]\)</span> by assigning any value at <span class="math inline">\(0\)</span>. Partitions through successive extrema near <span class="math inline">\(0\)</span> acquire arbitrarily many increments of size <span class="math inline">\(2\)</span>, so their variation sums are unbounded.</p>
+<p>Continuity does not suffice either. The function</p>
+<p><span class="math display">\[
+g(x)=
+\begin{cases}
+x\sin(1/x),&amp;x&gt;0,\\
+0,&amp;x=0,
+\end{cases}
+\]</span></p>
+<p>is continuous on <span class="math inline">\([0,1]\)</span>, but consecutive extrema have heights comparable to <span class="math inline">\(1/k\)</span> with alternating signs. Partition sums along these extrema dominate a constant multiple of the divergent harmonic series. Thus <span class="math inline">\(g\notin BV[0,1]\)</span>.</p>
+</div>
+<div id="exm-II3-cantor-variation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16.3 (Variation of the Cantor function)</strong></span> Smoothness is not necessary for bounded variation. The Cantor function is continuous and non-decreasing on <span class="math inline">\([0,1]\)</span>, so its total variation is exactly</p>
+<p><span class="math display">\[
+V_0^1(f)=f(1)-f(0)=1.
+\]</span></p>
+<p>It is constant on every interval removed in the construction of the Cantor set and has derivative zero wherever that derivative is determined by one of those intervals. Thus a continuous monotone function may accumulate all its variation without behaving like the integral of its derivative. The identity <a href="#eq-II3-C1-variation" class="quarto-xref"><span>16.2</span></a> depends essentially on the regularity assumed there; bounded variation is a substantially larger class than continuously differentiable functions.</p>
+</div>
+<p>Bounded variation nevertheless imposes strong regularity. To see the mechanism, let <span class="math inline">\(f\in BV[a,b]\)</span> and fix a threshold <span class="math inline">\(\varepsilon&gt;0\)</span>. There can be only finitely many disjoint ordered oscillations of size at least <span class="math inline">\(\varepsilon\)</span>, because selecting their endpoints in a partition would contribute at least <span class="math inline">\(\varepsilon\)</span> per oscillation while the total contribution is bounded by <span class="math inline">\(V_a^b(f)\)</span>. Applying this observation with <span class="math inline">\(\varepsilon=1/m\)</span> shows that <span class="math inline">\(f\)</span> has finite one-sided limits at every interior point. In particular, BV functions are regulated and have at most countably many discontinuities. Values at isolated points may create removable discontinuities; after a conventional one-sided normalization, the remaining discontinuities are jumps.</p>
+<div id="fig-bv-step" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bv-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/bv-step.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bv-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.1: A step function whose total variation is the sum of the magnitudes of its jumps.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-bv-step" class="quarto-xref">Figure&nbsp;<span>16.1</span></a> shows how the jumps of a step function accumulate as total variation.</p>
+
+<div class="no-row-height column-margin column-container"><div id="rem-II3-cdf-step" class="proof remark">
+<p><span class="proof-title"><em>Remark 16.1</em> (📊 Forward pointer: cumulative step functions). </span>Non-decreasing càdlàg step functions are BV, and each jump contributes its size to total variation. In Part III this identifies jumps of CDFs (see <a href="../06-probability/01-probability-spaces-random-variables-expectation.html#def-cdf" class="quarto-xref">Definition&nbsp;<span>33.5</span></a>) with point masses; the same bookkeeping applies to Kaplan–Meier-type step estimators. No survival-theoretic machinery is needed here.</p>
+</div></div></section>
+<section id="sec-II-3-2" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="sec-II-3-2"><span class="header-section-number">16.2</span> Jordan decomposition</h2>
+<p>The variation function separates the upward and downward motion of a BV function.</p>
+<div id="thm-jordan-decomposition" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 16.1 (Jordan decomposition)</strong></span> A function <span class="math inline">\(f:[a,b]\to\mathbb R\)</span> is of bounded variation if and only if it can be written</p>
+<p><span class="math display">\[
+f=p-q,
+\]</span></p>
+<p>where <span class="math inline">\(p,q:[a,b]\to\mathbb R\)</span> are non-decreasing.</p>
+<p>If <span class="math inline">\(f\in BV[a,b]\)</span>, define the positive and negative variation functions by</p>
+<p><span class="math display">\[
+p_f(x)=\frac{v_f(x)+f(x)-f(a)}{2},
+\qquad
+q_f(x)=\frac{v_f(x)-f(x)+f(a)}{2}.
+\]</span></p>
+<p>Then <span class="math inline">\(p_f\)</span> and <span class="math inline">\(q_f\)</span> are non-decreasing, vanish at <span class="math inline">\(a\)</span>, and</p>
+<p><span class="math display">\[
+f(x)=f(a)+p_f(x)-q_f(x),
+\qquad
+v_f(x)=p_f(x)+q_f(x).
+\]</span></p>
+<p>This normalized decomposition is unique among decompositions whose two increasing components have no common increase, equivalently among those satisfying <span class="math inline">\(p(x)+q(x)=v_f(x)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Suppose first that <span class="math inline">\(f\in BV[a,b]\)</span>. For <span class="math inline">\(x&lt;y\)</span>, additivity of variation and <a href="#eq-variation-dominates-increment" class="quarto-xref"><span>16.1</span></a> give</p>
+<p><span class="math display">\[
+v_f(y)-v_f(x)\ge |f(y)-f(x)|.
+\]</span></p>
+<p>Hence both</p>
+<p><span class="math display">\[
+[v_f(y)-v_f(x)]+[f(y)-f(x)]
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+[v_f(y)-v_f(x)]-[f(y)-f(x)]
+\]</span></p>
+<p>are nonnegative. These are twice the respective increments of <span class="math inline">\(p_f\)</span> and <span class="math inline">\(q_f\)</span>, so both functions are non-decreasing. Their displayed identities follow by direct algebra.</p>
+<p>Conversely, if <span class="math inline">\(f=p-q\)</span> with <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> non-decreasing, then for every partition <span class="math inline">\(P\)</span>,</p>
+<p><span class="math display">\[
+V(f;P)
+\le \sum_i |p(x_i)-p(x_{i-1})|
+   +\sum_i |q(x_i)-q(x_{i-1})|
+=p(b)-p(a)+q(b)-q(a).
+\]</span></p>
+<p>Thus <span class="math inline">\(f\)</span> has bounded variation. Finally, if normalized non-decreasing <span class="math inline">\(p,q\)</span> satisfy <span class="math inline">\(f-f(a)=p-q\)</span> and <span class="math inline">\(v_f=p+q\)</span>, adding and subtracting these identities forces the stated formulas, proving uniqueness under the minimality condition.</p>
+</div>
+<p>The qualification in the uniqueness statement matters. If <span class="math inline">\(f=p-q\)</span> and <span class="math inline">\(h\)</span> is any non-decreasing function, then</p>
+<p><span class="math display">\[
+f=(p+h)-(q+h)
+\]</span></p>
+<p>is another difference of non-decreasing functions. The canonical pair <span class="math inline">\((p_f,q_f)\)</span> excludes this artificial common increase. An alternative, less symmetric decomposition is</p>
+<p><span class="math display">\[
+f=v_f-(v_f-f).
+\]</span></p>
+<p>Both terms are non-decreasing by <a href="#eq-variation-dominates-increment" class="quarto-xref"><span>16.1</span></a>, but they count downward motion twice; the positive-negative pair in <a href="#thm-jordan-decomposition" class="quarto-xref">Theorem&nbsp;<span>16.1</span></a> instead partitions total variation exactly.</p>
+<div id="exm-II3-jordan-zigzag" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16.4 (Canonical decomposition of the zigzag)</strong></span> For the zigzag in <a href="#exm-II3-zigzag" class="quarto-xref">Example&nbsp;<span>16.1</span></a>, <span class="math inline">\(f(0)=0\)</span> and the variation function at the turning points is</p>
+<p><span class="math display">\[
+v_f(0)=0,\quad v_f(1)=3,\quad v_f(2)=5,\quad
+v_f(3)=6,\quad v_f(4)=8.
+\]</span></p>
+<p>The positive variation <span class="math inline">\(p_f=(v_f+f)/2\)</span> therefore has values</p>
+<p><span class="math display">\[
+p_f(0)=0,\quad p_f(1)=3,\quad p_f(2)=3,\quad
+p_f(3)=4,\quad p_f(4)=4,
+\]</span></p>
+<p>whereas the negative variation <span class="math inline">\(q_f=(v_f-f)/2\)</span> has values</p>
+<p><span class="math display">\[
+q_f(0)=0,\quad q_f(1)=0,\quad q_f(2)=2,\quad
+q_f(3)=2,\quad q_f(4)=4.
+\]</span></p>
+<p>Thus <span class="math inline">\(p_f\)</span> grows exactly on the rising pieces and <span class="math inline">\(q_f\)</span> exactly on the falling pieces. At the endpoint, <span class="math inline">\(p_f(4)=4\)</span> is the accumulated upward motion, <span class="math inline">\(q_f(4)=4\)</span> is the accumulated downward motion, and their sum is the total variation <span class="math inline">\(8\)</span>.</p>
+</div>
+<p>Several closure properties now follow with little additional work. Sums and scalar multiples of BV functions are BV by the seminorm inequalities. Products are also BV: since BV functions are bounded, for any partition,</p>
+<p><span class="math display">\[
+\begin{aligned}
+|f(x_i)g(x_i)-f(x_{i-1})g(x_{i-1})|
+&amp;\le |f(x_i)|\,|g(x_i)-g(x_{i-1})|\\
+&amp;\quad+|g(x_{i-1})|\,|f(x_i)-f(x_{i-1})|.
+\end{aligned}
+\]</span></p>
+<p>After summation and taking suprema,</p>
+<p><span class="math display">\[
+V_a^b(fg)
+\le \|f\|_\infty V_a^b(g)+\|g\|_\infty V_a^b(f).
+\]</span></p>
+<p>If <span class="math inline">\(f\)</span> is bounded away from zero, the same calculation applied to</p>
+<p><span class="math display">\[
+\left|\frac1{f(x_i)}-\frac1{f(x_{i-1})}\right|
+=\frac{|f(x_i)-f(x_{i-1})|}{|f(x_i)f(x_{i-1})|}
+\]</span></p>
+<p>shows that <span class="math inline">\(1/f\)</span> is BV. These facts make <span class="math inline">\(BV[a,b]\)</span> a vector space and, with pointwise multiplication, an algebra.</p>
+<p>Jordan decomposition also explains the one-sided regularity noted above. A non-decreasing function has finite left and right limits at every interior point: for example, its values to the left of <span class="math inline">\(x\)</span> form a bounded set whose supremum is the left limit. A difference of two such functions inherits those limits. Moreover, for each <span class="math inline">\(m\ge1\)</span>, a bounded monotone function has only finitely many jumps larger than <span class="math inline">\(1/m\)</span>, since the sum of disjoint jumps cannot exceed its total increase. The union over <span class="math inline">\(m\)</span> is countable. Applying this to both components yields countably many discontinuities for a BV function.</p>
+<p>Variation also behaves well under pointwise limits provided that the variations, rather than merely the function values, are controlled. Suppose <span class="math inline">\(f_n\in BV[a,b]\)</span>, <span class="math inline">\(f_n(x)\to f(x)\)</span> for every <span class="math inline">\(x\)</span>, and</p>
+<p><span class="math display">\[
+\sup_n V_a^b(f_n)&lt;\infty.
+\]</span></p>
+<p>For any fixed partition <span class="math inline">\(P=(x_0,\ldots,x_k)\)</span>, the partition contains only finitely many points, so</p>
+<p><span class="math display">\[
+V(f;P)
+=\lim_{n\to\infty}V(f_n;P)
+\le \liminf_{n\to\infty}V_a^b(f_n).
+\]</span></p>
+<p>Taking the supremum over <span class="math inline">\(P\)</span> yields</p>
+<p><span id="eq-II3-variation-liminf"><span class="math display">\[
+V_a^b(f)\le\liminf_{n\to\infty}V_a^b(f_n).
+\tag{16.3}\]</span></span></p>
+<p>Thus <span class="math inline">\(f\in BV[a,b]\)</span>. No uniform convergence is required. The variation bound is essential: continuous piecewise-linear functions can converge uniformly to the continuous function <span class="math inline">\(x\sin(1/x)\)</span> considered above while their finite variations grow without bound. Uniform closeness controls vertical error but not accumulated oscillation.</p>
+<div id="exm-II3-variation-loss" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16.5 (Uniform convergence can lose variation)</strong></span> Uniform convergence also need not imply convergence of total variations. For example,</p>
+<p><span class="math display">\[
+f_n(x)=\frac{\sin(nx)}{n},\qquad 0\le x\le 2\pi,
+\]</span></p>
+<p>converges uniformly to zero, since <span class="math inline">\(\|f_n\|_\infty\le1/n\)</span>. By <a href="#eq-II3-C1-variation" class="quarto-xref"><span>16.2</span></a>,</p>
+<p><span class="math display">\[
+V_0^{2\pi}(f_n)
+=\int_0^{2\pi}|\cos(nx)|\,dx=4,
+\]</span></p>
+<p>whereas <span class="math inline">\(V_0^{2\pi}(0)=0\)</span>. This agrees with <a href="#eq-II3-variation-liminf" class="quarto-xref"><span>16.3</span></a>: variation may disappear in a limit, but a uniformly variation-bounded sequence cannot produce a limit whose variation exceeds the lower limiting variation.</p>
+</div>
+</section>
+<section id="sec-II-3-3" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="sec-II-3-3"><span class="header-section-number">16.3</span> Uniform convergence in metric-space form</h2>
+<p>Uniform convergence is convergence measured simultaneously over the entire domain rather than separately at each point.</p>
+<div id="def-II3-uniform-convergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16.2 (Uniform convergence)</strong></span> Let <span class="math inline">\(X\)</span> be a set, let <span class="math inline">\((Y,d_Y)\)</span> be a metric space, and let <span class="math inline">\(f_n,f:X\to Y\)</span>. The sequence <span class="math inline">\((f_n)\)</span> <strong>converges uniformly</strong> to <span class="math inline">\(f\)</span> on <span class="math inline">\(X\)</span> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is <span class="math inline">\(N\)</span> such that</p>
+<p><span class="math display">\[
+n\ge N \quad\Longrightarrow\quad
+d_Y(f_n(x),f(x))&lt;\varepsilon
+\quad\text{for every }x\in X.
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+\sup_{x\in X}d_Y(f_n(x),f(x))\longrightarrow0.
+\]</span></p>
+</div>
+<p>The order of the quantifiers distinguishes uniform from pointwise convergence. Pointwise convergence permits the index <span class="math inline">\(N\)</span> to depend on both <span class="math inline">\(x\)</span> and <span class="math inline">\(\varepsilon\)</span>; uniform convergence requires one <span class="math inline">\(N\)</span> to work for every <span class="math inline">\(x\)</span>. Uniform convergence always implies pointwise convergence, but the converse fails.</p>
+<div id="exm-II3-pointwise-not-uniform" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16.6 (Pointwise convergence without uniform convergence)</strong></span> For instance, <span class="math inline">\(f_n(x)=x^n\)</span> converges pointwise on <span class="math inline">\([0,1]\)</span> to</p>
+<p><span class="math display">\[
+f(x)=
+\begin{cases}
+0,&amp;0\le x&lt;1,\\
+1,&amp;x=1.
+\end{cases}
+\]</span></p>
+<p>The convergence is not uniform. Taking <span class="math inline">\(x_n=2^{-1/n}\)</span> gives <span class="math inline">\(x_n&lt;1\)</span> and</p>
+<p><span class="math display">\[
+|f_n(x_n)-f(x_n)|=\frac12,
+\]</span></p>
+<p>so the uniform error never falls below <span class="math inline">\(1/2\)</span>. The discontinuity of the limit is another indication that uniform convergence has failed.</p>
+</div>
+<p>When the relevant suprema are finite, define</p>
+<p><span class="math display">\[
+D(g,h)=\sup_{x\in X}d_Y(g(x),h(x)).
+\]</span></p>
+<p>Then <span class="math inline">\(D\)</span> is a metric on any class of maps for which all pairwise distances are finite, and uniform convergence is precisely convergence in <span class="math inline">\(D\)</span>. On all maps <span class="math inline">\(X\to Y\)</span>, <span class="math inline">\(D\)</span> may take the value <span class="math inline">\(+\infty\)</span> and is only an extended metric. A common remedy is to fix a reference map and work in a finite-distance component; for real-valued bounded functions, <span class="math inline">\(D\)</span> is the usual supremum metric. This metric formulation connects the sequence language here to the completeness framework of <a href="02-completeness-compactness-banach-fixed-point.html" class="quarto-xref"><span>Chapter 15</span></a>.</p>
+<p>Completeness transfers from the codomain to the uniform function space. Let <span class="math inline">\((Y,d_Y)\)</span> be complete, and suppose <span class="math inline">\((f_n)\)</span> is uniformly Cauchy: for every <span class="math inline">\(\varepsilon&gt;0\)</span> there is <span class="math inline">\(N\)</span> such that</p>
+<p><span class="math display">\[
+m,n\ge N
+\quad\Longrightarrow\quad
+\sup_{x\in X}d_Y(f_m(x),f_n(x))&lt;\varepsilon.
+\]</span></p>
+<p>For each fixed <span class="math inline">\(x\)</span>, the sequence <span class="math inline">\((f_n(x))\)</span> is Cauchy in <span class="math inline">\(Y\)</span>, so it has a limit <span class="math inline">\(f(x)\)</span>. Choose <span class="math inline">\(N\)</span> as above and let <span class="math inline">\(m\to\infty\)</span> in <span class="math inline">\(d_Y(f_n(x),f_m(x))&lt;\varepsilon\)</span>. Then</p>
+<p><span class="math display">\[
+d_Y(f_n(x),f(x))\le\varepsilon
+\]</span></p>
+<p>for every <span class="math inline">\(x\)</span> and every <span class="math inline">\(n\ge N\)</span>. Thus <span class="math inline">\(f_n\to f\)</span> uniformly. Each finite-distance component of the function space is therefore complete under <span class="math inline">\(D\)</span> whenever <span class="math inline">\(Y\)</span> is complete. For bounded real-valued functions, this gives completeness under the supremum metric directly from <a href="02-completeness-compactness-banach-fixed-point.html#def-complete-metric" class="quarto-xref">Definition&nbsp;<span>15.1</span></a>.</p>
+<p>Uniform convergence also respects uniformly continuous composition. If <span class="math inline">\(f_n:X\to Y\)</span> converges uniformly to <span class="math inline">\(f\)</span> and <span class="math inline">\(g:Y\to Z\)</span> is uniformly continuous, then <span class="math inline">\(g\circ f_n\to g\circ f\)</span> uniformly. The <span class="math inline">\(\delta\)</span> supplied by uniform continuity works at every pair <span class="math inline">\(f_n(x),f(x)\)</span>, and uniform convergence supplies a single index after which all those pairs lie within <span class="math inline">\(\delta\)</span>. Mere continuity of <span class="math inline">\(g\)</span> is insufficient on an arbitrary noncompact range; uniform continuity is what preserves the global quantifier.</p>
+<div id="thm-II3-uniform-limit" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 16.2 (Uniform limits preserve continuity)</strong></span> Let <span class="math inline">\((X,d_X)\)</span> and <span class="math inline">\((Y,d_Y)\)</span> be metric spaces. If each <span class="math inline">\(f_n:X\to Y\)</span> is continuous and <span class="math inline">\(f_n\to f\)</span> uniformly, then <span class="math inline">\(f:X\to Y\)</span> is continuous.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Fix <span class="math inline">\(x\in X\)</span> and <span class="math inline">\(\varepsilon&gt;0\)</span>. Choose <span class="math inline">\(n\)</span> such that</p>
+<p><span class="math display">\[
+d_Y(f_n(z),f(z))&lt;\varepsilon/3
+\]</span></p>
+<p>for every <span class="math inline">\(z\in X\)</span>. By continuity of <span class="math inline">\(f_n\)</span> at <span class="math inline">\(x\)</span>, some <span class="math inline">\(\delta&gt;0\)</span> satisfies <span class="math inline">\(d_X(x,z)&lt;\delta\Rightarrow d_Y(f_n(x),f_n(z))&lt;\varepsilon/3\)</span>. The triangle inequality then gives</p>
+<p><span class="math display">\[
+d_Y(f(x),f(z))
+\le d_Y(f(x),f_n(x))+d_Y(f_n(x),f_n(z))+d_Y(f_n(z),f(z))
+&lt;\varepsilon.
+\]</span></p>
+</div>
+<p>Uniform convergence also permits interchange with the Riemann integral. If <span class="math inline">\(f_n,f:[a,b]\to\mathbb R\)</span> are Riemann integrable and <span class="math inline">\(f_n\to f\)</span> uniformly, then</p>
+<p><span class="math display">\[
+\left|\int_a^b f_n(x)\,dx-\int_a^b f(x)\,dx\right|
+\le \int_a^b|f_n(x)-f(x)|\,dx
+\le (b-a)\|f_n-f\|_\infty,
+\]</span></p>
+<p>and hence</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}\int_a^b f_n(x)\,dx
+=\int_a^b\lim_{n\to\infty}f_n(x)\,dx.
+\]</span></p>
+<p>If only the <span class="math inline">\(f_n\)</span> are initially known to be continuous, <a href="#thm-II3-uniform-limit" class="quarto-xref">Theorem&nbsp;<span>16.2</span></a> makes the uniform limit continuous and therefore Riemann integrable, so the same conclusion applies. This is a robust sufficient condition, but the next section shows why it is not a satisfactory general answer.</p>
+</section>
+<section id="sec-II-3-4" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="sec-II-3-4"><span class="header-section-number">16.4</span> The interchange-of-limits question (the cliffhanger for Part III)</h2>
+<p>An integral is itself obtained by a limiting construction. Moving a sequence limit through an integral therefore asks whether two limiting operations may be exchanged:</p>
+<p><span id="eq-II3-interchange"><span class="math display">\[
+\lim_{n\to\infty}\int_a^b f_n(x)\,dx
+\stackrel{?}{=}
+\int_a^b\lim_{n\to\infty}f_n(x)\,dx.
+\tag{16.4}\]</span></span></p>
+<p>Uniform convergence gives one affirmative answer, as shown above. Pointwise convergence alone gives none. There are two distinct ways in which <a href="#eq-II3-interchange" class="quarto-xref"><span>16.4</span></a> can fail: the pointwise limit may cease to be Riemann integrable, or it may remain integrable while its integral differs from the limit of the integrals.</p>
+<div id="exm-II3-iterated-limits" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16.7 (Two orders of limits)</strong></span> The fragility is already visible for an array of numbers, before functions or integrals enter. Let</p>
+<p><span class="math display">\[
+a_{m,n}=\frac{m}{m+n}.
+\]</span></p>
+<p>Holding <span class="math inline">\(m\)</span> fixed and sending <span class="math inline">\(n\to\infty\)</span> gives zero, whereas holding <span class="math inline">\(n\)</span> fixed and sending <span class="math inline">\(m\to\infty\)</span> gives one. Consequently,</p>
+<p><span class="math display">\[
+\lim_{m\to\infty}\lim_{n\to\infty}a_{m,n}=0,
+\qquad
+\lim_{n\to\infty}\lim_{m\to\infty}a_{m,n}=1.
+\]</span></p>
+<p>An interchange theorem is therefore a substantive result whose hypotheses control two limiting processes; equality cannot be inferred merely because both iterated expressions are meaningful.</p>
+</div>
+<div id="exm-II3-dirichlet-limit" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16.8 (An integrable sequence with a nonintegrable pointwise limit)</strong></span> Enumerate the rationals in <span class="math inline">\([0,1]\)</span> as <span class="math inline">\(\mathbb Q\cap[0,1]=\{r_1,r_2,\ldots\}\)</span> and set</p>
+<p><span class="math display">\[
+f_n=\mathbf 1_{\{r_1,\ldots,r_n\}}.
+\]</span></p>
+<p>Each <span class="math inline">\(f_n\)</span> differs from zero at only finitely many points. It is Riemann integrable and</p>
+<p><span class="math display">\[
+\int_0^1 f_n(x)\,dx=0.
+\]</span></p>
+<p>For a rational <span class="math inline">\(x=r_k\)</span>, one has <span class="math inline">\(f_n(x)=1\)</span> for every <span class="math inline">\(n\ge k\)</span>; for irrational <span class="math inline">\(x\)</span>, one has <span class="math inline">\(f_n(x)=0\)</span> for every <span class="math inline">\(n\)</span>. Hence</p>
+<p><span class="math display">\[
+f_n(x)\longrightarrow \mathbf 1_{\mathbb Q\cap[0,1]}(x)
+\]</span></p>
+<p>pointwise. The limit is discontinuous at every point because every nonempty interval contains both rational and irrational numbers. Its upper Riemann sums are always <span class="math inline">\(1\)</span> and its lower Riemann sums are always <span class="math inline">\(0\)</span>, so it is not Riemann integrable. In <a href="#eq-II3-interchange" class="quarto-xref"><span>16.4</span></a>, the expression on the right is not defined in the Riemann theory.</p>
+</div>
+<p>The obstruction is not merely that the limiting function might be nonintegrable.</p>
+<div id="exm-II3-moving-spike" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16.9 (A pointwise limit with the wrong integral)</strong></span> For <span class="math inline">\(n\ge1\)</span>, define the continuous triangular spike <span class="math inline">\(f_n:[0,1]\to\mathbb R\)</span> by</p>
+<p><span class="math display">\[
+f_n(x)=
+\begin{cases}
+2n^2x,&amp;0\le x\le \dfrac{1}{2n},\\[4pt]
+2n-2n^2x,&amp;\dfrac{1}{2n}&lt;x\le \dfrac{1}{n},\\[4pt]
+0,&amp;\dfrac{1}{n}&lt;x\le1.
+\end{cases}
+\]</span></p>
+<p>The graph is a triangle with base <span class="math inline">\(1/n\)</span> and height <span class="math inline">\(n\)</span>, so</p>
+<p><span class="math display">\[
+\int_0^1 f_n(x)\,dx=\frac12\cdot\frac1n\cdot n=\frac12.
+\]</span></p>
+<p>For each fixed <span class="math inline">\(x&gt;0\)</span>, eventually <span class="math inline">\(1/n&lt;x\)</span>, and then <span class="math inline">\(f_n(x)=0\)</span>; also <span class="math inline">\(f_n(0)=0\)</span>. Thus <span class="math inline">\(f_n\to0\)</span> pointwise, while</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}\int_0^1 f_n(x)\,dx=\frac12
+\ne 0
+=\int_0^1\lim_{n\to\infty}f_n(x)\,dx.
+\]</span></p>
+<p>The mass remains constant while concentrating into a narrowing interval. Pointwise convergence observes each fixed location but does not control this concentration.</p>
+</div>
+<p>Even a common pointwise bound by a constant does not repair every Riemann-theoretic defect: the sequence in <a href="#exm-II3-dirichlet-limit" class="quarto-xref">Example&nbsp;<span>16.8</span></a> satisfies <span class="math inline">\(0\le f_n\le1\)</span>. Conversely, <a href="#exm-II3-moving-spike" class="quarto-xref">Example&nbsp;<span>16.9</span></a> makes clear why some control beyond pointwise behavior is needed to prevent mass from concentrating. Uniform convergence supplies that control through the estimate</p>
+<p><span class="math display">\[
+\left|\int_a^b(f_n-f)\right|
+\le(b-a)\|f_n-f\|_\infty,
+\]</span></p>
+<p>but it rejects many sequences for which interchange should still be possible.</p>
+<p>The problem is therefore not to find a single stronger notion of convergence and use it everywhere. It is to construct an integral compatible with pointwise limiting operations under checkable hypotheses that are weaker than uniform convergence. The Riemann integral, organized through partitions of the domain into intervals, is poorly adapted to pointwise limits: a limit may have discontinuities on a set too complicated for Riemann integrability, even when each approximating function is elementary.</p>
+<p>Part III changes the organizing language. Sets on which functions are large or small become measurable objects, negligible sets may be ignored, and nonnegative functions can be approximated from below. In that setting, three complementary principles answer the question posed by <a href="#eq-II3-interchange" class="quarto-xref"><span>16.4</span></a>: increasing nonnegative sequences permit direct passage to the limit; lower bounds survive through a one-sided limit inequality; and a common integrable envelope controls cancellation and concentration. These become the monotone convergence theorem (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a>), Fatou’s lemma (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#lem-fatou" class="quarto-xref">Lemma&nbsp;<span>19.1</span></a>), and the dominated convergence theorem (<a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-dct" class="quarto-xref">Theorem&nbsp;<span>19.2</span></a>) of <a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="quarto-xref"><span>Chapter 19</span></a>.</p>
+<p>The two counterexamples above also foreshadow what the new theory must accomplish. It should integrate <span class="math inline">\(\mathbf 1_{\mathbb Q\cap[0,1]}\)</span> consistently with the fact that the rationals are negligible, resolving the first failure. It should reject the moving spike interchange because the spikes lack a fixed integrable envelope strong enough to contain their growing heights, explaining the second failure rather than concealing it. The desired theory must therefore enlarge the class of integrable functions and, at the same time, state exact licenses for exchanging limits.</p>
+<p>Bounded variation and the interchange question meet at this handoff. Jordan decomposition reduces signed variation to two monotone components; measure theory will turn monotone cumulative functions into positive measures and their differences into signed objects. Uniform convergence remains an efficient sufficient condition, but measure and integration will provide the more flexible limit theorems required when uniform control is unavailable.</p>
+<p>The governing lesson is concise. Pointwise convergence describes what happens at each fixed argument, but integration aggregates behavior across the entire domain. Passing between them requires a theorem that controls this aggregation. The next Part builds the language in which negligible sets, concentration, monotonicity, and domination can be distinguished precisely.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="pagination-link" aria-label="Completeness, Compactness, and the Banach Fixed Point Theorem">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="pagination-link" aria-label="$\sigma$-Algebras, Measures, and the Carathéodory Extension">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>22&nbsp; Linear Systems, Matrices, and Geometric Transformations – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" rel="next">
+<link href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</a></li><li class="breadcrumb-item"><a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-IV-1-1" id="toc-sec-IV-1-1" class="nav-link active" data-scroll-target="#sec-IV-1-1"><span class="header-section-number">22.1</span> Simultaneous linear equations and elimination</a></li>
+  <li><a href="#sec-IV-1-2" id="toc-sec-IV-1-2" class="nav-link" data-scroll-target="#sec-IV-1-2"><span class="header-section-number">22.2</span> A matrix acts on vectors</a></li>
+  <li><a href="#sec-IV-1-3" id="toc-sec-IV-1-3" class="nav-link" data-scroll-target="#sec-IV-1-3"><span class="header-section-number">22.3</span> Matrix products as composition</a></li>
+  <li><a href="#sec-IV-1-4" id="toc-sec-IV-1-4" class="nav-link" data-scroll-target="#sec-IV-1-4"><span class="header-section-number">22.4</span> Geometric transformations</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</a></li><li class="breadcrumb-item"><a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-IV-1" class="quarto-section-identifier"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-part" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="why-this-part">Why This Part</h4>
+<p>This Part develops finite-dimensional linear algebra from two concrete starting points: simultaneous linear equations and transformations of Euclidean space. A matrix first records the coefficients of a system, then becomes an action <span class="math inline">\(x \mapsto Ax\)</span>. Elimination, matrix products, determinants, subspaces, eigenvalues, singular values, projections, and decompositions all grow from these two readings.</p>
+<p>The action viewpoint is the organizing principle. It explains why columns determine a matrix, why products are composed transformations, why invertibility means that an action can be undone, and why geometric properties such as length, angle, area, and dimension are encoded algebraically.</p>
+<p>The chapter uses vectors in <span class="math inline">\(\mathbb R^n\)</span>, functions, and elementary algebra. The basic language of functions and composition from <a href="../00-prerequisites/01-numbers-functions-and-formulas.html" class="quarto-xref"><span>Chapter 1</span></a> is especially important: a matrix will be treated as a particular kind of function between Euclidean spaces. No abstract vector-space theory is assumed.</p>
+<p>Later chapters in this Part identify the structural information carried by a matrix: its determinant, rank, fundamental subspaces (<a href="02-determinants-rank-four-subspaces.html" class="quarto-xref"><span>Chapter 23</span></a>), spectrum (<a href="04-eigenvalues-spectral-theorem-psd.html" class="quarto-xref"><span>Chapter 25</span></a>), singular values (<a href="05-svd-pseudoinverse-low-rank.html" class="quarto-xref"><span>Chapter 26</span></a>), and canonical factorizations (<a href="06-matrix-decompositions-matrix-calculus.html" class="quarto-xref"><span>Chapter 27</span></a>). The abstract linear algebra of Part V (<a href="../05-functional-analysis/01-from-rn-to-function-spaces.html" class="quarto-xref"><span>Chapter 28</span></a>) then separates these ideas from coordinates, while the analysis and probability chapters use finite-dimensional matrix results as models for linear operators and quadratic forms.</p>
+</section>
+<section id="sec-IV-1-1" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="sec-IV-1-1"><span class="header-section-number">22.1</span> Simultaneous linear equations and elimination</h2>
+<p>A system of <span class="math inline">\(m\)</span> linear equations in <span class="math inline">\(n\)</span> unknowns has the form <span class="math display">\[
+\begin{aligned}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n&amp;=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n&amp;=b_2,\\
+&amp;\ \vdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n&amp;=b_m.
+\end{aligned}
+\]</span> The coefficients form the matrix <span class="math display">\[
+A=(a_{ij})=
+\begin{pmatrix}
+a_{11}&amp;\cdots&amp;a_{1n}\\
+\vdots&amp;&amp;\vdots\\
+a_{m1}&amp;\cdots&amp;a_{mn}
+\end{pmatrix}\in\mathbb R^{m\times n},
+\]</span> the unknowns form <span class="math inline">\(x=(x_1,\ldots,x_n)^T\in\mathbb R^n\)</span>, and the right-hand sides form <span class="math inline">\(b=(b_1,\ldots,b_m)^T\in\mathbb R^m\)</span>. Defining <span class="math display">\[
+(Ax)_i=\sum_{j=1}^n a_{ij}x_j
+\]</span> makes the system the single vector equation <span class="math inline">\(Ax=b\)</span>.</p>
+<p>There are two complementary readings of this equation.</p>
+<div id="def-IV1-row-column-pictures" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22.1 (Row and column pictures)</strong></span> In the <strong>row picture</strong>, row <span class="math inline">\(i\)</span> is the equation <span class="math inline">\(a_{i1}x_1+\cdots+a_{in}x_n=b_i\)</span>. Its solution set is a hyperplane in <span class="math inline">\(\mathbb R^n\)</span> when the row is nonzero, and the system asks for the intersection of all these hyperplanes. In the <strong>column picture</strong>, if <span class="math inline">\(a_1,\ldots,a_n\in\mathbb R^m\)</span> are the columns of <span class="math inline">\(A\)</span>, then <span class="math display">\[
+Ax=x_1a_1+\cdots+x_na_n.
+\]</span> The system asks whether <span class="math inline">\(b\)</span> is a linear combination of the columns and, if so, which coefficients produce it.</p>
+</div>
+<div id="exm-IV1-row-column" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22.1 (One system, two pictures)</strong></span> Consider <span class="math display">\[
+2x_1+x_2=5,\qquad x_1+3x_2=10.
+\]</span> In matrix form, <span class="math display">\[
+\begin{pmatrix}2&amp;1\\1&amp;3\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=
+\begin{pmatrix}5\\10\end{pmatrix}.
+\]</span> The row picture intersects the lines <span class="math inline">\(2x_1+x_2=5\)</span> and <span class="math inline">\(x_1+3x_2=10\)</span>. The column picture seeks coefficients satisfying <span class="math display">\[
+x_1\begin{pmatrix}2\\1\end{pmatrix}
++x_2\begin{pmatrix}1\\3\end{pmatrix}
+=\begin{pmatrix}5\\10\end{pmatrix}.
+\]</span> Both give <span class="math inline">\(x_1=1\)</span> and <span class="math inline">\(x_2=3\)</span>, since <span class="math display">\[
+\begin{pmatrix}2\\1\end{pmatrix}
++3\begin{pmatrix}1\\3\end{pmatrix}
+=\begin{pmatrix}5\\10\end{pmatrix}.
+\]</span> Thus the solution vector is also the recipe expressing <span class="math inline">\(b\)</span> in terms of the columns of <span class="math inline">\(A\)</span>.</p>
+</div>
+<p>The column picture already distinguishes the possible outcomes. A solution exists precisely when <span class="math inline">\(b\)</span> lies in the set of all linear combinations of the columns of <span class="math inline">\(A\)</span>, later called the column space. If the columns admit a nontrivial linear relation, two different coefficient vectors can sometimes produce the same output; indeed, <span class="math inline">\(Ax=Ay\)</span> exactly when <span class="math inline">\(A(x-y)=0\)</span>. The next chapter makes these statements precise through rank, column space, and null space.</p>
+<p>Gaussian elimination computes the solution set without changing it.</p>
+<div id="def-IV1-augmented-matrix" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22.2 (Augmented matrix)</strong></span> The <strong>augmented matrix</strong> of <span class="math inline">\(Ax=b\)</span> records the coefficients and right-hand side together as <span class="math display">\[
+[A\mid b]=
+\left(\begin{array}{ccc|c}
+a_{11}&amp;\cdots&amp;a_{1n}&amp;b_1\\
+\vdots&amp;&amp;\vdots&amp;\vdots\\
+a_{m1}&amp;\cdots&amp;a_{mn}&amp;b_m
+\end{array}\right).
+\]</span></p>
+</div>
+<p>The following elementary row operations correspond to reversible operations on the equations:</p>
+<ol type="1">
+<li>interchange two rows;</li>
+<li>multiply a row by a nonzero scalar;</li>
+<li>add a scalar multiple of one row to another.</li>
+</ol>
+<p>Because every operation has an inverse of the same kind, row-equivalent augmented matrices describe exactly the same solution set.</p>
+<div id="def-IV1-echelon-forms" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22.3 (Pivots and echelon forms)</strong></span> A <strong>pivot</strong> is the leading nonzero entry in a nonzero row. A matrix is in <strong>row echelon form</strong> (REF) when all zero rows occur below the nonzero rows, each pivot lies strictly to the right of the pivot above it, and all entries below a pivot are zero. It is in <strong>reduced row echelon form</strong> (RREF) when, in addition, every pivot is <span class="math inline">\(1\)</span> and is the only nonzero entry in its column.</p>
+</div>
+<div id="def-IV1-elementary-matrix" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22.4 (Elementary matrix)</strong></span> An <strong>elementary matrix</strong> is obtained by applying one elementary row operation to the identity matrix <span class="math inline">\(I_m\)</span>. If the result is <span class="math inline">\(E\)</span>, then <span class="math inline">\(EA\)</span> is the result of applying that operation to <span class="math inline">\(A\)</span>.</p>
+</div>
+<p>For example, <span class="math display">\[
+E=\begin{pmatrix}1&amp;0\\-2&amp;1\end{pmatrix}
+\]</span> performs <span class="math inline">\(R_2\leftarrow R_2-2R_1\)</span> on every matrix with two rows. Elementary matrices are invertible because their operations are reversible. A sequence of elimination steps therefore replaces <span class="math inline">\([A\mid b]\)</span> by <span class="math display">\[
+E_r\cdots E_2E_1[A\mid b]
+=[E_r\cdots E_2E_1A\mid E_r\cdots E_2E_1b]
+\]</span> without changing which <span class="math inline">\(x\)</span> satisfy the system. This also explains why every operation must be applied to both the coefficient entries and the right-hand side.</p>
+<p>Forward elimination produces REF; scaling pivot rows and eliminating above the pivots produces RREF. Every matrix is row-equivalent to a unique RREF, although the intermediate steps are not unique.</p>
+<div id="exm-IV1-elimination" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22.2 (Elimination and back-substitution)</strong></span> For the system <span class="math display">\[
+\begin{aligned}
+x_1+x_2+x_3&amp;=6,\\
+2x_2+5x_3&amp;=-4,\\
+2x_1+5x_2-x_3&amp;=27,
+\end{aligned}
+\]</span> forward elimination gives <span class="math display">\[
+\left(\begin{array}{ccc|c}
+1&amp;1&amp;1&amp;6\\
+0&amp;2&amp;5&amp;-4\\
+2&amp;5&amp;-1&amp;27
+\end{array}\right)
+\xrightarrow{R_3\leftarrow R_3-2R_1}
+\left(\begin{array}{ccc|c}
+1&amp;1&amp;1&amp;6\\
+0&amp;2&amp;5&amp;-4\\
+0&amp;3&amp;-3&amp;15
+\end{array}\right)
+\]</span> and then <span class="math display">\[
+\xrightarrow{R_3\leftarrow R_3-\frac32R_2}
+\left(\begin{array}{ccc|c}
+1&amp;1&amp;1&amp;6\\
+0&amp;2&amp;5&amp;-4\\
+0&amp;0&amp;-\frac{21}{2}&amp;21
+\end{array}\right).
+\]</span> Back-substitution gives <span class="math inline">\(x_3=-2\)</span>, then <span class="math inline">\(x_2=3\)</span>, then <span class="math inline">\(x_1=5\)</span>. Hence the unique solution is <span class="math inline">\((5,3,-2)^T\)</span>.</p>
+</div>
+<p>An RREF displays all three logical possibilities. A row <span class="math display">\[
+\left(\begin{array}{cccc|c}0&amp;0&amp;\cdots&amp;0&amp;c\end{array}\right),\qquad c\ne0,
+\]</span> asserts the contradiction <span class="math inline">\(0=c\)</span>, so the system is inconsistent. If every variable column contains a pivot, there is at most one solution.</p>
+<div id="def-IV1-free-basic-variables" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22.5 (Free and basic variables)</strong></span> Variables in nonpivot columns are <strong>free variables</strong>, while variables in pivot columns are <strong>basic variables</strong>. Assigning parameters to the free variables and solving for the basic variables gives the entire solution set.</p>
+</div>
+<p>The number and location of pivots, rather than the original number of equations alone, control the outcome. Repeated or redundant equations create no new pivots. For a consistent system, no free variables means one solution, while at least one free variable means infinitely many solutions over <span class="math inline">\(\mathbb R\)</span>. A real linear system can therefore never have exactly two, or any other finite number greater than one, of solutions.</p>
+<p>There is also a useful homogeneous comparison. The system <span class="math inline">\(Ax=0\)</span> is always consistent. If it has a nonzero solution <span class="math inline">\(z\)</span>, and <span class="math inline">\(x_p\)</span> solves <span class="math inline">\(Ax=b\)</span>, then <span class="math display">\[
+A(x_p+tz)=Ax_p+tAz=b
+\]</span> for every <span class="math inline">\(t\in\mathbb R\)</span>, so the nonhomogeneous system cannot have a unique solution. Conversely, if <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> both solve <span class="math inline">\(Ax=b\)</span>, then <span class="math inline">\(A(x-y)=0\)</span>. Hence every solution of a consistent system has the form <span class="math display">\[
+x=x_p+z,\qquad Az=0,
+\]</span> where <span class="math inline">\(x_p\)</span> is one particular solution. Elimination exposes both pieces: setting all free variables to zero supplies a convenient <span class="math inline">\(x_p\)</span>, and varying them supplies the homogeneous directions <span class="math inline">\(z\)</span>.</p>
+<div id="exm-IV1-free-variable" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22.3 (A free variable)</strong></span> Row reduction of <span class="math display">\[
+\begin{pmatrix}1&amp;2&amp;3\\2&amp;4&amp;6\end{pmatrix}x
+=\begin{pmatrix}4\\8\end{pmatrix}
+\]</span> gives the single equation <span class="math inline">\(x_1+2x_2+3x_3=4\)</span>. Taking <span class="math inline">\(x_2=s\)</span> and <span class="math inline">\(x_3=t\)</span> yields <span class="math display">\[
+x=
+\begin{pmatrix}4-2s-3t\\s\\t\end{pmatrix}
+=
+\begin{pmatrix}4\\0\\0\end{pmatrix}
++s\begin{pmatrix}-2\\1\\0\end{pmatrix}
++t\begin{pmatrix}-3\\0\\1\end{pmatrix},
+\qquad s,t\in\mathbb R.
+\]</span> The solution set is an affine plane in <span class="math inline">\(\mathbb R^3\)</span>.</p>
+</div>
+<div id="exm-IV1-inconsistent" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22.4 (Detecting inconsistency)</strong></span> Consider <span class="math display">\[
+x_1+2x_2=3,
+\qquad
+2x_1+4x_2=8.
+\]</span> Subtracting twice the first row from the second gives <span class="math display">\[
+\left(\begin{array}{cc|c}1&amp;2&amp;3\\2&amp;4&amp;8\end{array}\right)
+\longrightarrow
+\left(\begin{array}{cc|c}1&amp;2&amp;3\\0&amp;0&amp;2\end{array}\right).
+\]</span> The last row asserts <span class="math inline">\(0=2\)</span>, so there is no solution. In the row picture the equations are parallel, distinct lines. In the column picture, both columns point along the same line in <span class="math inline">\(\mathbb R^2\)</span>, while <span class="math inline">\(b=(3,8)^T\)</span> does not lie on it.</p>
+</div>
+<div id="rem-IV1-row-operations" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 22.1</em> (⚠️ Row operations and columns). </span>Row operations preserve the solution set of an augmented system, but they do not preserve the actual column space. Pivot positions may be found from an echelon form; the corresponding basis vectors for the column space must be taken from the original matrix.</p>
+</div>
+</section>
+<section id="sec-IV-1-2" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="sec-IV-1-2"><span class="header-section-number">22.2</span> A matrix acts on vectors</h2>
+<p>The coefficient array becomes a mathematical object in its own right when it is viewed as a function.</p>
+<div id="def-matrix-action" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22.6 (Matrix action)</strong></span> For <span class="math inline">\(A=(a_{ij})\in\mathbb R^{m\times n}\)</span>, the <strong>matrix action associated with <span class="math inline">\(A\)</span></strong> is the function <span class="math display">\[
+T_A:\mathbb R^n\longrightarrow\mathbb R^m,
+\qquad T_A(x)=Ax,
+\]</span> where <span class="math display">\[
+T_A(x)_i=\sum_{j=1}^n a_{ij}x_j,
+\qquad i=1,\ldots,m.
+\]</span> It is linear: for all <span class="math inline">\(x,y\in\mathbb R^n\)</span> and <span class="math inline">\(\alpha,\beta\in\mathbb R\)</span>, <span class="math display">\[
+T_A(\alpha x+\beta y)=\alpha T_A(x)+\beta T_A(y).
+\]</span></p>
+</div>
+<p>Linearity follows directly from distributivity of finite sums. It has a decisive consequence: an action is determined by its values on the standard coordinate vectors. Let <span class="math inline">\(e_j\)</span> denote the vector whose <span class="math inline">\(j\)</span>th coordinate is <span class="math inline">\(1\)</span> and whose other coordinates are <span class="math inline">\(0\)</span>. Since <span class="math inline">\(x=\sum_{j=1}^n x_je_j\)</span>, <span class="math display">\[
+T_A(x)=\sum_{j=1}^n x_jT_A(e_j).
+\]</span> Moreover, <span class="math inline">\(T_A(e_j)\)</span> is exactly the <span class="math inline">\(j\)</span>th column of <span class="math inline">\(A\)</span>. Thus the columns are not merely stored coefficients; they are the images of the coordinate directions.</p>
+<p>Conversely, suppose <span class="math inline">\(T:\mathbb R^n\to\mathbb R^m\)</span> satisfies <span class="math display">\[
+T(\alpha x+\beta y)=\alpha T(x)+\beta T(y).
+\]</span> Form the matrix <span class="math inline">\(A\)</span> whose <span class="math inline">\(j\)</span>th column is <span class="math inline">\(T(e_j)\)</span>. Then <span class="math display">\[
+T(x)=T\left(\sum_{j=1}^n x_je_j\right)
+=\sum_{j=1}^n x_jT(e_j)=Ax.
+\]</span> The matrix is unique because its columns must be <span class="math inline">\(T(e_1),\ldots,T(e_n)\)</span>. Hence matrices and linear transformations between Euclidean coordinate spaces contain the same information.</p>
+<p>The shape of a matrix records the domain and codomain of its action. An <span class="math inline">\(m\times n\)</span> matrix accepts vectors with <span class="math inline">\(n\)</span> coordinates and produces vectors with <span class="math inline">\(m\)</span> coordinates. A wide matrix combines many input coordinates into fewer output coordinates; a tall matrix places fewer input coordinates into a larger ambient space. Shape alone does not determine exactly what information is lost or what outputs are reached, but it imposes dimensional limits that rank will quantify.</p>
+<p>Matrix addition and scalar multiplication agree with pointwise operations on actions. If <span class="math inline">\(A,B\in\mathbb R^{m\times n}\)</span> and <span class="math inline">\(c\in\mathbb R\)</span>, then <span class="math display">\[
+T_{A+B}(x)=T_A(x)+T_B(x),
+\qquad
+T_{cA}(x)=cT_A(x).
+\]</span> The zero matrix represents the action sending every input to zero, and <span class="math inline">\(-A\)</span> represents the pointwise negative of <span class="math inline">\(T_A\)</span>.</p>
+<p>A matrix action sends lines through the origin to lines through the origin or to the single point <span class="math inline">\(0\)</span>, because <span class="math inline">\(A(tv)=t(Av)\)</span>. More generally, the affine line <span class="math inline">\(x_0+tv\)</span> maps to <span class="math display">\[
+Ax_0+tAv,
+\]</span> which is a line when <span class="math inline">\(Av\ne0\)</span> and a point when <span class="math inline">\(Av=0\)</span>. Parallel lines remain parallel unless their common direction is collapsed. This fact is the basis for reading matrix actions geometrically.</p>
+<p>This viewpoint translates familiar algebraic questions into questions about a function. The equation <span class="math inline">\(Ax=b\)</span> asks for a preimage of <span class="math inline">\(b\)</span>. The set of possible outputs is the image of <span class="math inline">\(T_A\)</span>. Inputs sent to zero form its kernel. If every output has exactly one input, then <span class="math inline">\(T_A\)</span> is bijective and has an inverse action. These ideas will be developed structurally in later chapters.</p>
+<p>The transpose <span class="math inline">\(A^T\in\mathbb R^{n\times m}\)</span>, obtained by interchanging rows and columns, reverses the direction of the coordinate action but is not generally an inverse. It is defined by <span class="math inline">\((A^T)_{ij}=a_{ji}\)</span>. For Euclidean dot products it satisfies <span class="math display">\[
+(Ax)^Ty=x^T(A^Ty),
+\]</span> so <span class="math inline">\(A^T\)</span> transfers the action of <span class="math inline">\(A\)</span> from one side of a dot product to the other. This relation later connects matrices to orthogonality. Only special matrices, including rotations and reflections, have <span class="math inline">\(A^T=A^{-1}\)</span>.</p>
+<div id="exm-IV1-action-columns" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22.5 (Constructing an action from images of coordinate vectors)</strong></span> Suppose <span class="math inline">\(T:\mathbb R^2\to\mathbb R^3\)</span> is linear and <span class="math display">\[
+T(e_1)=\begin{pmatrix}1\\2\\0\end{pmatrix},
+\qquad
+T(e_2)=\begin{pmatrix}-1\\0\\3\end{pmatrix}.
+\]</span> Then <span class="math display">\[
+A=\begin{pmatrix}1&amp;-1\\2&amp;0\\0&amp;3\end{pmatrix}
+\]</span> is its matrix, and <span class="math display">\[
+T\begin{pmatrix}s\\t\end{pmatrix}
+=sT(e_1)+tT(e_2)
+=\begin{pmatrix}s-t\\2s\\3t\end{pmatrix}.
+\]</span> No further values of <span class="math inline">\(T\)</span> need to be specified.</p>
+</div>
+</section>
+<section id="sec-IV-1-3" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="sec-IV-1-3"><span class="header-section-number">22.3</span> Matrix products as composition</h2>
+<p>For <span class="math inline">\(A\in\mathbb R^{m\times k}\)</span> and <span class="math inline">\(B\in\mathbb R^{k\times n}\)</span>, the output of <span class="math inline">\(B\)</span> is a valid input to <span class="math inline">\(A\)</span>. The product <span class="math inline">\(AB\in\mathbb R^{m\times n}\)</span> is defined entrywise by <span class="math display">\[
+(AB)_{ij}=\sum_{\ell=1}^k a_{i\ell}b_{\ell j}.
+\]</span> The dimension condition is part of the definition: the inner dimensions must agree, and the product retains the outer dimensions. At the column level, column <span class="math inline">\(j\)</span> of <span class="math inline">\(AB\)</span> is <span class="math inline">\(A\)</span> applied to column <span class="math inline">\(j\)</span> of <span class="math inline">\(B\)</span>.</p>
+<div id="prp-product-composition" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 22.1 (Matrix products represent composition)</strong></span> Let <span class="math inline">\(A\in\mathbb R^{m\times k}\)</span> and <span class="math inline">\(B\in\mathbb R^{k\times n}\)</span>. Then <span class="math display">\[
+T_{AB}=T_A\circ T_B;
+\]</span> equivalently, for every <span class="math inline">\(x\in\mathbb R^n\)</span>, <span class="math display">\[
+(AB)x=A(Bx).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For each <span class="math inline">\(i\)</span>, <span class="math display">\[
+\bigl(A(Bx)\bigr)_i
+=\sum_{\ell=1}^k a_{i\ell}\left(\sum_{j=1}^n b_{\ell j}x_j\right)
+=\sum_{j=1}^n\left(\sum_{\ell=1}^k a_{i\ell}b_{\ell j}\right)x_j
+=\bigl((AB)x\bigr)_i.
+\]</span> Thus the two vectors have identical coordinates.</p>
+</div>
+<p>Composition immediately explains the principal algebraic laws. Whenever dimensions are compatible, <span class="math display">\[
+(AB)C=A(BC),
+\]</span> because both sides represent the same threefold composition. The identity matrix <span class="math inline">\(I_n\)</span> represents the identity action on <span class="math inline">\(\mathbb R^n\)</span>, so <span class="math inline">\(AI_n=A\)</span> and <span class="math inline">\(I_mA=A\)</span> for <span class="math inline">\(A\in\mathbb R^{m\times n}\)</span>. Distributivity, <span class="math display">\[
+A(B+C)=AB+AC,
+\qquad
+(A+B)C=AC+BC,
+\]</span> follows from linearity and the entry formula.</p>
+<p>Matrix multiplication is generally not commutative. This is already expected from functions: performing two transformations in opposite orders can produce different results. It is also possible for <span class="math inline">\(AB\)</span> to be defined while <span class="math inline">\(BA\)</span> is not, since the dimension requirements differ.</p>
+<p>The entry formula has three equivalent readings:</p>
+<ul>
+<li>Entry <span class="math inline">\((i,j)\)</span> of <span class="math inline">\(AB\)</span> is row <span class="math inline">\(i\)</span> of <span class="math inline">\(A\)</span> dotted with column <span class="math inline">\(j\)</span> of <span class="math inline">\(B\)</span>.</li>
+<li>Column <span class="math inline">\(j\)</span> of <span class="math inline">\(AB\)</span> is <span class="math inline">\(A\)</span> times column <span class="math inline">\(j\)</span> of <span class="math inline">\(B\)</span>.</li>
+<li>Row <span class="math inline">\(i\)</span> of <span class="math inline">\(AB\)</span> is row <span class="math inline">\(i\)</span> of <span class="math inline">\(A\)</span> times <span class="math inline">\(B\)</span>.</li>
+</ul>
+<p>The column rule follows from composition: column <span class="math inline">\(j\)</span> is <span class="math inline">\((AB)e_j=A(Be_j)\)</span>. It shows that every column of <span class="math inline">\(AB\)</span> is a linear combination of the columns of <span class="math inline">\(A\)</span>, with coefficients supplied by the corresponding column of <span class="math inline">\(B\)</span>. Dually, every row of <span class="math inline">\(AB\)</span> is a linear combination of the rows of <span class="math inline">\(B\)</span>.</p>
+<div id="exm-IV1-order" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22.6 (The order of two actions)</strong></span> Let <span class="math display">\[
+R=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},
+\qquad
+S=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}.
+\]</span> Then <span class="math display">\[
+RS=\begin{pmatrix}0&amp;-1\\1&amp;1\end{pmatrix},
+\qquad
+SR=\begin{pmatrix}1&amp;-1\\1&amp;0\end{pmatrix}.
+\]</span> For <span class="math inline">\(e_1=(1,0)^T\)</span>, one has <span class="math inline">\(RSe_1=(0,1)^T\)</span> but <span class="math inline">\(SRe_1=(1,1)^T\)</span>. Thus <span class="math inline">\(RS\ne SR\)</span>. In the expression <span class="math inline">\(RSx\)</span>, the rightmost action occurs first: <span class="math inline">\(S\)</span> acts on <span class="math inline">\(x\)</span>, then <span class="math inline">\(R\)</span> acts on the result.</p>
+</div>
+<div id="def-IV1-invertible-matrix" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22.7 (Invertible matrix)</strong></span> A square matrix <span class="math inline">\(A\)</span> is <strong>invertible</strong> if there is a matrix <span class="math inline">\(A^{-1}\)</span> such that <span class="math display">\[
+A^{-1}A=AA^{-1}=I_n.
+\]</span></p>
+</div>
+<p>Then <span class="math inline">\(T_{A^{-1}}\)</span> undoes <span class="math inline">\(T_A\)</span> in either order, and <span class="math inline">\(Ax=b\)</span> has the unique solution <span class="math inline">\(x=A^{-1}b\)</span> for every <span class="math inline">\(b\)</span>. Computing an inverse is usually unnecessary for solving one system: elimination applied directly to <span class="math inline">\([A\mid b]\)</span> is the more immediate procedure. The equation nevertheless expresses the logical connection between invertibility and unique solvability.</p>
+<p>An inverse, when it exists, is unique. If both <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> undo <span class="math inline">\(A\)</span> on both sides, then <span class="math display">\[
+B=B(AC)=(BA)C=C.
+\]</span> The inverse of a composition occurs in reverse order: <span class="math display">\[
+(AB)^{-1}=B^{-1}A^{-1},
+\]</span> because undoing “first <span class="math inline">\(B\)</span>, then <span class="math inline">\(A\)</span>” requires undoing <span class="math inline">\(A\)</span> first and <span class="math inline">\(B\)</span> second.</p>
+<p>Elimination can test invertibility and compute an inverse simultaneously. Row-reducing <span class="math inline">\([A\mid I]\)</span> applies the same elementary operations to both blocks. If the left block reduces to <span class="math inline">\(I\)</span>, the result is <span class="math inline">\([I\mid A^{-1}]\)</span>. If a pivot is missing on the left, no inverse exists. The procedure records the composition of elementary actions that turns <span class="math inline">\(A\)</span> into the identity and applies that composition to <span class="math inline">\(I\)</span>.</p>
+</section>
+<section id="sec-IV-1-4" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="sec-IV-1-4"><span class="header-section-number">22.4</span> Geometric transformations</h2>
+<p>In two and three dimensions, a matrix action can be read from what it does to directions and shapes. Because a linear transformation sends <span class="math inline">\(0\)</span> to <span class="math inline">\(0\)</span> and respects linear combinations, the images of the standard basis vectors determine the image of every grid point, line, and parallelogram.</p>
+<p>For a <span class="math inline">\(2\times2\)</span> matrix with columns <span class="math inline">\(a_1\)</span> and <span class="math inline">\(a_2\)</span>, the unit square <span class="math display">\[
+\{se_1+te_2:0\le s\le1,\ 0\le t\le1\}
+\]</span> maps to <span class="math display">\[
+\{sa_1+ta_2:0\le s\le1,\ 0\le t\le1\}.
+\]</span> This image is a parallelogram when the columns point in independent directions and collapses to a line segment or point when they do not. A planar matrix action can therefore be sketched by drawing its two columns and completing their parallelogram. The determinant, introduced in the next chapter, assigns a signed area scale to this picture.</p>
+<p>A rotation through angle <span class="math inline">\(\theta\)</span> counterclockwise sends <span class="math display">\[
+e_1\longmapsto
+\begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix},
+\qquad
+e_2\longmapsto
+\begin{pmatrix}-\sin\theta\\\cos\theta\end{pmatrix}.
+\]</span> Placing these images in the columns gives <span class="math display">\[
+R_\theta=
+\begin{pmatrix}
+\cos\theta&amp;-\sin\theta\\
+\sin\theta&amp;\cos\theta
+\end{pmatrix}.
+\]</span> The trigonometric addition formulas yield <span class="math inline">\(R_\theta R_\phi=R_{\theta+\phi}\)</span>, which is also clear from composition. Hence <span class="math inline">\(R_\theta^{-1}=R_{-\theta}=R_\theta^T\)</span>.</p>
+<div id="exm-IV1-quarter-turn" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22.7 (A quarter-turn)</strong></span> At <span class="math inline">\(\theta=\pi/2\)</span>, <span class="math display">\[
+R_{\pi/2}=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},
+\qquad
+R_{\pi/2}\begin{pmatrix}2\\1\end{pmatrix}
+=\begin{pmatrix}-1\\2\end{pmatrix}.
+\]</span> Both vectors have squared length <span class="math inline">\(5\)</span>. More generally, <span class="math display">\[
+\|R_\theta x\|^2
+=x^TR_\theta^TR_\theta x
+=x^Tx
+=\|x\|^2,
+\]</span> so a rotation preserves lengths. Applying the same identity to differences shows that it preserves distances as well.</p>
+</div>
+<p>A reflection also preserves lengths but reverses one direction. Reflection across the <span class="math inline">\(x\)</span>-axis fixes <span class="math inline">\(e_1\)</span> and sends <span class="math inline">\(e_2\)</span> to <span class="math inline">\(-e_2\)</span>, so its matrix is <span class="math display">\[
+F=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}.
+\]</span> It satisfies <span class="math inline">\(F^2=I\)</span> and <span class="math inline">\(F^TF=I\)</span>. Rotations and reflections are examples of orthogonal matrices; their systematic study belongs to the later treatment of inner products and orthogonality.</p>
+<p>A scaling along the coordinate axes has matrix <span class="math display">\[
+D=\begin{pmatrix}c_1&amp;0\\0&amp;c_2\end{pmatrix},
+\]</span> so <span class="math inline">\(D(x_1,x_2)^T=(c_1x_1,c_2x_2)^T\)</span>. Equal factors give uniform dilation or contraction. Unequal factors stretch different coordinate directions by different amounts. The action is invertible exactly when both factors are nonzero.</p>
+<p>The signs also matter geometrically. A negative factor reverses the corresponding coordinate direction as well as scaling it. If <span class="math inline">\(c_1=-1\)</span> and <span class="math inline">\(c_2=1\)</span>, the diagonal action is reflection across the <span class="math inline">\(y\)</span>-axis. If both factors are <span class="math inline">\(-1\)</span>, every vector is sent to its negative, a rotation through <span class="math inline">\(\pi\)</span> in the plane. Diagonal matrices already combine stretching, contraction, and reflection.</p>
+<p>A horizontal shear by factor <span class="math inline">\(k\)</span> fixes <span class="math inline">\(e_1\)</span> and sends <span class="math inline">\(e_2\)</span> to <span class="math inline">\(ke_1+e_2\)</span>. Its matrix is <span class="math display">\[
+S_k=\begin{pmatrix}1&amp;k\\0&amp;1\end{pmatrix},
+\qquad
+S_k\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=\begin{pmatrix}x_1+kx_2\\x_2\end{pmatrix}.
+\]</span> Thus every horizontal layer moves by an amount proportional to its height. The inverse is <span class="math inline">\(S_{-k}\)</span> because <span class="math inline">\(S_kS_{-k}=I\)</span>. A square becomes a parallelogram: area is preserved, but angles and lengths generally are not.</p>
+<div id="exm-IV1-shear" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22.8 (Tracking a square under a shear)</strong></span> For <span class="math inline">\(k=1\)</span>, the four vertices <span class="math inline">\(0,e_1,e_2,e_1+e_2\)</span> of the unit square map to <span class="math display">\[
+0,\qquad
+\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\begin{pmatrix}1\\1\end{pmatrix},\qquad
+\begin{pmatrix}2\\1\end{pmatrix}.
+\]</span> The two edge vectors become <span class="math inline">\((1,0)^T\)</span> and <span class="math inline">\((1,1)^T\)</span>. Their parallelogram has the same base and height as the original square, but the edge vectors are no longer perpendicular.</p>
+</div>
+<p>Projection illustrates a noninvertible action. Orthogonal projection onto the <span class="math inline">\(x\)</span>-axis has matrix <span class="math display">\[
+P=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix},
+\qquad
+P\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=\begin{pmatrix}x_1\\0\end{pmatrix}.
+\]</span> It sends every vertical line to a single point on the <span class="math inline">\(x\)</span>-axis. Information in the second coordinate is lost, so the input cannot be recovered from the output. Algebraically, <span class="math inline">\(P^2=P\)</span>: after the first projection, applying the projection again has no further effect.</p>
+<p>Projection onto an arbitrary line through the origin has the same structure. If <span class="math inline">\(u\in\mathbb R^2\)</span> is a unit vector along the line, then the component of <span class="math inline">\(x\)</span> along <span class="math inline">\(u\)</span> is <span class="math inline">\(u^Tx\)</span>, and <span class="math display">\[
+P_ux=(u^Tx)u=uu^Tx.
+\]</span> Hence <span class="math inline">\(P_u=uu^T\)</span>. Since <span class="math inline">\(u^Tu=1\)</span>, <span class="math display">\[
+P_u^2=uu^Tuu^T=u(u^Tu)u^T=uu^T=P_u,
+\]</span> and <span class="math inline">\(P_u^T=P_u\)</span>. The coordinate projection above is the case <span class="math inline">\(u=e_1\)</span>. This formula shows how a geometric instruction becomes a matrix: compute the action on an arbitrary vector, then identify its coefficients.</p>
+<div id="exm-IV1-projection" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22.9 (Projection loses a direction)</strong></span> The vectors <span class="math inline">\((2,1)^T\)</span>, <span class="math inline">\((2,5)^T\)</span>, and <span class="math inline">\((2,-7)^T\)</span> all have image <span class="math inline">\((2,0)^T\)</span> under <span class="math inline">\(P\)</span>. Their pairwise differences are vertical vectors, and every vector <span class="math inline">\((0,t)^T\)</span> is sent to zero. In contrast, each vector on the <span class="math inline">\(x\)</span>-axis is fixed. Thus the plane separates into the direction retained by <span class="math inline">\(P\)</span> and the direction discarded by <span class="math inline">\(P\)</span>.</p>
+</div>
+<p>These examples can be composed without deriving a new rule. To shear by <span class="math inline">\(S_k\)</span> and then project by <span class="math inline">\(P\)</span>, use <span class="math inline">\(PS_k\)</span>; to project first and then shear, use <span class="math inline">\(S_kP\)</span>. Here <span class="math display">\[
+PS_k=\begin{pmatrix}1&amp;k\\0&amp;0\end{pmatrix},
+\qquad
+S_kP=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}.
+\]</span> The first action retains the horizontal displacement created by shearing; the second discards height before the shear can use it. Geometry therefore makes the noncommutativity of matrix multiplication visible.</p>
+<p>The chapter’s two starting points are now the same object viewed from opposite directions. In <span class="math inline">\(Ax=b\)</span>, elimination asks which inputs produce a prescribed output. In <span class="math inline">\(x\mapsto Ax\)</span>, geometry asks how all inputs are transformed. The column formula connects them: the columns record both the ingredients from which outputs are assembled and the images of the coordinate directions. Subsequent chapters analyze which features of this action survive changes of coordinates and how those features can be computed efficiently.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="pagination-link" aria-label="Radon–Nikodym and Change of Variables for Measures">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="pagination-link" aria-label="Determinants, Rank, and the Four Fundamental Subspaces">
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

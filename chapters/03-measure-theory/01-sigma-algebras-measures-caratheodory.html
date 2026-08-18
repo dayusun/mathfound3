@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; \sigma-Algebras, Measures, and the Carathéodory Extension – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" rel="next">
+<link href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html">Part III — Measure, Integration, and Convergence Theorems</a></li><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-III-1-1" id="toc-sec-III-1-1" class="nav-link active" data-scroll-target="#sec-III-1-1"><span class="header-section-number">17.1</span> Why measurability: not every set has a size</a></li>
+  <li><a href="#sec-III-1-2" id="toc-sec-III-1-2" class="nav-link" data-scroll-target="#sec-III-1-2"><span class="header-section-number">17.2</span> <span class="math inline">\(\sigma\)</span>-algebras: which sets are allowed</a></li>
+  <li><a href="#sec-III-1-3" id="toc-sec-III-1-3" class="nav-link" data-scroll-target="#sec-III-1-3"><span class="header-section-number">17.3</span> Measures and their basic properties</a></li>
+  <li><a href="#sec-III-1-4" id="toc-sec-III-1-4" class="nav-link" data-scroll-target="#sec-III-1-4"><span class="header-section-number">17.4</span> Outer measure and the Carathéodory extension</a></li>
+  <li><a href="#sec-III-1-5" id="toc-sec-III-1-5" class="nav-link" data-scroll-target="#sec-III-1-5"><span class="header-section-number">17.5</span> Lebesgue measure</a></li>
+  <li><a href="#sec-III-1-6" id="toc-sec-III-1-6" class="nav-link" data-scroll-target="#sec-III-1-6"><span class="header-section-number">17.6</span> Null sets, almost everywhere, completeness of a measure</a></li>
+  <li><a href="#sources-and-further-reading" id="toc-sources-and-further-reading" class="nav-link" data-scroll-target="#sources-and-further-reading">Sources and further reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html">Part III — Measure, Integration, and Convergence Theorems</a></li><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-III-1" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-part" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="why-this-part">Why This Part</h4>
+<p>Not every subset of <span class="math inline">\(\mathbb R\)</span> can consistently be assigned a size having the expected properties of length. This obstruction is why measure theory begins by specifying which sets are measurable. The Dirichlet example exposes the corresponding limitation of Riemann integration. Enumerate <span class="math inline">\(\mathbb Q\cap[0,1]=\{q_1,q_2,\ldots\}\)</span> and set <span class="math inline">\(f_n=\mathbf 1_{\{q_1,\ldots,q_n\}}\)</span>. Each <span class="math inline">\(f_n\)</span> is Riemann integrable with integral <span class="math inline">\(0\)</span>, but <span class="math inline">\(f_n\to\mathbf 1_{\mathbb Q\cap[0,1]}\)</span> pointwise, and the limit is discontinuous everywhere and not Riemann integrable. A useful integration theory must recognize that the rationals are negligible despite being dense. Part III supplies that theory by specifying which sets may be assigned a size, constructing countably additive measures from elementary data, and obtaining Lebesgue measure rigorously.</p>
+<p>The construction uses countable set operations and the completeness ideas developed in <a href="../02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="quarto-xref"><span>Chapter 15</span></a>. Its central move is familiar: begin with a simple object defined on intervals, then extend it while preserving the structure needed for limits. Density also matters: the rationals are dense in <span class="math inline">\(\mathbb R\)</span> yet will have Lebesgue measure zero, showing that topological size and measure-theoretic size answer different questions.</p>
+<p>Subsequent chapters turn measurable functions into integrable functions and establish the convergence, product-measure, and change-of-measure results that make Lebesgue integration effective. Measure spaces provide the ambient setting for these results and for Radon–Nikodym derivatives, while function spaces such as <span class="math inline">\(L^p\)</span> identify functions that agree almost everywhere and therefore depend on the notions of null set and completeness introduced here. Probability spaces will likewise be finite measure spaces (see <a href="../06-probability/01-probability-spaces-random-variables-expectation.html" class="quarto-xref"><span>Chapter 33</span></a>), but the present chapter develops only the underlying mathematics.</p>
+</section>
+<section id="sec-III-1-1" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="sec-III-1-1"><span class="header-section-number">17.1</span> Why measurability: not every set has a size</h2>
+<p>One might hope to assign every subset <span class="math inline">\(E\subseteq\mathbb R\)</span> a size <span class="math inline">\(\lambda(E)\)</span> that is countably additive, translation invariant, and gives every interval its length. The following obstruction shows that this is impossible.</p>
+<div id="thm-III1-no-universal-measure" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 17.1 (No universal translation-invariant length)</strong></span> There is no function <span class="math inline">\(\lambda:2^{\mathbb R}\to[0,\infty]\)</span> that is countably additive, translation invariant, and satisfies <span class="math inline">\(\lambda([a,b])=b-a\)</span> for every finite interval <span class="math inline">\([a,b]\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Define an equivalence relation on <span class="math inline">\([0,1]\)</span> by <span class="math display">\[
+x\sim y\quad\Longleftrightarrow\quad x-y\in\mathbb Q.
+\]</span> Using the Axiom of Choice, select exactly one representative from each equivalence class and let <span class="math inline">\(V\subseteq[0,1]\)</span> be the set of representatives. Let <span class="math inline">\(Q=\mathbb Q\cap[-1,1]\)</span>. The translates <span class="math inline">\(V+q\)</span>, <span class="math inline">\(q\in Q\)</span>, are pairwise disjoint: if <span class="math inline">\(v+q=w+r\)</span>, then <span class="math inline">\(v-w=r-q\in\mathbb Q\)</span>, so <span class="math inline">\(v\)</span> and <span class="math inline">\(w\)</span> represent the same class; hence <span class="math inline">\(v=w\)</span> and <span class="math inline">\(q=r\)</span>. Moreover, <span class="math display">\[
+[0,1]\subseteq\bigcup_{q\in Q}(V+q)\subseteq[-1,2],
+\]</span> because every <span class="math inline">\(x\in[0,1]\)</span> differs rationally from the representative of its class.</p>
+<p>Suppose such a <span class="math inline">\(\lambda\)</span> existed. Translation invariance would give <span class="math inline">\(\lambda(V+q)=\lambda(V)\)</span> for every <span class="math inline">\(q\in Q\)</span>. If <span class="math inline">\(\lambda(V)=0\)</span>, countable additivity would make the union null, contradicting monotonicity and <span class="math inline">\(\lambda([0,1])=1\)</span>. If <span class="math inline">\(\lambda(V)&gt;0\)</span>, countable additivity would give the union infinite size, contradicting monotonicity and <span class="math inline">\(\lambda([-1,2])=3\)</span>. Thus no such assignment exists.</p>
+</div>
+<p>The Axiom of Choice enters only when one representative is selected from each of uncountably many equivalence classes with no prescribed selection rule. Since no universal size exists, the domain must be restricted: a <span class="math inline">\(\sigma\)</span>-algebra specifies <strong>which</strong> sets are measurable, and a measurable space <span class="math inline">\((X,\mathcal F)\)</span> is precisely a space together with the sets whose size can be measured. Measurability must therefore be part of every theorem’s hypotheses; an expression such as <span class="math inline">\(\lambda(E)\)</span> applies only when <span class="math inline">\(E\)</span> belongs to the measure’s domain.</p>
+<p>The same restriction of the domain is why integration will be rebuilt on measurable functions in <a href="02-measurable-functions-lebesgue-integral.html" class="quarto-xref"><span>Chapter 18</span></a>.</p>
+</section>
+<section id="sec-III-1-2" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="sec-III-1-2"><span class="header-section-number">17.2</span> <span class="math inline">\(\sigma\)</span>-algebras: which sets are allowed</h2>
+<p>Section 1 showed that no universal size exists; a <span class="math inline">\(\sigma\)</span>-algebra is the bookkeeping device for the sets that do get one.</p>
+<div id="def-sigma-algebra" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.1 (<span class="math inline">\(\sigma\)</span>-algebra)</strong></span> A <strong><span class="math inline">\(\sigma\)</span>-algebra</strong> on a set <span class="math inline">\(X\)</span> is a collection <span class="math inline">\(\mathcal F\subseteq 2^X\)</span> such that</p>
+<ol type="1">
+<li><span class="math inline">\(\varnothing\in\mathcal F\)</span>;</li>
+<li>if <span class="math inline">\(A\in\mathcal F\)</span>, then <span class="math inline">\(A^c=X\setminus A\in\mathcal F\)</span>;</li>
+<li>if <span class="math inline">\(A_1,A_2,\ldots\in\mathcal F\)</span>, then <span class="math inline">\(\bigcup_{n=1}^{\infty}A_n\in\mathcal F\)</span>.</li>
+</ol>
+<p>The pair <span class="math inline">\((X,\mathcal F)\)</span> is a <strong>measurable space</strong>, and the members of <span class="math inline">\(\mathcal F\)</span> are <strong>measurable sets</strong>.</p>
+</div>
+<p>The axioms imply <span class="math inline">\(X\in\mathcal F\)</span>, closure under countable intersections by De Morgan’s laws, and closure under finite unions, finite intersections, and set differences. The two extreme examples are the trivial <span class="math inline">\(\sigma\)</span>-algebra <span class="math inline">\(\{\varnothing,X\}\)</span> and the power set <span class="math inline">\(2^X\)</span>. Between them lie <span class="math inline">\(\sigma\)</span>-algebras that preserve only the distinctions relevant to a particular problem.</p>
+<p>A <span class="math inline">\(\sigma\)</span>-algebra is not a topology. A topology is closed under arbitrary unions and finite intersections, but need not be closed under complements. A <span class="math inline">\(\sigma\)</span>-algebra is closed under complements and countable unions, but need not be closed under arbitrary unions. The two structures meet through Borel sets.</p>
+<p>Countability is essential: it is strong enough to support sequential limits while avoiding the contradictions that unrestricted additive decompositions would create.</p>
+<div id="def-III-1-generated-sigma-algebra" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.2 (Generated <span class="math inline">\(\sigma\)</span>-algebra)</strong></span> For <span class="math inline">\(\mathcal C\subseteq 2^X\)</span>, the <strong><span class="math inline">\(\sigma\)</span>-algebra generated by <span class="math inline">\(\mathcal C\)</span></strong> is <span class="math display">\[
+\sigma(\mathcal C)
+=\bigcap\{\mathcal F:\mathcal C\subseteq\mathcal F
+\text{ and }\mathcal F\text{ is a }\sigma\text{-algebra on }X\}.
+\]</span> It is the smallest <span class="math inline">\(\sigma\)</span>-algebra containing <span class="math inline">\(\mathcal C\)</span>.</p>
+</div>
+<p>The intersection is nonempty because <span class="math inline">\(2^X\)</span> contains <span class="math inline">\(\mathcal C\)</span>, and an arbitrary intersection of <span class="math inline">\(\sigma\)</span>-algebras is again a <span class="math inline">\(\sigma\)</span>-algebra. This intersection construction is useful because explicitly listing all sets produced by countably many operations is usually impossible.</p>
+<div id="exm-III-1-finite-generated" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17.1 (A generated <span class="math inline">\(\sigma\)</span>-algebra on four points)</strong></span> Let <span class="math inline">\(X=\{a,b,c,d\}\)</span> and <span class="math inline">\(\mathcal C=\{\{a\},\{a,b\}\}\)</span>. The generators separate <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, while <span class="math inline">\(c\)</span> and <span class="math inline">\(d\)</span> remain indistinguishable. The atoms are therefore <span class="math inline">\(\{a\}\)</span>, <span class="math inline">\(\{b\}\)</span>, and <span class="math inline">\(\{c,d\}\)</span>, and every measurable set is a union of atoms. Hence <span class="math display">\[
+\sigma(\mathcal C)=\{\varnothing,\{a\},\{b\},\{c,d\},
+\{a,b\},\{a,c,d\},\{b,c,d\},X\}.
+\]</span> Thus <span class="math inline">\(\sigma(\mathcal C)\)</span> has <span class="math inline">\(2^3=8\)</span> members rather than all <span class="math inline">\(2^4=16\)</span> subsets of <span class="math inline">\(X\)</span>.</p>
+</div>
+<div id="def-III-1-borel" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.3 (Borel <span class="math inline">\(\sigma\)</span>-algebra)</strong></span> If <span class="math inline">\((X,\tau)\)</span> is a topological space, its <strong>Borel <span class="math inline">\(\sigma\)</span>-algebra</strong> is <span class="math display">\[
+\mathcal B(X)=\sigma(\tau),
+\]</span> the <span class="math inline">\(\sigma\)</span>-algebra generated by the open sets. Its members are the <strong>Borel sets</strong>.</p>
+</div>
+<p>Every closed set is Borel, as are every countable union of closed sets and every countable intersection of open sets. On <span class="math inline">\(\mathbb R\)</span>, the same <span class="math inline">\(\sigma\)</span>-algebra is generated by any of the collections <span class="math display">\[
+\{(a,b):a&lt;b\},\qquad
+\{(a,b]:a&lt;b\},\qquad
+\{(-\infty,a]:a\in\mathbb R\},
+\]</span> and it is enough in each case to restrict the endpoints to rational numbers. For example, <span class="math display">\[
+(a,b)=\bigcup_{\substack{r,s\in\mathbb Q\\a&lt;r&lt;s&lt;b}}[r,s],
+\]</span> while rays and closed intervals can be recovered by complements and countable intersections. Rational endpoints make <span class="math inline">\(\mathcal B(\mathbb R)\)</span> countably generated, although it contains far more than intervals.</p>
+</section>
+<section id="sec-III-1-3" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="sec-III-1-3"><span class="header-section-number">17.3</span> Measures and their basic properties</h2>
+<p>A <span class="math inline">\(\sigma\)</span>-algebra specifies the sets to which a size may be assigned. Countable additivity specifies how those sizes fit together.</p>
+<div id="def-measure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.4 (Measure and measure space)</strong></span> Let <span class="math inline">\((X,\mathcal F)\)</span> be a measurable space. A <strong>measure</strong> is a function <span class="math display">\[
+\mu:\mathcal F\longrightarrow[0,\infty]
+\]</span> such that</p>
+<ol type="1">
+<li><span class="math inline">\(\mu(\varnothing)=0\)</span>;</li>
+<li>for every pairwise disjoint sequence <span class="math inline">\((A_n)\)</span> in <span class="math inline">\(\mathcal F\)</span>, <span class="math display">\[
+\mu\!\left(\bigcup_{n=1}^{\infty}A_n\right)
+=\sum_{n=1}^{\infty}\mu(A_n).
+\]</span></li>
+</ol>
+<p>The triple <span class="math inline">\((X,\mathcal F,\mu)\)</span> is a <strong>measure space</strong>. The measure is <strong>finite</strong> if <span class="math inline">\(\mu(X)&lt;\infty\)</span> and <strong><span class="math inline">\(\sigma\)</span>-finite</strong> if <span class="math inline">\(X=\bigcup_{n=1}^{\infty}X_n\)</span> for measurable sets <span class="math inline">\(X_n\)</span> with <span class="math inline">\(\mu(X_n)&lt;\infty\)</span>.</p>
+</div>
+<div id="exm-III-1-counting-on-atoms" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17.2 (Counting measure and atomic masses)</strong></span> Counting measure, defined by <span class="math inline">\(\mu(A)=|A|\)</span> when <span class="math inline">\(A\)</span> is finite and <span class="math inline">\(\mu(A)=\infty\)</span> otherwise, is a measure on <span class="math inline">\(2^X\)</span>. On the finite <span class="math inline">\(\sigma\)</span>-algebra in <a href="#exm-III-1-finite-generated" class="quarto-xref">Example&nbsp;<span>17.1</span></a>, assigning nonnegative masses to the three atoms uniquely determines a measure: the measure of a set is the sum of the masses of its constituent atoms. In particular, if the atom masses are <span class="math inline">\(1,2,3\)</span>, then <span class="math inline">\(\mu(X)=6\)</span>, while <span class="math inline">\(\mu(\{c\})\)</span> is not defined because <span class="math inline">\(\{c\}\)</span> is not measurable.</p>
+</div>
+<div id="exm-III-1-weighted-point-masses" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17.3 (Weighted point masses)</strong></span> Fix points <span class="math inline">\(x_1,x_2,\ldots\in X\)</span> and weights <span class="math inline">\(w_n\geq0\)</span>. On any <span class="math inline">\(\sigma\)</span>-algebra containing the singletons <span class="math inline">\(\{x_n\}\)</span>, define <span class="math display">\[
+\mu(A)=\sum_{n:x_n\in A}w_n.
+\]</span> For pairwise disjoint sets <span class="math inline">\(A_k\)</span>, each index <span class="math inline">\(n\)</span> contributes its weight to at most one <span class="math inline">\(A_k\)</span>, so rearranging the nonnegative double sum gives <span class="math display">\[
+\mu\!\left(\bigcup_k A_k\right)
+=\sum_n w_n\mathbf 1_{\{x_n\in\cup_k A_k\}}
+=\sum_k\sum_n w_n\mathbf 1_{\{x_n\in A_k\}}
+=\sum_k\mu(A_k).
+\]</span> Thus <span class="math inline">\(\mu\)</span> is a measure. This example also shows why the codomain includes <span class="math inline">\(\infty\)</span>: the total mass <span class="math inline">\(\sum_nw_n\)</span> need not be finite.</p>
+</div>
+<div id="def-III-1-dirac-measure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.5 (Dirac measure)</strong></span> For <span class="math inline">\(x\in X\)</span>, the <strong>Dirac measure</strong> at <span class="math inline">\(x\)</span> is the measure <span class="math inline">\(\delta_x\)</span> characterized by <span class="math inline">\(\delta_x(A)=1\)</span> when <span class="math inline">\(x\in A\)</span> and <span class="math inline">\(0\)</span> otherwise.</p>
+</div>
+<div id="prp-III-1-basic-measure-properties" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 17.1 (Basic properties of a measure)</strong></span> Let <span class="math inline">\(\mu\)</span> be a measure on <span class="math inline">\((X,\mathcal F)\)</span>.</p>
+<ol type="1">
+<li><strong>Monotonicity:</strong> if <span class="math inline">\(A\subseteq B\)</span>, then <span class="math inline">\(\mu(A)\leq\mu(B)\)</span>.</li>
+<li><strong>Difference:</strong> if <span class="math inline">\(A\subseteq B\)</span> and <span class="math inline">\(\mu(A)&lt;\infty\)</span>, then <span class="math inline">\(\mu(B\setminus A)=\mu(B)-\mu(A)\)</span>.</li>
+<li><strong>Countable subadditivity:</strong> for any <span class="math inline">\((A_n)\subseteq\mathcal F\)</span>, <span class="math display">\[
+\mu\!\left(\bigcup_{n=1}^{\infty}A_n\right)
+\leq\sum_{n=1}^{\infty}\mu(A_n).
+\]</span></li>
+<li><strong>Continuity from below:</strong> if <span class="math inline">\(A_n\uparrow A\)</span>, then <span class="math inline">\(\mu(A_n)\uparrow\mu(A)\)</span>.</li>
+<li><strong>Continuity from above:</strong> if <span class="math inline">\(A_n\downarrow A\)</span> and <span class="math inline">\(\mu(A_1)&lt;\infty\)</span>, then <span class="math inline">\(\mu(A_n)\downarrow\mu(A)\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For monotonicity and the difference formula, write <span class="math inline">\(B=A\sqcup(B\setminus A)\)</span>. For subadditivity, disjointify the sequence by setting <span class="math inline">\(B_1=A_1\)</span> and <span class="math inline">\(B_n=A_n\setminus\bigcup_{k&lt;n}A_k\)</span>; then <span class="math inline">\(\bigcup B_n=\bigcup A_n\)</span> and <span class="math inline">\(B_n\subseteq A_n\)</span>.</p>
+<p>If <span class="math inline">\(A_n\uparrow A\)</span>, the increments <span class="math inline">\(B_1=A_1\)</span> and <span class="math inline">\(B_n=A_n\setminus A_{n-1}\)</span> are disjoint, their union is <span class="math inline">\(A\)</span>, and <span class="math inline">\(\mu(A_n)=\sum_{k\leq n}\mu(B_k)\)</span>. Taking limits gives continuity from below. If <span class="math inline">\(A_n\downarrow A\)</span>, apply continuity from below to <span class="math inline">\(A_1\setminus A_n\uparrow A_1\setminus A\)</span> and subtract from the finite number <span class="math inline">\(\mu(A_1)\)</span>.</p>
+</div>
+<p>⚠️ The finiteness hypothesis in continuity from above cannot be dropped. For Lebesgue measure, <span class="math inline">\(A_n=[n,\infty)\)</span> decreases to <span class="math inline">\(\varnothing\)</span>, but every <span class="math inline">\(A_n\)</span> has infinite measure.</p>
+<p>Continuity also controls arbitrary sequences through their set limits. Define <span class="math display">\[
+\liminf_{n\to\infty}A_n
+=\bigcup_{m=1}^{\infty}\bigcap_{n\geq m}A_n,
+\qquad
+\limsup_{n\to\infty}A_n
+=\bigcap_{m=1}^{\infty}\bigcup_{n\geq m}A_n.
+\]</span> The first set contains points belonging to all but finitely many <span class="math inline">\(A_n\)</span>; the second contains points belonging to infinitely many <span class="math inline">\(A_n\)</span>. Since <span class="math inline">\(\bigcap_{n\geq m}A_n\)</span> increases with <span class="math inline">\(m\)</span>, continuity from below and monotonicity give <span class="math display">\[
+\mu(\liminf_n A_n)
+\leq\liminf_{n\to\infty}\mu(A_n).
+\]</span> When all <span class="math inline">\(A_n\)</span> lie in a common finite-measure set, applying the same statement to complements gives <span class="math inline">\(\limsup_n\mu(A_n)\leq\mu(\limsup_n A_n)\)</span>. If <span class="math inline">\(\liminf A_n=\limsup A_n=A\)</span>, these inequalities recover <span class="math inline">\(\mu(A_n)\to\mu(A)\)</span> under the same finite-measure control.</p>
+</section>
+<section id="sec-III-1-4" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="sec-III-1-4"><span class="header-section-number">17.4</span> Outer measure and the Carathéodory extension</h2>
+<p>Measures are often easiest to specify first on a small collection, such as intervals, and then extend. Carathéodory’s construction does this in two stages: cover arbitrary sets to define an outer measure, then retain precisely the sets that split every test set additively.</p>
+<div id="def-III-1-algebra-premeasure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.6 (Algebra and premeasure)</strong></span> An <strong>algebra</strong> <span class="math inline">\(\mathcal A\)</span> on <span class="math inline">\(X\)</span> is a nonempty collection of subsets closed under complements and finite unions. A <strong>premeasure</strong> on <span class="math inline">\(\mathcal A\)</span> is a function <span class="math inline">\(\mu_0:\mathcal A\to[0,\infty]\)</span> with <span class="math inline">\(\mu_0(\varnothing)=0\)</span> such that, whenever pairwise disjoint <span class="math inline">\(A_1,A_2,\ldots\in\mathcal A\)</span> have <span class="math inline">\(\bigcup_n A_n\in\mathcal A\)</span>, <span class="math display">\[
+\mu_0\!\left(\bigcup_{n=1}^{\infty}A_n\right)
+=\sum_{n=1}^{\infty}\mu_0(A_n).
+\]</span></p>
+</div>
+<div id="def-III-1-outer-measure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.7 (Outer measure)</strong></span> An <strong>outer measure</strong> on <span class="math inline">\(X\)</span> is a function <span class="math inline">\(\mu^*:2^X\to[0,\infty]\)</span> satisfying</p>
+<ol type="1">
+<li><span class="math inline">\(\mu^*(\varnothing)=0\)</span>;</li>
+<li><span class="math inline">\(A\subseteq B\)</span> implies <span class="math inline">\(\mu^*(A)\leq\mu^*(B)\)</span>;</li>
+<li><span class="math inline">\(\mu^*(\bigcup_n A_n)\leq\sum_n\mu^*(A_n)\)</span> for every sequence <span class="math inline">\((A_n)\)</span> of subsets of <span class="math inline">\(X\)</span>.</li>
+</ol>
+<p>Given a premeasure <span class="math inline">\(\mu_0\)</span> on an algebra <span class="math inline">\(\mathcal A\)</span>, define <span class="math display">\[
+\mu^*(E)=\inf\left\{
+\sum_{n=1}^{\infty}\mu_0(A_n):
+A_n\in\mathcal A, E\subseteq\bigcup_{n=1}^{\infty}A_n
+\right\},
+\]</span> with the infimum of the empty set interpreted as <span class="math inline">\(\infty\)</span>. This covering construction is an outer measure.</p>
+</div>
+<p>Outer measure is defined for every subset of <span class="math inline">\(X\)</span>, but it need not be additive there. Carathéodory measurability identifies the domain on which additivity is recovered.</p>
+<div id="exm-III-1-rationals-outer-null" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17.4 (A dense set of outer measure zero)</strong></span> For the interval-length premeasure, the covering formula already detects negligible dense sets. Write <span class="math inline">\(\mathbb Q\cap[0,1]=\{q_1,q_2,\ldots\}\)</span>. Given <span class="math inline">\(\varepsilon&gt;0\)</span>, cover <span class="math inline">\(q_n\)</span> by an interval <span class="math inline">\(I_n\)</span> of length <span class="math inline">\(\varepsilon2^{-n}\)</span>. Then <span class="math display">\[
+\lambda^*(\mathbb Q\cap[0,1])
+\leq\sum_{n=1}^{\infty}|I_n|=\varepsilon.
+\]</span> Since this holds for every <span class="math inline">\(\varepsilon&gt;0\)</span>, the outer measure is zero. Notice that the argument uses no measurability assumption on the set being covered. Any set of outer measure zero will subsequently pass the Carathéodory criterion and become measurable.</p>
+</div>
+<div id="def-III-1-caratheodory-measurable" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.8 (Carathéodory measurable set)</strong></span> For an outer measure <span class="math inline">\(\mu^*\)</span> on <span class="math inline">\(X\)</span>, a set <span class="math inline">\(E\subseteq X\)</span> is <strong>Carathéodory measurable</strong> if <span class="math display">\[
+\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)
+\]</span> for every <span class="math inline">\(A\subseteq X\)</span>.</p>
+</div>
+<p>The reverse inequality is the substantive part of this criterion; subadditivity always gives the forward inequality. A measurable set therefore acts as a clean cut: splitting any set along <span class="math inline">\(E\)</span> loses no outer measure.</p>
+<p><a href="#fig-caratheodory-split" class="quarto-xref">Figure&nbsp;<span>17.1</span></a> shows the two pieces in the Carathéodory criterion.</p>
+<div id="fig-caratheodory-split" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-caratheodory-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/caratheodory-split.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-caratheodory-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: A test set split by a Carathéodory measurable set.
+</figcaption>
+</figure>
+</div>
+<div id="thm-caratheodory-extension" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 17.2 (Carathéodory extension theorem)</strong></span> Let <span class="math inline">\(\mu_0\)</span> be a premeasure on an algebra <span class="math inline">\(\mathcal A\)</span> of subsets of <span class="math inline">\(X\)</span>, and let <span class="math inline">\(\mu^*\)</span> be the induced outer measure. Then the collection <span class="math inline">\(\mathcal M\)</span> of Carathéodory measurable sets is a <span class="math inline">\(\sigma\)</span>-algebra containing <span class="math inline">\(\mathcal A\)</span>, and <span class="math inline">\(\mu^*|_{\mathcal M}\)</span> is a complete measure. Consequently, <span class="math inline">\(\mu=\mu^*|_{\sigma(\mathcal A)}\)</span> is a measure extending <span class="math inline">\(\mu_0\)</span>. If <span class="math inline">\(\mu_0\)</span> is <span class="math inline">\(\sigma\)</span>-finite, this extension to <span class="math inline">\(\sigma(\mathcal A)\)</span> is unique.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The outer-measure axioms follow directly from the covering definition. The Carathéodory criterion is preserved by complements and finite unions; continuity of the resulting finite decompositions, together with countable subadditivity, gives closure under countable unions and countable additivity of <span class="math inline">\(\mu^*\)</span> on <span class="math inline">\(\mathcal M\)</span>. The premeasure identity shows that every member of <span class="math inline">\(\mathcal A\)</span> passes the criterion and that <span class="math inline">\(\mu^*\)</span> agrees with <span class="math inline">\(\mu_0\)</span> there. Finally, a monotone-class argument gives uniqueness under <span class="math inline">\(\sigma\)</span>-finiteness.</p>
+</div>
+<p>Completeness of <span class="math inline">\(\mu^*|_{\mathcal M}\)</span> is immediate from the criterion. If <span class="math inline">\(N\in\mathcal M\)</span> and <span class="math inline">\(\mu^*(N)=0\)</span>, then every <span class="math inline">\(E\subseteq N\)</span> has outer measure zero; for every <span class="math inline">\(A\subseteq X\)</span>, subadditivity and monotonicity yield <span class="math display">\[
+\mu^*(A)\leq\mu^*(A\cap E)+\mu^*(A\setminus E)
+\leq 0+\mu^*(A),
+\]</span> so <span class="math inline">\(E\in\mathcal M\)</span>.</p>
+</section>
+<section id="sec-III-1-5" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="sec-III-1-5"><span class="header-section-number">17.5</span> Lebesgue measure</h2>
+<p>Apply the extension theorem to geometric volume. On <span class="math inline">\(\mathbb R\)</span>, take the algebra of finite disjoint unions of half-open intervals <span class="math inline">\((a,b]\)</span> and assign each such union the sum of its interval lengths. In <span class="math inline">\(\mathbb R^d\)</span>, use finite disjoint unions of half-open rectangles and assign <span class="math display">\[
+\mu_0\!\left(\prod_{j=1}^d(a_j,b_j]\right)
+=\prod_{j=1}^d(b_j-a_j).
+\]</span></p>
+<div id="def-lebesgue-measure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.9 (Lebesgue measure)</strong></span> The <strong>Lebesgue outer measure</strong> of <span class="math inline">\(E\subseteq\mathbb R^d\)</span> is <span class="math display">\[
+\lambda^*(E)=\inf\left\{
+\sum_{n=1}^{\infty}\operatorname{vol}(R_n):
+E\subseteq\bigcup_{n=1}^{\infty}R_n,
+\ R_n\text{ are half-open rectangles}
+\right\}.
+\]</span> The Carathéodory measurable sets for <span class="math inline">\(\lambda^*\)</span> form the <strong>Lebesgue <span class="math inline">\(\sigma\)</span>-algebra</strong> <span class="math inline">\(\mathcal L(\mathbb R^d)\)</span>, and the restriction <span class="math display">\[
+\lambda=\lambda^*|_{\mathcal L(\mathbb R^d)}
+\]</span> is <strong>Lebesgue measure</strong>. Its restriction to <span class="math inline">\(\mathcal B(\mathbb R^d)\)</span> is the unique measure assigning every half-open rectangle its Euclidean volume.</p>
+</div>
+<p>Lebesgue measure is translation invariant and homogeneous of degree <span class="math inline">\(d\)</span>: <span class="math display">\[
+\lambda(x+E)=\lambda(E),
+\qquad
+\lambda(cE)=|c|^d\lambda(E)
+\]</span> for Lebesgue measurable <span class="math inline">\(E\)</span>, <span class="math inline">\(x\in\mathbb R^d\)</span>, and <span class="math inline">\(c\neq0\)</span>. Both properties hold first for rectangles and then for all Borel sets by uniqueness; completeness extends them to Lebesgue measurable sets.</p>
+<div id="exm-III-1-countable-null" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17.5 (Countable sets have measure zero)</strong></span> The covering definition makes small-set calculations direct. For any <span class="math inline">\(x\in\mathbb R\)</span> and <span class="math inline">\(\varepsilon&gt;0\)</span>, an interval of length <span class="math inline">\(\varepsilon\)</span> covers <span class="math inline">\(\{x\}\)</span>, so <span class="math inline">\(\lambda(\{x\})=0\)</span>. Hence every countable set <span class="math inline">\(C=\{x_1,x_2,\ldots\}\)</span> is null: cover <span class="math inline">\(x_n\)</span> by an interval of length <span class="math inline">\(\varepsilon 2^{-n}\)</span> to obtain <span class="math display">\[
+\lambda^*(C)\leq\sum_{n=1}^{\infty}\varepsilon2^{-n}=\varepsilon,
+\]</span> and let <span class="math inline">\(\varepsilon\downarrow0\)</span>. In particular, <span class="math inline">\(\mathbb Q\)</span> is dense in <span class="math inline">\(\mathbb R\)</span> but has Lebesgue measure zero.</p>
+</div>
+<p>For an interval, all usual endpoint conventions have the same measure because their differences are finite sets: <span class="math display">\[
+\lambda((a,b))=\lambda([a,b])=\lambda((a,b])=b-a.
+\]</span> Open subsets of <span class="math inline">\(\mathbb R\)</span> are countable disjoint unions of open intervals, so their measure is the sum of the component lengths. More complicated Borel and Lebesgue sets inherit their measure from the same extension, without requiring an explicit interval decomposition.</p>
+<div id="prp-III-1-regularity" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 17.2 (Approximation by open and compact sets)</strong></span> For every Lebesgue measurable <span class="math inline">\(E\subseteq\mathbb R^d\)</span>, <span class="math display">\[
+\lambda(E)=\inf\{\lambda(U):E\subseteq U,\ U\text{ open}\}.
+\]</span> If <span class="math inline">\(\lambda(E)&lt;\infty\)</span>, then also <span class="math display">\[
+\lambda(E)=\sup\{\lambda(K):K\subseteq E,\ K\text{ compact}\}.
+\]</span> Thus, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, a finite-measure Lebesgue set lies between a compact <span class="math inline">\(K\)</span> and an open <span class="math inline">\(U\)</span> with <span class="math inline">\(\lambda(U\setminus K)&lt;\varepsilon\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Outer approximation is built into the covering construction, after replacing interval covers by open covers with arbitrarily small extra volume. For finite-measure <span class="math inline">\(E\)</span>, apply outer approximation to a bounded complement of <span class="math inline">\(E\)</span> and use continuity from below over expanding bounded boxes to obtain inner approximation by closed bounded, hence compact, sets.</p>
+</div>
+</section>
+<section id="sec-III-1-6" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="sec-III-1-6"><span class="header-section-number">17.6</span> Null sets, almost everywhere, completeness of a measure</h2>
+<p>Measure theory treats sets of measure zero as negligible, even when they are topologically large or uncountable.</p>
+<div id="def-null-ae" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.10 (Null sets, almost everywhere, and completeness)</strong></span> Let <span class="math inline">\((X,\mathcal F,\mu)\)</span> be a measure space.</p>
+<ul>
+<li>A set <span class="math inline">\(N\in\mathcal F\)</span> is <strong>null</strong> if <span class="math inline">\(\mu(N)=0\)</span>.</li>
+<li>A property holds <strong>almost everywhere</strong>, abbreviated <strong>a.e.</strong>, if there is a null set <span class="math inline">\(N\)</span> outside which the property holds.</li>
+<li>The measure space is <strong>complete</strong> if every subset of every null set belongs to <span class="math inline">\(\mathcal F\)</span>.</li>
+</ul>
+</div>
+<p>If <span class="math inline">\(E\subseteq N\)</span> and <span class="math inline">\(N\)</span> is measurable and null, then any measure defined on <span class="math inline">\(E\)</span> must assign it zero by monotonicity. Completeness asserts that such subsets are actually in the domain. The Carathéodory measure on its full measurable <span class="math inline">\(\sigma\)</span>-algebra is complete, so Lebesgue measure on <span class="math inline">\(\mathcal L(\mathbb R^d)\)</span> is complete. Its restriction to the Borel <span class="math inline">\(\sigma\)</span>-algebra need not be.</p>
+<p>The Dirichlet function now has a simple measure-theoretic description: <span class="math display">\[
+\mathbf 1_{\mathbb Q\cap[0,1]}=0\quad\text{a.e. on }[0,1].
+\]</span> Density does not prevent a set from being null. Conversely, nullity does not imply countability.</p>
+<div id="exm-III-1-cantor-null" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17.6 (The Cantor set is uncountable and null)</strong></span> Let <span class="math inline">\(C_0=[0,1]\)</span>, and obtain <span class="math inline">\(C_n\)</span> by removing the open middle third from every interval in <span class="math inline">\(C_{n-1}\)</span>. The Cantor set is <span class="math inline">\(C=\bigcap_{n=0}^{\infty}C_n\)</span>. At stage <span class="math inline">\(n\)</span>, the set <span class="math inline">\(C_n\)</span> is the union of <span class="math inline">\(2^n\)</span> closed intervals of length <span class="math inline">\(3^{-n}\)</span>, so <span class="math display">\[
+\lambda(C_n)=\left(\frac23\right)^n.
+\]</span> Since <span class="math inline">\(C_n\downarrow C\)</span> and <span class="math inline">\(\lambda(C_0)=1\)</span>, continuity from above gives <span class="math inline">\(\lambda(C)=0\)</span>.</p>
+<p>Every sequence <span class="math inline">\((a_n)\)</span> with <span class="math inline">\(a_n\in\{0,2\}\)</span> determines a point <span class="math inline">\(\sum_{n=1}^{\infty}a_n3^{-n}\in C\)</span>. After choosing the nonterminating representation at the countably many ambiguous endpoints, this identifies <span class="math inline">\(C\)</span> with <span class="math inline">\(\{0,2\}^{\mathbb N}\)</span>, which is uncountable. Thus a null set may have the cardinality of the continuum.</p>
+</div>
+<p>There are only continuum many Borel subsets of <span class="math inline">\(\mathbb R\)</span>: the Borel <span class="math inline">\(\sigma\)</span>-algebra is generated by countably many rational intervals using countable operations. The Cantor set has <span class="math inline">\(2^{2^{\aleph_0}}\)</span> subsets, all of which are Lebesgue measurable because <span class="math inline">\(C\)</span> is null and Lebesgue measure is complete. Therefore <span class="math display">\[
+\mathcal B(\mathbb R)\subsetneq\mathcal L(\mathbb R).
+\]</span> The Lebesgue <span class="math inline">\(\sigma\)</span>-algebra is precisely the completion of the Borel <span class="math inline">\(\sigma\)</span>-algebra: every Lebesgue measurable set has the form <span class="math inline">\(B\cup N\)</span>, where <span class="math inline">\(B\)</span> is Borel and <span class="math inline">\(N\)</span> is contained in a Borel null set. This completion parallels the general operation of adjoining all subsets of measurable null sets.</p>
+<div id="def-III-1-completion" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.11 (Completion of a measure space)</strong></span> The <strong>completion</strong> of <span class="math inline">\((X,\mathcal F,\mu)\)</span> is obtained by adjoining every set of the form <span class="math inline">\(A\cup N\)</span>, where <span class="math inline">\(A\in\mathcal F\)</span> and <span class="math inline">\(N\)</span> is contained in some <span class="math inline">\(Z\in\mathcal F\)</span> with <span class="math inline">\(\mu(Z)=0\)</span>. If two such representations describe the same set, their measurable parts differ only within a null set, so assigning <span class="math inline">\(\overline\mu(A\cup N)=\mu(A)\)</span> is well-defined. The resulting <span class="math inline">\(\sigma\)</span>-algebra is complete and is the smallest complete <span class="math inline">\(\sigma\)</span>-algebra containing <span class="math inline">\(\mathcal F\)</span> to which <span class="math inline">\(\mu\)</span> extends.</p>
+</div>
+<p>This construction explains exactly what changes when passing from Borel measure to Lebesgue measure: no positive-measure sets are added merely by completion; only arbitrary subsets hidden inside null Borel sets are supplied.</p>
+<p>How much is measurable in practice? Borel sets cover all sets constructed from open sets by countably many standard operations, and completion adds every subset of a null Borel set. The Vitali set constructed in <a href="#thm-III1-no-universal-measure" class="quarto-xref">Theorem&nbsp;<span>17.1</span></a> lies beyond that domain. Thus non-measurable sets do not arise in ordinary interval calculations, but measurability remains an essential hypothesis.</p>
+<p>This chapter has separated three layers. A <span class="math inline">\(\sigma\)</span>-algebra determines which sets admit a size, a measure assigns sizes countably additively, and Carathéodory’s theorem extends elementary sizes to a complete measure. Applied to rectangles, the construction yields Lebesgue measure, under which countable sets are null, almost-everywhere statements are exact, and some choice-dependent subsets remain non-measurable.</p>
+</section>
+<section id="sources-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sources-and-further-reading">Sources and further reading</h2>
+<p>Standard treatments of this material include <span class="citation" data-cites="axler-measure">Axler (<a href="#ref-axler-measure" role="doc-biblioref">2020</a>)</span>, <span class="citation" data-cites="tao-measure">Tao (<a href="#ref-tao-measure" role="doc-biblioref">2011</a>)</span>, <span class="citation" data-cites="schilling">Schilling (<a href="#ref-schilling" role="doc-biblioref">2017</a>)</span>, and <span class="citation" data-cites="durrett">Durrett (<a href="#ref-durrett" role="doc-biblioref">2019</a>)</span>.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-axler-measure" class="csl-entry" role="listitem">
+Axler, Sheldon. 2020. <em>Measure, Integration <span>&amp;</span> Real Analysis</em>. Springer.
+</div>
+<div id="ref-durrett" class="csl-entry" role="listitem">
+Durrett, Rick. 2019. <em>Probability: Theory and Examples</em>. 5th ed. Cambridge University Press.
+</div>
+<div id="ref-schilling" class="csl-entry" role="listitem">
+Schilling, René L. 2017. <em>Measures, Integrals and Martingales</em>. 2nd ed. Cambridge University Press.
+</div>
+<div id="ref-tao-measure" class="csl-entry" role="listitem">
+Tao, Terence. 2011. <em>An Introduction to Measure Theory</em>. American Mathematical Society.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="pagination-link" aria-label="Bounded Variation and the Interchange-of-Limits Question">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="pagination-link" aria-label="Measurable Functions and the Lebesgue Integral">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

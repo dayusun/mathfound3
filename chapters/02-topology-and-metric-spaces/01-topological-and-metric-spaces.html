@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Topological and Metric Spaces – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" rel="next">
+<link href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html">Part II — Topology and Metric Spaces</a></li><li class="breadcrumb-item"><a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-II-1-1" id="toc-sec-II-1-1" class="nav-link active" data-scroll-target="#sec-II-1-1"><span class="header-section-number">14.1</span> Topologies, open and closed sets</a></li>
+  <li><a href="#sec-II-1-2" id="toc-sec-II-1-2" class="nav-link" data-scroll-target="#sec-II-1-2"><span class="header-section-number">14.2</span> Bases and subbases</a></li>
+  <li><a href="#sec-II-1-3" id="toc-sec-II-1-3" class="nav-link" data-scroll-target="#sec-II-1-3"><span class="header-section-number">14.3</span> Metric spaces and canonical metrics</a></li>
+  <li><a href="#sec-II-1-4" id="toc-sec-II-1-4" class="nav-link" data-scroll-target="#sec-II-1-4"><span class="header-section-number">14.4</span> Convergent and Cauchy sequences in a metric space</a></li>
+  <li><a href="#sec-II-1-5" id="toc-sec-II-1-5" class="nav-link" data-scroll-target="#sec-II-1-5"><span class="header-section-number">14.5</span> Manifolds as a concept: spaces locally like <span class="math inline">\(\mathbb{R}^d\)</span></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html">Part II — Topology and Metric Spaces</a></li><li class="breadcrumb-item"><a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-II-1" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-part" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="why-this-part">Why This Part</h4>
+<p>Calculus on <span class="math inline">\(\mathbb R^n\)</span> supplies coordinates and a familiar formula for distance. Many mathematical spaces have neither feature intrinsically. Part II separates the structure needed to speak about neighbourhoods, continuity, and convergence from the particular coordinates used to describe points. Topology records qualitative closeness through open sets; a metric records quantitative closeness through distances. The present chapter introduces these two languages and explains how a metric generates a topology. The following chapters develop the structural properties that make limiting arguments reliable: completeness, compactness, and connectedness. A final concept-level discussion here also prepares for spaces that may be curved globally while remaining Euclidean at small scales.</p>
+<p>Chapter <a href="../01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="quarto-xref"><span>Chapter 8</span></a> supplied the real-number language of inequalities, sequences, limits, and <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> arguments. The definitions below retain the logical form of those arguments but replace absolute difference by an abstract distance, and then replace distance itself by open neighbourhoods.</p>
+<p>Later chapters use metric convergence for sequences of functions and random objects, and use topologies when no preferred numerical distance is available. Open and closed sets generate Borel <span class="math inline">\(\sigma\)</span>-algebras (<a href="../03-measure-theory/01-sigma-algebras-measures-caratheodory.html#def-III-1-borel" class="quarto-xref">Definition&nbsp;<span>17.3</span></a>); completeness underlies Banach spaces (<a href="../05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="quarto-xref"><span>Chapter 29</span></a>); compactness supplies convergent subsequences and extrema; and weak topologies (<a href="../05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="quarto-xref"><span>Chapter 32</span></a>) express convergence through families of continuous functionals. The vocabulary established here is therefore the common language for the analysis and probability that follow.</p>
+</section>
+<section id="sec-II-1-1" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="sec-II-1-1"><span class="header-section-number">14.1</span> Topologies, open and closed sets</h2>
+<p>A topology specifies which subsets may serve as neighbourhood-scale windows, without first assigning numerical distances.</p>
+<div id="def-topology" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.1 (Topology, open sets, and closed sets)</strong></span> A <strong>topology</strong> on a set <span class="math inline">\(X\)</span> is a collection <span class="math inline">\(\tau\subseteq 2^X\)</span> satisfying:</p>
+<ol type="1">
+<li><span class="math inline">\(\varnothing,X\in\tau\)</span>;</li>
+<li>if <span class="math inline">\(\{U_i:i\in I\}\subseteq\tau\)</span>, then <span class="math inline">\(\bigcup_{i\in I}U_i\in\tau\)</span>;</li>
+<li>if <span class="math inline">\(U_1,\ldots,U_n\in\tau\)</span>, then <span class="math inline">\(\bigcap_{j=1}^nU_j\in\tau\)</span>.</li>
+</ol>
+<p>The pair <span class="math inline">\((X,\tau)\)</span> is a <strong>topological space</strong>, and the members of <span class="math inline">\(\tau\)</span> are the <strong>open sets</strong>. A subset <span class="math inline">\(F\subseteq X\)</span> is <strong>closed</strong> if <span class="math inline">\(X\setminus F\)</span> is open.</p>
+</div>
+<p>The intersection in the third axiom must be finite. In the usual topology on <span class="math inline">\(\mathbb R\)</span>, every interval <span class="math inline">\((-1/n,1/n)\)</span> is open, whereas <span class="math inline">\(\bigcap_{n=1}^{\infty}(-1/n,1/n)=\{0\}\)</span> is not. By taking complements and using De Morgan’s laws, arbitrary intersections and finite unions of closed sets are closed.</p>
+<div id="def-II-1-extreme-topologies" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.2 (Indiscrete, discrete, and clopen)</strong></span> The <strong>indiscrete topology</strong> <span class="math inline">\(\{\varnothing,X\}\)</span> has as few open sets as the axioms permit. The <strong>discrete topology</strong> <span class="math inline">\(2^X\)</span> declares every subset open. A set that is both open and closed is <strong>clopen</strong>. Thus a set can be open, closed, both, or neither; in every topology, <span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span> are clopen.</p>
+</div>
+<div id="exm-II-1-open-closed" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.1 (Open and closed subsets of the real line)</strong></span> In <span class="math inline">\(\mathbb R\)</span> with its usual topology, <span class="math inline">\((0,1)\)</span> is open: if <span class="math inline">\(x\in(0,1)\)</span>, then with <span class="math inline">\(r=\min\{x,1-x\}\)</span> the interval <span class="math inline">\((x-r,x+r)\)</span> lies in <span class="math inline">\((0,1)\)</span>. The interval <span class="math inline">\([0,1]\)</span> is closed because its complement <span class="math inline">\((-\infty,0)\cup(1,\infty)\)</span> is open. The interval <span class="math inline">\([0,1)\)</span> is neither open nor closed: no open interval about <span class="math inline">\(0\)</span> is contained in it, and its complement is not open at <span class="math inline">\(1\)</span>.</p>
+<p>Thus failure to be open does not imply closedness. The terms describe two separate properties defined relative to the ambient topology.</p>
+</div>
+<div id="def-II-1-interior-closure-boundary" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.3 (Interior, closure, and boundary)</strong></span> Let <span class="math inline">\(A\subseteq X\)</span> in a topological space <span class="math inline">\((X,\tau)\)</span>.</p>
+<ul>
+<li>The <strong>interior</strong> <span class="math inline">\(A^\circ\)</span> is the union of all open subsets of <span class="math inline">\(A\)</span>.</li>
+<li>The <strong>closure</strong> <span class="math inline">\(\overline A\)</span> is the intersection of all closed sets containing <span class="math inline">\(A\)</span>.</li>
+<li>The <strong>boundary</strong> is <span class="math inline">\(\partial A=\overline A\setminus A^\circ\)</span>.</li>
+</ul>
+<p>Equivalently, <span class="math inline">\(A^\circ\)</span> is the largest open subset of <span class="math inline">\(A\)</span>, and <span class="math inline">\(\overline A\)</span> is the smallest closed superset of <span class="math inline">\(A\)</span>. A point <span class="math inline">\(x\)</span> belongs to <span class="math inline">\(\overline A\)</span> if and only if every open set containing <span class="math inline">\(x\)</span> meets <span class="math inline">\(A\)</span>.</p>
+</div>
+<div id="exm-II-1-interior-closure" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.2 (Interior, closure, and boundary of a subset of <span class="math inline">\(\mathbb R\)</span>)</strong></span> For <span class="math inline">\(A=[0,1)\cup\{2\}\subseteq\mathbb R\)</span>, <span class="math display">\[
+A^\circ=(0,1),\qquad \overline A=[0,1]\cup\{2\},\qquad
+\partial A=\{0,1,2\}.
+\]</span> The isolated point <span class="math inline">\(2\)</span> belongs to the closure and boundary but not the interior. These operations also characterize openness and closedness: <span class="math inline">\(A=A^\circ\)</span> exactly when <span class="math inline">\(A\)</span> is open, and <span class="math inline">\(A=\overline A\)</span> exactly when <span class="math inline">\(A\)</span> is closed.</p>
+</div>
+<div id="def-II-1-neighbourhood" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.4 (Neighbourhood)</strong></span> A <strong>neighbourhood</strong> of <span class="math inline">\(x\)</span> is a set <span class="math inline">\(N\)</span> such that <span class="math inline">\(x\in N^\circ\)</span>. Some authors reserve the word for open sets containing <span class="math inline">\(x\)</span>; either convention yields the same neighbourhood arguments because every neighbourhood contains an open neighbourhood.</p>
+</div>
+<p>The open-set formulation also gives a coordinate-free definition of continuity.</p>
+<div id="def-II-1-topological-continuity" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.5 (Topological continuity)</strong></span> Let <span class="math inline">\((X,\tau_X)\)</span> and <span class="math inline">\((Y,\tau_Y)\)</span> be topological spaces. A function <span class="math inline">\(f:X\to Y\)</span> is <strong>continuous</strong> if <span class="math inline">\(f^{-1}(V)\in\tau_X\)</span> for every <span class="math inline">\(V\in\tau_Y\)</span>.</p>
+</div>
+<p>This definition is built from preimages because preimages preserve unions, intersections, and complements. It is equivalent to requiring the preimage of every closed set to be closed. It is also equivalent to the local condition: for every <span class="math inline">\(x\in X\)</span> and every open <span class="math inline">\(V\)</span> containing <span class="math inline">\(f(x)\)</span>, there is an open <span class="math inline">\(U\)</span> containing <span class="math inline">\(x\)</span> such that <span class="math inline">\(f(U)\subseteq V\)</span>.</p>
+<div id="prp-II-1-continuity-equivalences" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 14.1 (Equivalent forms of continuity)</strong></span> For a map <span class="math inline">\(f:X\to Y\)</span>, the following are equivalent:</p>
+<ol type="1">
+<li><span class="math inline">\(f^{-1}(V)\)</span> is open in <span class="math inline">\(X\)</span> whenever <span class="math inline">\(V\)</span> is open in <span class="math inline">\(Y\)</span>;</li>
+<li><span class="math inline">\(f^{-1}(F)\)</span> is closed in <span class="math inline">\(X\)</span> whenever <span class="math inline">\(F\)</span> is closed in <span class="math inline">\(Y\)</span>;</li>
+<li>for each <span class="math inline">\(x\in X\)</span> and each open <span class="math inline">\(V\ni f(x)\)</span>, some open <span class="math inline">\(U\ni x\)</span> satisfies <span class="math inline">\(f(U)\subseteq V\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Conditions 1 and 2 are equivalent because <span class="math inline">\(f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)\)</span>. If 1 holds, apply it to <span class="math inline">\(V\)</span> and take <span class="math inline">\(U=f^{-1}(V)\)</span>. Conversely, under 3, every <span class="math inline">\(x\in f^{-1}(V)\)</span> has an open neighbourhood <span class="math inline">\(U_x\subseteq f^{-1}(V)\)</span>, so <span class="math inline">\(f^{-1}(V)=\bigcup_{x\in f^{-1}(V)}U_x\)</span> is open.</p>
+</div>
+<div id="def-II-1-homeomorphism" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.6 (Homeomorphism)</strong></span> A <strong>homeomorphism</strong> is a bijection <span class="math inline">\(f:X\to Y\)</span> for which both <span class="math inline">\(f\)</span> and <span class="math inline">\(f^{-1}\)</span> are continuous. Homeomorphic spaces have the same topological structure even when their points are represented differently.</p>
+</div>
+<div id="def-II-1-subspace-topology" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.7 (Subspace topology)</strong></span> If <span class="math inline">\((X,\tau)\)</span> is a topological space and <span class="math inline">\(A\subseteq X\)</span>, the <strong>subspace topology</strong> on <span class="math inline">\(A\)</span> is <span class="math display">\[
+\tau_A=\{A\cap U:U\in\tau\}.
+\]</span> Thus a subset of <span class="math inline">\(A\)</span> is open relative to <span class="math inline">\(A\)</span> precisely when it is the intersection of <span class="math inline">\(A\)</span> with an open subset of the ambient space <span class="math inline">\(X\)</span>.</p>
+</div>
+<div id="exm-II-1-relative-topologies" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.3 (Relative openness and closedness)</strong></span> The subspace topology formalizes the effect of restricting the ambient space. For example, <span class="math inline">\([0,1)\)</span> is open in <span class="math inline">\([0,\infty)\)</span> because <span class="math inline">\([0,1)=[0,\infty)\cap(-1,1)\)</span>, although it is not open in <span class="math inline">\(\mathbb R\)</span>. Similarly, a set may be closed relative to <span class="math inline">\(A\)</span> without being closed in <span class="math inline">\(X\)</span>: <span class="math inline">\((0,1]\)</span> is closed in <span class="math inline">\((0,2)\)</span> because <span class="math inline">\((0,1]=(0,2)\cap(-\infty,1]\)</span>. Relative openness and relative closedness are therefore ordinary openness and closedness in the induced topology, not weaker versions of those concepts.</p>
+</div>
+<p>If <span class="math inline">\(X\)</span> is metric and <span class="math inline">\(A\subseteq X\)</span>, restricting the metric to <span class="math inline">\(A\times A\)</span> produces exactly the subspace topology, since <span class="math display">\[
+B_r^A(a)=A\cap B_r^X(a).
+\]</span> This agreement lets one move between topological and metric descriptions of a subset without introducing a separate notion of distance.</p>
+</section>
+<section id="sec-II-1-2" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="sec-II-1-2"><span class="header-section-number">14.2</span> Bases and subbases</h2>
+<p>Listing every open set is usually impractical. A basis specifies smaller building blocks from which all open sets are assembled.</p>
+<div id="def-II-1-basis-subbasis" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.8 (Basis and subbasis)</strong></span> Let <span class="math inline">\((X,\tau)\)</span> be a topological space. A collection <span class="math inline">\(\mathcal B\subseteq\tau\)</span> is a <strong>basis</strong> for <span class="math inline">\(\tau\)</span> if every <span class="math inline">\(U\in\tau\)</span> is a union of members of <span class="math inline">\(\mathcal B\)</span>. A collection <span class="math inline">\(\mathcal S\subseteq\tau\)</span> is a <strong>subbasis</strong> if the finite intersections of members of <span class="math inline">\(\mathcal S\)</span> form a basis.</p>
+</div>
+<p>Equivalently, <span class="math inline">\(\mathcal B\)</span> is a basis precisely when, for every open <span class="math inline">\(U\)</span> and every <span class="math inline">\(x\in U\)</span>, there is <span class="math inline">\(B\in\mathcal B\)</span> with <span class="math inline">\(x\in B\subseteq U\)</span>. A collection <span class="math inline">\(\mathcal B\subseteq2^X\)</span> can itself be used to define a topology if it covers <span class="math inline">\(X\)</span> and, whenever <span class="math inline">\(x\in B_1\cap B_2\)</span> with <span class="math inline">\(B_1,B_2\in\mathcal B\)</span>, there is <span class="math inline">\(B_3\in\mathcal B\)</span> such that <span class="math inline">\(x\in B_3\subseteq B_1\cap B_2\)</span>. The unions of basis elements then satisfy the topology axioms.</p>
+<div id="exm-II-1-real-bases" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.4 (Bases for the usual topology)</strong></span> The open intervals form a basis for the usual topology on <span class="math inline">\(\mathbb R\)</span>. The smaller countable collection <span class="math display">\[
+\mathcal B_{\mathbb Q}=\{(a,b):a,b\in\mathbb Q,\ a&lt;b\}
+\]</span> is also a basis. Indeed, if <span class="math inline">\(x\in U\)</span> and <span class="math inline">\(U\)</span> is open, some interval <span class="math inline">\((x-r,x+r)\)</span> lies in <span class="math inline">\(U\)</span>. Density of <span class="math inline">\(\mathbb Q\)</span> provides rationals <span class="math inline">\(a&lt;x&lt;b\)</span> with <span class="math inline">\((a,b)\subseteq(x-r,x+r)\)</span>.</p>
+<p>The rays <span class="math inline">\((-\infty,a)\)</span> and <span class="math inline">\((b,\infty)\)</span>, for <span class="math inline">\(a,b\in\mathbb R\)</span>, form a subbasis. Their finite intersections include the open intervals, while unions of those intervals give every usual open set.</p>
+</div>
+<p>A basis is not generally a topology: a union of basis elements need not itself belong to the basis. Nor is a representation as a union unique. The useful fact is local: to verify that a set is open, it suffices to find one basis element around each of its points; to verify continuity, it suffices to check preimages of basis elements in the codomain.</p>
+<div id="prp-II-1-basis-continuity-test" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 14.2 (Basis test for continuity)</strong></span> Let <span class="math inline">\(\mathcal B_Y\)</span> be a basis for the topology on <span class="math inline">\(Y\)</span>. A map <span class="math inline">\(f:X\to Y\)</span> is continuous if and only if <span class="math inline">\(f^{-1}(B)\)</span> is open in <span class="math inline">\(X\)</span> for every <span class="math inline">\(B\in\mathcal B_Y\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Necessity follows because every basis element is open. Conversely, write any open <span class="math inline">\(V\subseteq Y\)</span> as <span class="math inline">\(V=\bigcup_iB_i\)</span>. Then <span class="math inline">\(f^{-1}(V)=\bigcup_i f^{-1}(B_i)\)</span>, which is open if all basis preimages are open.</p>
+</div>
+<p>The analogous subbasis test checks the preimages of subbasic sets: preimages commute with finite intersections, so this first verifies basis elements and then arbitrary open sets. Bases and subbases are especially valuable when a topology is defined by many simultaneous conditions rather than by a single distance formula.</p>
+</section>
+<section id="sec-II-1-3" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="sec-II-1-3"><span class="header-section-number">14.3</span> Metric spaces and canonical metrics</h2>
+<p>A metric makes closeness numerical while imposing only the properties needed for consistent distance comparisons.</p>
+<div id="def-metric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.9 (Metric and metric space)</strong></span> A <strong>metric</strong> on a set <span class="math inline">\(X\)</span> is a function <span class="math inline">\(d:X\times X\to[0,\infty)\)</span> such that, for all <span class="math inline">\(x,y,z\in X\)</span>,</p>
+<ol type="1">
+<li><span class="math inline">\(d(x,y)=0\)</span> if and only if <span class="math inline">\(x=y\)</span>;</li>
+<li><span class="math inline">\(d(x,y)=d(y,x)\)</span>;</li>
+<li><span class="math inline">\(d(x,z)\le d(x,y)+d(y,z)\)</span>.</li>
+</ol>
+<p>The pair <span class="math inline">\((X,d)\)</span> is a <strong>metric space</strong>. The three conditions are called non-degeneracy, symmetry, and the triangle inequality.</p>
+</div>
+<div id="def-open-ball" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.10 (Open ball and metric topology)</strong></span> In a metric space <span class="math inline">\((X,d)\)</span>, the <strong>open ball</strong> of radius <span class="math inline">\(r&gt;0\)</span> centred at <span class="math inline">\(x\)</span> is <span class="math display">\[
+B_r(x)=\{y\in X:d(x,y)&lt;r\}.
+\]</span> The <strong>metric topology</strong> is the topology having all open balls as a basis. Equivalently, <span class="math inline">\(U\subseteq X\)</span> is open if and only if every <span class="math inline">\(x\in U\)</span> has some <span class="math inline">\(r&gt;0\)</span> for which <span class="math inline">\(B_r(x)\subseteq U\)</span>.</p>
+</div>
+<p>Open balls do form a basis. They cover <span class="math inline">\(X\)</span>, since <span class="math inline">\(x\in B_r(x)\)</span> for every <span class="math inline">\(r&gt;0\)</span>. If <span class="math inline">\(z\in B_r(x)\cap B_s(y)\)</span>, then <span class="math display">\[
+t=\min\{r-d(x,z),\ s-d(y,z)\}&gt;0.
+\]</span> For <span class="math inline">\(w\in B_t(z)\)</span>, the triangle inequality gives <span class="math inline">\(d(x,w)&lt;r\)</span> and <span class="math inline">\(d(y,w)&lt;s\)</span>; hence <span class="math inline">\(B_t(z)\subseteq B_r(x)\cap B_s(y)\)</span>. Notice that a ball need not look round: its shape depends on the metric and on the ambient set.</p>
+<div id="exm-II-1-canonical-finite-metrics" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.5 (Euclidean, <span class="math inline">\(\ell^p\)</span>, and supremum metrics)</strong></span> On <span class="math inline">\(\mathbb R^n\)</span>, the Euclidean metric is <span class="math display">\[
+d_2(x,y)=\left(\sum_{i=1}^n|x_i-y_i|^2\right)^{1/2}.
+\]</span> More generally, for <span class="math inline">\(1\le p&lt;\infty\)</span>, <span class="math display">\[
+d_p(x,y)=\left(\sum_{i=1}^n|x_i-y_i|^p\right)^{1/p},
+\]</span> while <span class="math inline">\(d_\infty(x,y)=\max_{1\le i\le n}|x_i-y_i|\)</span>. The triangle inequality for <span class="math inline">\(d_p\)</span> is Minkowski’s inequality. For <span class="math inline">\(d_\infty\)</span>, it follows coordinatewise: <span class="math display">\[
+|x_i-z_i|\le |x_i-y_i|+|y_i-z_i|
+\le d_\infty(x,y)+d_\infty(y,z),
+\]</span> and taking the maximum over <span class="math inline">\(i\)</span> gives the result.</p>
+<p>The unit ball for <span class="math inline">\(d_2\)</span> is round, that for <span class="math inline">\(d_1\)</span> is diamond-shaped, and that for <span class="math inline">\(d_\infty\)</span> is a cube. Despite these different shapes, all these metrics generate the usual topology on finite-dimensional Euclidean space.</p>
+</div>
+<p><a href="#fig-unit-balls" class="quarto-xref">Figure&nbsp;<span>14.1</span></a> compares the unit balls of these three metrics in <span class="math inline">\(\mathbb R^2\)</span>.</p>
+<div id="fig-unit-balls" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-unit-balls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/unit-balls.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-unit-balls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.1: Unit balls for the <span class="math inline">\(\ell^1\)</span>, Euclidean, and supremum metrics in <span class="math inline">\(\mathbb R^2\)</span>.
+</figcaption>
+</figure>
+</div>
+<div id="exm-II-1-function-sup-metric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.6 (The supremum metric on bounded functions)</strong></span> Let <span class="math inline">\(X\)</span> be the set of bounded functions <span class="math inline">\(f:[0,1]\to\mathbb R\)</span> and define <span class="math display">\[
+d_\infty(f,g)=\sup_{t\in[0,1]}|f(t)-g(t)|.
+\]</span> Boundedness makes this supremum finite. Non-degeneracy and symmetry follow pointwise. For every <span class="math inline">\(t\)</span>, <span class="math display">\[
+|f(t)-h(t)|\le |f(t)-g(t)|+|g(t)-h(t)|
+\le d_\infty(f,g)+d_\infty(g,h).
+\]</span> Taking the supremum proves the triangle inequality. Thus functions themselves may be treated as points, and <span class="math inline">\(B_\varepsilon(f)\)</span> consists of functions whose graphs remain within a vertical tube of half-width <span class="math inline">\(\varepsilon\)</span> around the graph of <span class="math inline">\(f\)</span>.</p>
+</div>
+<div id="exm-II-1-discrete-metric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.7 (The discrete metric)</strong></span> On any set <span class="math inline">\(X\)</span>, define <span class="math display">\[
+d(x,y)=\begin{cases}0,&amp;x=y,\\1,&amp;x\ne y.\end{cases}
+\]</span> This is a metric. Since <span class="math inline">\(B_{1/2}(x)=\{x\}\)</span>, every singleton is open, and every subset is a union of open singletons. The induced topology is therefore the discrete topology.</p>
+</div>
+<div id="def-II-1-pseudometric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.11 (Pseudometric)</strong></span> A <strong>pseudometric</strong> satisfies symmetry and the triangle inequality, and has <span class="math inline">\(d(x,x)=0\)</span>, but may have <span class="math inline">\(d(x,y)=0\)</span> for distinct points. Identifying points at zero pseudodistance produces a genuine metric space. The distinction matters whenever mathematical objects are regarded as equal only after passing to an equivalence class.</p>
+</div>
+<div id="def-II-1-equivalent-metrics" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.12 (Equivalent metrics)</strong></span> Two metrics <span class="math inline">\(d\)</span> and <span class="math inline">\(d'\)</span> on <span class="math inline">\(X\)</span> are <strong>topologically equivalent</strong> if they generate the same topology. They are <strong>strongly equivalent</strong> if constants <span class="math inline">\(c,C&gt;0\)</span> exist such that <span class="math display">\[
+c\,d(x,y)\le d'(x,y)\le C\,d(x,y)
+\]</span> for every <span class="math inline">\(x,y\in X\)</span>.</p>
+</div>
+<p>Strong equivalence implies topological equivalence: each ball for one metric contains a suitably rescaled ball for the other.</p>
+<div id="exm-II-1-equivalent-euclidean-metrics" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.8 (Strongly equivalent metrics on <span class="math inline">\(\mathbb R^n\)</span>)</strong></span> On <span class="math inline">\(\mathbb R^n\)</span>, <span class="math display">\[
+d_\infty(x,y)\le d_2(x,y)\le\sqrt n\,d_\infty(x,y),
+\]</span> so these metrics are strongly equivalent. Equivalent metrics need not assign the same numerical distances. They agree only on the resulting notions of open set, continuity, and convergence.</p>
+</div>
+<div id="exm-II-1-ambient-openness" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.9 (Openness depends on the ambient space and metric)</strong></span> The ambient space is part of every openness claim. With the usual distance, <span class="math inline">\([0,1)\)</span> is not open in <span class="math inline">\(\mathbb R\)</span>, but it is open in the subspace <span class="math inline">\([0,\infty)\)</span> because <span class="math display">\[
+B_1(0)=\{y\in[0,\infty):|y|&lt;1\}=[0,1).
+\]</span> Likewise, <span class="math inline">\(\{0\}\)</span> is not open in the usual metric on <span class="math inline">\(\mathbb R\)</span> but is open under the discrete metric. A set is therefore not open or closed in isolation; it has that status within a specified topological or metric space.</p>
+</div>
+</section>
+<section id="sec-II-1-4" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="sec-II-1-4"><span class="header-section-number">14.4</span> Convergent and Cauchy sequences in a metric space</h2>
+<p>Metric convergence is the real-sequence definition from <a href="../01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html#def-limit-sequence" class="quarto-xref">Definition&nbsp;<span>8.2</span></a> with absolute difference replaced by distance.</p>
+<div id="def-II-1-metric-convergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.13 (Convergence in a metric space)</strong></span> A sequence <span class="math inline">\((x_n)\)</span> in a metric space <span class="math inline">\((X,d)\)</span> <strong>converges</strong> to <span class="math inline">\(x\in X\)</span>, written <span class="math inline">\(x_n\to x\)</span>, if for every <span class="math inline">\(\varepsilon&gt;0\)</span> there is <span class="math inline">\(N\in\mathbb N\)</span> such that <span class="math display">\[
+n\ge N\quad\Longrightarrow\quad d(x_n,x)&lt;\varepsilon.
+\]</span> Equivalently, the real sequence <span class="math inline">\(d(x_n,x)\)</span> converges to <span class="math inline">\(0\)</span>.</p>
+</div>
+<p>The limit is unique. If <span class="math inline">\(x_n\to x\)</span> and <span class="math inline">\(x_n\to y\)</span>, then for sufficiently large <span class="math inline">\(n\)</span> both <span class="math inline">\(d(x_n,x)\)</span> and <span class="math inline">\(d(x_n,y)\)</span> are smaller than <span class="math inline">\(d(x,y)/3\)</span>. If <span class="math inline">\(x\ne y\)</span>, the triangle inequality would give <span class="math display">\[
+d(x,y)\le d(x,x_n)+d(x_n,y)&lt;\frac23d(x,y),
+\]</span> a contradiction.</p>
+<p>Convergence has an equivalent topological form: <span class="math inline">\(x_n\to x\)</span> if and only if every open neighbourhood of <span class="math inline">\(x\)</span> contains all but finitely many terms of the sequence. One direction uses an open ball contained in the neighbourhood; the other applies the neighbourhood condition to every ball <span class="math inline">\(B_\varepsilon(x)\)</span>.</p>
+<div id="exm-II-1-convergence-under-metrics" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.10 (Convergence under different metrics)</strong></span> The meaning of convergence changes with the metric. In the Euclidean metric on <span class="math inline">\(\mathbb R^n\)</span>, convergence is equivalent to coordinatewise convergence. For the supremum metric on bounded functions, <span class="math inline">\(f_n\to f\)</span> means that for every <span class="math inline">\(\varepsilon&gt;0\)</span>, one index <span class="math inline">\(N\)</span> works simultaneously for every <span class="math inline">\(t\in[0,1]\)</span>: <span class="math display">\[
+n\ge N\quad\Longrightarrow\quad |f_n(t)-f(t)|&lt;\varepsilon
+\quad\text{for all }t.
+\]</span> This is uniform convergence. Under the discrete metric, convergence requires <span class="math inline">\(d(x_n,x)&lt;1/2\)</span> eventually, so <span class="math inline">\(x_n=x\)</span> eventually.</p>
+</div>
+<div id="def-cauchy-sequence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.14 (Cauchy sequence)</strong></span> A sequence <span class="math inline">\((x_n)\)</span> in a metric space <span class="math inline">\((X,d)\)</span> is <strong>Cauchy</strong> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there exists <span class="math inline">\(N\in\mathbb N\)</span> such that <span class="math display">\[
+m,n\ge N\quad\Longrightarrow\quad d(x_m,x_n)&lt;\varepsilon.
+\]</span></p>
+</div>
+<p>The Cauchy condition compares late terms with one another and does not name a candidate limit. It therefore detects when a sequence is internally settling down even if its prospective limit is absent from the space.</p>
+<div id="prp-II-1-convergent-implies-cauchy" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 14.3 (Every convergent sequence is Cauchy)</strong></span> If <span class="math inline">\(x_n\to x\)</span> in a metric space, then <span class="math inline">\((x_n)\)</span> is Cauchy.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Given <span class="math inline">\(\varepsilon&gt;0\)</span>, choose <span class="math inline">\(N\)</span> such that <span class="math inline">\(d(x_n,x)&lt;\varepsilon/2\)</span> for <span class="math inline">\(n\ge N\)</span>. For <span class="math inline">\(m,n\ge N\)</span>, the triangle inequality gives <span class="math display">\[
+d(x_m,x_n)\le d(x_m,x)+d(x,x_n)&lt;\varepsilon.
+\]</span></p>
+</div>
+<p>The converse need not hold. Rational truncations of <span class="math inline">\(\sqrt2\)</span>, regarded as a sequence in <span class="math inline">\(\mathbb Q\)</span> with the usual metric, are Cauchy but have no rational limit. A metric space in which every Cauchy sequence converges to a point of the space is called complete; completeness is developed in Chapter <a href="02-completeness-compactness-banach-fixed-point.html" class="quarto-xref"><span>Chapter 15</span></a>.</p>
+<div id="prp-II-1-sequential-continuity" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 14.4 (Continuity and sequences in metric spaces)</strong></span> For metric spaces <span class="math inline">\((X,d_X)\)</span> and <span class="math inline">\((Y,d_Y)\)</span>, a function <span class="math inline">\(f:X\to Y\)</span> is continuous if and only if <span class="math display">\[
+x_n\to x\quad\Longrightarrow\quad f(x_n)\to f(x)
+\]</span> for every sequence <span class="math inline">\((x_n)\)</span> in <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(f\)</span> is continuous, the preimage of every neighbourhood of <span class="math inline">\(f(x)\)</span> is a neighbourhood of <span class="math inline">\(x\)</span>, so an eventually contained sequence maps to an eventually contained sequence. Conversely, if <span class="math inline">\(f\)</span> is not continuous at <span class="math inline">\(x\)</span>, some <span class="math inline">\(\varepsilon&gt;0\)</span> has the property that every <span class="math inline">\(B_{1/n}(x)\)</span> contains a point <span class="math inline">\(x_n\)</span> with <span class="math inline">\(d_Y(f(x_n),f(x))\ge\varepsilon\)</span>. Then <span class="math inline">\(x_n\to x\)</span> but <span class="math inline">\(f(x_n)\not\to f(x)\)</span>.</p>
+</div>
+<p>This sequential characterization relies on the local basis of metric balls. In arbitrary topological spaces, sequences may not detect every feature of the topology, so open-set continuity remains the fundamental definition.</p>
+</section>
+<section id="sec-II-1-5" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sec-II-1-5"><span class="header-section-number">14.5</span> Manifolds as a concept: spaces locally like <span class="math inline">\(\mathbb{R}^d\)</span></h2>
+<p>Some spaces are not Euclidean as wholes but resemble Euclidean space when examined near any one point. A manifold isolates this local property.</p>
+<div id="def-manifold-concept" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14.15 (Manifold, concept-level definition)</strong></span> Informally, a <strong><span class="math inline">\(d\)</span>-dimensional manifold</strong> is a topological space in which every point has a neighbourhood that can be matched continuously and bijectively, with continuous inverse, to an open subset of <span class="math inline">\(\mathbb R^d\)</span>.</p>
+<p>Such a local matching provides temporary coordinates near the chosen point. Different neighbourhoods may require different coordinates, and no single coordinate system need describe the entire space.</p>
+</div>
+<p>This definition is deliberately conceptual. A full treatment imposes mild global conditions and organizes compatible local coordinate descriptions, but the central idea is simply <strong>locally Euclidean</strong>. Dimension counts the number of locally free coordinates, not the dimension of an ambient space in which the object happens to be drawn.</p>
+<div id="exm-II-1-curves-manifolds" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.11 (Curves as one-dimensional manifolds)</strong></span> The real line is the basic one-dimensional manifold. So is a smooth curve that does not cross itself locally, such as the parabola <span class="math display">\[
+P=\{(x,x^2):x\in\mathbb R\}\subseteq\mathbb R^2.
+\]</span> The map <span class="math inline">\(x\mapsto(x,x^2)\)</span> identifies <span class="math inline">\(\mathbb R\)</span> continuously with <span class="math inline">\(P\)</span>, and projection onto the first coordinate gives its continuous inverse. Although <span class="math inline">\(P\)</span> lies in a two-dimensional ambient plane, movement along it has one free local coordinate.</p>
+<p>The circle <span class="math inline">\(S^1\)</span> is also locally line-like, but it cannot be represented by one real coordinate globally without a cut or duplication. Near any point, a short arc can be straightened into an open interval. This is the distinction between local Euclidean structure and a global Euclidean shape.</p>
+</div>
+<div id="exm-II-1-sphere-manifold" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14.12 (The sphere as a two-dimensional manifold)</strong></span> The unit sphere <span class="math display">\[
+S^2=\{(x,y,z)\in\mathbb R^3:x^2+y^2+z^2=1\}
+\]</span> is two-dimensional. Near the north pole, for example, the upper hemisphere is the graph <span class="math display">\[
+z=\sqrt{1-x^2-y^2}
+\]</span> over the open disc <span class="math inline">\(x^2+y^2&lt;1\)</span>. Thus the nearby point on the sphere is determined by the two coordinates <span class="math inline">\((x,y)\)</span>. Other parts of the sphere require other local descriptions, but every point has a disc-like neighbourhood. The sphere is consequently locally like <span class="math inline">\(\mathbb R^2\)</span> even though it is not globally a plane.</p>
+</div>
+<p>⚠️ Boundaries and singularities require care. The closed interval <span class="math inline">\([0,1]\)</span> has endpoints whose neighbourhoods look like half-intervals rather than open subsets of <span class="math inline">\(\mathbb R\)</span>; it is naturally treated as a manifold with boundary. The crossing set <span class="math inline">\(\{(x,y):xy=0\}\)</span> is not locally a one-dimensional manifold at the origin because four branches meet there. These examples show that dimension alone does not guarantee local Euclidean structure.</p>
+<div id="rem-II-1-constrained-parameters" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 14.1</em> (💡 Constrained parameter spaces). </span>Positive-definite correlation matrices form a constrained parameter space: symmetry and unit diagonal remove redundant coordinates, while positive definiteness is an open condition within the remaining coordinates. Away from degenerate boundary matrices, this space is locally Euclidean and can be treated as a manifold; matrices approaching singularity expose the boundary where that simple local picture can fail.</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="pagination-link" aria-label="Taylor's Theorem, Multivariate Expansions, and o/O Bookkeeping">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="pagination-link" aria-label="Completeness, Compactness, and the Banach Fixed Point Theorem">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Limits, Continuity, and Derivatives – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/00-prerequisites/03-integration-one-variable.html" rel="next">
+<link href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html">Part 0 — Undergraduate Calculus and Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-0-2-1" id="toc-sec-0-2-1" class="nav-link active" data-scroll-target="#sec-0-2-1"><span class="header-section-number">2.1</span> Limits and continuity</a></li>
+  <li><a href="#sec-0-2-2" id="toc-sec-0-2-2" class="nav-link" data-scroll-target="#sec-0-2-2"><span class="header-section-number">2.2</span> Limits of sequences</a></li>
+  <li><a href="#sec-0-2-3" id="toc-sec-0-2-3" class="nav-link" data-scroll-target="#sec-0-2-3"><span class="header-section-number">2.3</span> The derivative</a></li>
+  <li><a href="#sec-0-2-4" id="toc-sec-0-2-4" class="nav-link" data-scroll-target="#sec-0-2-4"><span class="header-section-number">2.4</span> Differentiation rules</a></li>
+  <li><a href="#sec-0-2-5" id="toc-sec-0-2-5" class="nav-link" data-scroll-target="#sec-0-2-5"><span class="header-section-number">2.5</span> What derivatives are for: monotonicity, extrema, and convexity</a></li>
+  <li><a href="#sec-0-2-6" id="toc-sec-0-2-6" class="nav-link" data-scroll-target="#sec-0-2-6"><span class="header-section-number">2.6</span> Practice</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html">Part 0 — Undergraduate Calculus and Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-0-2" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Functions describe how one quantity depends on another, but a formula alone does not answer every useful question. We often need to know what its output is approaching, whether a small change in the input causes a small change in the output, or how fast the output is changing at one instant.</p>
+<p>This chapter develops three connected tools for those questions. Limits describe approach, continuity rules out jumps and holes, and derivatives measure instantaneous change. The definitions come first, but the worked calculations are the real guide: each new rule is shown in use before it is asked of the reader.</p>
+<section id="sec-0-2-1" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-0-2-1"><span class="header-section-number">2.1</span> Limits and continuity</h2>
+<p>A limit answers either of two questions: “What value is the function heading for near a particular input?” and “What happens eventually as the input grows?” The first question looks close to a point without necessarily using the value at that point. The second looks far along the number line and describes long-run behavior.</p>
+<p>Numerical evidence often suggests an answer before algebra confirms it. Measure angles in radians and examine the ratio of a sine to its input near zero:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Input <span class="math inline">\(x\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sin x\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\dfrac{\sin x}{x}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.84147098\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.84147098\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.09983342\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.99833417\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(0.01\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00999983\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.99998333\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The ratio is heading toward <span class="math inline">\(1\)</span> as the nonzero input heads toward <span class="math inline">\(0\)</span>. A limit turns that observation into a precise statement.</p>
+<div id="def-P02-limit" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.1 (Limit)</strong></span> For a real function <span class="math inline">\(f\)</span>, the statement <span class="math display">\[
+\lim_{x\to a}f(x)=L
+\]</span> means that <span class="math inline">\(f(x)\)</span> can be made arbitrarily close to <span class="math inline">\(L\)</span> by taking <span class="math inline">\(x\)</span> sufficiently close, but not equal, to <span class="math inline">\(a\)</span>. Equivalently, for every <span class="math inline">\(\varepsilon&gt;0\)</span> there is a <span class="math inline">\(\delta&gt;0\)</span> such that <span class="math display">\[
+0&lt;|x-a|&lt;\delta\implies |f(x)-L|&lt;\varepsilon.
+\]</span> The value <span class="math inline">\(f(a)\)</span> need not be defined and, when it is defined, need not equal <span class="math inline">\(L\)</span>.</p>
+</div>
+<p>This definition is used to make the informal phrase “heads toward” mathematically exact.</p>
+<p>Read its last sentence as a challenge: you name a positive output tolerance <span class="math inline">\(\varepsilon\)</span>, and I must supply a positive input closeness <span class="math inline">\(\delta\)</span> that works. Whenever the input is within that closeness of <span class="math inline">\(a\)</span>, apart from <span class="math inline">\(a\)</span> itself, the output must be within the requested tolerance of <span class="math inline">\(L\)</span>. Smaller requested tolerances may require smaller choices of closeness. We will read this definition, not perform calculations with it here; Chapter I.2 (<a href="../01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="quarto-xref"><span>Chapter 8</span></a>) develops the rigorous arguments.</p>
+<p>The one-sided limits <span class="math display">\[
+\lim_{x\to a^-}f(x)
+\qquad\text{and}\qquad
+\lim_{x\to a^+}f(x)
+\]</span> approach <span class="math inline">\(a\)</span> from below and above. A finite two-sided limit exists exactly when both one-sided limits exist and are equal. For example, if the left-hand outputs head toward <span class="math inline">\(2\)</span> while the right-hand outputs head toward <span class="math inline">\(5\)</span>, there is no single number that the function approaches from both sides.</p>
+<p>Limits at infinity, such as <span class="math display">\[
+\lim_{x\to\infty}f(x)=L,
+\]</span> describe eventual behavior as the input grows without bound. An infinite limit, such as <span class="math display">\[
+\lim_{x\to a}f(x)=\infty,
+\]</span> describes unbounded growth rather than approach to a finite value. The definitions replace closeness of the input to <span class="math inline">\(a\)</span> by a sufficiently large input, or replace closeness of the output to <span class="math inline">\(L\)</span> by exceeding any prescribed bound.</p>
+<div id="thm-P02-limit-laws" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2.1 (Limit laws)</strong></span> If <span class="math inline">\(\lim_{x\to a}f(x)=L\)</span>, <span class="math inline">\(\lim_{x\to a}g(x)=M\)</span>, and <span class="math inline">\(c\)</span> is constant, then <span class="math display">\[
+\begin{aligned}
+\lim_{x\to a}(cf(x))&amp;=cL,\\
+\lim_{x\to a}(f(x)\pm g(x))&amp;=L\pm M,\\
+\lim_{x\to a}f(x)g(x)&amp;=LM,\\
+\lim_{x\to a}\frac{f(x)}{g(x)}&amp;=\frac{L}{M}\qquad(M\ne0).
+\end{aligned}
+\]</span> Integer powers, roots on their domains, and absolute values pass through limits. More generally, if <span class="math inline">\(g(x)\to b\)</span> and <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(b\)</span>, then <span class="math display">\[
+\lim_{x\to a}f(g(x))=f(b).
+\]</span> Order is preserved: if <span class="math inline">\(f(x)\le g(x)\)</span> near <span class="math inline">\(a\)</span>, then <span class="math inline">\(L\le M\)</span>. The squeeze rule says that <span class="math inline">\(f(x)\le g(x)\le h(x)\)</span> near <span class="math inline">\(a\)</span> and <span class="math inline">\(f(x),h(x)\to L\)</span> imply <span class="math inline">\(g(x)\to L\)</span>.</p>
+</div>
+<p>These laws are used to replace one complicated limit by limits of simpler pieces.</p>
+<p>For a sum, difference, product, or permitted quotient of functions that behave well at the point, direct substitution is the shortest calculation. Here are two complete examples.</p>
+<div id="exm-P02-direct-limit-laws" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.1 (Two limits by direct substitution)</strong></span> First compute <span class="math display">\[
+\lim_{x\to2}(3x^2-4x+1).
+\]</span> The power, constant-multiple, sum, and difference laws give <span class="math display">\[
+\begin{aligned}
+\lim_{x\to2}(3x^2-4x+1)
+&amp;=3\lim_{x\to2}x^2-4\lim_{x\to2}x+\lim_{x\to2}1\\
+&amp;=3\left(\lim_{x\to2}x\right)^2-4\lim_{x\to2}x+1\\
+&amp;=3(2)^2-4(2)+1\\
+&amp;=3\cdot4-8+1\\
+&amp;=12-8+1\\
+&amp;=5.
+\end{aligned}
+\]</span></p>
+<p>Next compute <span class="math display">\[
+\lim_{x\to3}\frac{x+1}{x^2+2}.
+\]</span> The denominator heads toward a nonzero number, because <span class="math display">\[
+\begin{aligned}
+\lim_{x\to3}(x^2+2)
+&amp;=\left(\lim_{x\to3}x\right)^2+2\\
+&amp;=3^2+2\\
+&amp;=9+2\\
+&amp;=11.
+\end{aligned}
+\]</span> The quotient law therefore applies: <span class="math display">\[
+\begin{aligned}
+\lim_{x\to3}\frac{x+1}{x^2+2}
+&amp;=\frac{\lim_{x\to3}(x+1)}{\lim_{x\to3}(x^2+2)}\\
+&amp;=\frac{\lim_{x\to3}x+1}{11}\\
+&amp;=\frac{3+1}{11}\\
+&amp;=\frac{4}{11}.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="rem-P02-zero-over-zero" class="proof remark">
+<p><span class="proof-title"><em>Remark 2.1</em> (⚠️ Check before using the quotient law). </span>The quotient law requires the denominator limit <span class="math inline">\(M\)</span> to be nonzero. The symbol <span class="math inline">\(0/0\)</span> is not a number and cannot be cancelled as written; it is an instruction to rewrite the expression before taking the limit.</p>
+</div>
+<p>Expressions such as <span class="math display">\[
+\frac{0}{0},\qquad \frac{\infty}{\infty},\qquad 0\cdot\infty,
+\qquad \infty-\infty,\qquad 1^\infty,\qquad 0^0,
+\qquad\text{and}\qquad \infty^0
+\]</span> are indeterminate forms, not values. Two expressions with the same listed form can have different limits. The form signals that algebraic rewriting, a standard limit, or an appropriate differentiation rule is needed.</p>
+<div id="def-P02-continuity" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.2 (Continuity)</strong></span> A function <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(a\)</span> when <span class="math inline">\(f(a)\)</span> is defined and <span class="math display">\[
+\lim_{x\to a}f(x)=f(a).
+\]</span> It is continuous on a set when it is continuous at each point, using the appropriate one-sided condition at an endpoint. Sums and products of continuous functions are continuous; quotients are continuous wherever the denominator is nonzero; and compositions of continuous functions are continuous. Polynomials are continuous on <span class="math inline">\(\mathbb R\)</span>, rational functions on their domains, and the exponential, logarithmic, trigonometric, and inverse trigonometric functions on their usual domains.</p>
+</div>
+<p>This definition is used to identify points where substitution into a function gives the same answer as approaching that point.</p>
+<p>Informally, a continuous graph has no jump, hole, or break at the point under discussion. Continuity has three requirements: the function value must exist, the limit must exist, and the two must agree. Failure of any one requirement means discontinuity.</p>
+<div id="prp-P02-standard-limits" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.1 (Standard limits)</strong></span> The standard limits used repeatedly in calculations are <span class="math display">\[
+\lim_{x\to0}\frac{\sin x}{x}=1,
+\qquad
+\lim_{x\to0}\frac{\log(1+x)}{x}=1,
+\qquad
+\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n=e^x
+\]</span> for fixed <span class="math inline">\(x\in\mathbb R\)</span> in the last formula. Useful equivalent forms include <span class="math display">\[
+\lim_{x\to0}\frac{e^x-1}{x}=1,
+\qquad
+\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12,
+\qquad
+\lim_{x\to0}(1+x)^{1/x}=e.
+\]</span></p>
+</div>
+<p>These standard limits are used as known building blocks when direct substitution produces an indeterminate form.</p>
+<div id="exm-P02-removable-discontinuity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.2 (Removing a discontinuity)</strong></span> Let <span class="math display">\[
+f(x)=\frac{x^2-1}{x-1},\qquad x\ne1.
+\]</span> Direct substitution gives <span class="math display">\[
+\frac{1^2-1}{1-1}
+=\frac{1-1}{0}
+=\frac00,
+\]</span> so the quotient law does not apply. Factor the difference of squares before taking the limit: <span class="math display">\[
+\begin{aligned}
+f(x)
+&amp;=\frac{x^2-1}{x-1}\\
+&amp;=\frac{(x-1)(x+1)}{x-1}\\
+&amp;=x+1,\qquad x\ne1.
+\end{aligned}
+\]</span> The cancellation is valid near <span class="math inline">\(1\)</span> because a limit excludes <span class="math inline">\(x=1\)</span>. Hence <span class="math display">\[
+\begin{aligned}
+\lim_{x\to1}f(x)
+&amp;=\lim_{x\to1}(x+1)\\
+&amp;=\lim_{x\to1}x+1\\
+&amp;=1+1\\
+&amp;=2.
+\end{aligned}
+\]</span> The original function is not continuous at <span class="math inline">\(1\)</span> because <span class="math inline">\(f(1)\)</span> is undefined. Define a new function by <span class="math display">\[
+\widetilde f(x)=
+\begin{cases}
+f(x),&amp;x\ne1,\\
+2,&amp;x=1.
+\end{cases}
+\]</span> Then <span class="math display">\[
+\lim_{x\to1}\widetilde f(x)=2=\widetilde f(1),
+\]</span> so <span class="math inline">\(\widetilde f\)</span> is continuous at <span class="math inline">\(1\)</span>. This is a removable discontinuity: changing one function value repairs continuity because the finite limit already exists. Assigning any value other than <span class="math inline">\(2\)</span> would leave the limit equal to <span class="math inline">\(2\)</span> while continuity still failed.</p>
+<p>The calculation uses only values near <span class="math inline">\(1\)</span>, whereas continuity additionally compares that limiting behavior with the value assigned at <span class="math inline">\(1\)</span> itself.</p>
+</div>
+<div id="exm-P02-squeeze-limit" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.3 (A limit by squeezing)</strong></span> Consider <span class="math display">\[
+\lim_{x\to0}x^2\sin(1/x).
+\]</span> The factor <span class="math inline">\(\sin(1/x)\)</span> oscillates as <span class="math inline">\(x\)</span> approaches <span class="math inline">\(0\)</span>, so the product law cannot combine two existing limits. For every nonzero <span class="math inline">\(x\)</span>, <span class="math display">\[
+-1\le\sin(1/x)\le1.
+\]</span> Because <span class="math inline">\(x^2\ge0\)</span>, multiplying every part by <span class="math inline">\(x^2\)</span> preserves the inequality: <span class="math display">\[
+-x^2\le x^2\sin(1/x)\le x^2.
+\]</span> The two outside limits are <span class="math display">\[
+\begin{aligned}
+\lim_{x\to0}(-x^2)
+&amp;=-\left(\lim_{x\to0}x\right)^2\\
+&amp;=-(0)^2\\
+&amp;=0,
+\end{aligned}
+\]</span> and <span class="math display">\[
+\begin{aligned}
+\lim_{x\to0}x^2
+&amp;=\left(\lim_{x\to0}x\right)^2\\
+&amp;=0^2\\
+&amp;=0.
+\end{aligned}
+\]</span> The middle expression is trapped between two expressions with limit <span class="math inline">\(0\)</span>. The squeeze rule in <a href="#thm-P02-limit-laws" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> gives <span class="math display">\[
+\lim_{x\to0}x^2\sin(1/x)=0.
+\]</span> Defining the function to equal <span class="math inline">\(0\)</span> at <span class="math inline">\(x=0\)</span> makes it continuous there, even though its oscillatory factor alone remains discontinuous. More generally, if <span class="math inline">\(|g(x)|\le M\)</span>, then <span class="math display">\[
+|f(x)g(x)|\le M|f(x)|,
+\]</span> so a bounded factor times a factor tending to zero also tends to zero.</p>
+</div>
+<p>For a rational expression at infinity, divide every term in the numerator and denominator by the highest power that appears. This exposes the terms that vanish and the leading terms that remain.</p>
+<div id="exm-P02-rational-limit-infinity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.4 (A rational-function limit at infinity)</strong></span> Compute <span class="math display">\[
+\lim_{x\to\infty}\frac{5x^2-3x+1}{2x^2+7}.
+\]</span> The highest power is <span class="math inline">\(x^2\)</span>. Divide every numerator and denominator term by <span class="math inline">\(x^2\)</span>: <span class="math display">\[
+\begin{aligned}
+\frac{5x^2-3x+1}{2x^2+7}
+&amp;=\frac{\dfrac{5x^2}{x^2}-\dfrac{3x}{x^2}+\dfrac{1}{x^2}}
+{\dfrac{2x^2}{x^2}+\dfrac{7}{x^2}}\\
+&amp;=\frac{5-\dfrac3x+\dfrac1{x^2}}
+{2+\dfrac7{x^2}}.
+\end{aligned}
+\]</span> Now <span class="math display">\[
+\lim_{x\to\infty}\frac1x=0
+\qquad\text{and}\qquad
+\lim_{x\to\infty}\frac1{x^2}=0.
+\]</span> The denominator limit is <span class="math inline">\(2\)</span>, which is nonzero, so <span class="math display">\[
+\begin{aligned}
+\lim_{x\to\infty}\frac{5x^2-3x+1}{2x^2+7}
+&amp;=\frac{5-3(0)+0}{2+7(0)}\\
+&amp;=\frac{5-0+0}{2+0}\\
+&amp;=\frac52.
+\end{aligned}
+\]</span> Thus the leading coefficients determine this limit. More generally, a polynomial’s leading term determines its eventual scale, while exponential growth dominates every fixed positive power: <span class="math display">\[
+\lim_{x\to\infty}\frac{x^r}{e^x}=0
+\qquad(r&gt;0).
+\]</span></p>
+</div>
+<div id="rem-P02-limits-rigorous" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 2.2</em> (⚠️ Where this gets rigorous). </span>Chapter I.2 proves the limit laws and standard limiting principles from completeness. Here the laws are computational tools, and no <span class="math inline">\(\varepsilon\)</span>-<span class="math inline">\(\delta\)</span> proofs are required.</p>
+</div>
+</section>
+<section id="sec-0-2-2" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-0-2-2"><span class="header-section-number">2.2</span> Limits of sequences</h2>
+<p>A sequence is an ordered list that continues: first term, second term, third term, and so on. Unlike a function limit near one input, a sequence limit asks what happens far out in the list. Initial terms may be irregular; convergence concerns the eventual tail.</p>
+<p>This idea matters whenever a process is repeated. If later terms settle as close as desired to one number, that number summarizes the list’s long-run behavior. If different tails keep returning to separated values, no single number can serve as that summary.</p>
+<p>We write a sequence as <span class="math display">\[
+(a_n)_{n\ge1}=a_1,a_2,a_3,\ldots,
+\]</span> where <span class="math inline">\(n\)</span> is the position and <span class="math inline">\(a_n\)</span> is the term in that position.</p>
+<div id="def-P02-sequence-limit" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.3 (Limit of a sequence)</strong></span> The sequence <span class="math inline">\((a_n)_{n\ge1}\)</span> converges to <span class="math inline">\(a\)</span>, written <span class="math display">\[
+a_n\to a
+\qquad\text{or}\qquad
+\lim_{n\to\infty}a_n=a,
+\]</span> when for every tolerance <span class="math inline">\(\varepsilon&gt;0\)</span> there is a position <span class="math inline">\(N\)</span> such that <span class="math display">\[
+n\ge N\implies |a_n-a|&lt;\varepsilon.
+\]</span> If no such <span class="math inline">\(a\)</span> exists, the sequence diverges.</p>
+</div>
+<p>This definition is used to state precisely that every sufficiently late term lies as close as requested to one number.</p>
+<p>The tolerance reading is the same challenge as for function limits. You name how close the terms must be to <span class="math inline">\(a\)</span>; I must name a position after which every term meets that request. A few early terms outside the requested band do not matter.</p>
+<div id="prp-P02-sequence-facts" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.2 (Basic facts about convergent sequences)</strong></span> The sum, difference, product, quotient with nonzero denominator limit, power, order, and squeeze laws in <a href="#thm-P02-limit-laws" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> carry over verbatim to sequence limits. In addition:</p>
+<ol type="1">
+<li>Every convergent sequence is bounded: all of its terms lie between two finite numbers.</li>
+<li>Every bounded increasing sequence converges.</li>
+<li>If <span class="math inline">\(a_n\to a\)</span> and <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(a\)</span>, then <span class="math inline">\(f(a_n)\to f(a)\)</span>.</li>
+<li>Three standard limits are <span class="math display">\[
+\frac1n\to0,
+\qquad
+r^n\to0\quad\text{when }|r|&lt;1,
+\qquad
+\left(1+\frac{x}{n}\right)^n\to e^x
+\]</span> for each fixed real number <span class="math inline">\(x\)</span>.</li>
+</ol>
+</div>
+<p>These facts are used to calculate sequence limits and to recognize convergence without finding a formula for every late term.</p>
+<p>Bounded means that some finite lower and upper barriers contain every term. Increasing means <span class="math inline">\(a_{n+1}\ge a_n\)</span> for every position. An increasing sequence can converge only if it cannot climb without bound; its limit is the least upper barrier supplied by completeness. Chapter I.2 proves these statements.</p>
+<div id="exm-P02-rational-sequence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.5 (A rational sequence)</strong></span> Find the limit of <span class="math display">\[
+a_n=\frac{3n^2-n}{2n^2+5}.
+\]</span> Divide every term by the highest power, <span class="math inline">\(n^2\)</span>: <span class="math display">\[
+\begin{aligned}
+a_n
+&amp;=\frac{\dfrac{3n^2}{n^2}-\dfrac{n}{n^2}}
+{\dfrac{2n^2}{n^2}+\dfrac5{n^2}}\\
+&amp;=\frac{3-\dfrac1n}{2+\dfrac5{n^2}}.
+\end{aligned}
+\]</span> The standard limit <span class="math inline">\(1/n\to0\)</span> also gives <span class="math display">\[
+\frac1{n^2}=\left(\frac1n\right)^2\to0^2=0.
+\]</span> The denominator tends to <span class="math inline">\(2\)</span>, so the quotient law applies: <span class="math display">\[
+\begin{aligned}
+\lim_{n\to\infty}a_n
+&amp;=\frac{3-\lim_{n\to\infty}\dfrac1n}
+{2+5\lim_{n\to\infty}\dfrac1{n^2}}\\
+&amp;=\frac{3-0}{2+5(0)}\\
+&amp;=\frac3{2}.
+\end{aligned}
+\]</span> Therefore <span class="math inline">\(a_n\to3/2\)</span>.</p>
+</div>
+<div id="exm-P02-divergent-sequence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.6 (A sequence that does not converge)</strong></span> Let <span class="math display">\[
+a_n=(-1)^n.
+\]</span> The first six terms are <span class="math display">\[
+a_1=-1,\quad a_2=1,\quad a_3=-1,\quad
+a_4=1,\quad a_5=-1,\quad a_6=1.
+\]</span> Every even-indexed term equals <span class="math inline">\(1\)</span>: <span class="math display">\[
+a_{2k}=(-1)^{2k}=\left((-1)^2\right)^k=1^k=1.
+\]</span> Every odd-indexed term equals <span class="math inline">\(-1\)</span>: <span class="math display">\[
+\begin{aligned}
+a_{2k+1}
+&amp;=(-1)^{2k+1}\\
+&amp;=(-1)^{2k}(-1)\\
+&amp;=1(-1)\\
+&amp;=-1.
+\end{aligned}
+\]</span> The sequence therefore keeps returning to two values separated by <span class="math inline">\(2\)</span>, no matter how far out one goes. Its even terms head to <span class="math inline">\(1\)</span> while its odd terms head to <span class="math inline">\(-1\)</span>. A convergent sequence cannot have two different tail limits, so <span class="math inline">\(((-1)^n)_{n\ge1}\)</span> diverges.</p>
+</div>
+<div id="rem-P02-bounded-not-convergent" class="proof remark">
+<p><span class="proof-title"><em>Remark 2.3</em> (⚠️ Bounded does not mean convergent). </span>Every convergent sequence is bounded, but the reverse statement is false. The sequence <span class="math inline">\(((-1)^n)_{n\ge1}\)</span> stays between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span> and still does not converge.</p>
+</div>
+<div id="rem-P02-sequences-rigorous" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 2.4</em> (⚠️ Where this gets rigorous). </span>Chapter I.2 derives sequence convergence, boundedness of convergent sequences, and monotone convergence from the completeness of the real numbers.</p>
+</div>
+</section>
+<section id="sec-0-2-3" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-0-2-3"><span class="header-section-number">2.3</span> The derivative</h2>
+<p>Suppose a graph rises between two points. Dividing its vertical change by its horizontal change gives the average rate of change, which is the slope of the secant line through those points. That average describes an interval, not what happens at one instant.</p>
+<p>To focus on one point, move the second point closer to the first. If the secant slopes approach one number, the limiting line is the tangent line and that number is the derivative. Thus a derivative is built from a limit of average rates.</p>
+<p>For a function <span class="math inline">\(f\)</span>, the average rate of change from input <span class="math inline">\(x\)</span> to input <span class="math inline">\(x+h\)</span> is <span class="math display">\[
+\frac{f(x+h)-f(x)}{(x+h)-x}
+=\frac{f(x+h)-f(x)}{h},
+\qquad h\ne0.
+\]</span> As <span class="math inline">\(h\)</span> approaches zero, the second input approaches the first.</p>
+<div id="fig-secant-tangent" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-secant-tangent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/secant-tangent.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-secant-tangent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: Secant lines through <span class="math inline">\((x,f(x))\)</span> and <span class="math inline">\((x+h,f(x+h))\)</span> approach the tangent line as <span class="math inline">\(h\to0\)</span>; the derivative is the tangent’s slope.
+</figcaption>
+</figure>
+</div>
+<div id="def-P02-derivative" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.4 (Derivative)</strong></span> For a real-valued function of one real variable, the derivative at <span class="math inline">\(x\)</span> is <span class="math display">\[
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h},
+\]</span> when this limit exists. Differentiability implies continuity at the same point. Higher derivatives are written <span class="math inline">\(f''\)</span>, <span class="math inline">\(f^{(3)}\)</span>, and in general <span class="math inline">\(f^{(k)}\)</span>, with <span class="math inline">\(f^{(0)}=f\)</span>.</p>
+</div>
+<p>This definition is used to turn an average rate over a shrinking interval into an instantaneous rate at one input.</p>
+<p>There are two useful readings of <span class="math inline">\(f'(x)\)</span>. Geometrically, it is the slope of the tangent line to the graph at the point. In a changing process, it is the instantaneous rate at which the output changes with the input. The notations <span class="math display">\[
+f'(x),\qquad \frac{df}{dx},\qquad\text{and}\qquad
+\frac{d}{dx}f(x)
+\]</span> name the same single-variable derivative. The symbol <span class="math inline">\(d/dx\)</span> can be read as an instruction: differentiate the expression that follows with respect to <span class="math inline">\(x\)</span>.</p>
+<div id="exm-P02-derivative-from-definition" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.7 (Two derivatives from the definition)</strong></span> First let <span class="math inline">\(f(x)=x^2\)</span>. Substitute this formula into the difference quotient: <span class="math display">\[
+\begin{aligned}
+f'(x)
+&amp;=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\\
+&amp;=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}.
+\end{aligned}
+\]</span> Expand the square and simplify while <span class="math inline">\(h\ne0\)</span>: <span class="math display">\[
+\begin{aligned}
+\frac{(x+h)^2-x^2}{h}
+&amp;=\frac{x^2+2xh+h^2-x^2}{h}\\
+&amp;=\frac{2xh+h^2}{h}\\
+&amp;=\frac{h(2x+h)}{h}\\
+&amp;=2x+h.
+\end{aligned}
+\]</span> Now take the limit: <span class="math display">\[
+\begin{aligned}
+f'(x)
+&amp;=\lim_{h\to0}(2x+h)\\
+&amp;=2x+0\\
+&amp;=2x.
+\end{aligned}
+\]</span> For example, at <span class="math inline">\(x=3\)</span> the tangent slope is <span class="math display">\[
+f'(3)=2(3)=6.
+\]</span></p>
+<p>Next let <span class="math inline">\(g(x)=1/x\)</span>, where <span class="math inline">\(x\ne0\)</span>. The definition gives <span class="math display">\[
+\begin{aligned}
+g'(x)
+&amp;=\lim_{h\to0}\frac{g(x+h)-g(x)}{h}\\
+&amp;=\lim_{h\to0}\frac{\dfrac1{x+h}-\dfrac1x}{h}.
+\end{aligned}
+\]</span> Put the two fractions over their common denominator: <span class="math display">\[
+\begin{aligned}
+\frac1{x+h}-\frac1x
+&amp;=\frac{x}{x(x+h)}-\frac{x+h}{x(x+h)}\\
+&amp;=\frac{x-(x+h)}{x(x+h)}\\
+&amp;=\frac{x-x-h}{x(x+h)}\\
+&amp;=\frac{-h}{x(x+h)}.
+\end{aligned}
+\]</span> Substitute this result into the difference quotient and cancel only while <span class="math inline">\(h\ne0\)</span>: <span class="math display">\[
+\begin{aligned}
+\frac{\dfrac1{x+h}-\dfrac1x}{h}
+&amp;=\frac{-h}{x(x+h)}\cdot\frac1h\\
+&amp;=\frac{-h}{hx(x+h)}\\
+&amp;=-\frac1{x(x+h)}.
+\end{aligned}
+\]</span> Therefore <span class="math display">\[
+\begin{aligned}
+g'(x)
+&amp;=\lim_{h\to0}\left(-\frac1{x(x+h)}\right)\\
+&amp;=-\frac1{x(x+0)}\\
+&amp;=-\frac1{x^2}.
+\end{aligned}
+\]</span></p>
+</div>
+<p>A two-sided derivative exists only when the difference quotient has the same limit from negative and positive values of <span class="math inline">\(h\)</span>. These are the left-hand and right-hand derivatives.</p>
+<div id="exm-P02-absolute-value-not-differentiable" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.8 (A corner with no derivative)</strong></span> Let <span class="math inline">\(f(x)=|x|\)</span> and examine <span class="math inline">\(x=0\)</span>. Because <span class="math inline">\(f(0)=0\)</span>, the difference quotient is <span class="math display">\[
+\begin{aligned}
+\frac{f(0+h)-f(0)}{h}
+&amp;=\frac{|h|-|0|}{h}\\
+&amp;=\frac{|h|-0}{h}\\
+&amp;=\frac{|h|}{h}.
+\end{aligned}
+\]</span> For <span class="math inline">\(h&gt;0\)</span>, <span class="math inline">\(|h|=h\)</span>, so the right-hand derivative is <span class="math display">\[
+\begin{aligned}
+\lim_{h\to0^+}\frac{|h|}{h}
+&amp;=\lim_{h\to0^+}\frac{h}{h}\\
+&amp;=\lim_{h\to0^+}1\\
+&amp;=1.
+\end{aligned}
+\]</span> For <span class="math inline">\(h&lt;0\)</span>, <span class="math inline">\(|h|=-h\)</span>, so the left-hand derivative is <span class="math display">\[
+\begin{aligned}
+\lim_{h\to0^-}\frac{|h|}{h}
+&amp;=\lim_{h\to0^-}\frac{-h}{h}\\
+&amp;=\lim_{h\to0^-}(-1)\\
+&amp;=-1.
+\end{aligned}
+\]</span> The one-sided derivatives are different. Hence <span class="math inline">\(f'(0)\)</span> does not exist. The graph is continuous at <span class="math inline">\(0\)</span> but has a corner there, showing that continuity does not imply differentiability.</p>
+</div>
+<div id="rem-P02-derivative-slips" class="proof remark">
+<p><span class="proof-title"><em>Remark 2.5</em> (⚠️ Do not substitute zero too early). </span>In a difference quotient, substituting <span class="math inline">\(h=0\)</span> first produces division by zero. Keep <span class="math inline">\(h\ne0\)</span>, simplify the quotient, and only then take the limit as <span class="math inline">\(h\)</span> approaches zero.</p>
+</div>
+<div id="rem-P02-derivatives-rigorous" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 2.6</em> (⚠️ Where this gets rigorous). </span>Chapter I.4 develops derivatives from limits and explains precisely why differentiability implies continuity and when one-sided derivatives combine.</p>
+</div>
+</section>
+<section id="sec-0-2-4" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-0-2-4"><span class="header-section-number">2.4</span> Differentiation rules</h2>
+<p>Computing every derivative from the difference quotient would repeat the same algebra many times. Differentiation rules package those repeated arguments. Once the pieces of an expression are recognized, a rule turns the derivative into a shorter calculation.</p>
+<p>The important skill is choosing the rule from the expression’s outer structure. A sum calls for linearity, a multiplication calls for the product rule, a division calls for the quotient rule, and one function placed inside another calls for the chain rule.</p>
+<div id="thm-P02-differentiation-rules" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2.2 (Differentiation rules)</strong></span> For differentiable <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, and constants <span class="math inline">\(a,b\)</span>, the computational rules are <span class="math display">\[
+\begin{aligned}
+(af+bg)'&amp;=af'+bg',\\
+(fg)'&amp;=f'g+fg',\\
+\left(\frac{f}{g}\right)'&amp;=\frac{f'g-fg'}{g^2}\qquad(g\ne0),\\
+(f\circ g)'(x)&amp;=f'(g(x))g'(x).
+\end{aligned}
+\]</span> The chain rule also gives the inverse-function formula <span class="math display">\[
+(f^{-1})'(y)=\frac{1}{f'(f^{-1}(y))},
+\]</span> where the inverse exists locally and the denominator is nonzero. Logarithmic differentiation is often the shortest route for products, quotients, or variable powers: differentiate <span class="math inline">\(\log f(x)\)</span> where <span class="math inline">\(f(x)&gt;0\)</span> and then solve for <span class="math inline">\(f'(x)\)</span>.</p>
+<p>Two further patterns are worth keeping explicit. If both sides of an equation depend on <span class="math inline">\(x\)</span>, implicit differentiation applies <span class="math inline">\(d/dx\)</span> to every term and treats the dependent variable by the chain rule. If <span class="math inline">\(y=f(x)^{g(x)}\)</span> with <span class="math inline">\(f(x)&gt;0\)</span>, then <span class="math display">\[
+\frac{y'}{y}=g'(x)\log f(x)+g(x)\frac{f'(x)}{f(x)}.
+\]</span> For a parametrized curve <span class="math inline">\(x=x(t)\)</span> and a scalar function <span class="math inline">\(f\)</span>, the chain rule reads <span class="math display">\[
+\frac{d}{dt}f(x(t))=f'(x(t))x'(t).
+\]</span> Derivative notation is interchangeable when dimensions are clear: <span class="math inline">\(f'(x)\)</span>, <span class="math inline">\(df/dx\)</span>, and <span class="math inline">\(D f(x)\)</span> denote the same single-variable derivative, while <span class="math inline">\(df=f'(x)\,dx\)</span> records its linear differential.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(f(x)\)</span></th>
+<th><span class="math inline">\(f'(x)\)</span></th>
+<th>Domain notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(c\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(c\)</span> constant</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x^r\)</span></td>
+<td><span class="math inline">\(rx^{r-1}\)</span></td>
+<td>On any interval where the real power is defined</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(e^x\)</span></td>
+<td><span class="math inline">\(e^x\)</span></td>
+<td><span class="math inline">\(x\in\mathbb R\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(a^x\)</span></td>
+<td><span class="math inline">\(a^x\log a\)</span></td>
+<td><span class="math inline">\(a&gt;0\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\log x\)</span></td>
+<td><span class="math inline">\(1/x\)</span></td>
+<td><span class="math inline">\(x&gt;0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\log_a x\)</span></td>
+<td><span class="math inline">\(1/(x\log a)\)</span></td>
+<td><span class="math inline">\(x&gt;0\)</span>, <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\ne1\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sin x\)</span></td>
+<td><span class="math inline">\(\cos x\)</span></td>
+<td><span class="math inline">\(x\in\mathbb R\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\cos x\)</span></td>
+<td><span class="math inline">\(-\sin x\)</span></td>
+<td><span class="math inline">\(x\in\mathbb R\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\tan x\)</span></td>
+<td><span class="math inline">\(\sec^2x\)</span></td>
+<td>Where <span class="math inline">\(\cos x\ne0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\arcsin x\)</span></td>
+<td><span class="math inline">\(1/\sqrt{1-x^2}\)</span></td>
+<td><span class="math inline">\(|x|&lt;1\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\arccos x\)</span></td>
+<td><span class="math inline">\(-1/\sqrt{1-x^2}\)</span></td>
+<td><span class="math inline">\(|x|&lt;1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\arctan x\)</span></td>
+<td><span class="math inline">\(1/(1+x^2)\)</span></td>
+<td><span class="math inline">\(x\in\mathbb R\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These rules are used to differentiate formulas by their arithmetic and compositional structure.</p>
+<p>Use the linearity rule when an expression is a sum of constant multiples. Use the product rule when two varying factors are multiplied; differentiating only one factor at a time accounts for both sources of change. Use the quotient rule when one varying expression is divided by another and the denominator is nonzero. Use the chain rule when an outer function receives the output of an inner function. Use the inverse-function rule when a known one-to-one function has been solved backward. Use logarithmic differentiation when logarithms turn a difficult product, quotient, or variable power into simpler sums and multiples. Use implicit differentiation when the dependent variable has not been isolated. Use the parameter form when both the input and output are described through another variable.</p>
+<p>For a composite expression, the table entries acquire the inner derivative. For example, <span class="math display">\[
+\frac{d}{dx}e^{g(x)}=e^{g(x)}g'(x),
+\qquad
+\frac{d}{dx}\log g(x)=\frac{g'(x)}{g(x)},
+\qquad
+\frac{d}{dx}[g(x)]^r=r[g(x)]^{r-1}g'(x).
+\]</span></p>
+<div id="exm-P02-two-product-rules" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.9 (Two product-rule calculations)</strong></span> Let <span class="math display">\[
+p(x)=x^2e^x.
+\]</span> Choose the two factors <span class="math display">\[
+f(x)=x^2,\qquad g(x)=e^x,\qquad
+f'(x)=2x,\qquad g'(x)=e^x.
+\]</span> Substitute all four pieces into <span class="math inline">\((fg)'=f'g+fg'\)</span> before simplifying: <span class="math display">\[
+\begin{aligned}
+p'(x)
+&amp;=f'(x)g(x)+f(x)g'(x)\\
+&amp;=(2x)e^x+(x^2)e^x\\
+&amp;=e^x(2x+x^2)\\
+&amp;=xe^x(x+2).
+\end{aligned}
+\]</span></p>
+<p>For a second example, let <span class="math display">\[
+q(x)=(x+1)\sin x.
+\]</span> Now choose <span class="math display">\[
+f(x)=x+1,\qquad g(x)=\sin x,\qquad
+f'(x)=1,\qquad g'(x)=\cos x.
+\]</span> The product rule gives <span class="math display">\[
+\begin{aligned}
+q'(x)
+&amp;=f'(x)g(x)+f(x)g'(x)\\
+&amp;=(1)(\sin x)+(x+1)(\cos x)\\
+&amp;=\sin x+(x+1)\cos x.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="exm-P02-two-quotient-rules" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.10 (Two quotient-rule calculations)</strong></span> Let <span class="math display">\[
+r(x)=\frac{x^2+1}{x},\qquad x\ne0.
+\]</span> Set <span class="math display">\[
+f(x)=x^2+1,\qquad g(x)=x,\qquad
+f'(x)=2x,\qquad g'(x)=1.
+\]</span> Substitute into the quotient rule: <span class="math display">\[
+\begin{aligned}
+r'(x)
+&amp;=\frac{f'(x)g(x)-f(x)g'(x)}{[g(x)]^2}\\
+&amp;=\frac{(2x)(x)-(x^2+1)(1)}{x^2}\\
+&amp;=\frac{2x^2-x^2-1}{x^2}\\
+&amp;=\frac{x^2-1}{x^2}.
+\end{aligned}
+\]</span></p>
+<p>For a second example, let <span class="math display">\[
+s(x)=\frac{e^x}{1+x},\qquad x\ne-1.
+\]</span> Choose <span class="math display">\[
+f(x)=e^x,\qquad g(x)=1+x,\qquad
+f'(x)=e^x,\qquad g'(x)=1.
+\]</span> Then <span class="math display">\[
+\begin{aligned}
+s'(x)
+&amp;=\frac{f'(x)g(x)-f(x)g'(x)}{[g(x)]^2}\\
+&amp;=\frac{e^x(1+x)-e^x(1)}{(1+x)^2}\\
+&amp;=\frac{e^x(1+x-1)}{(1+x)^2}\\
+&amp;=\frac{xe^x}{(1+x)^2}.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="exm-P02-chain-rule" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.11 (Chain rule for a Gaussian-shaped exponential)</strong></span> Let <span class="math display">\[
+q(x)=e^{-x^2/2}.
+\]</span> Choose outer function <span class="math inline">\(F(u)=e^u\)</span> and inner function <span class="math display">\[
+u(x)=-\frac{x^2}{2}.
+\]</span> Their derivatives are <span class="math display">\[
+F'(u)=e^u
+\qquad\text{and}\qquad
+u'(x)=-\frac{2x}{2}=-x.
+\]</span> Substitute into the chain rule: <span class="math display">\[
+\begin{aligned}
+q'(x)
+&amp;=F'(u(x))u'(x)\\
+&amp;=e^{-x^2/2}(-x)\\
+&amp;=-xe^{-x^2/2}.
+\end{aligned}
+\]</span> Differentiate once more. Write <span class="math display">\[
+q'(x)=f(x)g(x),\qquad
+f(x)=-x,\qquad g(x)=e^{-x^2/2}.
+\]</span> The needed derivatives are <span class="math display">\[
+f'(x)=-1
+\qquad\text{and}\qquad
+g'(x)=-xe^{-x^2/2}.
+\]</span> Substitution into the product rule gives <span class="math display">\[
+\begin{aligned}
+q''(x)
+&amp;=f'(x)g(x)+f(x)g'(x)\\
+&amp;=(-1)e^{-x^2/2}+(-x)(-xe^{-x^2/2})\\
+&amp;=-e^{-x^2/2}+x^2e^{-x^2/2}\\
+&amp;=(x^2-1)e^{-x^2/2}.
+\end{aligned}
+\]</span> The factor <span class="math inline">\(-x\)</span> in the first derivative comes from differentiating the exponent; it cannot be omitted.</p>
+</div>
+<div id="exm-P02-twofold-chain-rule" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.12 (A two-fold chain rule)</strong></span> Differentiate <span class="math display">\[
+h(x)=\log\!\left(1+e^{-x^2}\right).
+\]</span> This expression has three layers. Set <span class="math display">\[
+u(x)=-x^2,\qquad v(u)=1+e^u,\qquad F(v)=\log v.
+\]</span> Then <span class="math display">\[
+u'(x)=-2x,\qquad v'(u)=e^u,\qquad F'(v)=\frac1v.
+\]</span> The chain rule across all layers is <span class="math display">\[
+h'(x)=F'(v(u(x)))\,v'(u(x))\,u'(x).
+\]</span> Substitute each piece before simplifying: <span class="math display">\[
+\begin{aligned}
+h'(x)
+&amp;=\frac{1}{1+e^{-x^2}}\,e^{-x^2}(-2x)\\
+&amp;=\frac{-2xe^{-x^2}}{1+e^{-x^2}}.
+\end{aligned}
+\]</span> Multiplying numerator and denominator by <span class="math inline">\(e^{x^2}\)</span> gives an equivalent form: <span class="math display">\[
+\begin{aligned}
+h'(x)
+&amp;=\frac{-2xe^{-x^2}e^{x^2}}{(1+e^{-x^2})e^{x^2}}\\
+&amp;=\frac{-2xe^0}{e^{x^2}+e^0}\\
+&amp;=-\frac{2x}{1+e^{x^2}}.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="exm-P02-implicit-differentiation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.13 (Implicit differentiation of a circle)</strong></span> Suppose <span class="math inline">\(x\)</span> and <span class="math inline">\(y=y(x)\)</span> satisfy <span class="math display">\[
+x^2+y^2=25.
+\]</span> Differentiate every term with respect to <span class="math inline">\(x\)</span>: <span class="math display">\[
+\frac{d}{dx}(x^2)+\frac{d}{dx}(y(x)^2)
+=\frac{d}{dx}(25).
+\]</span> The power rule gives <span class="math inline">\(2x\)</span> for the first term. The second term needs the chain rule because <span class="math inline">\(y\)</span> depends on <span class="math inline">\(x\)</span>: <span class="math display">\[
+\frac{d}{dx}(y(x)^2)=2y(x)\frac{dy}{dx}.
+\]</span> Therefore <span class="math display">\[
+2x+2y\frac{dy}{dx}=0.
+\]</span> Solve for the derivative one algebraic step at a time: <span class="math display">\[
+\begin{aligned}
+2y\frac{dy}{dx}&amp;=-2x,\\
+\frac{dy}{dx}&amp;=\frac{-2x}{2y},\\
+\frac{dy}{dx}&amp;=-\frac{x}{y},\qquad y\ne0.
+\end{aligned}
+\]</span> On the upper semicircle, <span class="math display">\[
+y=\sqrt{25-x^2}=(25-x^2)^{1/2}.
+\]</span> Direct differentiation gives the same result: <span class="math display">\[
+\begin{aligned}
+\frac{dy}{dx}
+&amp;=\frac12(25-x^2)^{-1/2}(-2x)\\
+&amp;=-x(25-x^2)^{-1/2}\\
+&amp;=-\frac{x}{\sqrt{25-x^2}}\\
+&amp;=-\frac{x}{y}.
+\end{aligned}
+\]</span> At <span class="math inline">\((3,4)\)</span> the tangent slope is <span class="math display">\[
+\left.\frac{dy}{dx}\right|_{(3,4)}=-\frac34.
+\]</span> At <span class="math inline">\((5,0)\)</span> the formula has a zero denominator, corresponding to a vertical tangent rather than a finite derivative <span class="math inline">\(dy/dx\)</span>. Thus the restriction <span class="math inline">\(y\ne0\)</span> records a geometric boundary of this coordinate description.</p>
+</div>
+<div id="thm-P02-lhopital" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2.3 (L’Hopital’s rule)</strong></span> Suppose <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are differentiable on a punctured one-sided neighborhood of a limiting point, <span class="math inline">\(g'(x)\ne0\)</span> there, and <span class="math inline">\(f(x)/g(x)\)</span> has the indeterminate form <span class="math inline">\(0/0\)</span> or <span class="math inline">\(\infty/\infty\)</span>. If <span class="math inline">\(\lim f'(x)/g'(x)\)</span> exists as a finite or infinite limit, then <span class="math display">\[
+\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}.
+\]</span> The limiting point may be finite or infinite. Products, differences, and powers must first be rewritten into a quotient with one of the two admissible indeterminate forms; expressions such as <span class="math inline">\(0\cdot\infty\)</span>, <span class="math inline">\(\infty-\infty\)</span>, <span class="math inline">\(1^\infty\)</span>, <span class="math inline">\(0^0\)</span>, and <span class="math inline">\(\infty^0\)</span> are not direct inputs to the rule.</p>
+</div>
+<p>This rule is used to evaluate a quotient limit only after substitution produces <span class="math inline">\(0/0\)</span> or <span class="math inline">\(\infty/\infty\)</span> and its hypotheses are checked.</p>
+<div id="exm-P02-lhopital-cosine" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.14 (Evaluating a trigonometric limit)</strong></span> Consider <span class="math display">\[
+\lim_{x\to0}\frac{1-\cos x}{x^2}.
+\]</span> Substitution into the numerator and denominator gives <span class="math display">\[
+1-\cos0=1-1=0
+\qquad\text{and}\qquad
+0^2=0,
+\]</span> so the form is <span class="math inline">\(0/0\)</span>. Differentiate the numerator and denominator separately: <span class="math display">\[
+\frac{d}{dx}(1-\cos x)=0-(-\sin x)=\sin x
+\]</span> and <span class="math display">\[
+\frac{d}{dx}(x^2)=2x.
+\]</span> One application of <a href="#thm-P02-lhopital" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> gives <span class="math display">\[
+\lim_{x\to0}\frac{1-\cos x}{x^2}
+=\lim_{x\to0}\frac{\sin x}{2x}.
+\]</span> Substitution again gives <span class="math inline">\(0/0\)</span>, because <span class="math display">\[
+\sin0=0
+\qquad\text{and}\qquad
+2(0)=0.
+\]</span> Differentiate numerator and denominator again: <span class="math display">\[
+\frac{d}{dx}(\sin x)=\cos x
+\qquad\text{and}\qquad
+\frac{d}{dx}(2x)=2.
+\]</span> The second application gives <span class="math display">\[
+\begin{aligned}
+\lim_{x\to0}\frac{\sin x}{2x}
+&amp;=\lim_{x\to0}\frac{\cos x}{2}\\
+&amp;=\frac{\cos0}{2}\\
+&amp;=\frac12.
+\end{aligned}
+\]</span> The same value is listed in <a href="#prp-P02-standard-limits" class="quarto-xref">Proposition&nbsp;<span>2.1</span></a>; L’Hopital’s rule supplies another calculation once its hypotheses are met.</p>
+</div>
+<div id="rem-P02-differentiation-slips" class="proof remark">
+<p><span class="proof-title"><em>Remark 2.7</em> (⚠️ Three common differentiation slips). </span>Do not forget the inner derivative in the chain rule. Do not differentiate a product as <span class="math inline">\(f'g'\)</span>; use <span class="math inline">\(f'g+fg'\)</span>. Do not apply L’Hopital’s rule unless a quotient first has the form <span class="math inline">\(0/0\)</span> or <span class="math inline">\(\infty/\infty\)</span>.</p>
+</div>
+<div id="rem-P02-differentiation-rigorous" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 2.8</em> (⚠️ Where this gets rigorous). </span>Chapter I.4 derives the differentiation rules and L’Hopital’s rule from limit arguments. This chapter concentrates on recognizing and applying them.</p>
+</div>
+</section>
+<section id="sec-0-2-5" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-0-2-5"><span class="header-section-number">2.5</span> What derivatives are for: monotonicity, extrema, and convexity</h2>
+<p>A derivative does more than report a tangent slope. Its sign tells whether a graph is rising or falling. Changes in that sign locate peaks and valleys, so derivatives turn a geometric search into a calculation.</p>
+<p>On a finite closed interval, the largest and smallest outputs may occur at an interior turning point or at an endpoint. A reliable procedure is therefore to find all interior candidates, evaluate the function at every candidate and endpoint, and compare the resulting values.</p>
+<div id="prp-P02-monotonicity" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.3 (Derivative signs and monotonicity)</strong></span> Let <span class="math inline">\(f\)</span> be differentiable on an interval.</p>
+<ul>
+<li>If <span class="math inline">\(f'(x)&gt;0\)</span> throughout the interval, then <span class="math inline">\(f\)</span> is strictly increasing there.</li>
+<li>If <span class="math inline">\(f'(x)&lt;0\)</span> throughout the interval, then <span class="math inline">\(f\)</span> is strictly decreasing there.</li>
+<li>If <span class="math inline">\(f'(x)=0\)</span> throughout the interval, then <span class="math inline">\(f\)</span> is constant there.</li>
+</ul>
+</div>
+<p>This proposition is used to read the direction of a graph from the sign of its derivative.</p>
+<p>The one-line reason is the mean value theorem: the change between any two function values equals a derivative value between them times the change in input. Chapter I.4 (<a href="../01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="quarto-xref"><span>Chapter 10</span></a>) states and proves that theorem.</p>
+<div id="def-P02-critical-point" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.5 (Extrema and critical points)</strong></span> A local maximum of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> is a value <span class="math inline">\(f(c)\)</span> at least as large as nearby function values, and a local minimum is a value at most as large as nearby function values. An absolute maximum or minimum compares <span class="math inline">\(f(c)\)</span> with every value on the entire domain under consideration.</p>
+<p>An interior point <span class="math inline">\(c\)</span> in the domain of <span class="math inline">\(f\)</span> is a critical point when <span class="math display">\[
+f'(c)=0
+\]</span> or when <span class="math inline">\(f'(c)\)</span> does not exist. Every interior local extremum occurs at a critical point, although a critical point need not be an extremum.</p>
+</div>
+<p>This definition is used to create the list of interior candidates for maxima and minima.</p>
+<p>The qualification “interior” matters because endpoints can be absolute extrema without having two-sided derivatives. The qualification “candidate” matters because a horizontal tangent can occur where a function keeps increasing rather than turns.</p>
+<div id="prp-P02-derivative-tests" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.4 (First- and second-derivative tests)</strong></span> At a critical point <span class="math inline">\(c\)</span>:</p>
+<ul>
+<li>If <span class="math inline">\(f'\)</span> changes from positive to negative at <span class="math inline">\(c\)</span>, then <span class="math inline">\(f(c)\)</span> is a local maximum.</li>
+<li>If <span class="math inline">\(f'\)</span> changes from negative to positive at <span class="math inline">\(c\)</span>, then <span class="math inline">\(f(c)\)</span> is a local minimum.</li>
+<li>If <span class="math inline">\(f'\)</span> has the same sign on both sides of <span class="math inline">\(c\)</span>, then <span class="math inline">\(f(c)\)</span> is neither a local maximum nor a local minimum.</li>
+<li>If <span class="math inline">\(f'(c)=0\)</span> and <span class="math inline">\(f''(c)&gt;0\)</span>, then <span class="math inline">\(f(c)\)</span> is a local minimum.</li>
+<li>If <span class="math inline">\(f'(c)=0\)</span> and <span class="math inline">\(f''(c)&lt;0\)</span>, then <span class="math inline">\(f(c)\)</span> is a local maximum.</li>
+</ul>
+<p>For a continuous function on a closed bounded interval, absolute extrema can be found by comparing the values at all interior critical points and both endpoints.</p>
+</div>
+<p>These tests are used to classify critical points and to find absolute extrema on closed bounded intervals.</p>
+<p>If <span class="math inline">\(f''(c)=0\)</span>, the second-derivative test gives no answer; use the first-derivative test or another direct comparison. The existence of absolute maximum and minimum values on a closed bounded interval is guaranteed by the extreme value theorem of Chapter I.4 (<a href="../01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="quarto-xref"><span>Chapter 10</span></a>).</p>
+<div id="exm-P02-classify-extrema" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.15 (Classifying extrema on the real line)</strong></span> Find and classify the extrema of <span class="math display">\[
+f(x)=x^3-3x
+\]</span> on <span class="math inline">\(\mathbb R\)</span>. Differentiate term by term: <span class="math display">\[
+\begin{aligned}
+f'(x)
+&amp;=\frac{d}{dx}(x^3)-\frac{d}{dx}(3x)\\
+&amp;=3x^2-3\\
+&amp;=3(x^2-1)\\
+&amp;=3(x-1)(x+1).
+\end{aligned}
+\]</span> The derivative exists everywhere, so critical points occur where it is zero: <span class="math display">\[
+\begin{aligned}
+3(x-1)(x+1)&amp;=0,\\
+(x-1)(x+1)&amp;=0,\\
+x-1=0&amp;\quad\text{or}\quad x+1=0,\\
+x=1&amp;\quad\text{or}\quad x=-1.
+\end{aligned}
+\]</span> Test one input in each of the three intervals cut out by these points. For <span class="math inline">\(x=-2\)</span>, <span class="math display">\[
+\begin{aligned}
+f'(-2)
+&amp;=3(-2-1)(-2+1)\\
+&amp;=3(-3)(-1)\\
+&amp;=9&gt;0.
+\end{aligned}
+\]</span> For <span class="math inline">\(x=0\)</span>, <span class="math display">\[
+\begin{aligned}
+f'(0)
+&amp;=3(0-1)(0+1)\\
+&amp;=3(-1)(1)\\
+&amp;=-3&lt;0.
+\end{aligned}
+\]</span> For <span class="math inline">\(x=2\)</span>, <span class="math display">\[
+\begin{aligned}
+f'(2)
+&amp;=3(2-1)(2+1)\\
+&amp;=3(1)(3)\\
+&amp;=9&gt;0.
+\end{aligned}
+\]</span> Thus <span class="math inline">\(f\)</span> increases before <span class="math inline">\(-1\)</span>, decreases between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>, and increases after <span class="math inline">\(1\)</span>. The sign changes from positive to negative at <span class="math inline">\(-1\)</span>, so there is a local maximum there. Its value is <span class="math display">\[
+\begin{aligned}
+f(-1)
+&amp;=(-1)^3-3(-1)\\
+&amp;=-1+3\\
+&amp;=2.
+\end{aligned}
+\]</span> The sign changes from negative to positive at <span class="math inline">\(1\)</span>, so there is a local minimum there. Its value is <span class="math display">\[
+\begin{aligned}
+f(1)
+&amp;=1^3-3(1)\\
+&amp;=1-3\\
+&amp;=-2.
+\end{aligned}
+\]</span> There are no absolute extrema on <span class="math inline">\(\mathbb R\)</span>. As positive inputs grow, <span class="math inline">\(x^3-3x\)</span> grows without bound, and as negative inputs decrease without bound, <span class="math inline">\(x^3-3x\)</span> decreases without bound.</p>
+</div>
+<div id="exm-P02-extrema-on-interval" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.16 (Absolute extrema on a closed interval)</strong></span> Find the maximum and minimum of <span class="math display">\[
+f(x)=xe^{-x}
+\]</span> on <span class="math inline">\([0,3]\)</span>. Apply the product rule with <span class="math display">\[
+u(x)=x,\qquad v(x)=e^{-x},\qquad
+u'(x)=1,\qquad v'(x)=-e^{-x}.
+\]</span> Then <span class="math display">\[
+\begin{aligned}
+f'(x)
+&amp;=u'(x)v(x)+u(x)v'(x)\\
+&amp;=(1)e^{-x}+x(-e^{-x})\\
+&amp;=e^{-x}-xe^{-x}\\
+&amp;=e^{-x}(1-x).
+\end{aligned}
+\]</span> The exponential factor is positive for every real <span class="math inline">\(x\)</span>, so <span class="math inline">\(f'(x)=0\)</span> exactly when <span class="math display">\[
+\begin{aligned}
+e^{-x}(1-x)&amp;=0,\\
+1-x&amp;=0,\\
+x&amp;=1.
+\end{aligned}
+\]</span> The interior critical point is <span class="math inline">\(1\)</span>. Evaluate the function at that point and at both endpoints: <span class="math display">\[
+\begin{aligned}
+f(0)&amp;=0e^0=0(1)=0,\\
+f(1)&amp;=1e^{-1}=\frac1e,\\
+f(3)&amp;=3e^{-3}=\frac3{e^3}.
+\end{aligned}
+\]</span> All values except <span class="math inline">\(f(0)\)</span> are positive, so <span class="math inline">\(f(0)=0\)</span> is the absolute minimum. For the other two values, <span class="math display">\[
+\frac1e\approx0.3679
+\qquad\text{and}\qquad
+\frac3{e^3}\approx0.1494.
+\]</span> Therefore <span class="math display">\[
+\frac1e&gt;\frac3{e^3},
+\]</span> and the absolute maximum is <span class="math inline">\(f(1)=1/e\)</span>. The complete result is <span class="math display">\[
+\text{absolute minimum }0\text{ at }x=0,
+\qquad
+\text{absolute maximum }\frac1e\text{ at }x=1.
+\]</span></p>
+</div>
+<div id="rem-P02-convexity-pointer" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 2.9</em> (Convexity points forward). </span>When <span class="math inline">\(f''(x)\ge0\)</span> on an interval, the graph bends upward: it lies above each tangent line and below each chord joining two graph points. This is the informal picture; Part VII (<a href="../07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="quarto-xref"><span>Chapter 41</span></a>) develops the precise theory of convex functions.</p>
+</div>
+<div id="rem-P02-extrema-slips" class="proof remark">
+<p><span class="proof-title"><em>Remark 2.10</em> (⚠️ Check all candidates). </span>Solving <span class="math inline">\(f'(x)=0\)</span> finds candidates, not guaranteed extrema. Include points where the derivative fails to exist, classify interior candidates, and include both endpoints when finding absolute extrema on a closed interval.</p>
+</div>
+<div id="rem-P02-extrema-rigorous" class="margin proof remark">
+<p><span class="proof-title"><em>Remark 2.11</em> (⚠️ Where this gets rigorous). </span>Chapter I.4 supplies the mean value arguments behind derivative tests, Chapter II.2 proves the extreme value theorem, and Part VII gives the full definition and theory of convexity.</p>
+</div>
+</section>
+<section id="sec-0-2-6" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-0-2-6"><span class="header-section-number">2.6</span> Practice</h2>
+<p>Work each problem by writing the relevant rule before simplifying.</p>
+<ol type="1">
+<li>Compute <span class="math inline">\(\displaystyle\lim_{x\to3}\frac{x^2-9}{x-3}\)</span> by algebra.</li>
+<li>Find <span class="math inline">\(\displaystyle\lim_{n\to\infty}\frac{4n+1}{2n-3}\)</span>.</li>
+<li>Use the definition of the derivative to differentiate <span class="math inline">\(f(x)=x^2+3x\)</span>.</li>
+<li>Differentiate <span class="math inline">\(g(x)=x^2\sin(x^3)\)</span> using the product and chain rules.</li>
+<li>Find and classify the extrema of <span class="math inline">\(h(x)=x^2-4x+1\)</span> on <span class="math inline">\(\mathbb R\)</span>.</li>
+</ol>
+<p><strong>Answers.</strong></p>
+<ol type="1">
+<li>Factor, cancel for <span class="math inline">\(x\ne3\)</span>, and then take the limit: <span class="math display">\[
+\begin{aligned}
+\lim_{x\to3}\frac{x^2-9}{x-3}
+&amp;=\lim_{x\to3}\frac{(x-3)(x+3)}{x-3}\\
+&amp;=\lim_{x\to3}(x+3)\\
+&amp;=3+3=6.
+\end{aligned}
+\]</span></li>
+<li>Divide numerator and denominator by <span class="math inline">\(n\)</span>: <span class="math display">\[
+\begin{aligned}
+\lim_{n\to\infty}\frac{4n+1}{2n-3}
+&amp;=\lim_{n\to\infty}\frac{4+1/n}{2-3/n}\\
+&amp;=\frac{4+0}{2-0}\\
+&amp;=2.
+\end{aligned}
+\]</span></li>
+<li>Form, expand, cancel, and take the limit: <span class="math display">\[
+\begin{aligned}
+f'(x)
+&amp;=\lim_{h\to0}\frac{(x+h)^2+3(x+h)-(x^2+3x)}h\\
+&amp;=\lim_{h\to0}\frac{x^2+2xh+h^2+3x+3h-x^2-3x}{h}\\
+&amp;=\lim_{h\to0}\frac{h(2x+h+3)}h\\
+&amp;=\lim_{h\to0}(2x+h+3)=2x+3.
+\end{aligned}
+\]</span></li>
+<li>Let <span class="math inline">\(u=x^2\)</span> and <span class="math inline">\(v=\sin(x^3)\)</span>, so <span class="math inline">\(u'=2x\)</span> and <span class="math inline">\(v'=\cos(x^3)(3x^2)\)</span>. Then <span class="math display">\[
+\begin{aligned}
+g'(x)
+&amp;=u'v+uv'\\
+&amp;=(2x)\sin(x^3)+x^2\bigl(\cos(x^3)(3x^2)\bigr)\\
+&amp;=2x\sin(x^3)+3x^4\cos(x^3).
+\end{aligned}
+\]</span></li>
+<li>Differentiate and solve for the critical point: <span class="math display">\[
+\begin{aligned}
+h'(x)&amp;=2x-4,\\
+2x-4&amp;=0,\\
+2x&amp;=4,\\
+x&amp;=2.
+\end{aligned}
+\]</span> Since <span class="math inline">\(h'(x)&lt;0\)</span> for <span class="math inline">\(x&lt;2\)</span> and <span class="math inline">\(h'(x)&gt;0\)</span> for <span class="math inline">\(x&gt;2\)</span>, this is a minimum, with <span class="math display">\[
+h(2)=2^2-4(2)+1=4-8+1=-3.
+\]</span> Because <span class="math inline">\(h(x)\)</span> grows without bound as <span class="math inline">\(|x|\)</span> grows, this is the absolute minimum and there is no maximum on <span class="math inline">\(\mathbb R\)</span>.</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="pagination-link" aria-label="Numbers, Functions, and the Language of Formulas">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="pagination-link" aria-label="Integration in One Variable">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

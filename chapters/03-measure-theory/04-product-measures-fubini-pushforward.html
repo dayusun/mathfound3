@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>20&nbsp; Product Measures, Fubini, and Push-Forward – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" rel="next">
+<link href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html">Part III — Measure, Integration, and Convergence Theorems</a></li><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-III-4-1" id="toc-sec-III-4-1" class="nav-link active" data-scroll-target="#sec-III-4-1"><span class="header-section-number">20.1</span> Product <span class="math inline">\(\sigma\)</span>-algebras and product measures</a>
+  <ul class="collapse">
+  <li><a href="#sections" id="toc-sections" class="nav-link" data-scroll-target="#sections"><span class="header-section-number">20.1.1</span> Sections</a></li>
+  <li><a href="#construction-and-uniqueness" id="toc-construction-and-uniqueness" class="nav-link" data-scroll-target="#construction-and-uniqueness"><span class="header-section-number">20.1.2</span> Construction and uniqueness</a></li>
+  </ul></li>
+  <li><a href="#sec-III-4-2" id="toc-sec-III-4-2" class="nav-link" data-scroll-target="#sec-III-4-2"><span class="header-section-number">20.2</span> Fubini–Tonelli</a>
+  <ul class="collapse">
+  <li><a href="#a-practical-order-of-use" id="toc-a-practical-order-of-use" class="nav-link" data-scroll-target="#a-practical-order-of-use"><span class="header-section-number">20.2.1</span> A practical order of use</a></li>
+  </ul></li>
+  <li><a href="#sec-III-4-3" id="toc-sec-III-4-3" class="nav-link" data-scroll-target="#sec-III-4-3"><span class="header-section-number">20.3</span> Convolution of densities</a></li>
+  <li><a href="#sec-III-4-4" id="toc-sec-III-4-4" class="nav-link" data-scroll-target="#sec-III-4-4"><span class="header-section-number">20.4</span> Push-forward measures</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html">Part III — Measure, Integration, and Convergence Theorems</a></li><li class="breadcrumb-item"><a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-III-4" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-III-4-1" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="sec-III-4-1"><span class="header-section-number">20.1</span> Product <span class="math inline">\(\sigma\)</span>-algebras and product measures</h2>
+<p>Let <span class="math inline">\((X,\mathcal F)\)</span> and <span class="math inline">\((Y,\mathcal G)\)</span> be measurable spaces. Integration on <span class="math inline">\(X\times Y\)</span> first requires a <span class="math inline">\(\sigma\)</span>-algebra that records simultaneous restrictions on both coordinates.</p>
+<div id="def-product-measure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 20.1 (Product <span class="math inline">\(\sigma\)</span>-algebra and product measure)</strong></span> The <strong>product <span class="math inline">\(\sigma\)</span>-algebra</strong> is <span class="math display">\[
+\mathcal F\otimes\mathcal G
+=\sigma\{A\times B:A\in\mathcal F,\ B\in\mathcal G\}.
+\]</span> Its generating sets <span class="math inline">\(A\times B\)</span> are called measurable rectangles.</p>
+<p>If <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\nu\)</span> are <span class="math inline">\(\sigma\)</span>-finite measures on <span class="math inline">\((X,\mathcal F)\)</span> and <span class="math inline">\((Y,\mathcal G)\)</span>, respectively, their <strong>product measure</strong> is the unique measure <span class="math inline">\(\mu\otimes\nu\)</span> on <span class="math inline">\((X\times Y,\mathcal F\otimes\mathcal G)\)</span> satisfying <span class="math display">\[
+(\mu\otimes\nu)(A\times B)=\mu(A)\nu(B),
+\qquad A\in\mathcal F,\ B\in\mathcal G.
+\]</span></p>
+</div>
+<p>The product <span class="math inline">\(\sigma\)</span>-algebra is equivalently the smallest <span class="math inline">\(\sigma\)</span>-algebra for which both coordinate projections <span class="math display">\[
+\pi_X(x,y)=x,\qquad \pi_Y(x,y)=y
+\]</span> are measurable. Indeed, <span class="math inline">\(\pi_X^{-1}(A)=A\times Y\)</span> and <span class="math inline">\(\pi_Y^{-1}(B)=X\times B\)</span>; intersections of such inverse images are precisely the measurable rectangles. This characterization is often the quickest way to verify measurability of coordinatewise constructions.</p>
+<p>If <span class="math inline">\(u:X\to X'\)</span> and <span class="math inline">\(v:Y\to Y'\)</span> are measurable, then the coordinatewise map <span class="math display">\[
+(u,v):X\times Y\longrightarrow X'\times Y',
+\qquad (x,y)\longmapsto(u(x),v(y)),
+\]</span> is measurable for the corresponding product <span class="math inline">\(\sigma\)</span>-algebras. It is enough to check a generating rectangle <span class="math inline">\(A'\times B'\)</span>: <span class="math display">\[
+(u,v)^{-1}(A'\times B')=u^{-1}(A')\times v^{-1}(B').
+\]</span> Likewise, a map <span class="math inline">\(h:Z\to X\times Y\)</span> is measurable exactly when both <span class="math inline">\(\pi_X\circ h\)</span> and <span class="math inline">\(\pi_Y\circ h\)</span> are measurable. These facts let measurability into or out of a finite product be checked coordinate by coordinate.</p>
+<p>For finite products the definition is iterated. Associativity holds after the canonical identification of <span class="math inline">\((X\times Y)\times Z\)</span> with <span class="math inline">\(X\times(Y\times Z)\)</span>, so one writes <span class="math inline">\(\mathcal F_1\otimes\cdots\otimes\mathcal F_n\)</span> and <span class="math inline">\(\mu_1\otimes\cdots\otimes\mu_n\)</span> without parentheses. In particular, <span class="math display">\[
+\mathcal B(\mathbb R^n)=\mathcal B(\mathbb R)^{\otimes n},
+\qquad
+\lambda^n=\lambda^{\otimes n},
+\]</span> where <span class="math inline">\(\lambda\)</span> denotes one-dimensional Lebesgue measure. The first equality follows because open boxes generate the Euclidean topology and each open set is a countable union of boxes with rational endpoints; the second follows from uniqueness because both measures assign a box the product of its side lengths.</p>
+<p>The product <span class="math inline">\(\sigma\)</span>-algebra contains far more than rectangles. For example, <span class="math display">\[
+\{(x,y)\in\mathbb R^2:x&lt;y\}
+=\bigcup_{q\in\mathbb Q}(-\infty,q)\times(q,\infty),
+\]</span> and hence is Borel measurable. Countability is essential here: an arbitrary union of measurable rectangles need not be measurable merely by the <span class="math inline">\(\sigma\)</span>-algebra axioms.</p>
+<p>The equality <span class="math inline">\(\mathcal B(X\times Y)=\mathcal B(X)\otimes\mathcal B(Y)\)</span> is automatic for Euclidean spaces and, more generally, for second-countable topological spaces. Without countability assumptions it can fail: the product <span class="math inline">\(\sigma\)</span>-algebra is generated by measurable rectangles, whereas the Borel <span class="math inline">\(\sigma\)</span>-algebra of the product topology is generated by all open subsets of <span class="math inline">\(X\times Y\)</span>. The Euclidean identity should therefore be used as a theorem tied to the topology, not as part of the abstract definition.</p>
+<section id="sections" class="level3" data-number="20.1.1">
+<h3 data-number="20.1.1" class="anchored" data-anchor-id="sections"><span class="header-section-number">20.1.1</span> Sections</h3>
+<p>For <span class="math inline">\(E\subseteq X\times Y\)</span>, define its sections by <span class="math display">\[
+E_x=\{y\in Y:(x,y)\in E\},
+\qquad
+E^y=\{x\in X:(x,y)\in E\}.
+\]</span> If <span class="math inline">\(E\in\mathcal F\otimes\mathcal G\)</span>, then <span class="math inline">\(E_x\in\mathcal G\)</span> for every <span class="math inline">\(x\)</span> and <span class="math inline">\(E^y\in\mathcal F\)</span> for every <span class="math inline">\(y\)</span>. To see this, fix <span class="math inline">\(x\)</span> and collect all <span class="math inline">\(E\)</span> whose section <span class="math inline">\(E_x\)</span> lies in <span class="math inline">\(\mathcal G\)</span>. This collection is a <span class="math inline">\(\sigma\)</span>-algebra containing every measurable rectangle, since <span class="math inline">\((A\times B)_x\)</span> is either <span class="math inline">\(B\)</span> or <span class="math inline">\(\varnothing\)</span>. It therefore contains <span class="math inline">\(\mathcal F\otimes\mathcal G\)</span>; the other assertion is symmetric.</p>
+<p>Functions also have sections. If <span class="math inline">\(f:X\times Y\to[-\infty,\infty]\)</span> is product-measurable, then <span class="math inline">\(y\mapsto f(x,y)\)</span> is <span class="math inline">\(\mathcal G\)</span>-measurable for every fixed <span class="math inline">\(x\)</span>, and <span class="math inline">\(x\mapsto f(x,y)\)</span> is <span class="math inline">\(\mathcal F\)</span>-measurable for every fixed <span class="math inline">\(y\)</span>. For instance, <span class="math display">\[
+\{y:f(x,y)&gt;a\}=\{(x',y):f(x',y)&gt;a\}_x,
+\]</span> which is measurable by the set-section result. ⚠️ Separate measurability, however, does not imply product measurability in complete generality. Fubini–Tonelli begins with product measurability, not merely measurability of every one-variable section.</p>
+<p>For <span class="math inline">\(\sigma\)</span>-finite <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\nu\)</span>, the section functions <span class="math display">\[
+x\longmapsto \nu(E_x),
+\qquad
+y\longmapsto \mu(E^y)
+\]</span> are measurable, and <span class="math display">\[
+(\mu\otimes\nu)(E)
+=\int_X\nu(E_x)\,d\mu(x)
+=\int_Y\mu(E^y)\,d\nu(y).
+\]</span> This is the indicator-function case of Tonelli’s theorem below. It gives a geometric reading of product measure: measure each vertical or horizontal slice and then integrate the slice sizes.</p>
+<div id="exm-III-4-triangular-region" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20.1 (Slicing a triangular region)</strong></span> Let <span class="math display">\[
+T=\{(x,y)\in[0,1]^2:0\leq y\leq x\}.
+\]</span> Its vertical section is <span class="math inline">\(T_x=[0,x]\)</span>, while its horizontal section is <span class="math inline">\(T^y=[y,1]\)</span>. Therefore <span class="math display">\[
+\lambda^2(T)=\int_0^1\lambda(T_x)\,dx
+=\int_0^1x\,dx=\frac12,
+\]</span> and slicing in the other direction gives the same value, <span class="math display">\[
+\lambda^2(T)=\int_0^1\lambda(T^y)\,dy
+=\int_0^1(1-y)\,dy=\frac12.
+\]</span> This computation is elementary, but its validity for arbitrary product-measurable sets is a measure-theoretic conclusion.</p>
+</div>
+</section>
+<section id="construction-and-uniqueness" class="level3" data-number="20.1.2">
+<h3 data-number="20.1.2" class="anchored" data-anchor-id="construction-and-uniqueness"><span class="header-section-number">20.1.2</span> Construction and uniqueness</h3>
+<p>On finite disjoint unions of measurable rectangles, assign the sum of the products <span class="math inline">\(\mu(A)\nu(B)\)</span>. Refining two rectangular representations by all pairwise intersections shows that this assignment is well defined. The Carathéodory extension theorem (<a href="01-sigma-algebras-measures-caratheodory.html#thm-caratheodory-extension" class="quarto-xref">Theorem&nbsp;<span>17.2</span></a>) then extends it to a measure on the generated <span class="math inline">\(\sigma\)</span>-algebra. Under <span class="math inline">\(\sigma\)</span>-finiteness, cover <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> by sets of finite measure and apply uniqueness on each finite-measure product piece. This proves the existence and uniqueness asserted in <a href="#def-product-measure" class="quarto-xref">Definition&nbsp;<span>20.1</span></a>.</p>
+<p>The <span class="math inline">\(\sigma\)</span>-finiteness condition is not cosmetic. A product measure can be constructed more generally, but uniqueness from its values on rectangles can fail without an appropriate finiteness hypothesis. All probability measures, Lebesgue measure, and counting measure on a countable set are <span class="math inline">\(\sigma\)</span>-finite.</p>
+<p>Null sets in products deserve one qualification. If <span class="math inline">\(N\in\mathcal F\)</span> has <span class="math inline">\(\mu(N)=0\)</span> and <span class="math inline">\(B\in\mathcal G\)</span>, then <span class="math inline">\((\mu\otimes\nu)(N\times B)=0\)</span> whenever <span class="math inline">\(\nu(B)&lt;\infty\)</span>; <span class="math inline">\(\sigma\)</span>-finiteness then gives <span class="math inline">\((\mu\otimes\nu)(N\times Y)=0\)</span> by a countable cover of <span class="math inline">\(Y\)</span>. This is one place where the convention <span class="math inline">\(0\cdot\infty=0\)</span> in product-measure calculations is backed by the construction rather than ordinary extended-real arithmetic.</p>
+<p>Even when both factor measures are complete, the measure on the uncompleted product <span class="math inline">\(\sigma\)</span>-algebra need not be complete. For Lebesgue measure this distinction is usually suppressed by passing from <span class="math inline">\(\mathcal B(\mathbb R^n)\)</span> to its Lebesgue completion. Fubini–Tonelli remains valid on the completion after choosing a product-measurable representative of each completed-measurable function. The practical rule is to state which <span class="math inline">\(\sigma\)</span>-algebra is in use when completion matters; altering a function on a product-null set does not alter its integral, although, as noted below, it can alter individual exceptional sections.</p>
+</section>
+</section>
+<section id="sec-III-4-2" class="level2 page-columns page-full" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="sec-III-4-2"><span class="header-section-number">20.2</span> Fubini–Tonelli</h2>
+<p>The section formula extends from indicators to nonnegative functions and then to integrable signed functions. The two extensions have different hypotheses and should be distinguished.</p>
+<div id="thm-fubini-tonelli" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 20.1 (Fubini–Tonelli theorem)</strong></span> Let <span class="math inline">\((X,\mathcal F,\mu)\)</span> and <span class="math inline">\((Y,\mathcal G,\nu)\)</span> be <span class="math inline">\(\sigma\)</span>-finite measure spaces, and let <span class="math inline">\(f:X\times Y\to[-\infty,\infty]\)</span> be <span class="math inline">\(\mathcal F\otimes\mathcal G\)</span>-measurable.</p>
+<ol type="1">
+<li><p><strong>Tonelli.</strong> If <span class="math inline">\(f\geq0\)</span>, then <span class="math inline">\(x\mapsto\int_Y f(x,y)\,d\nu(y)\)</span> and <span class="math inline">\(y\mapsto\int_X f(x,y)\,d\mu(x)\)</span> are measurable, and <span class="math display">\[
+\int_{X\times Y}f\,d(\mu\otimes\nu)
+=\int_X\!\left(\int_Y f(x,y)\,d\nu(y)\right)d\mu(x)
+=\int_Y\!\left(\int_X f(x,y)\,d\mu(x)\right)d\nu(y).
+\]</span> The common value may be <span class="math inline">\(+\infty\)</span>.</p></li>
+<li><p><strong>Fubini.</strong> If <span class="math inline">\(f\)</span> is integrable, meaning <span class="math display">\[
+\int_{X\times Y}|f|\,d(\mu\otimes\nu)&lt;\infty,
+\]</span> then <span class="math inline">\(f(x,\cdot)\)</span> and <span class="math inline">\(f(\cdot,y)\)</span> are integrable for almost every <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, respectively. After assigning arbitrary finite values on the exceptional null sets, both iterated integrals are finite and equal to <span class="math inline">\(\int_{X\times Y}f\,d(\mu\otimes\nu)\)</span>.</p></li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(f=\mathbf 1_{A\times B}\)</span>, all three integrals equal <span class="math inline">\(\mu(A)\nu(B)\)</span> by <a href="#def-product-measure" class="quarto-xref">Definition&nbsp;<span>20.1</span></a>. Linearity gives the result for nonnegative simple functions, and monotone approximation together with the monotone convergence theorem (<a href="03-convergence-theorems-mct-fatou-dct.html#thm-mct" class="quarto-xref">Theorem&nbsp;<span>19.1</span></a>) gives Tonelli’s theorem. Apply Tonelli to <span class="math inline">\(f^+\)</span> and <span class="math inline">\(f^-\)</span> when <span class="math inline">\(f\in L^1(\mu\otimes\nu)\)</span>; both have finite integral, so their iterated integrals can be subtracted. This gives Fubini’s theorem and the almost-everywhere integrability of the sections.</p>
+</div>
+<p>Tonelli is both a theorem and a diagnostic. If <span class="math inline">\(f\)</span> is signed, compute either iterated integral of <span class="math inline">\(|f|\)</span>. A finite value proves absolute integrability and licenses an exchange of order by Fubini. An infinite value means that Fubini does not apply; the original iterated integrals may still exist, but their equality is no longer guaranteed.</p>
+<div id="exm-III-4-exceptional-section" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20.2 (An exceptional section)</strong></span> ⚠️ The almost-everywhere clause in Fubini cannot generally be strengthened to every section. An integrable function is an equivalence class up to a product-null set, and such a set may contain an exceptional vertical section of positive or even infinite <span class="math inline">\(\nu\)</span>-measure. If <span class="math inline">\(f=\mathbf 1_{\{x_0\}\times Y}\)</span>, <span class="math inline">\(\mu(\{x_0\})=0\)</span>, and <span class="math inline">\(\nu(Y)=\infty\)</span>, then <span class="math inline">\(f=0\)</span> almost everywhere on the product but <span class="math inline">\(f(x_0,\cdot)\)</span> is not integrable. The outer integral ignores this single exceptional <span class="math inline">\(x_0\)</span>. Thus one may redefine the inner integral on an outer null set, but one may not silently assert sectionwise integrability everywhere.</p>
+</div>
+<section id="a-practical-order-of-use" class="level3 page-columns page-full" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="a-practical-order-of-use"><span class="header-section-number">20.2.1</span> A practical order of use</h3>
+<p>For <span class="math inline">\(f\geq0\)</span>, apply Tonelli directly. Measurability and equality of the iterated integrals follow, regardless of whether the answer is finite. For signed or complex-valued <span class="math inline">\(f\)</span>, first apply Tonelli to <span class="math inline">\(|f|\)</span>. If one iterated integral of <span class="math inline">\(|f|\)</span> is finite, then all absolute integrals are finite and Fubini applies to <span class="math inline">\(f\)</span>. This order avoids assuming the very exchange that must be justified.</p>
+
+<div class="no-row-height column-margin column-container"><div id="exm-tail-integral-moments" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20.3 (📊 Tail integrals and moments)</strong></span> For a nonnegative random variable <span class="math inline">\(X\)</span>, the layer-cake identity and Tonelli give <span class="math display">\[
+E[X]=\int_0^\infty P(X&gt;t)\,dt,
+\]</span> with both sides allowed to equal <span class="math inline">\(+\infty\)</span>. More generally, for <span class="math inline">\(p&gt;0\)</span>, <span class="math display">\[
+E[X^p]=p\int_0^\infty t^{p-1}P(X&gt;t)\,dt.
+\]</span> Thus moments can be read directly from the decay of the survival probability; for instance, an exponential tail <span class="math inline">\(P(X&gt;t)=e^{-\lambda t}\)</span> gives <span class="math inline">\(E[X]=1/\lambda\)</span>.</p>
+</div></div><div id="exm-III-4-tensor-product-integral" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20.4 (Integrating a tensor-product function)</strong></span> Fubini can also establish integrability before evaluating the desired integral. If measurable functions <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> satisfy <span class="math inline">\(a\in L^1(\mu)\)</span> and <span class="math inline">\(b\in L^1(\nu)\)</span>, then <span class="math inline">\(f(x,y)=a(x)b(y)\)</span> obeys <span class="math display">\[
+\int_{X\times Y}|a(x)b(y)|\,d(\mu\otimes\nu)
+=\|a\|_{L^1(\mu)}\|b\|_{L^1(\nu)}&lt;\infty.
+\]</span> Fubini therefore yields <span class="math display">\[
+\int_{X\times Y}a(x)b(y)\,d(\mu\otimes\nu)
+=\left(\int_Xa\,d\mu\right)
+\left(\int_Yb\,d\nu\right).
+\]</span> The rectangle identity for measures is thus the indicator case of a factorization valid for all integrable tensor-product functions.</p>
+</div>
+<p>For a measurable set <span class="math inline">\(E\)</span>, applying Tonelli to <span class="math inline">\(\mathbf 1_E\)</span> yields a useful null-set criterion: <span class="math display">\[
+(\mu\otimes\nu)(E)=0
+\quad\Longleftrightarrow\quad
+\nu(E_x)=0\text{ for }\mu\text{-almost every }x.
+\]</span> The symmetric criterion using <span class="math inline">\(E^y\)</span> also holds. The qualification “almost every” is sharp. A product-null set may have non-null sections at exceptional coordinates, but it cannot have non-null sections on a set of positive outer measure. This criterion is frequently the cleanest way to pass an almost-everywhere assertion between a product space and its one-coordinate slices.</p>
+<div id="exm-III-4-fubini-order-failure" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20.5 (Reversing conditionally convergent iterated integrals)</strong></span> The distinction is visible for <span class="math display">\[
+f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2},
+\qquad (x,y)\in(0,1]^2.
+\]</span> Since <span class="math display">\[
+\frac{\partial}{\partial y}\frac{y}{x^2+y^2}
+=\frac{x^2-y^2}{(x^2+y^2)^2},
+\]</span> integration in <span class="math inline">\(y\)</span> first yields <span class="math display">\[
+\int_0^1 f(x,y)\,dy=\frac{1}{1+x^2},
+\qquad
+\int_0^1\!\int_0^1 f(x,y)\,dy\,dx=\frac{\pi}{4}.
+\]</span> Antisymmetry, <span class="math inline">\(f(y,x)=-f(x,y)\)</span>, gives the reversed iterated integral <span class="math inline">\(-\pi/4\)</span>. There is no contradiction: <span class="math inline">\(|f|\)</span> is not integrable near <span class="math inline">\((0,0)\)</span>, and the positive and negative parts both have infinite integral. The putative double integral would require the undefined subtraction <span class="math inline">\(\infty-\infty\)</span>.</p>
+</div>
+<p>Counting measure turns integrals into sums. Thus Tonelli also permits the order of two nonnegative series to be exchanged, while Fubini permits the order of an absolutely summable double series to be exchanged. The same principle governs interchange of a sum and an integral: regard the sum as integration over <span class="math inline">\(\mathbb N\)</span> with counting measure.</p>
+<p>As a concrete form, if <span class="math inline">\(f_n\geq0\)</span> are measurable on <span class="math inline">\(X\)</span>, then Tonelli gives <span class="math display">\[
+\int_X\sum_{n=1}^{\infty}f_n(x)\,d\mu(x)
+=\sum_{n=1}^{\infty}\int_Xf_n(x)\,d\mu(x),
+\]</span> with equality allowed at <span class="math inline">\(+\infty\)</span>. For signed <span class="math inline">\(f_n\)</span>, the same equality follows from Fubini provided <span class="math display">\[
+\sum_{n=1}^{\infty}\int_X|f_n|\,d\mu&lt;\infty.
+\]</span> This formulation unifies the monotone interchange for nonnegative terms and the absolutely convergent interchange for signed terms.</p>
+</section>
+</section>
+<section id="sec-III-4-3" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="sec-III-4-3"><span class="header-section-number">20.3</span> Convolution of densities</h2>
+<p>Convolution is the integral operation induced by addition on a product space.</p>
+<div id="def-convolution" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 20.2 (Convolution)</strong></span> For measurable functions <span class="math inline">\(f,g:\mathbb R\to[0,\infty]\)</span>, their <strong>convolution</strong> is <span class="math display">\[
+(f*g)(z)=\int_{\mathbb R}f(x)g(z-x)\,dx,
+\]</span> whenever the integral is defined. The same definition applies to <span class="math inline">\(f,g\in L^1(\lambda)\)</span>, in which case <span class="math inline">\(f*g\)</span> is defined for almost every <span class="math inline">\(z\)</span>, belongs to <span class="math inline">\(L^1(\lambda)\)</span>, and satisfies <span class="math display">\[
+\|f*g\|_1\leq\|f\|_1\|g\|_1.
+\]</span></p>
+</div>
+<p>The <span class="math inline">\(L^1\)</span> bound follows immediately from Tonelli and translation invariance of Lebesgue measure: <span class="math display">\[
+\begin{aligned}
+\int_{\mathbb R}|(f*g)(z)|\,dz
+&amp;\leq\int_{\mathbb R}\int_{\mathbb R}|f(x)|\,|g(z-x)|\,dx\,dz\\
+&amp;=\int_{\mathbb R}|f(x)|
+\left(\int_{\mathbb R}|g(z-x)|\,dz\right)dx\\
+&amp;=\|f\|_1\|g\|_1.
+\end{aligned}
+\]</span> Changes of variables show that convolution is commutative, <span class="math inline">\(f*g=g*f\)</span>. Fubini shows that it is associative for <span class="math inline">\(L^1\)</span> functions: <span class="math inline">\((f*g)*h=f*(g*h)\)</span> almost everywhere. It is also bilinear wherever the relevant integrals exist.</p>
+<p>Translation interacts simply with convolution. Writing <span class="math inline">\((\tau_a f)(x)=f(x-a)\)</span>, direct substitution gives <span class="math display">\[
+(\tau_a f)*g=\tau_a(f*g)=f*(\tau_a g).
+\]</span> If <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> vanish outside sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, respectively, then <span class="math inline">\(f*g\)</span> vanishes outside the Minkowski sum <span class="math display">\[
+A+B=\{a+b:a\in A,\ b\in B\},
+\]</span> up to null-set qualifications for <span class="math inline">\(L^1\)</span> representatives. Indeed, a nonzero integrand requires simultaneously <span class="math inline">\(x\in A\)</span> and <span class="math inline">\(z-x\in B\)</span>, hence <span class="math inline">\(z\in A+B\)</span>. Convolution therefore combines both the values and the locations of two functions.</p>
+<p>If <span class="math inline">\(f\in L^1\)</span> and <span class="math inline">\(g\in L^\infty\)</span>, then the integral defining <span class="math inline">\(f*g\)</span> exists for every <span class="math inline">\(z\)</span> after choosing a bounded representative of <span class="math inline">\(g\)</span>, and <span class="math display">\[
+|(f*g)(z)|\leq\|f\|_1\|g\|_\infty.
+\]</span> This is the simplest instance of the regularizing bounds associated with convolution: averaging translates of one function against another controls the result by norms of the factors.</p>
+<div id="exm-III-4-convolution-sum-density" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20.6 (Density of a sum)</strong></span> Suppose a probability measure on <span class="math inline">\(\mathbb R^2\)</span> has product density <span class="math inline">\(f(x)g(y)\)</span> with respect to <span class="math inline">\(\lambda^2\)</span>, where <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are probability densities. Push this measure forward by the addition map <span class="math inline">\(S(x,y)=x+y\)</span>. For every Borel set <span class="math inline">\(B\)</span>, Tonelli and the substitution <span class="math inline">\(z=x+y\)</span> give <span class="math display">\[
+\begin{aligned}
+S_*(f\lambda\otimes g\lambda)(B)
+&amp;=\int_{\mathbb R^2}\mathbf 1_B(x+y)f(x)g(y)\,dx\,dy\\
+&amp;=\int_{\mathbb R}\int_{\mathbb R}
+\mathbf 1_B(z)f(x)g(z-x)\,dz\,dx\\
+&amp;=\int_B(f*g)(z)\,dz.
+\end{aligned}
+\]</span> Consequently, the sum of two independent real random variables with densities <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> has density <span class="math inline">\(f*g\)</span>. Nonnegativity also verifies directly that <span class="math inline">\(f*g\)</span> is a density: <span class="math display">\[
+\int_{\mathbb R}(f*g)(z)\,dz
+=\left(\int_{\mathbb R}f\,d\lambda\right)
+\left(\int_{\mathbb R}g\,d\lambda\right)=1.
+\]</span></p>
+</div>
+<p>The same construction applies to finite measures. If <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\nu\)</span> are finite Borel measures on <span class="math inline">\(\mathbb R\)</span>, their convolution is <span class="math display">\[
+\mu*\nu=S_*(\mu\otimes\nu),
+\]</span> or equivalently <span class="math display">\[
+(\mu*\nu)(B)=\int_{\mathbb R}\int_{\mathbb R}
+\mathbf 1_B(x+y)\,d\mu(x)\,d\nu(y).
+\]</span> The density formula in <a href="#def-convolution" class="quarto-xref">Definition&nbsp;<span>20.2</span></a> is therefore not an isolated calculus identity: it is the density-level expression of product measure followed by push-forward under addition.</p>
+<p>Associativity of measure convolution now follows with almost no calculation. On <span class="math inline">\(\mathbb R^3\)</span>, both <span class="math inline">\((\mu*\nu)*\rho\)</span> and <span class="math inline">\(\mu*(\nu*\rho)\)</span> are the push-forward of <span class="math inline">\(\mu\otimes\nu\otimes\rho\)</span> under <span class="math inline">\((x,y,z)\mapsto x+y+z\)</span>. Commutativity similarly follows by interchanging the two coordinates before applying addition. Product measures, push-forwards, and composition encode the algebraic laws.</p>
+</section>
+<section id="sec-III-4-4" class="level2 page-columns page-full" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="sec-III-4-4"><span class="header-section-number">20.4</span> Push-forward measures</h2>
+<p>A measurable map transports mass from its domain to its codomain by measuring target sets through their preimages.</p>
+<div id="def-pushforward" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 20.3 (Push-forward measure)</strong></span> Let <span class="math inline">\(f:(X,\mathcal F)\to(Y,\mathcal G)\)</span> be measurable and let <span class="math inline">\(\mu\)</span> be a measure on <span class="math inline">\((X,\mathcal F)\)</span>. The <strong>push-forward</strong> of <span class="math inline">\(\mu\)</span> by <span class="math inline">\(f\)</span> is the measure <span class="math inline">\(f_*\mu\)</span> on <span class="math inline">\((Y,\mathcal G)\)</span> defined by <span class="math display">\[
+(f_*\mu)(B)=\mu(f^{-1}(B)),
+\qquad B\in\mathcal G.
+\]</span> It is also denoted <span class="math inline">\(\mu\circ f^{-1}\)</span>.</p>
+</div>
+<p>Here <span class="math inline">\(f^{-1}(B)\)</span> denotes a preimage, not the value of an inverse function; <span class="math inline">\(f\)</span> need not be one-to-one or onto. Since preimages preserve complements, countable unions, and disjointness, <span class="math inline">\(f_*\mu\)</span> inherits countable additivity from <span class="math inline">\(\mu\)</span>. Moreover, <span class="math display">\[
+(f_*\mu)(Y)=\mu(X),
+\]</span> so push-forward preserves total mass and sends probability measures to probability measures. The law of a random variable is exactly such a push-forward (see <a href="../06-probability/01-probability-spaces-random-variables-expectation.html#def-VI1-law" class="quarto-xref">Definition&nbsp;<span>33.4</span></a>).</p>
+<p>Push-forwards compose in the expected order. If <span class="math inline">\(g:(Y,\mathcal G)\to(Z,\mathcal H)\)</span> is measurable, then <span class="math display">\[
+g_*(f_*\mu)=(g\circ f)_*\mu,
+\]</span> because both sides assign <span class="math inline">\(C\in\mathcal H\)</span> the value <span class="math inline">\(\mu(f^{-1}(g^{-1}(C)))\)</span>. The identity map leaves a measure unchanged.</p>
+<p>Atoms illustrate how a map merges mass. For <span class="math inline">\(y\in Y\)</span>, <span class="math display">\[
+(f_*\mu)(\{y\})=\mu(f^{-1}(\{y\})).
+\]</span> Several atoms in <span class="math inline">\(X\)</span> may therefore combine into one atom in <span class="math inline">\(Y\)</span>, and a non-atomic measure may acquire an atom when a set of positive measure is collapsed to a point. Conversely, when <span class="math inline">\(f\)</span> is a measurable bijection with measurable inverse, no such merging occurs: <span class="math inline">\(f^{-1}_*(f_*\mu)=\mu\)</span>. Push-forward is reversible precisely when the map supplies an appropriate measurable inverse; the definition itself requires none.</p>
+<p>The corresponding integration formula is <span class="math display">\[
+\int_Y h(y)\,d(f_*\mu)(y)
+=\int_X h(f(x))\,d\mu(x),
+\]</span> for every measurable <span class="math inline">\(h:Y\to[0,\infty]\)</span>, and also for every measurable <span class="math inline">\(h\)</span> integrable with respect to <span class="math inline">\(f_*\mu\)</span>. For <span class="math inline">\(h=\mathbf 1_B\)</span> this is exactly <a href="#def-pushforward" class="quarto-xref">Definition&nbsp;<span>20.3</span></a>. Linearity, approximation by simple functions, and monotone convergence then prove the nonnegative case; positive and negative parts give the integrable case.</p>
+<p>This identity also characterizes the push-forward. If a measure <span class="math inline">\(\eta\)</span> on <span class="math inline">\((Y,\mathcal G)\)</span> satisfies <span class="math display">\[
+\int_Yh\,d\eta=\int_Xh\circ f\,d\mu
+\]</span> for all nonnegative measurable <span class="math inline">\(h\)</span>, choose <span class="math inline">\(h=\mathbf 1_B\)</span> to obtain <span class="math inline">\(\eta(B)=\mu(f^{-1}(B))\)</span>. Thus the set-based definition and the integration rule contain exactly the same information.</p>
+<p>Absolute continuity is preserved under a common push-forward: if <span class="math inline">\(\mu\ll\nu\)</span> on <span class="math inline">\(X\)</span>, then <span class="math inline">\(f_*\mu\ll f_*\nu\)</span> on <span class="math inline">\(Y\)</span>. Indeed, <span class="math inline">\((f_*\nu)(B)=0\)</span> implies <span class="math inline">\(\nu(f^{-1}(B))=0\)</span>, hence <span class="math inline">\(\mu(f^{-1}(B))=0\)</span>. By contrast, a push-forward need not preserve densities relative to a fixed reference measure on the target. A constant map sends every finite measure to a point mass, which is singular with respect to Lebesgue measure. The abstract push-forward definition remains valid whether or not a density exists.</p>
+<div id="exm-III-4-affine-pushforward" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20.7 (Push-forward under an affine map)</strong></span> For an affine map <span class="math inline">\(f(x)=ax+b\)</span> on <span class="math inline">\(\mathbb R\)</span> with <span class="math inline">\(a\neq0\)</span>, if <span class="math inline">\(\mu\)</span> has Lebesgue density <span class="math inline">\(p\)</span>, then <span class="math inline">\(f_*\mu\)</span> has density <span class="math display">\[
+q(y)=\frac1{|a|}p\left(\frac{y-b}{a}\right).
+\]</span> Indeed, integrating a nonnegative test function <span class="math inline">\(h\)</span> against the proposed density and substituting <span class="math inline">\(y=ax+b\)</span> gives <span class="math display">\[
+\int_{\mathbb R}h(y)q(y)\,dy
+=\int_{\mathbb R}h(ax+b)p(x)\,dx,
+\]</span> which is exactly the push-forward integration identity. The familiar Jacobian factor is therefore a density representation of push-forward, not part of its abstract definition.</p>
+</div>
+<p>If <span class="math inline">\(X:(\Omega,\mathcal A,P)\to(S,\mathcal S)\)</span> is a random element, its law is the push-forward <span class="math inline">\(P_X=X_*P\)</span>. Thus, for nonnegative or integrable <span class="math inline">\(h\)</span>, <span class="math display">\[
+E[h(X)]=\int_S h(x)\,dP_X(x).
+\]</span> If <span class="math inline">\(Y=g(X)\)</span>, composition gives <span class="math inline">\(P_Y=g_*P_X\)</span>. Marginalization has the same form: if <span class="math inline">\(P_{X,Y}\)</span> is a measure on a product space, then its first marginal is <span class="math inline">\((\pi_X)_*P_{X,Y}\)</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div id="exm-probability-integral-transform" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20.8 (📊 Push-forward and the probability integral transform)</strong></span> Let <span class="math inline">\(X\)</span> have a continuous distribution function <span class="math inline">\(F\)</span>. The probability integral transform is the push-forward identity <span class="math display">\[
+F_*P_X=\lambda|_{[0,1]},
+\qquad U=F(X)\sim\operatorname{Unif}(0,1).
+\]</span> Indeed, for <span class="math inline">\(q(u)=\inf\{x:F(x)\geq u\}\)</span>, continuity gives <span class="math inline">\(F(q(u))=u\)</span>; intervals on which <span class="math inline">\(F\)</span> is constant carry no <span class="math inline">\(P_X\)</span>-mass, so <span class="math display">\[
+P(F(X)\leq u)=P(X\leq q(u))=F(q(u))=u.
+\]</span> Thus transporting the law of <span class="math inline">\(X\)</span> through its own continuous distribution function produces the uniform law.</p>
+</div></div><div id="exm-III-4-square-pushforward" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20.9 (Push-forward under the squaring map)</strong></span> Let <span class="math inline">\(f:[-1,1]\to[0,1]\)</span> be <span class="math inline">\(f(x)=x^2\)</span> and let <span class="math inline">\(\mu=\tfrac12\lambda|_{[-1,1]}\)</span>. For <span class="math inline">\(0\leq t\leq1\)</span>, <span class="math display">\[
+(f_*\mu)([0,t])
+=\mu([ -\sqrt t,\sqrt t])=\sqrt t.
+\]</span> Hence the transported measure has distribution function <span class="math inline">\(t\mapsto\sqrt t\)</span> on <span class="math inline">\([0,1]\)</span> and density <span class="math inline">\(1/(2\sqrt t)\)</span> on <span class="math inline">\((0,1)\)</span>. The two-to-one nature of <span class="math inline">\(f\)</span> causes no difficulty: the definition measures the full preimage automatically.</p>
+</div>
+<p>Product measures and push-forwards are complementary constructions. A product measure combines measures on coordinate spaces; a push-forward transports the resulting measure through a measurable map. Fubini–Tonelli makes integration over the product operational, and convolution is the special case obtained by transporting a product measure through addition.</p>
+<p>Together, these operations reduce multivariable integration to one-variable integrals while keeping the underlying measurable spaces and transported measures explicit.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="pagination-link" aria-label="Convergence Theorems: MCT, Fatou, and Dominated Convergence">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="pagination-link" aria-label="Radon–Nikodym and Change of Variables for Measures">
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

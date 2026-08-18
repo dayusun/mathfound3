@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>44&nbsp; First-Order Methods and Coordinate Descent – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html">Part VII — Convex Analysis and Optimization 🔭</a></li><li class="breadcrumb-item"><a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-VII-4-1" id="toc-sec-VII-4-1" class="nav-link active" data-scroll-target="#sec-VII-4-1"><span class="header-section-number">44.1</span> Gradient descent</a></li>
+  <li><a href="#sec-VII-4-2" id="toc-sec-VII-4-2" class="nav-link" data-scroll-target="#sec-VII-4-2"><span class="header-section-number">44.2</span> Newton’s method</a></li>
+  <li><a href="#sec-VII-4-3" id="toc-sec-VII-4-3" class="nav-link" data-scroll-target="#sec-VII-4-3"><span class="header-section-number">44.3</span> Proximal-gradient methods</a></li>
+  <li><a href="#sec-VII-4-4" id="toc-sec-VII-4-4" class="nav-link" data-scroll-target="#sec-VII-4-4"><span class="header-section-number">44.4</span> Projected gradient</a></li>
+  <li><a href="#sec-VII-4-5" id="toc-sec-VII-4-5" class="nav-link" data-scroll-target="#sec-VII-4-5"><span class="header-section-number">44.5</span> Stochastic gradient descent</a></li>
+  <li><a href="#sec-VII-4-6" id="toc-sec-VII-4-6" class="nav-link" data-scroll-target="#sec-VII-4-6"><span class="header-section-number">44.6</span> Coordinate descent</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html">Part VII — Convex Analysis and Optimization 🔭</a></li><li class="breadcrumb-item"><a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-VII-4" class="quarto-section-identifier"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-VII-4-1" class="level2" data-number="44.1">
+<h2 data-number="44.1" class="anchored" data-anchor-id="sec-VII-4-1"><span class="header-section-number">44.1</span> Gradient descent</h2>
+<p>For a differentiable objective, the gradient supplies the direction of greatest local increase, so its negative supplies the canonical descent direction.</p>
+<p><a href="#fig-gradient-descent" class="quarto-xref">Figure&nbsp;<span>44.1</span></a> illustrates the zigzag behavior that motivates step-size control and preconditioning.</p>
+<div id="fig-gradient-descent" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gradient-descent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/gradient-descent.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gradient-descent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;44.1: Gradient descent on an elongated quadratic: steps zigzag across the narrow valley.
+</figcaption>
+</figure>
+</div>
+<div id="def-gradient-descent" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.1 (Gradient descent)</strong></span> Let <span class="math inline">\(f:\mathbb R^d\to\mathbb R\)</span> be differentiable. Given <span class="math inline">\(x_0\in\mathbb R^d\)</span> and step sizes <span class="math inline">\(\eta_k&gt;0\)</span>, <strong>gradient descent</strong> generates <span class="math display">\[
+x_{k+1}=x_k-\eta_k\nabla f(x_k),\qquad k=0,1,\ldots.
+\]</span> A constant-step method has <span class="math inline">\(\eta_k=\eta\)</span>; a line-search method chooses <span class="math inline">\(\eta_k\)</span> from information obtained at iteration <span class="math inline">\(k\)</span>.</p>
+</div>
+<p>The iteration is the fixed-point scheme <span class="math inline">\(x_{k+1}=T(x_k)\)</span> for <span class="math inline">\(T=I-\eta\nabla f\)</span>. Thus <a href="../02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html#thm-banach-fixed-point" class="quarto-xref">Theorem&nbsp;<span>15.5</span></a> applies directly: a minimizer <span class="math inline">\(x^*\)</span> of a differentiable convex function satisfies <span class="math inline">\(\nabla f(x^*)=0\)</span> and hence <span class="math inline">\(T(x^*)=x^*\)</span>. Convexity is essential for interpreting this fixed point globally. Without it, a zero of the gradient may instead be a local maximum or a saddle point.</p>
+<p>The basic regularity condition controls how rapidly the local slope changes.</p>
+<div id="def-VII4-Lipschitz-gradient" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.2 (Lipschitz gradient)</strong></span> The gradient is <span class="math inline">\(L\)</span>-Lipschitz if <span class="math display">\[
+\|\nabla f(x)-\nabla f(y)\|\leq L\|x-y\|
+\]</span> for all <span class="math inline">\(x,y\)</span>.</p>
+</div>
+<p>If <span class="math inline">\(f\)</span> is twice continuously differentiable, the bound <span class="math inline">\(\nabla^2f(x)\preceq LI\)</span> for all <span class="math inline">\(x\)</span> implies this condition. Integration along the segment from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> gives the descent lemma <span class="math display">\[
+f(y)\leq f(x)+\langle\nabla f(x),y-x\rangle+\frac L2\|y-x\|^2.
+\]</span> Substitution of <span class="math inline">\(y=x-\eta\nabla f(x)\)</span> yields <span class="math display">\[
+f(x-\eta\nabla f(x))
+\leq f(x)-\eta\left(1-\frac{L\eta}{2}\right)\|\nabla f(x)\|^2.
+\]</span> Consequently every nonstationary step decreases the objective when <span class="math inline">\(0&lt;\eta&lt;2/L\)</span>; the conventional choice <span class="math inline">\(\eta=1/L\)</span> minimizes the quadratic upper model in the descent lemma.</p>
+<p>When <span class="math inline">\(L\)</span> is unavailable, backtracking recovers a suitable scale from function values.</p>
+<div id="def-VII4-backtracking-line-search" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.3 (Backtracking line search)</strong></span> Fix <span class="math inline">\(0&lt;c&lt;1\)</span> and <span class="math inline">\(0&lt;\rho&lt;1\)</span>, start from a trial step <span class="math inline">\(\bar\eta&gt;0\)</span>, and repeatedly replace <span class="math inline">\(\eta\)</span> by <span class="math inline">\(\rho\eta\)</span> until the Armijo inequality <span class="math display">\[
+f(x_k-\eta\nabla f(x_k))
+\leq f(x_k)-c\eta\|\nabla f(x_k)\|^2
+\]</span> holds.</p>
+</div>
+<p>The descent lemma guarantees termination whenever <span class="math inline">\(\eta\leq2(1-c)/L\)</span>. Backtracking therefore does not require prior knowledge of <span class="math inline">\(L\)</span>, although it adds objective evaluations. A line search controls global behavior; it does not change the stationary points of the iteration.</p>
+<div id="thm-gd-convergence" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 44.1 (Convergence of gradient descent)</strong></span> Let <span class="math inline">\(f:\mathbb R^d\to\mathbb R\)</span> be convex with an <span class="math inline">\(L\)</span>-Lipschitz gradient, let <span class="math inline">\(x^*\)</span> be a minimizer, and run gradient descent with <span class="math inline">\(\eta=1/L\)</span>. Then, for <span class="math inline">\(k\geq1\)</span>, <span class="math display">\[
+f(x_k)-f(x^*)\leq \frac{L\|x_0-x^*\|^2}{2k}.
+\]</span> If, in addition, <span class="math inline">\(f\)</span> is <span class="math inline">\(\mu\)</span>-strongly convex, then <span class="math inline">\(x^*\)</span> is unique and <span class="math display">\[
+\|x_k-x^*\|^2\leq \left(1-\frac{\mu}{L}\right)^k\|x_0-x^*\|^2.
+\]</span> Thus smooth convex objectives have an <span class="math inline">\(O(k^{-1})\)</span> objective-gap bound, whereas smooth strongly convex objectives have geometric convergence.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The descent lemma and convexity imply <span class="math display">\[
+f(x_{k+1})-f(x^*)\leq \frac L2\bigl(\|x_k-x^*\|^2-\|x_{k+1}-x^*\|^2\bigr).
+\]</span> Summing from <span class="math inline">\(0\)</span> to <span class="math inline">\(k-1\)</span>, then using monotonicity of <span class="math inline">\(f(x_j)\)</span>, gives the first bound. Strong convexity makes <span class="math inline">\(I-L^{-1}\nabla f\)</span> contract toward <span class="math inline">\(x^*\)</span> in squared norm by the factor <span class="math inline">\(1-\mu/L\)</span>, and iteration gives the second bound.</p>
+</div>
+<div id="exm-VII4-quadratic-gradient-descent" class="theorem example">
+<p><span class="theorem-title"><strong>Example 44.1 (Step size for a quadratic)</strong></span> For the quadratic <span class="math inline">\(f(x)=x^2\)</span>, the update is <span class="math inline">\(x_{k+1}=(1-2\eta)x_k\)</span>. With <span class="math inline">\(\eta=0.3\)</span>, the iterates <span class="math inline">\(1,0.4,0.16,0.064,\ldots\)</span> converge geometrically. With <span class="math inline">\(\eta=1\)</span>, they alternate between <span class="math inline">\(1\)</span> and <span class="math inline">\(-1\)</span>, and with <span class="math inline">\(\eta&gt;1\)</span> their magnitudes increase. Here <span class="math inline">\(L=2\)</span>, so this elementary calculation displays the general step-size restriction exactly.</p>
+</div>
+<div id="exm-VII4-conditioned-quadratic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 44.2 (Conditioning of quadratic gradient descent)</strong></span> For a positive-definite quadratic <span class="math display">\[
+f(x)=\frac12x^TAx-b^Tx,
+\]</span> the error <span class="math inline">\(e_k=x_k-x^*\)</span> obeys <span class="math inline">\(e_{k+1}=(I-\eta A)e_k\)</span>. In an orthonormal eigenbasis of <span class="math inline">\(A\)</span>, each component is multiplied by <span class="math inline">\(1-\eta\lambda_i\)</span>. With <span class="math inline">\(\eta=1/\lambda_{\max}(A)\)</span>, the slowest factor is <span class="math inline">\(1-1/\kappa\)</span>, where <span class="math inline">\(\kappa=\lambda_{\max}(A)/\lambda_{\min}(A)\)</span>. Large condition numbers therefore produce the familiar zig-zagging through elongated level sets. Acceleration methods add a momentum term and improve the optimal smooth-convex objective rate to <span class="math inline">\(O(k^{-2})\)</span>, but ordinary gradient descent remains the reference iteration against which the later methods are compared.</p>
+</div>
+<p>The gradient norm supplies a natural stopping diagnostic because <span class="math inline">\(\nabla f(x^*)=0\)</span>. For a convex <span class="math inline">\(L\)</span>-smooth function, <span class="math display">\[
+\frac{1}{2L}\|\nabla f(x)\|^2\leq f(x)-f(x^*),
+\]</span> so a large gradient certifies a nontrivial objective gap. This inequality does not reverse without stronger assumptions. If <span class="math inline">\(f\)</span> is <span class="math inline">\(\mu\)</span>-strongly convex, then <span class="math display">\[
+f(x)-f(x^*)\leq\frac{1}{2\mu}\|\nabla f(x)\|^2,
+\]</span> and a small gradient gives a quantitative certificate. In finite precision, practical termination also compares the step <span class="math inline">\(\|x_{k+1}-x_k\|\)</span> and objective change with relative tolerances; relying on objective change alone can mistake a poorly scaled, nearly flat region for a solution.</p>
+</section>
+<section id="sec-VII-4-2" class="level2" data-number="44.2">
+<h2 data-number="44.2" class="anchored" data-anchor-id="sec-VII-4-2"><span class="header-section-number">44.2</span> Newton’s method</h2>
+<p>Newton’s method replaces the objective locally by its second-order Taylor model (<a href="../01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html#thm-multivariate-taylor" class="quarto-xref">Theorem&nbsp;<span>13.4</span></a>). At <span class="math inline">\(x_k\)</span>, this model is <span class="math display">\[
+m_k(p)=f(x_k)+\langle\nabla f(x_k),p\rangle
++\frac12p^T\nabla^2f(x_k)p.
+\]</span> When the Hessian is positive definite, its unique minimizer satisfies <span class="math display">\[
+\nabla^2f(x_k)p_k=-\nabla f(x_k),
+\]</span> and the Newton update is <span class="math display">\[
+x_{k+1}=x_k+p_k
+=x_k-[\nabla^2f(x_k)]^{-1}\nabla f(x_k).
+\]</span> In computation one solves the displayed linear system rather than forming the inverse.</p>
+<p>If <span class="math inline">\(f\)</span> itself is a positive-definite quadratic, the Taylor model is exact and one Newton step reaches the minimizer from every starting point. For a general smooth function, suppose <span class="math inline">\(x^*\)</span> is a minimizer, <span class="math inline">\(\nabla^2f(x^*)\)</span> is positive definite, and the Hessian is Lipschitz in a neighborhood of <span class="math inline">\(x^*\)</span>. Then Newton’s method has local quadratic convergence in the following sense.</p>
+<div id="def-VII4-local-quadratic-convergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.4 (Local quadratic convergence)</strong></span> An iteration has local quadratic convergence if, once <span class="math inline">\(x_k\)</span> lies in a sufficiently small neighborhood of <span class="math inline">\(x^*\)</span>, <span class="math display">\[
+\|x_{k+1}-x^*\|\leq C\|x_k-x^*\|^2
+\]</span> for some <span class="math inline">\(C&gt;0\)</span>.</p>
+</div>
+<p>This convergence approximately doubles the number of correct digits at each iteration.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Write the gradient difference as the integral of the Hessian along the segment joining <span class="math inline">\(x_k\)</span> to <span class="math inline">\(x^*\)</span>. After substituting the Newton equation, the first-order error cancels. Lipschitz continuity of the Hessian bounds the remaining Taylor error by a constant times <span class="math inline">\(\|x_k-x^*\|^2\)</span>, while positive definiteness bounds the inverse Hessian locally.</p>
+</div>
+<div id="exm-VII4-Newton-log-barrier" class="theorem example">
+<p><span class="theorem-title"><strong>Example 44.3 (Newton iteration for a logarithmic barrier)</strong></span> Minimize <span class="math inline">\(f(x)=x^2-\log x\)</span> over <span class="math inline">\(x&gt;0\)</span>. Since <span class="math display">\[
+f'(x)=2x-x^{-1},\qquad f''(x)=2+x^{-2},
+\]</span> the minimizer is <span class="math inline">\(x^*=1/\sqrt2\)</span>. Starting from <span class="math inline">\(x_0=1\)</span> gives <span class="math display">\[
+x_1=1-\frac{1}{3}=\frac23,
+\qquad
+x_2=\frac23-\frac{2(2/3)-3/2}{2+9/4}
+=\frac{12}{17}\approx0.70588.
+\]</span> The errors fall from approximately <span class="math inline">\(0.293\)</span> to <span class="math inline">\(0.0404\)</span> and then to <span class="math inline">\(0.00122\)</span>, illustrating the quadratic local regime.</p>
+</div>
+<p>The gain in iteration count has a cost. A dense Newton step requires a Hessian and a linear-system solve, whereas a gradient step requires only first derivatives. Moreover, far from a minimizer the Hessian may be indefinite or the quadratic model may be inaccurate.</p>
+<div id="def-VII4-damped-Newton-step" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.5 (Damped Newton step)</strong></span> A damped Newton step uses <span class="math inline">\(x_{k+1}=x_k+\alpha_kp_k\)</span> with <span class="math inline">\(0&lt;\alpha_k\leq1\)</span>, commonly selected by backtracking until sufficient decrease holds.</p>
+</div>
+<p>Near a nondegenerate minimizer, the line search eventually accepts <span class="math inline">\(\alpha_k=1\)</span> and recovers quadratic convergence. Quasi-Newton methods such as BFGS and L-BFGS instead update an approximation to the Hessian or its inverse from gradient differences; they occupy the middle ground between inexpensive gradient steps and exact Newton steps.</p>
+<p>Positive definiteness also determines whether the Newton direction is a descent direction: <span class="math display">\[
+\langle\nabla f(x_k),p_k\rangle
+=-\nabla f(x_k)^T[\nabla^2f(x_k)]^{-1}\nabla f(x_k)&lt;0
+\]</span> whenever <span class="math inline">\(\nabla f(x_k)\neq0\)</span> and <span class="math inline">\(\nabla^2f(x_k)\succ0\)</span>. If the Hessian is singular or indefinite, this conclusion fails. One elementary safeguard replaces it by <span class="math inline">\(\nabla^2f(x_k)+\gamma_kI\)</span> with <span class="math inline">\(\gamma_k&gt;0\)</span> large enough to obtain a positive-definite system. This modification trades the exact local quadratic model for a well-defined descent direction. It approaches a scaled gradient step when <span class="math inline">\(\gamma_k\)</span> is large and the Newton step when <span class="math inline">\(\gamma_k\)</span> is small.</p>
+<div id="def-VII4-Newton-decrement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.6 (Newton decrement)</strong></span> The Newton decrement summarizes the local step in a scale adapted to the Hessian: <span class="math display">\[
+\delta(x)^2
+=\nabla f(x)^T[\nabla^2f(x)]^{-1}\nabla f(x)
+=p(x)^T\nabla^2f(x)p(x).
+\]</span></p>
+</div>
+<p>It is the squared norm of the Newton direction in the local quadratic metric and equals twice the decrease predicted by minimizing the quadratic model. Thus <span class="math inline">\(\delta(x)\)</span> can serve as a stopping diagnostic when the Hessian is positive definite. Unlike the ordinary gradient norm, it is invariant under invertible linear changes of coordinates: if <span class="math inline">\(x=Az+b\)</span>, the transformed gradient and Hessian change, but their quadratic combination in <span class="math inline">\(\delta^2\)</span> does not. This affine invariance explains why Newton’s method automatically adapts to unequal curvature scales that slow unpreconditioned gradient descent.</p>
+</section>
+<section id="sec-VII-4-3" class="level2" data-number="44.3">
+<h2 data-number="44.3" class="anchored" data-anchor-id="sec-VII-4-3"><span class="header-section-number">44.3</span> Proximal-gradient methods</h2>
+<p>Many convex objectives have the composite form <span class="math display">\[
+F(x)=f(x)+g(x),
+\]</span> where <span class="math inline">\(f\)</span> is differentiable with an <span class="math inline">\(L\)</span>-Lipschitz gradient and <span class="math inline">\(g\)</span> is proper, closed, and convex but possibly nondifferentiable. The proximal operator handles <span class="math inline">\(g\)</span> without smoothing away its corners.</p>
+<div id="def-proximal-operator" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.7 (Proximal operator)</strong></span> For a proper, closed, convex function <span class="math inline">\(g:\mathbb R^d\to(-\infty,+\infty]\)</span> and <span class="math inline">\(\eta&gt;0\)</span>, its <strong>proximal operator</strong> is <span class="math display">\[
+\operatorname{prox}_{\eta g}(v)
+=\mathop{\arg\min}_{x\in\mathbb R^d}
+\left\{g(x)+\frac{1}{2\eta}\|x-v\|^2\right\}.
+\]</span> The quadratic term makes the minimized function strongly convex, so the minimizer exists and is unique.</p>
+</div>
+<div id="def-VII4-proximal-gradient-iteration" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.8 (Proximal-gradient iteration)</strong></span> The proximal-gradient iteration is <span class="math display">\[
+x_{k+1}=\operatorname{prox}_{\eta g}
+\bigl(x_k-\eta\nabla f(x_k)\bigr).
+\]</span></p>
+</div>
+<p>Equivalently, <span class="math inline">\(x_{k+1}\)</span> minimizes the local upper model <span class="math display">\[
+f(x_k)+\langle\nabla f(x_k),x-x_k\rangle
++\frac{1}{2\eta}\|x-x_k\|^2+g(x).
+\]</span> Thus the method takes an explicit gradient step for the smooth term and an implicit minimization step for the nonsmooth term. The optimality condition for the proximal subproblem is <span class="math display">\[
+0\in \partial g(x_{k+1})+\frac{1}{\eta}
+\bigl(x_{k+1}-x_k+\eta\nabla f(x_k)\bigr).
+\]</span> At a fixed point this becomes <span class="math inline">\(0\in\nabla f(x^*)+\partial g(x^*)\)</span>, precisely the first-order optimality condition in <a href="02-subdifferentials-and-lasso.html#thm-subdiff-optimality" class="quarto-xref">Theorem&nbsp;<span>42.1</span></a>.</p>
+<p>It is useful to name the residual of this fixed-point equation.</p>
+<div id="def-VII4-proximal-gradient-mapping" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.9 (Proximal-gradient mapping)</strong></span> The proximal-gradient mapping is <span class="math display">\[
+G_\eta(x)=\frac1\eta\left[x-
+\operatorname{prox}_{\eta g}(x-\eta\nabla f(x))\right].
+\]</span></p>
+</div>
+<p>The update is <span class="math inline">\(x_{k+1}=x_k-\eta G_\eta(x_k)\)</span>, and <span class="math inline">\(G_\eta(x)=0\)</span> if and only if <span class="math inline">\(x\)</span> minimizes the convex composite objective. When <span class="math inline">\(g=0\)</span>, this mapping is simply <span class="math inline">\(\nabla f\)</span>; when <span class="math inline">\(g\)</span> is an indicator, it measures constrained stationarity. Hence <span class="math inline">\(\|G_\eta(x_k)\|\)</span> provides one stopping quantity shared by gradient, proximal-gradient, and projected-gradient methods.</p>
+<p>For <span class="math inline">\(0&lt;\eta\leq1/L\)</span>, proximal gradient decreases <span class="math inline">\(F\)</span>. With <span class="math inline">\(\eta=1/L\)</span> and any minimizer <span class="math inline">\(x^*\)</span>, <span class="math display">\[
+F(x_k)-F(x^*)\leq\frac{L\|x_0-x^*\|^2}{2k}.
+\]</span> The proof repeats the telescoping argument for gradient descent, using minimality of the proximal quadratic model in place of the explicit gradient update. Nesterov acceleration applied to this composite iteration gives the <span class="math inline">\(O(k^{-2})\)</span> method commonly called FISTA.</p>
+<p>Two proximal operators are fundamental. If <span class="math inline">\(g(x)=\lambda\|x\|_1\)</span>, separability reduces the minimization to scalar problems and gives <span class="math display">\[
+\operatorname{prox}_{\eta\lambda\|\cdot\|_1}(v)
+=S_{\eta\lambda}(v),
+\qquad
+[S_a(v)]_j=\operatorname{sign}(v_j)(|v_j|-a)_+.
+\]</span> If <span class="math inline">\(g=\iota_C\)</span> is the indicator of a nonempty closed convex set <span class="math inline">\(C\)</span>, then its proximal operator is the Euclidean projection <span class="math inline">\(P_C\)</span>. The next section is therefore a special case of the same composite scheme.</p>
+<div id="def-VII4-firmly-nonexpansive" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.10 (Firmly nonexpansive map)</strong></span> The proximal operator is firmly nonexpansive, meaning that <span class="math display">\[
+\|\operatorname{prox}_{\eta g}(u)-\operatorname{prox}_{\eta g}(v)\|^2
+\leq
+\left\langle
+\operatorname{prox}_{\eta g}(u)-\operatorname{prox}_{\eta g}(v),u-v
+\right\rangle.
+\]</span></p>
+</div>
+<p>To see this, write the optimality condition for the two proximal points and use monotonicity of the convex subdifferential established in Chapter VII.2 (<a href="02-subdifferentials-and-lasso.html#sec-VII-2-1" class="quarto-xref"><span>Section 42.1</span></a>). This stability is why an implicit nonsmooth step remains computationally controlled: perturbing the input cannot amplify distances.</p>
+</section>
+<section id="sec-VII-4-4" class="level2" data-number="44.4">
+<h2 data-number="44.4" class="anchored" data-anchor-id="sec-VII-4-4"><span class="header-section-number">44.4</span> Projected gradient</h2>
+<p>Consider the constrained problem <span class="math display">\[
+\min_{x\in C} f(x),
+\]</span> where <span class="math inline">\(C\subseteq\mathbb R^d\)</span> is nonempty, closed, and convex. Its indicator function is <span class="math display">\[
+\iota_C(x)=
+\begin{cases}
+0,&amp;x\in C,\\
++\infty,&amp;x\notin C.
+\end{cases}
+\]</span></p>
+<div id="def-VII4-projected-gradient-descent" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.11 (Projected gradient descent)</strong></span> Because <span class="math inline">\(\operatorname{prox}_{\eta\iota_C}=P_C\)</span>, projected gradient descent takes an unconstrained gradient step and returns to the feasible set by nearest-point projection: <span class="math display">\[
+x_{k+1}=P_C\bigl(x_k-\eta\nabla f(x_k)\bigr).
+\]</span></p>
+</div>
+<p>Existence and uniqueness of <span class="math inline">\(P_C\)</span> follow from <a href="../05-functional-analysis/03-hilbert-spaces-projection-riesz.html#thm-hilbert-projection" class="quarto-xref">Theorem&nbsp;<span>30.2</span></a>.</p>
+<p>The projection has the variational characterization <span class="math display">\[
+p=P_C(v)
+\quad\Longleftrightarrow\quad
+p\in C\ \text{ and }\
+\langle v-p,z-p\rangle\leq0\quad\text{for all }z\in C.
+\]</span> This inequality replaces the identity used in the gradient-descent proof. If <span class="math inline">\(f\)</span> is convex with an <span class="math inline">\(L\)</span>-Lipschitz gradient, <span class="math inline">\(\eta=1/L\)</span>, and a constrained minimizer exists, the proximal-gradient bound gives <span class="math display">\[
+f(x_k)-f(x^*)\leq\frac{L\|x_0-x^*\|^2}{2k}.
+\]</span></p>
+<p>Projection is explicit for many basic sets. Onto a box <span class="math inline">\(C=\prod_j[a_j,b_j]\)</span>, it clips each coordinate: <span class="math display">\[
+[P_C(v)]_j=\min\{b_j,\max\{a_j,v_j\}\}.
+\]</span> Onto the closed Euclidean ball <span class="math inline">\(C=\{x:\|x\|\leq r\}\)</span>, <span class="math display">\[
+P_C(v)=
+\begin{cases}
+v,&amp;\|v\|\leq r,\\
+r,v/\|v\|,&amp;\|v\|&gt;r.
+\end{cases}
+\]</span> For a complicated set, however, projection may itself be as costly as the original constrained problem. The method is attractive when both the gradient and the projection are inexpensive.</p>
+<p>The constrained first-order condition can also be read directly from a projected fixed point. For any <span class="math inline">\(\eta&gt;0\)</span>, <span class="math display">\[
+x^*=P_C(x^*-\eta\nabla f(x^*))
+\]</span> is equivalent, by the variational characterization of projection, to <span class="math display">\[
+\langle\nabla f(x^*),z-x^*\rangle\geq0
+\qquad\text{for every }z\in C.
+\]</span> For convex <span class="math inline">\(f\)</span>, this variational inequality is necessary and sufficient for <span class="math inline">\(x^*\)</span> to minimize <span class="math inline">\(f\)</span> over <span class="math inline">\(C\)</span>. Thus projection does more than restore feasibility: its fixed points encode the correct boundary optimality condition, including solutions for which <span class="math inline">\(\nabla f(x^*)\neq0\)</span> because the negative gradient points outside the feasible set.</p>
+</section>
+<section id="sec-VII-4-5" class="level2" data-number="44.5">
+<h2 data-number="44.5" class="anchored" data-anchor-id="sec-VII-4-5"><span class="header-section-number">44.5</span> Stochastic gradient descent</h2>
+<p>Suppose the objective is an average <span class="math display">\[
+f(x)=\frac1n\sum_{i=1}^n f_i(x).
+\]</span> A full gradient evaluates all <span class="math inline">\(n\)</span> summands.</p>
+<div id="def-VII4-stochastic-gradient-descent" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.12 (Stochastic gradient descent)</strong></span> Stochastic gradient descent samples an index <span class="math inline">\(I_k\)</span> uniformly and uses <span class="math display">\[
+x_{k+1}=x_k-\eta_k\nabla f_{I_k}(x_k).
+\]</span></p>
+</div>
+<p>Conditionally on <span class="math inline">\(x_k\)</span>, <span class="math display">\[
+E[\nabla f_{I_k}(x_k)\mid x_k]=\nabla f(x_k),
+\]</span> so the direction is an unbiased estimate of the full gradient. More generally, one may use any random vector <span class="math inline">\(G_k\)</span> satisfying <span class="math inline">\(E[G_k\mid x_k]=\nabla f(x_k)\)</span> and a bounded conditional second moment.</p>
+<p>The noise changes the step-size requirements. With a constant step, stochastic gradients generally continue to perturb the iterate even at the minimizer. Classical decreasing schedules satisfy <span class="math display">\[
+\sum_{k=0}^{\infty}\eta_k=\infty,
+\qquad
+\sum_{k=0}^{\infty}\eta_k^2&lt;\infty.
+\]</span> The first condition prevents the method from exhausting its total possible travel before reaching a solution; the second makes the accumulated variance finite. A schedule proportional to <span class="math inline">\(1/(k+1)\)</span> satisfies both.</p>
+<p>Under standard assumptions—convexity, existence of a minimizer, unbiased stochastic gradients with controlled second moments, and the preceding step-size conditions—the objective values converge to the optimum and the iterates converge almost surely to the solution set. For strongly convex objectives, an appropriately scaled <span class="math inline">\(1/k\)</span> schedule gives an expected objective gap of order <span class="math inline">\(O(k^{-1})\)</span>. This is slower per iteration than the geometric rate of deterministic gradient descent, but a stochastic iteration can be much cheaper because it uses only one summand.</p>
+<p>The basic analysis is visible from one conditional squared-distance calculation. Write <span class="math inline">\(G_k\)</span> for the stochastic gradient and let <span class="math inline">\(x^*\)</span> be a minimizer. Then <span class="math display">\[
+\begin{aligned}
+E[\|x_{k+1}-x^*\|^2\mid x_k]
+&amp;=\|x_k-x^*\|^2
+-2\eta_k\langle\nabla f(x_k),x_k-x^*\rangle\\
+&amp;\quad+\eta_k^2E[\|G_k\|^2\mid x_k].
+\end{aligned}
+\]</span> Convexity bounds the inner product below by <span class="math inline">\(f(x_k)-f(x^*)\)</span>. The useful descent term is therefore proportional to <span class="math inline">\(\eta_k\)</span>, while the variance cost is proportional to <span class="math inline">\(\eta_k^2\)</span>. This is exactly the balance expressed by the two step-size sums. Strong convexity further bounds the inner product by a multiple of <span class="math inline">\(\|x_k-x^*\|^2\)</span>, producing a scalar contraction recursion with a diminishing noise term.</p>
+<div id="def-VII4-mini-batch-estimator" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.13 (Mini-batch estimator)</strong></span> A mini-batch estimator averages <span class="math inline">\(b\)</span> sampled component gradients.</p>
+</div>
+<p>Its variance is lower than that of a single-sample estimate while its cost is lower than that of the full gradient when <span class="math inline">\(b\ll n\)</span>. Iterate averaging can further stabilize stochastic approximation. These devices alter the cost and variance constants, not the central distinction: deterministic descent follows an exact direction, whereas stochastic descent trades directional accuracy for inexpensive iterations.</p>
+<p>For independent sampling with replacement, if a single component gradient has conditional covariance <span class="math inline">\(\Sigma(x_k)\)</span>, the mean of a batch of size <span class="math inline">\(b\)</span> has covariance <span class="math inline">\(\Sigma(x_k)/b\)</span>. The standard deviation therefore falls as <span class="math inline">\(b^{-1/2}\)</span>, not <span class="math inline">\(b^{-1}\)</span>. Increasing a batch has diminishing statistical return even when its component gradients can be evaluated in parallel. Sampling without replacement changes the finite-population covariance but preserves the same basic variance reduction. The full batch <span class="math inline">\(b=n\)</span> removes sampling noise and recovers deterministic gradient descent; <span class="math inline">\(b=1\)</span> gives the cheapest, noisiest endpoint.</p>
+<p>There are two different convergence quantities to keep separate.</p>
+<div id="def-VII4-last-averaged-iterates" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.14 (Last and averaged iterates)</strong></span> The last iterate is the actual <span class="math inline">\(x_k\)</span>, while an averaged iterate has the form <span class="math display">\[
+\bar x_k=\frac{\sum_{t=0}^{k}\eta_t x_t}
+{\sum_{t=0}^{k}\eta_t}.
+\]</span></p>
+</div>
+<p>Convexity makes <span class="math inline">\(f(\bar x_k)\)</span> no larger than the corresponding weighted average of <span class="math inline">\(f(x_t)\)</span>, so averaging converts bounds accumulated over the trajectory into a bound at one reported point. Strong convexity can give comparable control of the last iterate, but for merely convex objectives the averaged iterate often has the cleaner guarantee.</p>
+</section>
+<section id="sec-VII-4-6" class="level2 page-columns page-full" data-number="44.6">
+<h2 data-number="44.6" class="anchored" data-anchor-id="sec-VII-4-6"><span class="header-section-number">44.6</span> Coordinate descent</h2>
+<p>Coordinate descent exploits objectives for which a one-dimensional minimization is substantially cheaper than a simultaneous update of all coordinates.</p>
+<div id="def-coordinate-descent" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 44.15 (Cyclic coordinate descent)</strong></span> Let <span class="math inline">\(F:\mathbb R^d\to(-\infty,+\infty]\)</span>. Starting from <span class="math inline">\(x^{(0)}\)</span>, <strong>cyclic coordinate descent</strong> visits <span class="math inline">\(j=1,\ldots,d\)</span> in a fixed order and replaces coordinate <span class="math inline">\(j\)</span> by <span class="math display">\[
+x_j\leftarrow
+\mathop{\arg\min}_{t\in\mathbb R}
+F(x_1,\ldots,x_{j-1},t,x_{j+1},\ldots,x_d),
+\]</span> leaving all other coordinates fixed. One complete pass through the coordinates is a cycle. Updated values are used immediately within the same cycle.</p>
+</div>
+<p>Each update cannot increase <span class="math inline">\(F\)</span>, but monotonicity alone does not guarantee convergence to a global minimizer. The useful class is <span class="math display">\[
+F(x)=f(x)+\sum_{j=1}^d g_j(x_j),
+\]</span> where <span class="math inline">\(f\)</span> couples the coordinates smoothly and the nonsmooth term is coordinate-separable. Separability matters because the optimality condition for a coordinate update contains exactly one scalar subdifferential: <span class="math display">\[
+0\in \nabla_j f(x)+\partial g_j(x_j).
+\]</span> After a full cycle has settled, these scalar conditions assemble into <span class="math inline">\(0\in\nabla f(x)+\partial g(x)\)</span>, the global convex optimality condition.</p>
+<div id="thm-cd-convergence" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 44.2 (Convergence of cyclic coordinate descent)</strong></span> Let <span class="math display">\[
+F(x)=f(x)+\sum_{j=1}^d g_j(x_j),
+\]</span> where <span class="math inline">\(f:\mathbb R^d\to\mathbb R\)</span> is convex and continuously differentiable and every <span class="math inline">\(g_j:\mathbb R\to(-\infty,+\infty]\)</span> is proper, closed, and convex. Suppose the initial sublevel set <span class="math inline">\(\{x:F(x)\leq F(x^{(0)})\}\)</span> is compact, a minimizer exists, and every one-coordinate subproblem has a unique minimizer. Then exact cyclic coordinate descent satisfies <span class="math display">\[
+F(x^{(k)})\downarrow \min_x F(x),
+\]</span> and every accumulation point of the cycle-ending iterates is a minimizer. If the minimizer is unique, the iterates converge to it.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Every coordinate minimization decreases <span class="math inline">\(F\)</span>, so all iterates remain in the compact initial sublevel set and their objective values have a limit. Any subsequential limit is unchanged by each coordinate-minimization map: otherwise continuity and uniqueness of the scalar minimizer would force a fixed positive decrease nearby, contradicting convergence of the objective values. Coordinatewise optimality then gives <span class="math inline">\(0\in\nabla f(x)+\partial g(x)\)</span>; convexity makes the limit point globally minimizing.</p>
+</div>
+<p>The assumptions identify both the strength and the limitation of the method. Smooth coupling is permitted, and each <span class="math inline">\(g_j\)</span> may be nonsmooth, but a nonseparable nonsmooth term need not yield global optimality from separate coordinate conditions. Uniqueness of scalar updates is automatic when each restricted objective is strictly convex; a positive quadratic curvature in the smooth term is a common sufficient condition. Randomized coordinate descent replaces the fixed order by sampled coordinates and admits related expected-rate bounds, but cyclic minimization is the basic deterministic algorithm.</p>
+<p>For smooth objectives, coordinate-wise Lipschitz constants clarify why a coordinate step can be cheap. If <span class="math display">\[
+|\nabla_jf(x+te_j)-\nabla_jf(x)|\leq L_j|t|,
+\]</span> then minimizing the one-coordinate quadratic upper model gives <span class="math display">\[
+x_j\leftarrow x_j-\frac{1}{L_j}\nabla_jf(x).
+\]</span> For the composite objective, the analogous update is the scalar proximal step <span class="math display">\[
+x_j\leftarrow
+\operatorname{prox}_{g_j/L_j}
+\left(x_j-\frac{1}{L_j}\nabla_jf(x)\right).
+\]</span> These updates avoid an exact line search while retaining guaranteed decrease. A full cycle costs <span class="math inline">\(d\)</span> partial derivatives, but it need not cost the same as one full gradient: when changing one coordinate permits cached quantities to be updated incrementally, each partial derivative may be much cheaper. Conversely, if every partial derivative requires recomputing the entire model, coordinate descent offers little advantage.</p>
+
+
+
+<div class="no-row-height column-margin column-container"><div id="exm-lasso-coordinate-descent" class="theorem example">
+<p><span class="theorem-title"><strong>Example 44.4 (📊 Lasso coordinate descent is repeated soft-thresholding)</strong></span> For the Lasso objective <span class="math display">\[
+F(\beta)=\frac12\|y-X\beta\|^2+\lambda\sum_{j=1}^p|\beta_j|,
+\]</span> hold all coordinates except <span class="math inline">\(\beta_j\)</span> fixed and set <span class="math inline">\(r_j=y-\sum_{\ell\neq j}x_\ell\beta_\ell\)</span>. Completing the square in the resulting scalar problem and applying <a href="02-subdifferentials-and-lasso.html#thm-soft-threshold" class="quarto-xref">Theorem&nbsp;<span>42.2</span></a> gives <span class="math display">\[
+\beta_j\leftarrow
+S_{\lambda/\|x_j\|^2}
+\left(\frac{x_j^Tr_j}{\|x_j\|^2}\right)
+=\frac{S_\lambda(x_j^Tr_j)}{\|x_j\|^2}.
+\]</span> Thus every coordinate update is a soft-threshold. Positive coordinate curvature, separability of the <span class="math inline">\(\ell^1\)</span> term, and bounded sublevel sets give the hypotheses of <a href="#thm-cd-convergence" class="quarto-xref">Theorem&nbsp;<span>44.2</span></a>.</p>
+</div></div></section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="pagination-link" aria-label="Lagrangian Duality and the KKT Conditions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>41&nbsp; Convex Sets, Convex Functions, and the Supporting Hyperplane – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" rel="next">
+<link href="../../chapters/06-probability/08-information-measures-and-distances.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html">Part VII — Convex Analysis and Optimization 🔭</a></li><li class="breadcrumb-item"><a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-VII-1-1" id="toc-sec-VII-1-1" class="nav-link active" data-scroll-target="#sec-VII-1-1"><span class="header-section-number">41.1</span> Convex sets</a></li>
+  <li><a href="#sec-VII-1-2" id="toc-sec-VII-1-2" class="nav-link" data-scroll-target="#sec-VII-1-2"><span class="header-section-number">41.2</span> Convex functions and operations preserving convexity</a></li>
+  <li><a href="#sec-VII-1-3" id="toc-sec-VII-1-3" class="nav-link" data-scroll-target="#sec-VII-1-3"><span class="header-section-number">41.3</span> Jensen’s inequality, revisited</a></li>
+  <li><a href="#sec-VII-1-4" id="toc-sec-VII-1-4" class="nav-link" data-scroll-target="#sec-VII-1-4"><span class="header-section-number">41.4</span> Convex hulls and Caratheodory’s theorem</a></li>
+  <li><a href="#sec-VII-1-5" id="toc-sec-VII-1-5" class="nav-link" data-scroll-target="#sec-VII-1-5"><span class="header-section-number">41.5</span> The supporting hyperplane theorem (statement)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html">Part VII — Convex Analysis and Optimization 🔭</a></li><li class="breadcrumb-item"><a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-VII-1" class="quarto-section-identifier"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-part" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="why-this-part">Why This Part</h4>
+<p>Convex analysis identifies a class of sets and functions for which local geometry controls global behavior. This Part develops the corresponding language: convex combinations, subgradients, optimality conditions, duality, and the basic algorithms used to minimize convex functions. The present chapter supplies the geometric foundation. Its central objects are convex sets, convex functions, convex hulls, and hyperplanes that support convex sets at their boundary.</p>
+<p>This geometry builds on affine combinations and finite-dimensional geometry from <a href="../04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="quarto-xref"><span>Chapter 22</span></a>, continuity and differentiation from <a href="../01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="quarto-xref"><span>Chapter 13</span></a>, and inner-product geometry from <a href="../05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="quarto-xref"><span>Chapter 30</span></a>. In particular, line segments are affine images of <span class="math inline">\([0,1]\)</span>, Hessian criteria rely on positive semidefinite quadratic forms, and distance arguments rely on Euclidean projection (<a href="../05-functional-analysis/03-hilbert-spaces-projection-riesz.html#thm-hilbert-projection" class="quarto-xref">Theorem&nbsp;<span>30.2</span></a>).</p>
+<p>The remaining chapters of this Part turn geometry into calculus and computation. Most immediately, <a href="02-subdifferentials-and-lasso.html#def-subdifferential" class="quarto-xref">Definition&nbsp;<span>42.1</span></a> captures the slopes obtained from supporting hyperplanes to epigraphs. Subsequent optimality and duality results use convexity to convert local inequalities into global conclusions, while first-order methods use the same inequalities to control descent.</p>
+</section>
+<section id="sec-VII-1-1" class="level2" data-number="41.1">
+<h2 data-number="41.1" class="anchored" data-anchor-id="sec-VII-1-1"><span class="header-section-number">41.1</span> Convex sets</h2>
+<p>For <span class="math inline">\(x,y\)</span> in a real vector space, the points <span class="math inline">\((1-t)x+ty\)</span>, <span class="math inline">\(0\leq t\leq 1\)</span>, form the line segment joining <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>. Convexity requires a set to contain every such segment whose endpoints it contains.</p>
+<div id="def-convex-set" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.1 (Convex set)</strong></span> A subset <span class="math inline">\(C\)</span> of a real vector space <span class="math inline">\(V\)</span> is <strong>convex</strong> if <span class="math display">\[
+(1-t)x+ty\in C
+\]</span> for every <span class="math inline">\(x,y\in C\)</span> and every <span class="math inline">\(t\in[0,1]\)</span>.</p>
+<p>More generally, a <strong>convex combination</strong> of <span class="math inline">\(x_1,\ldots,x_m\in V\)</span> is a vector <span class="math display">\[
+\sum_{i=1}^m\lambda_i x_i,
+\qquad \lambda_i\geq 0,
+\qquad \sum_{i=1}^m\lambda_i=1.
+\]</span></p>
+</div>
+<p>The two-point definition implies closure under every finite convex combination. Indeed, if <span class="math inline">\(\lambda_m&lt;1\)</span>, write <span class="math display">\[
+\sum_{i=1}^m\lambda_i x_i
+=(1-\lambda_m)
+\left(\sum_{i=1}^{m-1}\frac{\lambda_i}{1-\lambda_m}x_i\right)
++\lambda_m x_m
+\]</span> and argue inductively; the cases <span class="math inline">\(\lambda_m=1\)</span> and <span class="math inline">\(m=1\)</span> are immediate. Conversely, closure under finite convex combinations includes the case of two points and is therefore equivalent to convexity.</p>
+<p>Important convex sets in <span class="math inline">\(\mathbb R^n\)</span> include affine subspaces, half-spaces, norm balls, and polyhedra.</p>
+<div id="exm-VII-1-halfspaces-balls" class="theorem example">
+<p><span class="theorem-title"><strong>Example 41.1 (Half-spaces and norm balls)</strong></span> If <span class="math inline">\(a\in\mathbb R^n\)</span> and <span class="math inline">\(b\in\mathbb R\)</span>, the closed half-space <span class="math display">\[
+H=\{x\in\mathbb R^n:\langle a,x\rangle\leq b\}
+\]</span> is convex: for <span class="math inline">\(x,y\in H\)</span> and <span class="math inline">\(t\in[0,1]\)</span>, <span class="math display">\[
+\langle a,(1-t)x+ty\rangle
+=(1-t)\langle a,x\rangle+t\langle a,y\rangle
+\leq b.
+\]</span> A ball <span class="math inline">\(B(c,r)=\{x:\|x-c\|\leq r\}\)</span> is convex because <span class="math display">\[
+\|(1-t)x+ty-c\|
+\leq(1-t)\|x-c\|+t\|y-c\|
+\leq r.
+\]</span> Thus every norm, not only the Euclidean norm, has convex balls.</p>
+</div>
+<p>Convexity can fail even for simple connected sets. The annulus <span class="math inline">\(A=\{x\in\mathbb R^2:1\leq\|x\|\leq2\}\)</span> contains <span class="math inline">\((1,0)\)</span> and <span class="math inline">\((-1,0)\)</span> but not their midpoint. To disprove convexity, one such pair and one parameter value suffice.</p>
+<p>The standard set operations obey a short calculus.</p>
+<div id="prp-VII-1-set-operations" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 41.1 (Operations preserving convex sets)</strong></span> Let <span class="math inline">\(C\)</span> and <span class="math inline">\(D\)</span> be convex subsets of real vector spaces.</p>
+<ol type="1">
+<li>An arbitrary intersection of convex sets is convex.</li>
+<li>If <span class="math inline">\(T(x)=Ax+b\)</span> is affine, then <span class="math inline">\(T(C)\)</span> is convex, and the inverse image <span class="math inline">\(T^{-1}(D)\)</span> is convex.</li>
+<li>For scalars <span class="math inline">\(\alpha,\beta\in\mathbb R\)</span>, the set <span class="math inline">\(\alpha C+\beta D=\{\alpha x+\beta y:x\in C,y\in D\}\)</span> is convex.</li>
+<li>The closure <span class="math inline">\(\overline C\)</span> and the interior <span class="math inline">\(\operatorname{int}C\)</span> are convex.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Each assertion follows by applying the relevant operation to a segment. For example, if <span class="math inline">\(z_j=\alpha x_j+\beta y_j\)</span> for <span class="math inline">\(j=0,1\)</span>, then <span class="math inline">\((1-t)z_0+tz_1\)</span> equals <span class="math inline">\(\alpha((1-t)x_0+tx_1)+\beta((1-t)y_0+ty_1)\)</span> and hence belongs to <span class="math inline">\(\alpha C+\beta D\)</span>. The closure assertion follows by approximating two points of <span class="math inline">\(\overline C\)</span> by points of <span class="math inline">\(C\)</span>; the interior assertion follows by combining sufficiently small neighborhoods of its two endpoints.</p>
+</div>
+<p>The first property is especially useful: every polyhedron, being an intersection of finitely many half-spaces, is convex. Affine equalities cause no difficulty because <span class="math inline">\(\{x:Ax=b\}\)</span> is an affine subspace and hence convex.</p>
+<p>Convexity is preserved by passage between an affine set and its coordinate description. If <span class="math inline">\(L=x_0+W\)</span> is an affine subspace and <span class="math inline">\(T:\mathbb R^d\to L\)</span> is an affine bijection, then <span class="math inline">\(A\subseteq L\)</span> is convex exactly when <span class="math inline">\(T^{-1}(A)\)</span> is convex. Consequently, convexity depends on affine structure, not on a particular origin, basis, inner product, or norm. Metrics enter later when one discusses closure, distance, and projection, but the definition itself is purely affine.</p>
+<p>The interior condition in later geometric statements is often best understood relative to the affine hull.</p>
+<div id="def-VII-1-affine-hull" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.2 (Affine hull)</strong></span> The <strong>affine hull</strong> <span class="math inline">\(\operatorname{aff}(S)\)</span> is the smallest affine subspace containing <span class="math inline">\(S\)</span>, equivalently the set of all finite affine combinations <span class="math inline">\(\sum_i\lambda_i x_i\)</span> with <span class="math inline">\(\sum_i\lambda_i=1\)</span> and unrestricted real coefficients.</p>
+</div>
+<p>A line segment in <span class="math inline">\(\mathbb R^3\)</span> has empty ordinary interior, but it has nonempty relative interior within its affine hull, the line containing it. In this chapter the supporting hyperplane theorem is stated in full ambient dimension, so its nonempty-interior hypothesis avoids this distinction.</p>
+<p>A related object is occasionally useful for describing directions.</p>
+<div id="def-VII-1-convex-cone" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.3 (Convex cone)</strong></span> A set <span class="math inline">\(K\subseteq V\)</span> is a <strong>convex cone</strong> if <span class="math inline">\(\alpha x+\beta y\in K\)</span> whenever <span class="math inline">\(x,y\in K\)</span> and <span class="math inline">\(\alpha,\beta\geq0\)</span>.</p>
+</div>
+<p>Thus a convex cone is closed both under addition and under nonnegative scaling. The nonnegative orthant in <span class="math inline">\(\mathbb R^n\)</span>, every vector subspace, and the cone of positive semidefinite matrices are basic examples. No separation theory for cones is needed here.</p>
+</section>
+<section id="sec-VII-1-2" class="level2" data-number="41.2">
+<h2 data-number="41.2" class="anchored" data-anchor-id="sec-VII-1-2"><span class="header-section-number">41.2</span> Convex functions and operations preserving convexity</h2>
+<p>The function analogue of a set containing its segments is a graph lying no higher than each of its chords.</p>
+<div id="def-convex-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.4 (Convex function)</strong></span> Let <span class="math inline">\(C\)</span> be a convex subset of a real vector space. A function <span class="math inline">\(f:C\to\mathbb R\)</span> is <strong>convex</strong> if <span id="eq-VII-1-convex-function"><span class="math display">\[
+f((1-t)x+ty)\leq(1-t)f(x)+tf(y)
+\tag{41.1}\]</span></span> for all <span class="math inline">\(x,y\in C\)</span> and <span class="math inline">\(t\in[0,1]\)</span>.</p>
+<p>It is <strong>strictly convex</strong> if the inequality is strict whenever <span class="math inline">\(x\neq y\)</span> and <span class="math inline">\(0&lt;t&lt;1\)</span>. On a normed space it is <strong><span class="math inline">\(\mu\)</span>-strongly convex</strong>, for <span class="math inline">\(\mu&gt;0\)</span>, if <span class="math inline">\(x\mapsto f(x)-(\mu/2)\|x\|^2\)</span> is convex.</p>
+</div>
+<div id="def-VII-1-concave-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.5 (Concave function)</strong></span> A function is <strong>concave</strong> if its negative is convex.</p>
+</div>
+<p>For example, <span class="math inline">\(x\mapsto x^2\)</span>, <span class="math inline">\(x\mapsto e^x\)</span>, and <span class="math inline">\(x\mapsto|x|\)</span> are convex on <span class="math inline">\(\mathbb R\)</span>, whereas <span class="math inline">\(x\mapsto\log x\)</span> is concave on <span class="math inline">\((0,\infty)\)</span>.</p>
+<div id="exm-VII-1-quadratic-convexity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 41.2 (Convexity of the quadratic function)</strong></span> For the quadratic function, the defining gap is explicit: <span class="math display">\[
+(1-t)x^2+ty^2-\big((1-t)x+ty\big)^2
+=t(1-t)(x-y)^2\geq0.
+\]</span> The strict inequality for <span class="math inline">\(x\neq y\)</span> and <span class="math inline">\(0&lt;t&lt;1\)</span> proves strict convexity.</p>
+</div>
+<p>Convexity has an immediate global consequence.</p>
+<div id="prp-VII-1-local-global" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 41.2 (Local minima and uniqueness)</strong></span> Let <span class="math inline">\(f:C\to\mathbb R\)</span> be convex.</p>
+<ol type="1">
+<li>Every local minimizer of <span class="math inline">\(f\)</span> relative to the convex set <span class="math inline">\(C\)</span> is a global minimizer.</li>
+<li>If <span class="math inline">\(f\)</span> is strictly convex, it has at most one global minimizer.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(x\)</span> is locally minimizing but <span class="math inline">\(f(y)&lt;f(x)\)</span> for some <span class="math inline">\(y\in C\)</span>, then for all sufficiently small <span class="math inline">\(t&gt;0\)</span>, <span class="math display">\[
+f((1-t)x+ty)\leq(1-t)f(x)+tf(y)&lt;f(x),
+\]</span> contradicting local minimality. If distinct points <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> both minimize a strictly convex function, strict convexity places their midpoint below the minimum value, again a contradiction.</p>
+</div>
+<p>Neither assertion provides existence. For instance, <span class="math inline">\(e^x\)</span> is strictly convex on <span class="math inline">\(\mathbb R\)</span> but has no minimizer. Existence instead follows from hypotheses such as continuity on a nonempty compact domain, or coercivity together with appropriate closedness. Convexity makes a minimizer global; strict convexity makes it unique if it exists.</p>
+<p>Set and function convexity are linked by the region above the graph.</p>
+<div id="def-VII-1-epigraph" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.6 (Epigraph)</strong></span> The <strong>epigraph</strong> of <span class="math inline">\(f:C\to\mathbb R\)</span> is <span class="math display">\[
+\operatorname{epi}f
+=\{(x,r)\in C\times\mathbb R:f(x)\leq r\}.
+\]</span> The function <span class="math inline">\(f\)</span> is convex if and only if <span class="math inline">\(\operatorname{epi}f\)</span> is a convex set.</p>
+</div>
+<p>To verify the equivalence, take <span class="math inline">\((x,r),(y,s)\in\operatorname{epi}f\)</span>. The convexity inequality gives <span class="math display">\[
+f((1-t)x+ty)\leq(1-t)f(x)+tf(y)\leq(1-t)r+ts,
+\]</span> which says that the segment between the two epigraph points remains in the epigraph. Conversely, apply epigraph convexity to <span class="math inline">\((x,f(x))\)</span> and <span class="math inline">\((y,f(y))\)</span>. Notice that the graph itself is generally not convex: a chord of the graph of <span class="math inline">\(x^2\)</span> usually lies strictly above the graph.</p>
+<p>Sublevel sets give another useful implication. If <span class="math inline">\(f\)</span> is convex, then <span class="math inline">\(\{x\in C:f(x)\leq a\}\)</span> is convex for each <span class="math inline">\(a\in\mathbb R\)</span>. The converse is false: <span class="math inline">\(f(x)=\sqrt{|x|}\)</span> has convex sublevel sets on <span class="math inline">\(\mathbb R\)</span> but is not a convex function.</p>
+<p>Convex functions are also naturally allowed to take the value <span class="math inline">\(+\infty\)</span>. For an extended-real function <span class="math inline">\(f:V\to\mathbb R\cup\{+\infty\}\)</span>, its effective domain is <span class="math inline">\(\operatorname{dom}f=\{x:f(x)&lt;+\infty\}\)</span>. The same chord inequality defines convexity, using the usual extended-real conventions, and automatically makes <span class="math inline">\(\operatorname{dom}f\)</span> convex. Any constraint set <span class="math inline">\(C\subseteq V\)</span> can then be encoded by its indicator <span class="math display">\[
+\delta_C(x)=
+\begin{cases}
+0,&amp;x\in C,\\
++\infty,&amp;x\notin C.
+\end{cases}
+\]</span> The indicator <span class="math inline">\(\delta_C\)</span> is convex exactly when <span class="math inline">\(C\)</span> is convex. This convention lets a domain restriction and an ordinary convex function be combined by addition without introducing a separate notion of constrained convexity.</p>
+<p>Closedness is similarly expressed by epigraphs.</p>
+<div id="def-VII-1-closed-convex-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.7 (Closed convex function)</strong></span> An extended-real convex function is called <strong>closed</strong> when its epigraph is closed. At points of its effective domain this condition is equivalent to lower semicontinuity, <span class="math inline">\(f(x)\leq\liminf_{k\to\infty}f(x_k)\)</span> whenever <span class="math inline">\(x_k\to x\)</span>.</p>
+</div>
+<p>Closedness and convexity are distinct; the first controls limiting behavior, while the second controls chords.</p>
+<p>The following rules usually replace direct verification of <a href="#eq-VII-1-convex-function" class="quarto-xref"><span>41.1</span></a>.</p>
+<div id="prp-VII-1-function-operations" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 41.3 (Operations preserving convex functions)</strong></span> Suppose the expressions below are defined on convex domains.</p>
+<ol type="1">
+<li>If <span class="math inline">\(f_i\)</span> are convex and <span class="math inline">\(\alpha_i\geq0\)</span>, then <span class="math inline">\(\sum_{i=1}^m\alpha_i f_i\)</span> is convex.</li>
+<li>The pointwise supremum <span class="math inline">\(x\mapsto\sup_{i\in I}f_i(x)\)</span> of any family of convex functions is convex whenever it is finite.</li>
+<li>If <span class="math inline">\(f\)</span> is convex and <span class="math inline">\(T\)</span> is affine, then <span class="math inline">\(f\circ T\)</span> is convex.</li>
+<li>The restriction of a convex function to an affine set, and in particular to a line, is convex.</li>
+<li>If <span class="math inline">\(f\)</span> is convex and <span class="math inline">\(g\)</span> is convex and nondecreasing on <span class="math inline">\(f(C)\)</span>, then <span class="math inline">\(g\circ f\)</span> is convex.</li>
+<li>If <span class="math inline">\(f\)</span> is convex, its perspective <span class="math inline">\((x,t)\mapsto t f(x/t)\)</span> is convex on <span class="math inline">\(t&gt;0\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The first and third rules follow by substituting into <a href="#eq-VII-1-convex-function" class="quarto-xref"><span>41.1</span></a>. For the supremum rule, take the supremum after applying the convexity inequality to each <span class="math inline">\(f_i\)</span>; equivalently, intersect their epigraphs. For composition, apply convexity of <span class="math inline">\(f\)</span>, then monotonicity and convexity of <span class="math inline">\(g\)</span>. The perspective rule follows by rewriting a convex combination of <span class="math inline">\((x_1,t_1)\)</span> and <span class="math inline">\((x_2,t_2)\)</span> as a convex combination of <span class="math inline">\(x_1/t_1\)</span> and <span class="math inline">\(x_2/t_2\)</span> with weights proportional to <span class="math inline">\((1-s)t_1\)</span> and <span class="math inline">\(st_2\)</span>.</p>
+</div>
+<p>The monotonicity condition in the fifth rule matters. Although <span class="math inline">\(u\mapsto u^2\)</span> is convex, it is not nondecreasing on all of <span class="math inline">\(\mathbb R\)</span>, and the composition <span class="math inline">\((x^2-1)^2\)</span> is not convex. By contrast, <span class="math inline">\(e^{x^2}\)</span> is convex because the exponential is convex and increasing.</p>
+<p>Infima require more care than suprema. The pointwise infimum of two convex functions need not be convex: <span class="math inline">\(\min\{(x-1)^2,(x+1)^2\}\)</span> has two separated minima. One valid replacement is partial minimization under suitable domain assumptions.</p>
+<div id="def-VII-1-partial-minimization" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.8 (Partial minimization)</strong></span> For a function <span class="math inline">\(F(x,y)\)</span>, its <strong>partial minimization</strong> over <span class="math inline">\(y\)</span> is the function <span class="math inline">\(g(x)=\inf_y F(x,y)\)</span>.</p>
+</div>
+<p>If <span class="math inline">\(F\)</span> is jointly convex and <span class="math inline">\(g\)</span> is finite, then <span class="math inline">\(g\)</span> is convex. To see the mechanism, choose nearly minimizing <span class="math inline">\(y_0,y_1\)</span> for <span class="math inline">\(x_0,x_1\)</span> and apply joint convexity at <span class="math inline">\(((1-t)x_0+tx_1,(1-t)y_0+ty_1)\)</span>; then let the approximation error tend to zero.</p>
+<p>Norms furnish a useful application of the defining inequality. For any norm, <span class="math display">\[
+\|(1-t)x+ty\|\leq(1-t)\|x\|+t\|y\|,
+\]</span> so <span class="math inline">\(x\mapsto\|x\|\)</span> is convex. Also, <span class="math inline">\(x\mapsto\max\{x_1,\ldots,x_n\}\)</span> is convex because it is the pointwise maximum of the linear coordinate functions.</p>
+<p>Differentiability gives sharper characterizations in Euclidean space.</p>
+<div id="prp-VII-1-differential-tests" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 41.4 (Differential tests for convexity)</strong></span> Let <span class="math inline">\(C\subseteq\mathbb R^n\)</span> be open and convex.</p>
+<ol type="1">
+<li>If <span class="math inline">\(f:C\to\mathbb R\)</span> is differentiable, then <span class="math inline">\(f\)</span> is convex if and only if <span id="eq-VII-1-first-order-convexity"><span class="math display">\[
+f(y)\geq f(x)+\langle\nabla f(x),y-x\rangle
+\tag{41.2}\]</span></span> for every <span class="math inline">\(x,y\in C\)</span>.</li>
+<li>If <span class="math inline">\(f\)</span> is twice continuously differentiable, then <span class="math inline">\(f\)</span> is convex if and only if <span class="math inline">\(\nabla^2f(x)\)</span> is positive semidefinite for every <span class="math inline">\(x\in C\)</span>.</li>
+<li>Under the second hypothesis, <span class="math inline">\(\nabla^2f(x)\succeq\mu I\)</span> for all <span class="math inline">\(x\in C\)</span> implies that <span class="math inline">\(f\)</span> is <span class="math inline">\(\mu\)</span>-strongly convex with respect to the Euclidean norm.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Restrict <span class="math inline">\(f\)</span> to the segment from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span>. The one-dimensional derivative of <span class="math inline">\(g(t)=f(x+t(y-x))\)</span> is <span class="math inline">\(g'(t)=\langle\nabla f(x+t(y-x)),y-x\rangle\)</span>. A differentiable function on an interval is convex exactly when it lies above each tangent line, giving the first assertion. If <span class="math inline">\(f\)</span> is twice differentiable, the second derivative along the line is <span class="math inline">\((y-x)^T\nabla^2f(x+t(y-x))(y-x)\)</span>; its nonnegativity in every direction is equivalent to positive semidefiniteness. Apply the same argument to <span class="math inline">\(f(x)-(\mu/2)\|x\|_2^2\)</span> for the final assertion.</p>
+</div>
+<p>Thus <span class="math inline">\(e^x\)</span> and <span class="math inline">\(-\log x\)</span> are convex on their domains, while the quadratic <span class="math inline">\(x\mapsto\tfrac12x^TQx+b^Tx+c\)</span> is convex when the symmetric part of <span class="math inline">\(Q\)</span> is positive semidefinite. Equation <a href="#eq-VII-1-first-order-convexity" class="quarto-xref"><span>41.2</span></a> says that the tangent hyperplane to a differentiable convex function is a global affine minorant. <a href="02-subdifferentials-and-lasso.html#def-subdifferential" class="quarto-xref">Definition&nbsp;<span>42.1</span></a> extends this property to nondifferentiable convex functions.</p>
+</section>
+<section id="sec-VII-1-3" class="level2" data-number="41.3">
+<h2 data-number="41.3" class="anchored" data-anchor-id="sec-VII-1-3"><span class="header-section-number">41.3</span> Jensen’s inequality, revisited</h2>
+<p>The defining inequality mixes two points. Induction extends it to arbitrary finite convex combinations, and integration extends it to averages governed by probability measures. The scalar measure-theoretic form was proved as <a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html#thm-jensen" class="quarto-xref">Theorem&nbsp;<span>19.5</span></a>.</p>
+<div id="thm-jensen-convex" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 41.1 (Jensen’s inequality)</strong></span> Let <span class="math inline">\(f:C\to\mathbb R\)</span> be convex.</p>
+<ol type="1">
+<li>If <span class="math inline">\(x_1,\ldots,x_m\in C\)</span> and <span class="math inline">\(\lambda_i\geq0\)</span> with <span class="math inline">\(\sum_{i=1}^m\lambda_i=1\)</span>, then <span id="eq-VII-1-jensen-finite"><span class="math display">\[
+f\left(\sum_{i=1}^m\lambda_i x_i\right)
+\leq\sum_{i=1}^m\lambda_i f(x_i).
+\tag{41.3}\]</span></span></li>
+<li>If <span class="math inline">\(X\)</span> is an integrable random vector taking values in <span class="math inline">\(C\)</span>, and <span class="math inline">\(f(X)\)</span> is integrable, then <span id="eq-VII-1-jensen-expectation"><span class="math display">\[
+f(E X)\leq E f(X),
+\tag{41.4}\]</span></span> provided <span class="math inline">\(E X\in C\)</span>.</li>
+</ol>
+<p>For concave <span class="math inline">\(f\)</span>, both inequalities are reversed.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For the finite statement, induct on <span class="math inline">\(m\)</span>. Separate the last weight and normalize the remaining weights as in the finite-combination argument after <a href="#def-convex-set" class="quarto-xref">Definition&nbsp;<span>41.1</span></a>, then apply the two-point inequality twice. The expectation form follows first for finitely valued random vectors from <a href="#eq-VII-1-jensen-finite" class="quarto-xref"><span>41.3</span></a> and then, under the stated integrability assumptions, by approximation. An equivalent proof uses the affine minorant supplied by a supporting hyperplane and integrates it.</p>
+</div>
+<p>Jensen’s inequality should be read as a comparison between applying a convex function before and after averaging: applying it after averaging cannot give the larger value. With <span class="math inline">\(f(u)=u^2\)</span>, <a href="#eq-VII-1-jensen-expectation" class="quarto-xref"><span>41.4</span></a> gives <span class="math display">\[
+(E X)^2\leq E(X^2),
+\]</span> whenever the second moment exists. With the concave logarithm and a positive integrable random variable, <span class="math display">\[
+E(\log X)\leq\log(E X),
+\]</span> provided the expectations are defined.</p>
+<p>Strict convexity identifies the equality case. In the finite form, if <span class="math inline">\(f\)</span> is strictly convex, all <span class="math inline">\(\lambda_i\)</span> are positive, and equality holds, then <span class="math inline">\(x_1=\cdots=x_m\)</span>. For a strictly convex scalar function in the expectation form, equality forces <span class="math inline">\(X\)</span> to be almost surely constant, subject to the usual integrability assumptions. Without strict convexity, equality may also occur when the points lie in a region on which <span class="math inline">\(f\)</span> is affine.</p>
+<p>Weighted Jensen also admits a useful grouping rule. Partition the indices into nonempty groups <span class="math inline">\(G_1,\ldots,G_r\)</span>, put <span class="math inline">\(p_j=\sum_{i\in G_j}\lambda_i\)</span>, and let <span class="math inline">\(\bar x_j=p_j^{-1}\sum_{i\in G_j}\lambda_i x_i\)</span>. Applying Jensen within groups and then between their means gives <span class="math display">\[
+f\left(\sum_{j=1}^r p_j\bar x_j\right)
+\leq\sum_{j=1}^r p_j f(\bar x_j)
+\leq\sum_{i=1}^m\lambda_i f(x_i).
+\]</span> Thus averaging in stages preserves the direction of the inequality. This is also the algebra behind the induction proof of the finite theorem.</p>
+<div id="exm-VII-1-classical-jensen-inequalities" class="theorem example">
+<p><span class="theorem-title"><strong>Example 41.3 (Classical inequalities from Jensen’s inequality)</strong></span> For <span class="math inline">\(x_i&gt;0\)</span>, applying the concave logarithm with equal weights yields <span class="math display">\[
+\left(\prod_{i=1}^m x_i\right)^{1/m}
+\leq\frac1m\sum_{i=1}^m x_i,
+\]</span> the arithmetic-geometric mean inequality. Applying the convex function <span class="math inline">\(u\mapsto u^p\)</span> on <span class="math inline">\([0,\infty)\)</span> for <span class="math inline">\(p\geq1\)</span> gives <span class="math display">\[
+\left(\sum_{i=1}^m\lambda_i x_i\right)^p
+\leq\sum_{i=1}^m\lambda_i x_i^p.
+\]</span> These are not separate phenomena: they are direct specializations of the chord inequality.</p>
+</div>
+</section>
+<section id="sec-VII-1-4" class="level2" data-number="41.4">
+<h2 data-number="41.4" class="anchored" data-anchor-id="sec-VII-1-4"><span class="header-section-number">41.4</span> Convex hulls and Caratheodory’s theorem</h2>
+<p>Given an arbitrary set, its convex hull fills in exactly the convex combinations required by convexity.</p>
+<div id="def-VII-1-convex-hull" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.9 (Convex hull)</strong></span> The <strong>convex hull</strong> of <span class="math inline">\(S\subseteq V\)</span> is <span class="math display">\[
+\operatorname{conv}(S)
+=\left\{\sum_{i=1}^m\lambda_i x_i:
+m\in\mathbb N,\ x_i\in S,\ \lambda_i\geq0,\
+\sum_{i=1}^m\lambda_i=1\right\}.
+\]</span> It is the smallest convex set containing <span class="math inline">\(S\)</span>.</p>
+</div>
+<p>The displayed set is convex because a convex combination of two finite convex combinations is again a finite convex combination. It contains <span class="math inline">\(S\)</span> by taking <span class="math inline">\(m=1\)</span>. Every convex set containing <span class="math inline">\(S\)</span> contains all finite convex combinations of points of <span class="math inline">\(S\)</span>, so it must contain the displayed set. This proves the minimal characterization.</p>
+<p>The definition allows arbitrarily many points, but finite-dimensionality gives a uniform bound.</p>
+<div id="thm-caratheodory-hull" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 41.2 (Caratheodory’s theorem)</strong></span> Let <span class="math inline">\(S\subseteq\mathbb R^n\)</span>. Every point of <span class="math inline">\(\operatorname{conv}(S)\)</span> is a convex combination of at most <span class="math inline">\(n+1\)</span> points of <span class="math inline">\(S\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Suppose <span class="math inline">\(x=\sum_{i=1}^m\lambda_i x_i\)</span> with all <span class="math inline">\(\lambda_i&gt;0\)</span> and <span class="math inline">\(m&gt;n+1\)</span>. The vectors <span class="math inline">\((x_i,1)\in\mathbb R^{n+1}\)</span> are linearly dependent, so there are scalars <span class="math inline">\(a_i\)</span>, not all zero, such that <span class="math display">\[
+\sum_{i=1}^m a_i x_i=0,
+\qquad
+\sum_{i=1}^m a_i=0.
+\]</span> After changing signs if necessary, some <span class="math inline">\(a_i&gt;0\)</span>. Put <span class="math inline">\(s=\min_{a_i&gt;0}\lambda_i/a_i\)</span>. Then <span class="math inline">\(\lambda_i'=\lambda_i-sa_i\)</span> are nonnegative, sum to one, and represent the same point <span class="math inline">\(x\)</span>. At least one new coefficient is zero. Remove that term and repeat until at most <span class="math inline">\(n+1\)</span> terms remain.</p>
+</div>
+<p>The number <span class="math inline">\(n+1\)</span> is generally sharp. The barycenter of an <span class="math inline">\(n\)</span>-simplex cannot be represented using fewer than its <span class="math inline">\(n+1\)</span> vertices: omitting a vertex confines the combination to a proper face. In <span class="math inline">\(\mathbb R^2\)</span>, the theorem says that three points suffice. For example, a diagonal divides a square into two triangles, so every point of the square is a convex combination of three of its four vertices. Points on an edge need only two, and vertices need only one.</p>
+<p>The theorem distinguishes representation from geometry. A convex hull may have arbitrarily many extreme points, or infinitely many as a Euclidean ball does, even though each individual point needs at most <span class="math inline">\(n+1\)</span> generators. The chosen generators can depend on the point. Caratheodory’s bound therefore does not claim that the whole hull equals the hull of one fixed subset of <span class="math inline">\(n+1\)</span> points.</p>
+<p>Caratheodory’s theorem is an affine-dimension result. If <span class="math inline">\(S\)</span> lies in an affine subspace of dimension <span class="math inline">\(d&lt;n\)</span>, then the same proof within that affine hull reduces the bound to <span class="math inline">\(d+1\)</span>. The finite-dimensional hypothesis is essential to the uniform bound: the linear-dependence step is exactly where dimension enters.</p>
+<p>For a finite set <span class="math inline">\(S=\{x_1,\ldots,x_m\}\subseteq\mathbb R^n\)</span>, membership in its convex hull is therefore equivalent to solvability of <span class="math display">\[
+x=\sum_{i=1}^m\lambda_i x_i,
+\qquad \lambda_i\geq0,
+\qquad \sum_{i=1}^m\lambda_i=1.
+\]</span> Caratheodory’s theorem says that whenever this system is solvable, it has a solution with at most <span class="math inline">\(n+1\)</span> positive coefficients. This is a sparsity statement about representations, obtained from linear dependence alone.</p>
+</section>
+<section id="sec-VII-1-5" class="level2" data-number="41.5">
+<h2 data-number="41.5" class="anchored" data-anchor-id="sec-VII-1-5"><span class="header-section-number">41.5</span> The supporting hyperplane theorem (statement)</h2>
+<p>A nonzero vector <span class="math inline">\(a\in\mathbb R^n\)</span> and scalar <span class="math inline">\(b\)</span> define the hyperplane <span class="math display">\[
+H=\{x\in\mathbb R^n:\langle a,x\rangle=b\}.
+\]</span> It divides <span class="math inline">\(\mathbb R^n\)</span> into the two closed half-spaces determined by <span class="math inline">\(\langle a,x\rangle\leq b\)</span> and <span class="math inline">\(\langle a,x\rangle\geq b\)</span>. A hyperplane supports a set when the set lies in one of these half-spaces and touches the hyperplane.</p>
+<div id="def-VII-1-supporting-hyperplane" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 41.10 (Supporting hyperplane)</strong></span> Let <span class="math inline">\(C\subseteq\mathbb R^n\)</span> and <span class="math inline">\(x_0\in\overline C\)</span>. A hyperplane <span class="math display">\[
+H=\{x:\langle a,x\rangle=\langle a,x_0\rangle\},
+\qquad a\neq0,
+\]</span> is a <strong>supporting hyperplane</strong> to <span class="math inline">\(C\)</span> at <span class="math inline">\(x_0\)</span> if either <span class="math inline">\(\langle a,x\rangle\leq\langle a,x_0\rangle\)</span> for every <span class="math inline">\(x\in C\)</span>, or the reverse inequality holds for every <span class="math inline">\(x\in C\)</span>.</p>
+</div>
+<p>The existence result needed in this Part is the following finite-dimensional statement.</p>
+<div id="thm-supporting-hyperplane" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 41.3 (Supporting hyperplane theorem)</strong></span> Let <span class="math inline">\(C\subseteq\mathbb R^n\)</span> be convex with nonempty interior, and let <span class="math inline">\(x_0\in\partial C\)</span>. Then there exists <span class="math inline">\(a\in\mathbb R^n\setminus\{0\}\)</span> such that <span class="math display">\[
+\langle a,x\rangle\leq\langle a,x_0\rangle
+\qquad\text{for every }x\in C.
+\]</span> Consequently, the hyperplane <span class="math inline">\(\{x:\langle a,x\rangle=\langle a,x_0\rangle\}\)</span> supports <span class="math inline">\(C\)</span> at <span class="math inline">\(x_0\)</span>.</p>
+</div>
+<p>For a closed ball, the supporting hyperplane at a boundary point is the familiar tangent hyperplane. For a polyhedron, a boundary point on a flat face may have a unique supporting direction up to positive scaling, whereas a vertex generally admits many supporting hyperplanes. Thus support need not mean differentiable or uniquely tangent geometry.</p>
+<p>The theorem’s role here is to explain what makes subgradients exist. If <span class="math inline">\(f\)</span> is convex, then <span class="math inline">\(\operatorname{epi}f\)</span> is convex. A supporting hyperplane to the epigraph at <span class="math inline">\((x_0,f(x_0))\)</span> provides, when it is not vertical, an affine function lying below <span class="math inline">\(f\)</span> and touching it at <span class="math inline">\(x_0\)</span>. After normalization this has the form <span class="math display">\[
+f(x)\geq f(x_0)+\langle g,x-x_0\rangle.
+\]</span> For differentiable <span class="math inline">\(f\)</span>, <a href="#eq-VII-1-first-order-convexity" class="quarto-xref"><span>41.2</span></a> gives <span class="math inline">\(g=\nabla f(x_0)\)</span>. At a nondifferentiable point there may be many admissible vectors <span class="math inline">\(g\)</span>; <a href="02-subdifferentials-and-lasso.html" class="quarto-xref"><span>Chapter 42</span></a> develops precisely this set of slopes and the calculus it supports.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="pagination-link" aria-label="Information Measures and Distances Between Distributions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="pagination-link" aria-label="Subdifferentials and the Lasso">
+        <span class="nav-page-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>28&nbsp; From \mathbb R^n to Function Spaces: Vector Spaces, Linear Maps, and Norms – Mathematical Foundations of Statistics and Data Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" rel="next">
+<link href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-261000e37388bab57b7739e9432f052a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html">Part V — Functional Analysis: From Finite to Infinite Dimensions</a></li><li class="breadcrumb-item"><a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematical Foundations of Statistics and Data Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 0 — Undergraduate Calculus and Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/01-numbers-functions-and-formulas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Numbers, Functions, and the Language of Formulas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/02-limits-continuity-derivatives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Limits, Continuity, and Derivatives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/03-integration-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Integration in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/04-matrices-and-linear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors, Matrices, and Linear Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/05-determinants-inverses-and-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Determinants, Inverses, and Rank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/00-prerequisites/06-taylor-and-multivariable-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Taylor Formulas and Multivariable Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Mathematical Language and Basic Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/01-sets-functions-logic-and-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sets, Functions, Logic, and Proof</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/02-real-numbers-sequences-epsilon-delta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Real Numbers, Sequences, and the ε–δ Language</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/03-series-and-countability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Series and Countability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/04-differentiation-and-mvt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Differentiation and the Mean Value Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/05-riemann-and-riemann-stieltjes-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Riemann and Riemann–Stieltjes Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/06-uniform-convergence-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uniform Convergence and the Interchange of Limits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-language-and-basic-analysis/07-taylor-theorem-multivariate-expansions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Taylor’s Theorem, Multivariate Expansions, and o/O Bookkeeping</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Topology and Metric Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Topological and Metric Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Completeness, Compactness, and the Banach Fixed Point Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-topology-and-metric-spaces/03-bounded-variation-interchange-of-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Bounded Variation and the Interchange-of-Limits Question</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Measure, Integration, and Convergence Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\sigma\)</span>-Algebras, Measures, and the Carathéodory Extension</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Measurable Functions and the Lebesgue Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Convergence Theorems: MCT, Fatou, and Dominated Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/04-product-measures-fubini-pushforward.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Product Measures, Fubini, and Push-Forward</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-measure-theory/05-radon-nikodym-change-of-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Radon–Nikodym and Change of Variables for Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Linear Algebra: Matrices, Geometry, and Decompositions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/01-linear-systems-matrices-geometric-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Linear Systems, Matrices, and Geometric Transformations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/02-determinants-rank-four-subspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Determinants, Rank, and the Four Fundamental Subspaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/03-invertibility-and-generalized-inverses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Invertibility and Generalized Inverses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/04-eigenvalues-spectral-theorem-psd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Eigenvalues, the Spectral Theorem, and PSD Matrices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/05-svd-pseudoinverse-low-rank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">SVD, the Moore–Penrose Pseudoinverse, and Low-Rank Approximation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Functional Analysis: From Finite to Infinite Dimensions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/03-hilbert-spaces-projection-riesz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Hilbert Spaces, Projection, and Riesz Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/04-hahn-banach-open-mapping-closed-graph-ubp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Hahn–Banach, Open Mapping, Closed Graph, and Uniform Boundedness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-functional-analysis/05-compact-operators-spectral-weak-topologies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Compact Operators, the Spectral Theorem, and Weak Topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Probability on Measure Spaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/01-probability-spaces-random-variables-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Probability Spaces, Random Variables, and Expectation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/02-independence-modes-of-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Independence and Modes of Convergence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/03-laws-of-large-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Laws of Large Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/04-levy-continuity-and-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Lévy Continuity and the Central Limit Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/05-multivariate-normal-and-delta-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Multivariate Normal and the Delta Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/06-concentration-inequalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Concentration Inequalities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/07-conditional-expectation-and-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Conditional Expectation and a Brief Look at Martingales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-probability/08-information-measures-and-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Information Measures and Distances Between Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VII — Convex Analysis and Optimization 🔭</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/01-convex-sets-functions-supporting-hyperplane.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Convex Sets, Convex Functions, and the Supporting Hyperplane</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/02-subdifferentials-and-lasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Subdifferentials and the Lasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/03-lagrangian-duality-kkt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Lagrangian Duality and the KKT Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-convex-optimization/04-first-order-methods-coordinate-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">First-Order Methods and Coordinate Descent</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-V-1-1" id="toc-sec-V-1-1" class="nav-link active" data-scroll-target="#sec-V-1-1"><span class="header-section-number">28.1</span> Taking stock: what we know about <span class="math inline">\(\mathbb R^n\)</span> and matrices</a></li>
+  <li><a href="#sec-V-1-2" id="toc-sec-V-1-2" class="nav-link" data-scroll-target="#sec-V-1-2"><span class="header-section-number">28.2</span> Abstract vector spaces: when vectors are functions</a></li>
+  <li><a href="#sec-V-1-3" id="toc-sec-V-1-3" class="nav-link" data-scroll-target="#sec-V-1-3"><span class="header-section-number">28.3</span> Linear maps between abstract spaces</a></li>
+  <li><a href="#sec-V-1-4" id="toc-sec-V-1-4" class="nav-link" data-scroll-target="#sec-V-1-4"><span class="header-section-number">28.4</span> Norms and the canonical norm menu</a></li>
+  <li><a href="#sec-V-1-5" id="toc-sec-V-1-5" class="nav-link" data-scroll-target="#sec-V-1-5"><span class="header-section-number">28.5</span> Equivalence of norms in finite dimension — and its failure beyond</a></li>
+  <li><a href="#sec-V-1-6" id="toc-sec-V-1-6" class="nav-link" data-scroll-target="#sec-V-1-6"><span class="header-section-number">28.6</span> What breaks in infinite dimensions: the ledger</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html">Part V — Functional Analysis: From Finite to Infinite Dimensions</a></li><li class="breadcrumb-item"><a href="../../chapters/05-functional-analysis/01-from-rn-to-function-spaces.html"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-V-1" class="quarto-section-identifier"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">From <span class="math inline">\(\mathbb R^n\)</span> to Function Spaces: Vector Spaces, Linear Maps, and Norms</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-part" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="why-this-part">Why This Part</h4>
+<p>Finite-dimensional linear algebra treats vectors as coordinate lists and linear maps as matrices. Functional analysis keeps the same algebraic operations but permits the vectors to be functions, sequences, or other objects that cannot be described by finitely many coordinates. Norms and inner products then turn these algebraic spaces into geometric and analytic spaces in which convergence and continuity can be studied.</p>
+<p>The passage is an extension, not a change of language. Vector addition, scalar multiplication, linearity, kernels, images, norms, and inner products all survive. What changes is the force of familiar conclusions: in infinite-dimensional spaces, different norms need not describe the same convergence, closed bounded sets need not be compact, and a linear map need not be continuous. Accordingly, matrices give way to operators, transpose gives way to adjoint, and finite eigendecomposition gives way to spectral theory.</p>
+<p>The metric notions of convergence, continuity, completeness, and compactness come from <a href="../02-topology-and-metric-spaces/01-topological-and-metric-spaces.html" class="quarto-xref"><span>Chapter 14</span></a> and <a href="../02-topology-and-metric-spaces/02-completeness-compactness-banach-fixed-point.html" class="quarto-xref"><span>Chapter 15</span></a>, while the function-space examples rely on the measure and integration framework of Chapters <a href="../03-measure-theory/01-sigma-algebras-measures-caratheodory.html" class="quarto-xref"><span>Chapter 17</span></a>, <a href="../03-measure-theory/02-measurable-functions-lebesgue-integral.html" class="quarto-xref"><span>Chapter 18</span></a>, and <a href="../03-measure-theory/03-convergence-theorems-mct-fatou-dct.html" class="quarto-xref"><span>Chapter 19</span></a>. This chapter supplies the algebraic and normed setting in which those ideas apply to whole functions rather than only to numerical arguments. The next chapters add completeness, inner products, orthogonality, bounded operators, and compact operators; they recast least-distance problems as projection questions, represent continuous linear functionals by inner products, and replace matrix eigenvector calculations by operator-theoretic spectral statements. Throughout, the algebra of <span class="math inline">\(\mathbb R^n\)</span> usually survives, but its finite-dimensional topological consequences must be proved anew.</p>
+<div id="fig-hierarchy-of-spaces" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hierarchy-of-spaces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/hierarchy-of-spaces-static.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hierarchy-of-spaces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.1: The hierarchy from sets to the analytic spaces used in functional analysis and probability.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-V-1-1" class="level2" data-number="28.1">
+<h2 data-number="28.1" class="anchored" data-anchor-id="sec-V-1-1"><span class="header-section-number">28.1</span> Taking stock: what we know about <span class="math inline">\(\mathbb R^n\)</span> and matrices</h2>
+<p>A vector <span class="math inline">\(x=(x_1,\ldots,x_n)\)</span> in <span class="math inline">\(\mathbb R^n\)</span> admits addition and scalar multiplication coordinatewise. The standard vectors <span class="math inline">\(e_1,\ldots,e_n\)</span> form a basis, so every <span class="math inline">\(x\)</span> has the unique finite expansion <span class="math display">\[
+x=\sum_{j=1}^n x_j e_j.
+\]</span> The coordinates identify the vector completely. Subspaces are subsets closed under the same operations, and dimension records the number of vectors in a basis.</p>
+<p>A matrix <span class="math inline">\(A\in\mathbb R^{m\times n}\)</span> defines a map <span class="math inline">\(x\mapsto Ax\)</span> from <span class="math inline">\(\mathbb R^n\)</span> to <span class="math inline">\(\mathbb R^m\)</span>. It preserves linear combinations: <span class="math display">\[
+A(\alpha x+\beta y)=\alpha Ax+\beta Ay.
+\]</span> Its null space and column space are subspaces, and rank–nullity gives <span class="math display">\[
+n=\dim\ker(A)+\dim\operatorname{Im}(A).
+\]</span> Composition is matrix multiplication. Once bases are fixed, every linear map between finite-dimensional vector spaces is represented by a matrix, and changing bases changes the matrix without changing the underlying map.</p>
+<p>Several norms measure the size of <span class="math inline">\(x\)</span>. For <span class="math inline">\(1\le p&lt;\infty\)</span>, <span class="math display">\[
+\|x\|_p=\left(\sum_{j=1}^n |x_j|^p\right)^{1/p},
+\qquad
+\|x\|_\infty=\max_{1\le j\le n}|x_j|.
+\]</span> For <span class="math inline">\(x=(3,-4)\)</span>, these give <span class="math inline">\(\|x\|_1=7\)</span>, <span class="math inline">\(\|x\|_2=5\)</span>, and <span class="math inline">\(\|x\|_\infty=4\)</span>. The numerical values and unit-ball geometries differ, but the norms define the same convergent sequences and the same open sets. More precisely, <span class="math display">\[
+\|x\|_\infty\le \|x\|_2\le \|x\|_1\le n\|x\|_\infty.
+\]</span> This comparability is not peculiar to the displayed norms: every pair of norms on a finite-dimensional space is comparable by positive constants.</p>
+<p>Three familiar conclusions are consequences of finite dimension rather than consequences of vector-space algebra alone:</p>
+<ol type="1">
+<li>every finite-dimensional normed space is complete;</li>
+<li>every closed and bounded subset is compact;</li>
+<li>every linear map between finite-dimensional normed spaces is continuous.</li>
+</ol>
+<p>These facts are easy to treat as automatic because they hold throughout matrix analysis. They are the exact points at which the move to infinite dimensions requires care.</p>
+<p>The finite-dimensional dictionary guiding this chapter is therefore <span class="math display">\[
+\begin{array}{c|c}
+\text{finite-dimensional object} &amp; \text{abstract successor}\\ \hline
+\text{coordinate vector} &amp; \text{vector, possibly a function or sequence}\\
+\text{matrix} &amp; \text{linear operator}\\
+\text{matrix norm or vector norm} &amp; \text{norm on an abstract vector space}\\
+\text{matrix transpose} &amp; \text{adjoint operator}\\
+\text{matrix eigendecomposition} &amp; \text{spectral theory}
+\end{array}
+\]</span> The first three entries are developed here. The last two require inner-product and operator structure supplied later in Part V.</p>
+</section>
+<section id="sec-V-1-2" class="level2" data-number="28.2">
+<h2 data-number="28.2" class="anchored" data-anchor-id="sec-V-1-2"><span class="header-section-number">28.2</span> Abstract vector spaces: when vectors are functions</h2>
+<p>The abstract notion retains exactly the arithmetic rules obeyed by coordinate vectors.</p>
+<div id="def-vector-space" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 28.1 (Vector space)</strong></span> A <strong>vector space</strong> over a scalar field <span class="math inline">\(\mathbb F\)</span>, where <span class="math inline">\(\mathbb F=\mathbb R\)</span> or <span class="math inline">\(\mathbb C\)</span>, is a set <span class="math inline">\(V\)</span> equipped with addition <span class="math inline">\(V\times V\to V\)</span> and scalar multiplication <span class="math inline">\(\mathbb F\times V\to V\)</span> such that, for all <span class="math inline">\(u,v,w\in V\)</span> and <span class="math inline">\(a,b\in\mathbb F\)</span>,</p>
+<ol type="1">
+<li><span class="math inline">\(u+v=v+u\)</span> and <span class="math inline">\((u+v)+w=u+(v+w)\)</span>;</li>
+<li>there is a vector <span class="math inline">\(0\in V\)</span> with <span class="math inline">\(v+0=v\)</span>, and each <span class="math inline">\(v\)</span> has an additive inverse <span class="math inline">\(-v\)</span>;</li>
+<li><span class="math inline">\(a(u+v)=au+av\)</span> and <span class="math inline">\((a+b)v=av+bv\)</span>;</li>
+<li><span class="math inline">\((ab)v=a(bv)\)</span> and <span class="math inline">\(1v=v\)</span>.</li>
+</ol>
+<p>The elements of <span class="math inline">\(V\)</span> are <strong>vectors</strong>, regardless of whether they are coordinate lists, functions, sequences, or matrices. The model ancestor is <span class="math inline">\(\mathbb F^n\)</span> with coordinatewise operations.</p>
+</div>
+<p>The zero vector and additive inverse are unique, and the axioms imply <span class="math inline">\(0v=0\)</span> and <span class="math inline">\(a0=0\)</span>. Their notation is therefore unambiguous even when the vectors are functions: in a function space, <span class="math inline">\(0\)</span> denotes the function that is zero at every point.</p>
+<p>The principal new examples are spaces whose points are functions. If <span class="math inline">\(S\)</span> is a set, the collection <span class="math inline">\(\mathbb F^S\)</span> of all functions <span class="math inline">\(f:S\to\mathbb F\)</span> is a vector space under pointwise operations, <span class="math display">\[
+(f+g)(s)=f(s)+g(s),\qquad (af)(s)=a f(s).
+\]</span> Properties preserved by these operations produce smaller vector spaces. Thus <span class="math inline">\(C[a,b]\)</span>, the continuous functions on <span class="math inline">\([a,b]\)</span>, and <span class="math inline">\(C^k[a,b]\)</span>, the functions with <span class="math inline">\(k\)</span> continuous derivatives, are vector spaces. Polynomials, integrable functions, and appropriately summable sequences provide further examples. Each is the function-space analogue of a coordinate space: an entire function or sequence is treated as one vector.</p>
+<div id="def-subspace-v1" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 28.2 (Subspace, span, linear independence, basis, and dimension)</strong></span> Let <span class="math inline">\(V\)</span> be a vector space.</p>
+<ul>
+<li>A subset <span class="math inline">\(W\subseteq V\)</span> is a <strong>subspace</strong> if <span class="math inline">\(0\in W\)</span> and <span class="math inline">\(W\)</span> is closed under addition and scalar multiplication.</li>
+<li>The <strong>span</strong> of <span class="math inline">\(S\subseteq V\)</span> is the set of all finite linear combinations of elements of <span class="math inline">\(S\)</span>.</li>
+<li>A set <span class="math inline">\(S\)</span> is <strong>linearly independent</strong> if every finite relation <span class="math inline">\(\sum_{j=1}^r a_jv_j=0\)</span> among distinct <span class="math inline">\(v_j\in S\)</span> has <span class="math inline">\(a_1=\cdots=a_r=0\)</span>.</li>
+<li>An <strong>algebraic basis</strong> is a linearly independent spanning set. Its cardinality is the <strong>dimension</strong> of <span class="math inline">\(V\)</span>.</li>
+</ul>
+<p>These notions descend directly from subspaces, column spans, independent columns, bases, and dimension in <span class="math inline">\(\mathbb F^n\)</span>.</p>
+</div>
+<p>The subspace test is deliberately short: the remaining vector-space axioms are inherited from <span class="math inline">\(V\)</span>.</p>
+<div id="exm-V1-evaluation-subspace" class="theorem example">
+<p><span class="theorem-title"><strong>Example 28.1 (A subspace defined by evaluation)</strong></span> <span class="math display">\[
+W=\{f\in C[0,1]:f(0)=0\}
+\]</span> is a subspace because it contains the zero function and because evaluation at <span class="math inline">\(0\)</span> respects sums and scalar multiples. By contrast, <span class="math inline">\(\{f\in C[0,1]:f(0)=1\}\)</span> is not a subspace: it does not contain the zero function and is not closed under scaling.</p>
+</div>
+<div id="exm-polynomial-coordinates-v1" class="theorem example">
+<p><span class="theorem-title"><strong>Example 28.2 (A function space with finite coordinates)</strong></span> Let <span class="math display">\[
+P_2=\{a_0+a_1x+a_2x^2:a_0,a_1,a_2\in\mathbb R\}.
+\]</span> Pointwise addition and scaling preserve degree at most two, so <span class="math inline">\(P_2\)</span> is a subspace of <span class="math inline">\(C[0,1]\)</span>. The functions <span class="math inline">\(1,x,x^2\)</span> are linearly independent: if <span class="math inline">\(a_0+a_1x+a_2x^2=0\)</span> for every <span class="math inline">\(x\in[0,1]\)</span>, the polynomial has infinitely many roots and hence all three coefficients vanish. They also span <span class="math inline">\(P_2\)</span>. Consequently they form a basis and the coefficient map <span class="math display">\[
+a_0+a_1x+a_2x^2\longmapsto(a_0,a_1,a_2)
+\]</span> identifies <span class="math inline">\(P_2\)</span> with <span class="math inline">\(\mathbb R^3\)</span>.</p>
+<p>Thus a space may consist of functions without being infinite-dimensional. The finite-dimensional ancestor remains visible through coefficients.</p>
+</div>
+<p>The ambient space <span class="math inline">\(C[0,1]\)</span> is infinite-dimensional because the set <span class="math inline">\(\{1,x,x^2,\ldots\}\)</span> is linearly independent. No finite list spans it. An algebraic basis still exists in the set-theoretic sense, and every vector is still a finite linear combination of basis elements, but such bases are generally too large and too disconnected from convergence to serve the role played by coordinate bases in <span class="math inline">\(\mathbb R^n\)</span>. Later chapters introduce topologically meaningful expansions when additional structure is available.</p>
+</section>
+<section id="sec-V-1-3" class="level2" data-number="28.3">
+<h2 data-number="28.3" class="anchored" data-anchor-id="sec-V-1-3"><span class="header-section-number">28.3</span> Linear maps between abstract spaces</h2>
+<p>A linear map is the coordinate-free object represented by a matrix in finite dimensions.</p>
+<div id="def-linear-map" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 28.3 (Linear map, kernel, and image)</strong></span> Let <span class="math inline">\(V\)</span> and <span class="math inline">\(W\)</span> be vector spaces over the same field. A map <span class="math inline">\(T:V\to W\)</span> is <strong>linear</strong> if <span class="math display">\[
+T(au+bv)=aT(u)+bT(v)
+\]</span> for every <span class="math inline">\(u,v\in V\)</span> and scalars <span class="math inline">\(a,b\)</span>.</p>
+<p>Its <strong>kernel</strong> and <strong>image</strong> are <span class="math display">\[
+\ker(T)=\{v\in V:T(v)=0\},
+\qquad
+\operatorname{Im}(T)=\{T(v):v\in V\}.
+\]</span> They are subspaces of <span class="math inline">\(V\)</span> and <span class="math inline">\(W\)</span>, respectively. The finite-dimensional ancestor is the map <span class="math inline">\(x\mapsto Ax\)</span>, with its null space and column space.</p>
+</div>
+<p>Linearity implies <span class="math inline">\(T(0)=0\)</span>, and induction gives preservation of every finite linear combination. A linear map is injective exactly when <span class="math inline">\(\ker(T)=\{0\}\)</span>. It is surjective exactly when <span class="math inline">\(\operatorname{Im}(T)=W\)</span>. These statements depend only on algebra and therefore pass unchanged from matrices to operators.</p>
+<div id="exm-calculus-linear-maps-v1" class="theorem example">
+<p><span class="theorem-title"><strong>Example 28.3 (Differentiation and integration as operators)</strong></span> Define <span class="math display">\[
+D:C^1[0,1]\to C[0,1],\qquad Df=f',
+\]</span> and <span class="math display">\[
+S:C[0,1]\to C^1[0,1],\qquad (Sf)(x)=\int_0^x f(t)\,dt.
+\]</span> The sum and constant-multiple rules for derivatives and integrals show that <span class="math inline">\(D\)</span> and <span class="math inline">\(S\)</span> are linear. Their finite-dimensional ancestors are matrices; the word <strong>operator</strong> emphasizes that their inputs and outputs may now be functions.</p>
+<p>The kernel of <span class="math inline">\(D\)</span> is the one-dimensional subspace of constant functions. The kernel of <span class="math inline">\(S\)</span> is <span class="math inline">\(\{0\}\)</span>, since <span class="math inline">\(Sf=0\)</span> implies <span class="math inline">\(f=(Sf)'=0\)</span>. The fundamental theorem of calculus gives <span class="math display">\[
+D(Sf)=f,
+\qquad
+S(Dg)=g-g(0).
+\]</span> Thus <span class="math inline">\(D\circ S\)</span> is the identity, whereas <span class="math inline">\(S\circ D\)</span> removes the constant component. This is the operator version of a rectangular matrix having a one-sided inverse: no infinite-dimensional exception is needed to explain the algebraic asymmetry.</p>
+</div>
+<p>When <span class="math inline">\(V\)</span> is finite-dimensional, the familiar dimension count remains valid.</p>
+<div id="thm-rank-nullity-v1" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 28.1 (Rank–nullity)</strong></span> If <span class="math inline">\(T:V\to W\)</span> is linear and <span class="math inline">\(V\)</span> is finite-dimensional, then <span class="math display">\[
+\dim V=\dim\ker(T)+\dim\operatorname{Im}(T).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Extend a basis of <span class="math inline">\(\ker(T)\)</span> to a basis of <span class="math inline">\(V\)</span>. The images of the added basis vectors form a basis of <span class="math inline">\(\operatorname{Im}(T)\)</span>, so counting the two parts gives the identity.</p>
+</div>
+<p>For example, differentiation maps the four-dimensional space <span class="math inline">\(P_3\)</span> onto the three-dimensional space <span class="math inline">\(P_2\)</span>, and its kernel is the constants. Hence <span class="math inline">\(4=1+3\)</span>. For unrestricted infinite-dimensional spaces, cardinal arithmetic makes this identity too coarse to play the same diagnostic role; later operator theory replaces raw dimensions with analytic conditions when necessary.</p>
+<p>Coordinates recover matrices exactly as before.</p>
+<div id="prp-matrix-representation-v1" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 28.1 (Matrix representation of a finite-dimensional linear map)</strong></span> Let <span class="math inline">\(T:V\to W\)</span> be linear, with ordered bases <span class="math inline">\(\mathcal B_V=(v_1,\ldots,v_n)\)</span> and <span class="math inline">\(\mathcal B_W=(w_1,\ldots,w_m)\)</span>. The matrix <span class="math inline">\([T]_{\mathcal B_W\leftarrow\mathcal B_V}\in\mathbb F^{m\times n}\)</span> has as its <span class="math inline">\(j\)</span>th column the coordinates of <span class="math inline">\(T(v_j)\)</span> in <span class="math inline">\(\mathcal B_W\)</span>. It satisfies <span class="math display">\[
+[T(v)]_{\mathcal B_W}
+=[T]_{\mathcal B_W\leftarrow\mathcal B_V}[v]_{\mathcal B_V}.
+\]</span> Changing either basis changes the representing matrix but not the linear map.</p>
+</div>
+<div id="exm-V1-differentiation-matrix" class="theorem example">
+<p><span class="theorem-title"><strong>Example 28.4 (Matrix of differentiation on polynomials)</strong></span> Restrict <span class="math inline">\(D\)</span> to <span class="math inline">\(P_2\)</span> and use bases <span class="math inline">\((1,x,x^2)\)</span> for <span class="math inline">\(P_2\)</span> and <span class="math inline">\((1,x)\)</span> for <span class="math inline">\(P_1\)</span>. Since <span class="math inline">\(D1=0\)</span>, <span class="math inline">\(Dx=1\)</span>, and <span class="math inline">\(D(x^2)=2x\)</span>, <span class="math display">\[
+[D]=
+\begin{pmatrix}
+0&amp;1&amp;0\\
+0&amp;0&amp;2
+\end{pmatrix}.
+\]</span> Applied to the coefficient vector <span class="math inline">\((1,-4,3)^T\)</span>, this matrix returns <span class="math inline">\((-4,6)^T\)</span>, the coefficients of the derivative <span class="math inline">\(6x-4\)</span>. In a genuinely infinite-dimensional space there is no finite matrix containing the action of the operator on every vector; the operator, rather than any coordinate array, is the primary object.</p>
+</div>
+</section>
+<section id="sec-V-1-4" class="level2" data-number="28.4">
+<h2 data-number="28.4" class="anchored" data-anchor-id="sec-V-1-4"><span class="header-section-number">28.4</span> Norms and the canonical norm menu</h2>
+<p>A norm is the abstract successor of Euclidean length and the <span class="math inline">\(\ell^p\)</span> lengths on <span class="math inline">\(\mathbb F^n\)</span>.</p>
+<div id="def-norm" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 28.4 (Norm and normed space)</strong></span> A <strong>norm</strong> on a vector space <span class="math inline">\(V\)</span> is a function <span class="math inline">\(\|\cdot\|:V\to[0,\infty)\)</span> such that, for all <span class="math inline">\(v,w\in V\)</span> and scalars <span class="math inline">\(a\)</span>,</p>
+<ol type="1">
+<li><span class="math inline">\(\|v\|=0\)</span> if and only if <span class="math inline">\(v=0\)</span>;</li>
+<li><span class="math inline">\(\|av\|=|a|\,\|v\|\)</span>;</li>
+<li><span class="math inline">\(\|v+w\|\le \|v\|+\|w\|\)</span>.</li>
+</ol>
+<p>The pair <span class="math inline">\((V,\|\cdot\|)\)</span> is a <strong>normed space</strong>. Its norm induces the metric <span class="math display">\[
+d(v,w)=\|v-w\|,
+\]</span> and hence notions of convergence, continuity, closedness, boundedness, and compactness. The finite-dimensional ancestor is <span class="math inline">\(\mathbb F^n\)</span> equipped with any vector norm.</p>
+</div>
+<p>The reverse triangle inequality follows immediately: <span class="math display">\[
+|\|v\|-\|w\||\le \|v-w\|.
+\]</span> Consequently the norm itself is continuous in the metric it induces. A sequence <span class="math inline">\((v_n)\)</span> converges to <span class="math inline">\(v\)</span> in norm precisely when <span class="math inline">\(\|v_n-v\|\to0\)</span>. This numerical criterion is what turns a collection of functions into a setting for analysis.</p>
+<div id="def-V1-seminorm" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 28.5 (Seminorm)</strong></span> A <strong>seminorm</strong> satisfies homogeneity and the triangle inequality but may vanish at nonzero vectors. The coordinate ancestor is a rule that measures only selected coordinates, such as <span class="math inline">\((x_1,x_2)\mapsto|x_1|\)</span>. Identifying vectors whose difference has seminorm zero converts a seminorm into a norm on a quotient space; this mechanism underlies the treatment of functions equal almost everywhere.</p>
+</div>
+<p>The canonical menu mirrors the familiar coordinate norms.</p>
+<div id="exm-canonical-norms-v1" class="theorem example">
+<p><span class="theorem-title"><strong>Example 28.5 (Coordinate, function, and matrix norms)</strong></span> For <span class="math inline">\(x\in\mathbb F^n\)</span> and <span class="math inline">\(1\le p&lt;\infty\)</span>, <span class="math display">\[
+\|x\|_p=\left(\sum_{j=1}^n|x_j|^p\right)^{1/p},
+\qquad
+\|x\|_\infty=\max_j|x_j|.
+\]</span> The <span class="math inline">\(\ell^1\)</span>, <span class="math inline">\(\ell^2\)</span>, and <span class="math inline">\(\ell^\infty\)</span> unit balls in <span class="math inline">\(\mathbb R^2\)</span> are respectively a diamond, a disc, and an axis-aligned square.</p>
+<p>On <span class="math inline">\(C[a,b]\)</span>, the <strong>supremum norm</strong> is <span class="math display">\[
+\|f\|_\infty=\sup_{x\in[a,b]}|f(x)|.
+\]</span> It is the direct successor of the maximum-coordinate norm: the finite maximum becomes the largest height over a continuum. For <span class="math inline">\(f(x)=x(1-x)\)</span> on <span class="math inline">\([0,1]\)</span>, <span class="math inline">\(\|f\|_\infty=1/4\)</span>.</p>
+<p>For measurable functions and <span class="math inline">\(1\le p&lt;\infty\)</span>, the formula <span class="math display">\[
+\|f\|_p=\left(\int |f|^p\,d\mu\right)^{1/p}
+\]</span> is the integral successor of the coordinate <span class="math inline">\(\ell^p\)</span> norm; the sum over coordinates is replaced by an integral over the domain. Before quotienting by equality almost everywhere, it is generally only a seminorm. The <span class="math inline">\(p=\infty\)</span> counterpart is the essential supremum. On <span class="math inline">\([0,1]\)</span> with Lebesgue measure, <span class="math inline">\(f(x)=x\)</span> satisfies <span class="math display">\[
+\|f\|_1=\frac12,
+\qquad
+\|f\|_2=\frac1{\sqrt3},
+\qquad
+\|f\|_\infty=1.
+\]</span></p>
+<p>Finally, the matrix space <span class="math inline">\(\mathbb F^{m\times n}\)</span> has the Frobenius norm <span class="math display">\[
+\|A\|_F=\left(\sum_{i,j}|A_{ij}|^2\right)^{1/2}
+=\sqrt{\operatorname{tr}(A^*A)},
+\]</span> which is simply the Euclidean norm of the <span class="math inline">\(mn\)</span> entries. Norms that instead measure how much <span class="math inline">\(A\)</span> can enlarge an input vector lead to operator norms in Chapter <a href="02-banach-spaces-lp-bounded-operators.html" class="quarto-xref"><span>Chapter 29</span></a>.</p>
+</div>
+<p>Different function norms encode different meanings of approximation. Uniform convergence controls the largest pointwise error. An integral norm permits a large error on a sufficiently small part of the domain. Neither interpretation can be chosen merely by analogy with <span class="math inline">\(\mathbb R^n\)</span>; the analytic question determines the ruler.</p>
+</section>
+<section id="sec-V-1-5" class="level2" data-number="28.5">
+<h2 data-number="28.5" class="anchored" data-anchor-id="sec-V-1-5"><span class="header-section-number">28.5</span> Equivalence of norms in finite dimension — and its failure beyond</h2>
+<div id="def-V1-equivalent-norms" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 28.6 (Equivalent norms)</strong></span> Two norms <span class="math inline">\(\|\cdot\|_a\)</span> and <span class="math inline">\(\|\cdot\|_b\)</span> on the same vector space are <strong>equivalent</strong> if there are constants <span class="math inline">\(c,C&gt;0\)</span> such that <span class="math display">\[
+c\|v\|_a\le \|v\|_b\le C\|v\|_a
+\]</span> for every <span class="math inline">\(v\)</span>. Equivalent norms have exactly the same convergent and Cauchy sequences, open and closed sets, and continuous maps.</p>
+</div>
+<div id="thm-norm-equivalence-finite" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 28.2 (Equivalence of norms in finite dimension)</strong></span> Let <span class="math inline">\(V\)</span> be a finite-dimensional vector space over <span class="math inline">\(\mathbb R\)</span> or <span class="math inline">\(\mathbb C\)</span>. Any two norms <span class="math inline">\(\|\cdot\|_a\)</span> and <span class="math inline">\(\|\cdot\|_b\)</span> on <span class="math inline">\(V\)</span> are equivalent: there exist <span class="math inline">\(c,C&gt;0\)</span> such that <span class="math display">\[
+c\|v\|_a\le \|v\|_b\le C\|v\|_a
+\]</span> for every <span class="math inline">\(v\in V\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Choose a basis and identify <span class="math inline">\(V\)</span> with <span class="math inline">\(\mathbb F^n\)</span>. For any norm <span class="math inline">\(\|\cdot\|\)</span>, the triangle inequality bounds <span class="math inline">\(\|x\|\)</span> above by a constant multiple of the Euclidean norm, so <span class="math inline">\(x\mapsto\|x\|\)</span> is Euclidean-continuous. On the Euclidean unit sphere, compactness makes this function attain a finite maximum and a strictly positive minimum. Homogeneity extends those two bounds to all <span class="math inline">\(x\)</span>. Comparing each of the two given norms with the Euclidean norm yields the result.</p>
+</div>
+<p>The proof exposes the finite-dimensional engine: compactness of the unit sphere. It gives several immediate corollaries. A finite-dimensional normed space is complete because it is topologically equivalent to <span class="math inline">\(\mathbb F^n\)</span>. Its closed bounded subsets are compact by the Heine–Borel property. Every linear map out of it is continuous because its action on finitely many basis coordinates supplies a uniform bound.</p>
+<p>None of these deductions follows from the vector-space axioms alone. Norm equivalence already fails on the infinite-dimensional space <span class="math inline">\(C[0,1]\)</span>.</p>
+<div id="exm-V1-triangular-spikes" class="theorem example">
+<p><span class="theorem-title"><strong>Example 28.6 (Triangular spikes under two norms)</strong></span> Equip <span class="math inline">\(C[0,1]\)</span> with both <span class="math display">\[
+\|f\|_1=\int_0^1|f(x)|\,dx
+\qquad\text{and}\qquad
+\|f\|_\infty=\sup_{x\in[0,1]}|f(x)|.
+\]</span> For <span class="math inline">\(n\ge2\)</span>, define the triangular spike <span class="math display">\[
+f_n(x)=
+\begin{cases}
+nx, &amp; 0\le x\le 1/n,\\
+2-nx, &amp; 1/n&lt;x\le2/n,\\
+0, &amp; 2/n&lt;x\le1.
+\end{cases}
+\]</span> Then <span class="math inline">\(\|f_n\|_\infty=1\)</span>, while <span class="math inline">\(\|f_n\|_1=1/n\to0\)</span>. Thus <span class="math inline">\(f_n\to0\)</span> in the integral norm but not in the supremum norm. In particular, no constant <span class="math inline">\(C\)</span> can satisfy <span class="math inline">\(\|f\|_\infty\le C\|f\|_1\)</span> for every <span class="math inline">\(f\in C[0,1]\)</span>.</p>
+</div>
+<p>This example pinpoints the practical change. In <span class="math inline">\(\mathbb R^n\)</span>, saying that a sequence of vectors converges does not require naming a norm, because every norm gives the same answer. In a function space, convergence is incomplete information until the norm or topology is specified.</p>
+</section>
+<section id="sec-V-1-6" class="level2" data-number="28.6">
+<h2 data-number="28.6" class="anchored" data-anchor-id="sec-V-1-6"><span class="header-section-number">28.6</span> What breaks in infinite dimensions: the ledger</h2>
+<p>The following catalogue separates the algebra that survives from the topological conclusions that do not.</p>
+<div id="exm-infinite-dim-failures" class="theorem example">
+<p><span class="theorem-title"><strong>Example 28.7 (Two explicit infinite-dimensional failures)</strong></span> <strong>A closed bounded set need not be compact.</strong> Consider the closed unit ball <span class="math display">\[
+B=\{f\in C[0,1]:\|f\|_\infty\le1\}.
+\]</span> The sequence <span class="math inline">\(f_n(x)=x^n\)</span> lies in <span class="math inline">\(B\)</span>. If a subsequence converged in the supremum norm, it would converge pointwise to a continuous function. Every subsequence, however, has the pointwise limit <span class="math display">\[
+f(x)=
+\begin{cases}
+0,&amp;0\le x&lt;1,\\
+1,&amp;x=1,
+\end{cases}
+\]</span> which is discontinuous. Hence <span class="math inline">\((f_n)\)</span> has no uniformly convergent subsequence. The ball <span class="math inline">\(B\)</span> is closed and bounded but not sequentially compact, and therefore not compact in this metric space. The finite-dimensional ancestor is a closed Euclidean unit ball, which is compact by Heine–Borel.</p>
+<p><strong>A linear map need not be continuous.</strong> Give <span class="math inline">\(C^1[0,1]\)</span> the supremum norm inherited from <span class="math inline">\(C[0,1]\)</span>, and define <span class="math display">\[
+T:C^1[0,1]\to\mathbb R,
+\qquad
+T(f)=f'(0).
+\]</span> Differentiation and evaluation are linear, so <span class="math inline">\(T\)</span> is linear. For <span class="math inline">\(f_n(x)=\sin(nx)\)</span>, <span class="math display">\[
+\|f_n\|_\infty=1,
+\qquad
+|T(f_n)|=n.
+\]</span> Thus no constant <span class="math inline">\(C\)</span> satisfies <span class="math inline">\(|T(f)|\le C\|f\|_\infty\)</span> for all <span class="math inline">\(f\)</span>, so <span class="math inline">\(T\)</span> is unbounded and hence discontinuous. Equivalently, <span class="math inline">\(g_n=f_n/n\)</span> converges uniformly to zero while <span class="math inline">\(T(g_n)=1\)</span> does not converge to zero. The finite-dimensional ancestor is a matrix map, whose finitely many entries always yield such a bound.</p>
+</div>
+<p>The complete ledger is as follows.</p>
+<ul>
+<li><strong>Linearity survives.</strong> Functions and sequences can be added and scaled, while differentiation, integration, shifts, and evaluation can be linear. Kernels, images, injectivity, surjectivity, and composition retain their algebraic meanings.</li>
+<li><strong>Norms survive.</strong> They still induce metrics and express convergence through <span class="math inline">\(\|v_n-v\|\to0\)</span>. What fails is universal equivalence: different norms can produce different convergent sequences and different continuous maps.</li>
+<li><strong>Inner products survive.</strong> They still define lengths, angles, and orthogonality. Their finite-dimensional ancestor is the dot product. In infinite dimensions, completeness and the existence of convergent expansions become additional questions.</li>
+<li><strong>Closed and bounded no longer implies compact.</strong> The unit ball example above shows that the Heine–Borel conclusion is genuinely finite-dimensional. Compactness must be established by stronger criteria.</li>
+<li><strong>Linear no longer implies continuous.</strong> A linear operator between normed spaces is continuous exactly when it is bounded in the sense <span class="math inline">\(\|Tv\|\le C\|v\|\)</span> for some <span class="math inline">\(C\)</span>. The functional <span class="math inline">\(f\mapsto f'(0)\)</span> under the supremum norm shows that this bound is not automatic.</li>
+<li><strong>Matrices become operators.</strong> A finite basis packages a linear map into finitely many entries. Without a finite basis, the map itself must be studied, and its domain, codomain, norm, continuity, and range properties become essential data.</li>
+<li><strong>Transpose becomes adjoint.</strong> For matrices, <span class="math inline">\(A^*\)</span> is characterized by <span class="math inline">\(\langle Ax,y\rangle=\langle x,A^*y\rangle\)</span>. The same identity defines an adjoint operator when the spaces and operator satisfy the needed inner-product and continuity hypotheses.</li>
+<li><strong>Eigendecomposition becomes spectral theory.</strong> A finite-dimensional self-adjoint matrix has an orthonormal eigenbasis. Infinite-dimensional operators may have infinitely many eigenvalues, no eigenvectors spanning the space, or continuous spectral components. Recovering a matrix-like theorem requires hypotheses such as compactness or self-adjointness.</li>
+</ul>
+<p>The transition from <span class="math inline">\(\mathbb R^n\)</span> to function spaces therefore preserves the formulas only after their hypotheses are made visible. Finite dimension silently supplied compactness, norm equivalence, and continuity. Functional analysis begins by no longer taking those supplies for granted.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/04-linear-algebra/06-matrix-decompositions-matrix-calculus.html" class="pagination-link" aria-label="Matrix Decompositions and Matrix Calculus">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Matrix Decompositions and Matrix Calculus</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/05-functional-analysis/02-banach-spaces-lp-bounded-operators.html" class="pagination-link" aria-label="Banach Spaces, $L^p$ Spaces, and Bounded Operators">
+        <span class="nav-page-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Banach Spaces, <span class="math inline">\(L^p\)</span> Spaces, and Bounded Operators</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
